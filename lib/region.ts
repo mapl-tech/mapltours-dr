@@ -93,10 +93,15 @@ export const FEATURES = {
   toursInDriverPortal: true,
 }
 
-export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null } = {
+export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null; gtm: string | null } = {
   ga4: null,
   googleAds: null,
   metaPixel: null,
+  // MAPL Tours Dominican Republic's own Google Tag Manager container (owner, Dec 12 2026: "This is the Google Tag"),
+  // never Jamaica's. components/Trackers loads it as Google's snippet does, after the one consent line, on
+  // mapltoursdr.com only and behind the cookie question where the law asks for one. Set GA4 and Google Ads up inside
+  // the container or in ga4 and googleAds here, never both: both would count every visit twice.
+  gtm: 'GTM-PNTLWTVJ',
   // MAPL Tours Dominican Republic's own Hotjar site (owner, Dec 12 2026: "This is the hotjar ... for this site, I need it
   // added"), never Jamaica's. components/Trackers loads it with hjsv 6, on mapltoursdr.com only, and behind the cookie
   // question where the law asks for one.

@@ -14,8 +14,8 @@ import {
 import ConsentPrompt, { type ConsentPromptMode } from './ConsentPrompt'
 
 /**
- * Analytics loaders (GA4 + Google Ads tag + Meta Pixel + Hotjar), gated on the
- * visitor's privacy signals.
+ * Analytics loaders (GA4 + Google Ads tag + Google Tag Manager + Meta Pixel +
+ * Hotjar), gated on the visitor's privacy signals.
  *
  * The privacy policy tells visitors they can opt out of analytics via their
  * browser's privacy settings — this is the code that makes that sentence
@@ -66,6 +66,12 @@ function optedOut(): boolean {
 
 /** GA4's measurement id, as the gtag block below configures it. */
 const GA4_ID = ANALYTICS.ga4
+/**
+ * The Google Tag Manager container (lib/region), loaded as Google's own snippet loads it (gtm.js and
+ * gtag('js')), on the same dataLayer and after the same one consent line as GA4, so every Google tag the
+ * container fires reads the visitor's answer, and a later no reaches them through setTagsRunning.
+ */
+const GTM_ID = ANALYTICS.gtm
 
 /**
  * Switch off, or back on, what can be switched on a page that already has
@@ -205,8 +211,8 @@ export default function Trackers() {
           page_view carries it too. The GA4 property's "Define internal
           traffic" rule matches traffic_type equals internal, and the owner
           activates the Internal Traffic data filter in the GA4 admin. */}
-      {GA4_ID && <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />
+      {(GA4_ID || GTM_ID) && <>
+      {GA4_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />}
       <Script id="gtag-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -216,10 +222,12 @@ gtag('js', new Date());
 var internal=/(^|; )mapl_internal=1(;|$)/.test(document.cookie);
 if(/[?&]mapl_internal=1(&|$)/.test(location.search)){document.cookie='mapl_internal=1; Max-Age=31536000; Path=/; SameSite=Lax';internal=true;}
 if(internal)gtag('set',{traffic_type:'internal'});
-})();
+})();${GA4_ID ? `
 gtag('config', '${GA4_ID}');${ANALYTICS.googleAds ? `
-gtag('config', '${ANALYTICS.googleAds}');` : ''}`}
+gtag('config', '${ANALYTICS.googleAds}');` : ''}` : ''}`}
       </Script>
+      {/* After the init above, so the consent line is on the dataLayer before the container reads it. */}
+      {GTM_ID && <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />}
       </>}
       {META_PIXEL_ID && <Script id="meta-pixel" strategy="afterInteractive">
         {`!function(f,b,e,v,n,t,s)

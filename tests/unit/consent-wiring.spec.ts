@@ -72,7 +72,14 @@ describe('the tags wait for the answer', () => {
     expect(trackers).toContain("const GA4_ID = ANALYTICS.ga4")
     expect(trackers).toContain("gtag('config', '${GA4_ID}');")
     // Each tag loads only once this site has its own account for it (lib/region ANALYTICS; none yet).
-    expect(trackers).toContain('{GA4_ID && <>')
+    // GA4 and Google Tag Manager share one Google block (Dec 12 2026, the container GTM-PNTLWTVJ): one dataLayer,
+    // one consent line, and the container loaded after it, so its Google tags read the answer before they fire.
+    expect(trackers).toContain('{(GA4_ID || GTM_ID) && <>')
+    expect(trackers).toContain('{GA4_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}')
+    expect(trackers).toContain('const GTM_ID = ANALYTICS.gtm')
+    const gtm = trackers.indexOf('{GTM_ID && <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}')
+    expect(gtm).toBeGreaterThan(trackers.indexOf('<Script id="gtag-init"'))
+    expect(trackers.indexOf("gtag('consent', 'default'")).toBeLessThan(gtm)
     expect(trackers).toContain('{META_PIXEL_ID && <Script id="meta-pixel"')
     expect(trackers).toContain('{ANALYTICS.hotjar && <Script id="hotjar"')
     expect(trackers).toContain("w.gtag?.('consent', 'update', { ad_storage: state, ad_user_data: state, ad_personalization: state, analytics_storage: state })")
