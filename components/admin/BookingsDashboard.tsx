@@ -24,7 +24,7 @@ import { nextService, scheduleFromBookings, serviceMoments, type ScheduleEvent }
  * what differs between rows: no "Paid" badge in the paid view (only
  * "Refunded"), no Ride or Tour badge once the list is filtered to one kind.
  *
- * Money and time follow lib/admin-format: trip times in the guest's Jamaica
+ * Money and time follow lib/admin-format: trip times in the guest's Dominican Republic
  * wall-clock, our own events on the owner's Toronto clock with the zone named,
  * never this year's year, and the currency code once per block.
  *
@@ -36,7 +36,7 @@ type Row = any
 
 
 /**
- * The first moment of service, as its Jamaica wall-clock value: a ride's
+ * The first moment of service, as its Dominican Republic wall-clock value: a ride's
  * landing (or its pickup for the flight home when that is its only leg), a
  * tour's day. Null when nothing names a day.
  */
@@ -132,7 +132,7 @@ export function BookingCard({ b, variant, open, onToggle, showType = true, today
   onToggle: () => void
   /** The Ride or Tour badge; off once the list is filtered to one kind. */
   showType?: boolean
-  /** Today in Jamaica (YYYY-MM-DD): the card leads with the booking's next service from this day on. */
+  /** Today in the Dominican Republic (YYYY-MM-DD): the card leads with the booking's next service from this day on. */
   today?: string
 }) {
   const cardRef = useRef<HTMLLIElement>(null)
@@ -355,7 +355,7 @@ const PAGE = 30
 /**
  * The bookings a view shows, in its order. Paid views hold paid and refunded
  * bookings: upcoming is every booking with a ride leg or tour day from today
- * (Jamaica) on, soonest first; past is the rest, latest first; recent is
+ * (Dominican Republic time) on, soonest first; past is the rest, latest first; recent is
  * newest payment first. Abandoned
  * carts are newest first. The search matches anything haystack() lists.
  * Pure, so tests/unit/bookings-dashboard.spec.ts pins it.

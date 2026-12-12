@@ -13,7 +13,7 @@ import { adminEntryHref } from '@/lib/admin-entry'
 /**
  * Admin preview of the driver portal: renders EXACTLY the same data and
  * component the portal does (lib/driver-portal-data), wrapped in an admin
- * gate. By default the fleet manager's view, as Collin sees it, with every
+ * gate. By default the fleet manager's view, as the partner's dispatcher sees it, with every
  * control his has, the Drivers tab's edits included (a change saved here is
  * real, and is logged as from MAPL Tours Dominican Republic; the routes treat an admin
  * as a fleet manager, so the same limits apply). `?as=<driver id>` shows
@@ -47,7 +47,7 @@ export default async function AdminDriverPreviewPage({ searchParams }: { searchP
   const { data: adminRow } = await svc.from('admins').select('user_id').eq('user_id', user.id).maybeSingle()
   if (!adminRow) {
     // A driver who lands on the admin preview by mistake belongs in his own
-    // portal; send him there instead of a dead end. (Observed: Collins hit
+    // portal; send him there instead of a dead end. (Observed on the sister site: its lead driver hit
     // this page 6x from Kingston on launch day.)
     const gate = await getDriverAccess()
     if (gate.ok) redirect('/driver')

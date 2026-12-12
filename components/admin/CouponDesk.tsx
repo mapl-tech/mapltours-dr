@@ -56,7 +56,7 @@ export function couponState(c: Pick<Coupon, 'status' | 'expires_at' | 'max_uses'
 
 function plusDays(d: number) { return new Date(Date.now() + d * 86_400_000).toISOString().slice(0, 10) }
 /**
- * The Jamaica calendar day a stored expiry falls on, for the edit form's date
+ * The Dominican Republic calendar day a stored expiry falls on, for the edit form's date
  * box. A code is saved as "the end of that day" in local time (23:59:59 -04:00, UTC_OFFSET_SUFFIX),
  * which is the NEXT day in UTC; filling the box from the UTC date showed that
  * next day, and saving wrote the end of it, so every edit of any field moved
@@ -382,7 +382,7 @@ export default function CouponDesk() {
           const uses = redemptions.filter((r) => r.coupon_id === c.id)
           const given = givenOf(uses)
           const isOpen = open === c.id
-          // Each action names its code for screen readers ("Edit JAMAICA5"); the eye reads "Edit".
+          // Each action names its code for screen readers ("Edit DOMINICAN5"); the eye reads "Edit".
           const code = <span className="visually-hidden"> {c.code}</span>
           return (
             <li key={c.id} id={`coupon-${c.id}`} className={justMade === c.id ? 'adm-card adm-cp is-new' : 'adm-card adm-cp'}>

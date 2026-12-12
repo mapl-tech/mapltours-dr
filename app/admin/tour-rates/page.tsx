@@ -8,7 +8,7 @@ import TourRatesDesk, { type TourRateView, type RateChangeView } from '@/compone
 import { adminEntryHref } from '@/lib/admin-entry'
 
 /**
- * Tour prices: Collin's rate for every tour, edited and published from here.
+ * Tour prices: the partner's rate for every tour, edited and published from here.
  *
  * Server component: confirms the caller is an admin (session cookie -> user ->
  * admins allowlist) BEFORE the service-role client is touched, like every
