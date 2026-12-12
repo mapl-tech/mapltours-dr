@@ -1,6 +1,6 @@
 {
- "about": "Built by scripts/build-ride-card.mts; do not edit by hand. Rates are SAMPLES (Lasanc Transfers Tours' public fares) until Lasanc sends its net rates (lib/partner-status.json).",
- "sample": true,
+ "about": "Built by scripts/build-ride-card.mts; do not edit by hand. Rates: Lasanc Transfers Tours' public fares, accepted by the owner as the rates the site sells at (lib/partner-status.json), until Lasanc sends its net rates.",
+ "sample": false,
  "zones": [
   {
    "code": "POP:puerto-plata",

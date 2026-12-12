@@ -133,13 +133,15 @@ describe('rates make sense against their zone', () => {
     }
   })
 
-  test('while the ride partner\'s rates are samples, every row is an estimate (so the two checks above wait for real quotes)', () => {
+  test('a row is an estimate exactly while the ride partner\'s rates are samples (the two checks above run on every row once they are agreed)', () => {
     // The card's flag and lib/partner-status.json say the same thing, and the
     // deploy guard refuses a build until the partner's rates are agreed.
     expect(card.sample).toBe(partnerStatus.rates.rides.state !== 'agreed')
     for (const d of DESTINATIONS) expect(d.estimated === true, d.id).toBe(card.sample)
-    // Dec 10 2026: Lasanc's public fares, no net rates yet.
-    expect(partnerStatus.rates.rides.state).toBe('sample')
+    // Dec 10 2026: Lasanc's public fares as samples. Dec 12 2026: the owner accepted them as the rates the site sells
+    // at, until Lasanc sends net rates (lib/partner-status.json).
+    expect(partnerStatus.rates.rides.state).toBe('agreed')
+    expect(card.sample).toBe(false)
   })
 
   test('every row costs its area\'s fare from its airport: the card prices by area, not by hotel', () => {

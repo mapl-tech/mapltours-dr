@@ -320,7 +320,7 @@ describe("each tour's reel clip is one take of real footage, as MAPL Tours Jamai
   const files = (partnerMedia as { files: Short[] }).files
   const shorted = experiences.filter((e) => e.video.startsWith('/media/partners/lasanc/shorts/'))
 
-  it("nine tours play Lasanc's own footage: four files each on disk, listed for the tour and pending", () => {
+  it("nine tours play Lasanc's own footage: four files each on disk, listed for the tour and granted", () => {
     expect(shorted.map((e) => e.id).sort((a, b) => a - b)).toEqual([101, 102, 104, 105, 107, 109, 111, 112, 113])
     for (const e of shorted) {
       const t = plan.tours.find((x) => x.id === e.id)!
@@ -329,7 +329,8 @@ describe("each tour's reel clip is one take of real footage, as MAPL Tours Jamai
         const m = files.find((x) => x.file === f)
         expect(m?.shortOf, f).toBe(e.id)
         expect(m?.owner, f).toBe('Lasanc Transfers Tours')
-        expect(m?.licence, f).toBe('pending')
+        // Pending until the owner recorded every partner file's permission on Dec 12 2026 (lib/partner-media.json grantedOn, grantedBy).
+        expect(m?.licence, f).toBe('granted')
         // One take of one of Lasanc's own reels or films of the tour, never a photo.
         expect(m?.sources, f).toHaveLength(1)
         const src = m!.sources![0]
@@ -394,7 +395,7 @@ describe("each tour's reel clip is one take of real footage, as MAPL Tours Jamai
       expect(existsSync(join('public', f)), f).toBe(true)
       const m = files.find((x) => x.file === f) as unknown as { shortOf?: number; licence: string; sources: Src[] } | undefined
       expect(m?.shortOf, f).toBe(108)
-      expect(m?.licence, f).toBe('pending')
+      expect(m?.licence, f).toBe('granted')
       expect(m!.sources.map((s) => s.adobeStock ?? s.youtubeVideo), f).toEqual([521354056, 'Snyx57Wv2fk'])
       // Never one of Lasanc's films, so it takes nothing from the seven tours that play them.
       expect(m!.sources.every((s) => !s.youtubeFilm), f).toBe(true)
@@ -418,7 +419,7 @@ describe("each tour's reel clip is one take of real footage, as MAPL Tours Jamai
     for (const f of [mobileVideo(e.video), mobileHevcVideo(e.video), videoPoster(e.video), cardVideo(e.video)]) {
       expect(existsSync(join('public', f)), f).toBe(true)
       const m = files.find((x) => x.file === f) as unknown as { shortOf?: number; owner: string; licence: string; sources: Src[] } | undefined
-      expect([m?.shortOf, m?.owner, m?.licence], f).toEqual([103, 'Blue Collar Traveler (YouTube)', 'pending'])
+      expect([m?.shortOf, m?.owner, m?.licence], f).toEqual([103, 'Blue Collar Traveler (YouTube)', 'granted'])
       expect(m!.sources.map((s) => s.youtubeVideo), f).toEqual(['MKpMgj1VpLQ'])
       expect(m!.sources[0].stretches, f).toEqual([{ from: 23.2, to: 29.2 }])
       expect(m!.sources.every((s) => !s.youtubeFilm), f).toBe(true)

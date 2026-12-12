@@ -180,7 +180,16 @@ for (const area of AREAS) {
   }
 }
 
-const out = { about: 'Built by scripts/build-ride-card.mts; do not edit by hand. Rates are SAMPLES (Lasanc Transfers Tours\' public fares) until Lasanc sends its net rates (lib/partner-status.json).', sample: true, zones, destinations }
+// Sample or agreed, as lib/partner-status.json records the rides' rates (the owner accepted the current fares on Dec 12 2026).
+const ridesAgreed = JSON.parse(readFileSync(new URL('../lib/partner-status.json', import.meta.url), 'utf8')).rates.rides.state === 'agreed'
+const out = {
+  about: ridesAgreed
+    ? 'Built by scripts/build-ride-card.mts; do not edit by hand. Rates: Lasanc Transfers Tours\' public fares, accepted by the owner as the rates the site sells at (lib/partner-status.json), until Lasanc sends its net rates.'
+    : 'Built by scripts/build-ride-card.mts; do not edit by hand. Rates are SAMPLES (Lasanc Transfers Tours\' public fares) until Lasanc sends its net rates (lib/partner-status.json).',
+  sample: !ridesAgreed,
+  zones,
+  destinations,
+}
 writeFileSync(new URL('../lib/ride-card.json', import.meta.url), JSON.stringify(out, null, 1) + '\n')
 writeFileSync(new URL('../lib/transfer-points.json', import.meta.url), JSON.stringify({ points }, null, 2).replace(/\[\n\s+(-?[\d.]+),\n\s+(-?[\d.]+)\n\s+\]/g, '[$1, $2]') + '\n')
 writeFileSync(new URL('../lib/ride-card.meta.json', import.meta.url), JSON.stringify({

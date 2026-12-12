@@ -24,7 +24,7 @@ const records = (partnerMedia as unknown as { files: Rec[] }).files.filter((f) =
 const films = (plan as unknown as { films: { list: Record<string, Film> } }).films.list
 
 describe('the home hero', () => {
-  test('every file the hero plays is under the deploy guard, listed byte for byte, and pending until Lasanc agrees', () => {
+  test('every file the hero plays is under the deploy guard, listed byte for byte, and granted with who and when', () => {
     expect(HERO.every((f) => f && f.startsWith('/media/partners/hero/'))).toBe(true)
     const onDisk = readdirSync(pub('media/partners/hero')).filter((n) => !n.startsWith('.')).map((n) => `/media/partners/hero/${n}`).sort()
     expect(records.map((r) => r.file).sort()).toEqual(onDisk)
@@ -33,7 +33,9 @@ describe('the home hero', () => {
       expect(existsSync(pub(r.file)), r.file).toBe(true)
       expect(statSync(pub(r.file)).size, r.file).toBe(r.bytes)
       expect(createHash('sha256').update(readFileSync(pub(r.file))).digest('hex'), r.file).toBe(r.sha256)
-      expect(r.licence, r.file).toBe('pending')
+      // Pending until the owner recorded every partner file's permission on Dec 12 2026 (lib/partner-media.json grantedOn, grantedBy).
+      expect(r.licence, r.file).toBe('granted')
+      expect((r as { grantedOn?: string }).grantedOn, r.file).toBe('2026-12-12')
     }
   })
 

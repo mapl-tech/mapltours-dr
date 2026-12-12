@@ -1215,21 +1215,22 @@ describe('photos: our partner’s own, email-safe, held back by the deploy guard
     expect(readdirSync(DIR).sort()).toEqual(Object.values(PHOTOS).map((p) => p.file).sort())
   })
 
-  test('every photo is listed in lib/partner-media.json as pending, cut from a photo of the partner’s that is listed too, never enlarged, and never in a tour gallery', () => {
+  test('every photo is listed in lib/partner-media.json as granted, cut from a photo of the partner’s that is listed too, never enlarged, and never in a tour gallery', () => {
     // scripts/check-partner-media.mjs refuses a deploy while any partner file is unlisted or not granted,
     // so no tip can go before Lasanc agrees in writing; tourPlanId would put a cut into a tour's gallery
     // the next time scripts/build-tour-catalogue.mts runs.
     for (const p of Object.values(PHOTOS)) {
       const e = entry(`/media/partners/lasanc/email-tips/${p.file}`)
       expect(e, p.file).toBeTruthy()
-      expect(e!.licence, p.file).toBe('pending')
+      // Pending until the owner recorded every partner file's permission on Dec 12 2026 (lib/partner-media.json grantedOn, grantedBy).
+      expect(e!.licence, p.file).toBe('granted')
       expect(e!.owner, p.file).toBe('Lasanc Transfers Tours')
       expect(e!.tourPlanId, p.file).toBeUndefined()
       expect({ width: e!.width, height: e!.height, bytes: e!.bytes }, p.file).toEqual({ width: p.width, height: p.height, bytes: readFileSync(join(DIR, p.file)).length })
       const from = entry(e!.source)
       expect(from, `${p.file} <- ${e!.source}`).toBeTruthy()
       expect(e!.source, p.file).toMatch(/^\/media\/partners\/lasanc\/[a-z0-9-]+\/\d\d\.webp$/)
-      expect(from!.licence).toBe('pending')
+      expect(from!.licence).toBe('granted')
       // Never enlarged: a 2:1 cut of the source is never wider than the source.
       expect(p.width, p.file).toBeLessThanOrEqual(from!.width)
       expect(p.height, p.file).toBeLessThanOrEqual(from!.height)
