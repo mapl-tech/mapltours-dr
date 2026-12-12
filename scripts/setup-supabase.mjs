@@ -208,8 +208,8 @@ if (!anonIsPublic || !serviceIsService) {
 const url = `https://${ref}.supabase.co`
 writeEnv({
   NEXT_PUBLIC_SUPABASE_URL: url,
+  // One name for the public key (Dec 12 2026): no code read SUPABASE_ANON_KEY, its copy under a second name.
   NEXT_PUBLIC_SUPABASE_ANON_KEY: anon,
-  SUPABASE_ANON_KEY: anon,
   SUPABASE_SERVICE_ROLE_KEY: service,
   SUPABASE_PROJECT_REF: ref,
   ...(env.NEXT_PUBLIC_SITE_URL ? {} : { NEXT_PUBLIC_SITE_URL: 'http://localhost:3000' }),
