@@ -55,7 +55,7 @@ describe('the stop link', () => {
   test('names the row, signed; a changed id or token is refused', () => {
     const id = member(1).id
     const url = new URL(partyStopUrl(id, SECRET))
-    expect(url.origin + url.pathname).toBe('https://mapltours.do/api/travel-party/stop')
+    expect(url.origin + url.pathname).toBe('https://mapltoursdr.com/api/travel-party/stop')
     expect(url.searchParams.get('p')).toBe(id)
     expect(url.search).not.toContain('@')
     expect(verifyPartyStop(id, url.searchParams.get('t'), SECRET)).toBe(true)
@@ -80,7 +80,7 @@ describe('the stop link', () => {
 describe("the booker's link to their party page", () => {
   test('carries the booking proof the checkout gives, in the shape the middleware keeps', () => {
     const url = new URL(travelPartyUrl(BOOKING_ID.toUpperCase())!)
-    expect(url.origin + url.pathname).toBe('https://mapltours.do/travel-party')
+    expect(url.origin + url.pathname).toBe('https://mapltoursdr.com/travel-party')
     expect(url.searchParams.get('b')).toBe(BOOKING_ID)
     expect(url.searchParams.get('trip_proof')).toBe(bookingProof(BOOKING_ID))
     expect(bookingProofShape(url.searchParams.get('trip_proof'))).toBe(url.searchParams.get('trip_proof'))
@@ -103,7 +103,7 @@ describe("what a party member's confirmation is built from", () => {
       transfers: [{ destination: 'Barceló Bávaro Palace', tripType: 'round_trip', passengers: 3, arrivalAt: '2026-11-25T15:09:00+00:00', arrivalFlight: 'aa1311', departureAt: '2026-12-02T09:30:00+00:00', departureFlight: 'aa922', airport: 'PUJ', zone: 'PUJ:bavaro' }],
       tours: [],
       pickup: null,
-      supportEmail: 'contact@mapltours.do',
+      supportEmail: 'contact@mapltoursdr.com',
     })
     expect(JSON.stringify(p)).not.toMatch(/\b87\b|ana@example|555/)
   })

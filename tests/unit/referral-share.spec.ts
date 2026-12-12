@@ -12,7 +12,7 @@ describe('the shared words', () => {
   const m = shareMessage('VILLA5', REFERRAL_DISCOUNT_PERCENT)
 
   test('say what guests save, the code, and where to book', () => {
-    expect(m).toBe('Save 5% on MAPL Tours Dominican Republic airport rides and tours with my code VILLA5 at mapltours.do. I earn a commission when you book with my code.')
+    expect(m).toBe('Save 5% on MAPL Tours Dominican Republic airport rides and tours with my code VILLA5 at mapltoursdr.com. I earn a commission when you book with my code.')
   })
 
   test('carry the disclosure the terms ask for, in the terms’ own words (owner, Nov 27 2026)', () => {

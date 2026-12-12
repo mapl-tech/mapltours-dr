@@ -62,7 +62,7 @@ describe('a regular driver', () => {
   })
 
   test("the footer sends questions to the fleet manager; a tour shows its pickup and that they drive it", () => {
-    expect(page(html)).toContain('Questions about a ride: ask your fleet manager, or write to contact@mapltours.do.')
+    expect(page(html)).toContain('Questions about a ride: ask your fleet manager, or write to contact@mapltoursdr.com.')
     const t = page(renderToStaticMarkup(<TourCard t={tour} open onToggle={() => {}} mode="driver" />))
     expect(t).toContain('8:30 AM Dominican Republic time')
     expect(t).toContain('Riu Negril')

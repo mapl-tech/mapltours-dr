@@ -65,7 +65,7 @@ export default function PrivateConfirmation({
 
       <p className="pc-help">
         Your confirmation email has every detail too. Questions? Email{' '}
-        <a href="mailto:contact@mapltours.do">contact@mapltours.do</a> and we will help.
+        <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a> and we will help.
       </p>
     </div>
   )

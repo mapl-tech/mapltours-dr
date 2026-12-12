@@ -191,7 +191,7 @@ function seed(over: Row = {}, item: Row = {}) {
 const asFleet = () => { db.access = { ok: true, userId: 'u-lee', access: { role: 'fleet_manager', driver: db.tables.drivers[2], email: 'lee@example.com', label: 'Lee Grant', via: 'roster' } } }
 const asDriver = () => { db.access = { ok: true, userId: 'u-devon', access: { role: 'driver', driver: db.tables.drivers[0], email: 'devon@example.com', label: 'Devon Brown', via: 'roster' } } }
 const post = async (body: Row) => {
-  const res = await POST(new Request('https://mapltours.do/api/driver/change', { method: 'POST', body: JSON.stringify(body) }))
+  const res = await POST(new Request('https://mapltoursdr.com/api/driver/change', { method: 'POST', body: JSON.stringify(body) }))
   return { status: res.status, json: await res.json() }
 }
 const booking = () => db.tables.bookings[0]
@@ -370,7 +370,7 @@ describe('the second question: email the guest, or tell the office', () => {
     db.mailFails = []
     changes()[0].created_at = new Date(Date.now() - 11 * 60_000).toISOString()
     process.env.CRON_SECRET = 'cron-test'
-    const res = await sweepGET(new Request('https://mapltours.do/api/driver/change/sweep', { headers: { authorization: 'Bearer cron-test' } }) as never)
+    const res = await sweepGET(new Request('https://mapltoursdr.com/api/driver/change/sweep', { headers: { authorization: 'Bearer cron-test' } }) as never)
     expect(res.status).toBe(200)
     expect(await res.json()).toMatchObject({ ok: true, told: 1 })
     expect(changes()[0].guest_email).toBe('skipped')
@@ -534,7 +534,7 @@ describe('the day-of email going out as the change is saved', () => {
 describe('the saved drivers, for a fleet manager', () => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const call = async (fn: (r: Request) => Promise<any>, method: string, body?: Row) => {
-    const res = await fn(new Request('https://mapltours.do/api/driver/drivers', { method, ...(body ? { body: JSON.stringify(body) } : {}) }))
+    const res = await fn(new Request('https://mapltoursdr.com/api/driver/drivers', { method, ...(body ? { body: JSON.stringify(body) } : {}) }))
     return { status: res.status, json: await res.json() }
   }
 

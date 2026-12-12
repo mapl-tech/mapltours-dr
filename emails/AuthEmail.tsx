@@ -24,8 +24,8 @@ import { MaplLayout, maplStyles as s } from './_Layout'
 export const CONFIRMATION_URL = '{{ .ConfirmationURL }}'
 export const EMAIL = '{{ .Email }}'
 /** The live site and inbox, whatever the machine that renders them has in its environment. */
-export const AUTH_EMAIL_SITE = 'https://mapltours.do'
-export const AUTH_EMAIL_SUPPORT = 'contact@mapltours.do'
+export const AUTH_EMAIL_SITE = 'https://mapltoursdr.com'
+export const AUTH_EMAIL_SUPPORT = 'contact@mapltoursdr.com'
 const HOST = new URL(AUTH_EMAIL_SITE).hostname
 /** How long a link works, as the emails say it. Supabase's `mailer_otp_exp` must be this many hours in seconds. */
 export const LINK_LIFETIME_HOURS = 1

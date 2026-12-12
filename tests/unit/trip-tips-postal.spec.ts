@@ -14,7 +14,7 @@ import { pages } from '../../lib/trip-tips/unsubscribe'
 const BOX = 'MAPL Tours Dominican Republic, PO Box 123, Puerto Plata'
 vi.mock('../../lib/trip-tips/postal', () => ({ TRIP_TIPS_POSTAL_ADDRESS: 'MAPL Tours Dominican Republic, PO Box 123, Puerto Plata' }))
 
-const UNSUB = 'https://mapltours.do/api/trip-tips/unsubscribe?e=guest%40example.com&t=abc123'
+const UNSUB = 'https://mapltoursdr.com/api/trip-tips/unsubscribe?e=guest%40example.com&t=abc123'
 const ctx = {
   unsubscribeUrl: UNSUB,
   firstName: 'Alex',

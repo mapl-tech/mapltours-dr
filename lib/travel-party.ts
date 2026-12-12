@@ -161,8 +161,8 @@ export const PARTY_COPY = {
   gateEmailMissing: 'Enter the email you booked with.',
   gateEmailInvalid: 'Check the email. It should look like name@example.com.',
   mismatch: 'That booking number and email do not match. Check both in your confirmation email and try again.',
-  tooMany: 'Too many tries. Wait 15 minutes and try again, or write to contact@mapltours.do.',
-  inactive: 'This booking is no longer active, so there is no trip to share. Questions? Write to contact@mapltours.do.',
+  tooMany: 'Too many tries. Wait 15 minutes and try again, or write to contact@mapltoursdr.com.',
+  inactive: 'This booking is no longer active, so there is no trip to share. Questions? Write to contact@mapltoursdr.com.',
   confirmed: 'Booking confirmed. Now add the people traveling with you.',
   verifyAgain: 'For your security, enter your booking number and email again.',
 } as const

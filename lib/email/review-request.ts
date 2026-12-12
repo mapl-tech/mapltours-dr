@@ -43,7 +43,7 @@ import {
  */
 export const TRIPADVISOR_REVIEW_URL: string | null = process.env.REVIEW_URL?.trim() || null
 
-const SUPPORT_EMAIL = process.env.EMAIL_SUPPORT ?? 'contact@mapltours.do'
+const SUPPORT_EMAIL = process.env.EMAIL_SUPPORT ?? 'contact@mapltoursdr.com'
 
 export interface ReviewRequestResult {
   ok: boolean

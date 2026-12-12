@@ -50,7 +50,7 @@ export default function BookHandoff() {
     if (h.kind === 'ride') {
       const quote = buildQuote(h.destinationId, h.tripType, h.passengers)
       if (!quote) {
-        setState({ phase: 'error', reason: 'This hotel is quoted by email. Write to contact@mapltours.do with your dates and we will send the fare.', fallbackPath: '/transfers', fallbackLabel: 'Price another hotel' })
+        setState({ phase: 'error', reason: 'This hotel is quoted by email. Write to contact@mapltoursdr.com with your dates and we will send the fare.', fallbackPath: '/transfers', fallbackLabel: 'Price another hotel' })
         return
       }
       // One ride per checkout: addQuote replaces any ride already in the cart.
@@ -108,7 +108,7 @@ export default function BookHandoff() {
               <Link href={state.fallbackPath} className="btn-primary" style={{ textDecoration: 'none', minHeight: 48 }}>
                 {state.fallbackLabel}
               </Link>
-              <a href="mailto:contact@mapltours.do" className="btn-outline" style={{ textDecoration: 'none', minHeight: 48 }}>
+              <a href="mailto:contact@mapltoursdr.com" className="btn-outline" style={{ textDecoration: 'none', minHeight: 48 }}>
                 Email us
               </a>
             </div>

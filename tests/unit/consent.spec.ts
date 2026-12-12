@@ -43,7 +43,7 @@ function browser(opts: { host?: string; dnt?: boolean; gpc?: boolean; tz?: strin
   vi.stubGlobal('document', jar)
   vi.stubGlobal('navigator', { doNotTrack: opts.dnt ? '1' : null, globalPrivacyControl: opts.gpc === true })
   vi.stubGlobal('window', {
-    location: { hostname: opts.host ?? 'mapltours.do', protocol: opts.protocol ?? 'https:' },
+    location: { hostname: opts.host ?? 'mapltoursdr.com', protocol: opts.protocol ?? 'https:' },
     addEventListener: (t: string, l: () => void) => { if (!listeners.has(t)) listeners.set(t, new Set()); listeners.get(t)!.add(l) },
     removeEventListener: (t: string, l: () => void) => { listeners.get(t)?.delete(l) },
     dispatchEvent: (e: { type: string }) => { for (const l of Array.from(listeners.get(e.type) ?? [])) l(); return true },
@@ -157,14 +157,14 @@ describe('the rule', () => {
 })
 
 describe('the cookie', () => {
-  test('is written for the whole of mapltours.do, so the bio page and the site share one answer', () => {
-    expect(consentCookie('yes', 'mapltours.do', true, T0)).toBe(`mapl_consent=yes.${T0 / 1000}; Path=/; Max-Age=${ANSWER_MAX_AGE_S}; SameSite=Lax; Secure; Domain=.mapltours.do`)
-    expect(consentCookie('no', 'bio.mapltours.do', true, T0)).toContain('; Domain=.mapltours.do')
-    expect(consentCookie('na', 'www.mapltours.do', true, T0)).toContain(`Max-Age=${NA_MAX_AGE_S};`)
+  test('is written for the whole of mapltoursdr.com, so the bio page and the site share one answer', () => {
+    expect(consentCookie('yes', 'mapltoursdr.com', true, T0)).toBe(`mapl_consent=yes.${T0 / 1000}; Path=/; Max-Age=${ANSWER_MAX_AGE_S}; SameSite=Lax; Secure; Domain=.mapltoursdr.com`)
+    expect(consentCookie('no', 'bio.mapltoursdr.com', true, T0)).toContain('; Domain=.mapltoursdr.com')
+    expect(consentCookie('na', 'www.mapltoursdr.com', true, T0)).toContain(`Max-Age=${NA_MAX_AGE_S};`)
     // Anywhere else it belongs to that host alone, and is not marked Secure over plain http.
     expect(consentCookie('yes', 'localhost', false, T0)).toBe(`mapl_consent=yes.${T0 / 1000}; Path=/; Max-Age=${ANSWER_MAX_AGE_S}; SameSite=Lax`)
-    expect(consentCookie('yes', 'notmapltours.do', true, T0)).not.toContain('Domain=')
-    expect(consentCookie('yes', 'mapltours.do.evil.example', true, T0)).not.toContain('Domain=')
+    expect(consentCookie('yes', 'notmapltoursdr.com', true, T0)).not.toContain('Domain=')
+    expect(consentCookie('yes', 'mapltoursdr.com.evil.example', true, T0)).not.toContain('Domain=')
     expect(CONSENT_COOKIE).toBe('mapl_consent')
     expect(ANSWER_MAX_AGE_S).toBe(180 * 86_400)
   })
@@ -201,7 +201,7 @@ describe('in the browser, on the live site', () => {
     expect(consentDecision(false)).toBe('allow')
     expect(consentBlocksTracking()).toBe(false)
     expect(storedConsent()).toBe('na')
-    expect(jar.writes).toEqual([`mapl_consent=na.${T0 / 1000}; Path=/; Max-Age=86400; SameSite=Lax; Secure; Domain=.mapltours.do`])
+    expect(jar.writes).toEqual([`mapl_consent=na.${T0 / 1000}; Path=/; Max-Age=86400; SameSite=Lax; Secure; Domain=.mapltoursdr.com`])
     // Asked for the country once per page load, however many callers there are.
     await resolveRegion(async () => { asked++; return 'GB' })
     expect(asked).toBe(1)
@@ -231,7 +231,7 @@ describe('in the browser, on the live site', () => {
     setConsent('yes')
     expect(heard).toBe(1)
     expect(storedConsent()).toBe('yes')
-    expect(jar.writes[0]).toBe(`mapl_consent=yes.${T0 / 1000}; Path=/; Max-Age=${ANSWER_MAX_AGE_S}; SameSite=Lax; Secure; Domain=.mapltours.do`)
+    expect(jar.writes[0]).toBe(`mapl_consent=yes.${T0 / 1000}; Path=/; Max-Age=${ANSWER_MAX_AGE_S}; SameSite=Lax; Secure; Domain=.mapltoursdr.com`)
     expect(consentDecision(false)).toBe('allow')
     expect(trackingOptedOut()).toBe(false)
     expect(getStoredAttribution()).toBe(null) // no opt-out flag, and nothing else recorded in this test
@@ -256,7 +256,7 @@ describe('in the browser, on the live site', () => {
     expect(trackingOptedOut()).toBe(true)
     expect(jar.cookie).toBe(`mapl_consent=no.${T0 / 1000}; mapl_trip=keep; __stripe_mid=keep`)
     for (const name of ['_ga', '_fbp', '_hjSession_55']) {
-      expect(jar.writes).toContain(`${name}=; Path=/; Max-Age=0; Domain=.mapltours.do`)
+      expect(jar.writes).toContain(`${name}=; Path=/; Max-Age=0; Domain=.mapltoursdr.com`)
       expect(jar.writes).toContain(`${name}=; Path=/; Max-Age=0`)
     }
     // A no is an answer: the visitor is not asked again on the next page.
@@ -536,7 +536,7 @@ describe('anywhere but the live site', () => {
     expect(consentDecision(false)).toBe('ask')
     expect(consentBlocksTracking()).toBe(false)
     expect(getStoredAttribution()).toBe(null)
-    for (const host of ['deploy-preview-12--mapltours.netlify.app', '6af8e3711e85182e80e2c8cd--mapltours.netlify.app', 'bio.mapltours.do']) {
+    for (const host of ['deploy-preview-12--mapltours.netlify.app', '6af8e3711e85182e80e2c8cd--mapltours.netlify.app', 'bio.mapltoursdr.com']) {
       vi.unstubAllGlobals(); vi.restoreAllMocks(); __resetConsentForTests(true)
       browser({ host })
       expect(consentBlocksTracking(), host).toBe(false)

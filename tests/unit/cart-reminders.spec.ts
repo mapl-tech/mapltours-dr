@@ -70,7 +70,7 @@ describe('handoffFromBooking', () => {
   test('a ride: hotel by its exact name, wall-clock legs, flights; nothing personal', () => {
     const h = handoffFromBooking({ booking_type: 'transfer', email: 'x@example.com', first_name: 'X', booking_items: [ride] })
     expect(h).toEqual({ kind: 'ride', destinationId: 'sti-riu-bachata', tripType: 'round_trip', passengers: 3, fromAirport: true, arrivalAt: '2027-01-10T14:30', arrivalFlight: 'AA 1234', departureAt: '2027-01-17T09:00', departureFlight: 'AA 4321' })
-    const link = followUpLink('https://mapltours.do', h!, 2)
+    const link = followUpLink('https://mapltoursdr.com', h!, 2)
     expect(link).not.toMatch(/example\.com|first_name/)
     // /book reads it back as the same ride (flight numbers in their compact form).
     expect(parseHandoff(new URL(link).searchParams, new Date('2026-11-20T12:00:00Z'))).toEqual({ ok: true, handoff: { ...h, arrivalFlight: 'AA1234', departureFlight: 'AA4321' } })
@@ -78,7 +78,7 @@ describe('handoffFromBooking', () => {
   test('the flight home the guest typed rides along when it fits the pickup (migration 046), and only then', () => {
     const typed = handoffFromBooking({ booking_type: 'transfer', booking_items: [{ ...ride, departure_flight_at: '2027-01-17T12:30:00+00:00' }] })
     expect(typed).toMatchObject({ departureAt: '2027-01-17T09:00', departureFlightAt: '2027-01-17T12:30' })
-    const link = followUpLink('https://mapltours.do', typed!, 3)
+    const link = followUpLink('https://mapltoursdr.com', typed!, 3)
     expect(new URL(link).searchParams.get('takeoff')).toBe('2027-01-17T12:30')
     expect(parseHandoff(new URL(link).searchParams, new Date('2026-11-20T12:00:00Z'))).toEqual({ ok: true, handoff: { ...typed, arrivalFlight: 'AA1234', departureFlight: 'AA4321' } })
     // Before the pickup, or none stored (a ride booked before 046): the link is as it always was.
@@ -111,8 +111,8 @@ describe('stillBookable', () => {
   const now = Date.parse('2026-11-20T12:00:00Z')
   test('a day of room past the 12-hour rule', () => {
     const tour = (date: string) => ({ booking_type: 'tour', booking_items: [{ experience_id: 104, date, travelers: 2 }] })
-    expect(stillBookable(tour('2026-11-23'), followUpLink('https://mapltours.do', handoffFromBooking(tour('2026-11-23'))!, 2), now)).toBe(true)
-    expect(stillBookable(tour('2026-11-21'), followUpLink('https://mapltours.do', handoffFromBooking(tour('2026-11-21'))!, 3), now)).toBe(false)
+    expect(stillBookable(tour('2026-11-23'), followUpLink('https://mapltoursdr.com', handoffFromBooking(tour('2026-11-23'))!, 2), now)).toBe(true)
+    expect(stillBookable(tour('2026-11-21'), followUpLink('https://mapltoursdr.com', handoffFromBooking(tour('2026-11-21'))!, 3), now)).toBe(false)
     expect(stillBookable({ booking_type: 'tour', booking_items: [{ date: '2026-11-25' }, { date: '2026-11-21' }] }, null, now)).toBe(false)
     expect(stillBookable({ booking_type: 'transfer', booking_items: [{ arrival_at: '2026-11-21T08:00:00+00:00' }] }, null, now)).toBe(false)
     expect(stillBookable({ booking_type: 'transfer', booking_items: [{ arrival_at: '2026-11-25T08:00:00+00:00' }] }, null, now)).toBe(true)
@@ -175,7 +175,7 @@ describe('the stop link', () => {
     expect(verifyCartStop(ID, 'x'.repeat(101), KEY)).toBe(false)
     expect(cartReminderSecret({ TRIP_TIPS_SECRET: 'short' } as unknown as NodeJS.ProcessEnv)).toBeNull()
     expect(cartReminderSecret({ TRIP_TIPS_SECRET: KEY, CART_REMINDER_SECRET: `${KEY}c` } as unknown as NodeJS.ProcessEnv)).toBe(`${KEY}c`)
-    expect(cartStopUrl('https://mapltours.do/', ID, KEY)).toBe(`https://mapltours.do/api/cart-reminders/stop?b=${ID}&t=${t}`)
+    expect(cartStopUrl('https://mapltoursdr.com/', ID, KEY)).toBe(`https://mapltoursdr.com/api/cart-reminders/stop?b=${ID}&t=${t}`)
   })
 })
 
@@ -186,7 +186,7 @@ describe('/api/cart-reminders/stop', () => {
     state.upserts = []
     state.upsertError = false
   })
-  const url = (b: string, t: string) => `https://mapltours.do/api/cart-reminders/stop?b=${b}&t=${t}`
+  const url = (b: string, t: string) => `https://mapltoursdr.com/api/cart-reminders/stop?b=${b}&t=${t}`
 
   test('GET is a page with one button and records nothing', async () => {
     const res = await stopRoute.GET(new NextRequest(url(ID, signCartStop(ID, KEY))))

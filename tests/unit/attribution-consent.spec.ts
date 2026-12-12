@@ -55,7 +55,7 @@ let location: { hostname: string; protocol: string; pathname: string; search: st
 function browser(tz: string | null = 'Europe/London') {
   storage = new CountingStorage()
   jar = new Jar()
-  location = { hostname: 'mapltours.do', protocol: 'https:', pathname: '/', search: '' }
+  location = { hostname: 'mapltoursdr.com', protocol: 'https:', pathname: '/', search: '' }
   const listeners = new Map<string, Set<() => void>>()
   vi.stubGlobal('localStorage', storage)
   vi.stubGlobal('document', jar)
@@ -106,14 +106,14 @@ describe('a visitor in the region who has not answered', () => {
     browser()
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'GB')
-    go('https://mapltours.do/transfers?utm_source=google&utm_medium=cpc&utm_campaign=mbj&gclid=abc123', 'https://www.google.com/')
+    go('https://mapltoursdr.com/transfers?utm_source=google&utm_medium=cpc&utm_campaign=mbj&gclid=abc123', 'https://www.google.com/')
     attribution.captureAttribution()
     expect(storage.touched).toBe(0)
     expect(jar.cookie).toBe('')
 
     // They move on inside the site and book: the landing is the one they arrived on.
     vi.setSystemTime(T0.getTime() + 600_000)
-    go('https://mapltours.do/transfers/checkout')
+    go('https://mapltoursdr.com/transfers/checkout')
     expect(attribution.getStoredAttribution()).toEqual({
       referrer: 'https://www.google.com/', source: 'google', medium: 'cpc', campaign: 'mbj', gclid: 'abc123',
       landing: '/transfers', ts: iso(), dnt: '1',
@@ -131,7 +131,7 @@ describe('a visitor in the region who has not answered', () => {
     jar.cookie = '_fbp=fb.1.1700000000000.123456789'
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'IE')
-    go('https://mapltours.do/explore')
+    go('https://mapltoursdr.com/explore')
     attribution.captureAttribution()
     expect(attribution.getStoredAttribution()).toEqual({ landing: '/explore', ts: iso(), dnt: '1' })
     expect(storage.touched).toBe(0)
@@ -143,12 +143,12 @@ describe('a visitor in the region who has not answered', () => {
     browser()
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'FR')
-    go('https://mapltours.do/book?ride=1&utm_source=chatgpt.com&utm_medium=ai_agent')
+    go('https://mapltoursdr.com/book?ride=1&utm_source=chatgpt.com&utm_medium=ai_agent')
     attribution.captureAttribution() // the handoff page
     attribution.captureAttribution() // the layout, on the same address
-    go('https://mapltours.do/checkout')
+    go('https://mapltoursdr.com/checkout')
     attribution.captureAttribution() // paused on a checkout page: nothing changes
-    go('https://mapltours.do/explore')
+    go('https://mapltoursdr.com/explore')
     attribution.captureAttribution() // no tag on this one
     expect(attribution.getStoredAttribution()).toEqual({ source: 'chatgpt.com', medium: 'ai_agent', landing: '/book', ts: iso(), dnt: '1' })
     expect(storage.touched).toBe(0)
@@ -158,7 +158,7 @@ describe('a visitor in the region who has not answered', () => {
     browser()
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'DE')
-    go('https://mapltours.do/transfers', 'https://www.bing.com/')
+    go('https://mapltoursdr.com/transfers', 'https://www.bing.com/')
     attribution.captureAttribution()
     attribution.markAgentAttribution('start_transfer_booking')
     expect(attribution.getStoredAttribution()).toEqual({
@@ -173,11 +173,11 @@ describe('when they say yes', () => {
     browser()
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'GB')
-    go('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    go('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     attribution.captureAttribution()
     // Two pages and five minutes later they answer.
     vi.setSystemTime(T0.getTime() + 300_000)
-    go('https://mapltours.do/explore')
+    go('https://mapltoursdr.com/explore')
     consent.setConsent('yes')
     expect(storage.data.get(LAST)).toBe(JSON.stringify({ referrer: 'https://chatgpt.com/', source: 'chatgpt.com', landing: '/', ts: iso() }))
     expect(read(FIRST)).toEqual({ source: 'chatgpt.com', referrer: 'https://chatgpt.com/', landing: '/', ts: iso() })
@@ -196,7 +196,7 @@ describe('when they say yes', () => {
     browser()
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'ES')
-    go('https://mapltours.do/profile', 'https://accounts.google.com/')
+    go('https://mapltoursdr.com/profile', 'https://accounts.google.com/')
     attribution.captureAttribution()
     consent.setConsent('yes')
     expect(read(LAST)).toEqual({ referrer: 'https://accounts.google.com/', landing: '/profile', ts: iso() })
@@ -207,7 +207,7 @@ describe('when they say yes', () => {
     browser()
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'NL')
-    go('https://mapltours.do/transfers')
+    go('https://mapltoursdr.com/transfers')
     attribution.markAgentAttribution('start_tour_booking')
     expect(storage.touched).toBe(0)
     consent.setConsent('yes')
@@ -220,7 +220,7 @@ describe('before the visitor has been placed', () => {
   test('a European clock holds the landing; placed outside the region, it is stored at once without another call', async () => {
     browser('Europe/Istanbul')
     const { consent, attribution } = await load()
-    go('https://mapltours.do/?utm_source=facebook&utm_medium=paid&fbclid=xyz')
+    go('https://mapltoursdr.com/?utm_source=facebook&utm_medium=paid&fbclid=xyz')
     attribution.captureAttribution()
     expect(storage.touched).toBe(0)
     await consent.resolveRegion(async () => 'TR')
@@ -234,7 +234,7 @@ describe('before the visitor has been placed', () => {
   test('a European clock placed inside the region keeps holding', async () => {
     browser('Europe/London')
     const { consent, attribution } = await load()
-    go('https://mapltours.do/?utm_source=instagram')
+    go('https://mapltoursdr.com/?utm_source=instagram')
     attribution.captureAttribution()
     await consent.resolveRegion(async () => 'GB')
     expect(storage.touched).toBe(0)
@@ -244,7 +244,7 @@ describe('before the visitor has been placed', () => {
   test('a North American clock is written at once, exactly as before the question existed', async () => {
     browser('America/Toronto')
     const { consent, attribution } = await load()
-    go('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    go('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     attribution.captureAttribution()
     expect(storage.data.get(LAST)).toBe(JSON.stringify({ referrer: 'https://chatgpt.com/', source: 'chatgpt.com', landing: '/', ts: iso() }))
     expect(read(FIRST)).toEqual({ source: 'chatgpt.com', referrer: 'https://chatgpt.com/', landing: '/', ts: iso() })
@@ -261,7 +261,7 @@ describe('when a visitor says no', () => {
     browser('America/New_York')
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'US')
-    go('https://mapltours.do/?utm_source=google&gclid=abc')
+    go('https://mapltoursdr.com/?utm_source=google&gclid=abc')
     attribution.captureAttribution()
     expect(read(LAST)).not.toBe(null)
     expect(read(FIRST)).not.toBe(null)
@@ -270,12 +270,12 @@ describe('when a visitor says no', () => {
     expect(Array.from(storage.data.keys())).toEqual([])
     // The same page, later: the booking carries only the flag.
     storage.quiet()
-    go('https://mapltours.do/transfers/checkout')
+    go('https://mapltoursdr.com/transfers/checkout')
     expect(attribution.getStoredAttribution()).toEqual({ dnt: '1' })
     expect(storage.touched).toBe(0)
     // The next page load reads the no from the cookie: nothing is written or read, and it clears again in case anything was left.
     const next = await load()
-    go('https://mapltours.do/?utm_source=google&gclid=def')
+    go('https://mapltoursdr.com/?utm_source=google&gclid=def')
     next.attribution.captureAttribution()
     expect(storage.writes).toEqual([])
     expect(storage.reads).toEqual([])
@@ -290,14 +290,14 @@ describe('when a visitor says no', () => {
     storage.data.set(SINCE, iso(-90_000_000))
     jar.cookie = `mapl_consent=no.${T0.getTime() / 1000}`
     const { attribution } = await load()
-    go('https://mapltours.do/explore')
+    go('https://mapltoursdr.com/explore')
     attribution.captureAttribution()
     expect(Array.from(storage.data.keys())).toEqual([])
     expect(storage.writes).toEqual([])
     expect(attribution.getStoredAttribution()).toEqual({ landing: '/explore', ts: iso(), dnt: '1' })
     // On a checkout page too, where nothing is captured.
     storage.data.set(LAST, JSON.stringify({ source: 'bio', landing: '/', ts: iso() }))
-    go('https://mapltours.do/transfers/checkout')
+    go('https://mapltoursdr.com/transfers/checkout')
     attribution.captureAttribution()
     expect(storage.data.has(LAST)).toBe(false)
   })
@@ -308,7 +308,7 @@ describe('a visitor in the region whose device keeps another region\'s time', ()
     // A guest from London reading on a laptop still set to New York. Until the country is known the clock says "outside".
     browser('America/New_York')
     const { consent, attribution } = await load()
-    go('https://mapltours.do/transfers?utm_source=google&utm_medium=cpc&gclid=abc', 'https://www.google.com/')
+    go('https://mapltoursdr.com/transfers?utm_source=google&utm_medium=cpc&gclid=abc', 'https://www.google.com/')
     attribution.captureAttribution()
     expect(read(LAST)).not.toBe(null) // written at once, as it is for every North American clock
     await consent.resolveRegion(async () => 'GB')
@@ -317,7 +317,7 @@ describe('a visitor in the region whose device keeps another region\'s time', ()
     expect(jar.cookie).toBe('')
     storage.quiet()
     // The booking still says where they came from, flagged, and nothing is read to say it.
-    go('https://mapltours.do/transfers/checkout')
+    go('https://mapltoursdr.com/transfers/checkout')
     expect(attribution.getStoredAttribution()).toEqual({
       referrer: 'https://www.google.com/', source: 'google', medium: 'cpc', gclid: 'abc', landing: '/transfers', ts: iso(), dnt: '1',
     })
@@ -331,7 +331,7 @@ describe('a visitor in the region whose device keeps another region\'s time', ()
   test('placed outside the region after all, the note stays exactly as it was written and nothing is held', async () => {
     browser('America/New_York')
     const { consent, attribution } = await load()
-    go('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    go('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     attribution.captureAttribution()
     const written = storage.data.get(LAST)
     storage.quiet()
@@ -346,7 +346,7 @@ describe('a visitor in the region whose device keeps another region\'s time', ()
   test('an agent-started booking written in that moment is taken back the same way', async () => {
     browser('America/Chicago')
     const { consent, attribution } = await load()
-    go('https://mapltours.do/transfers')
+    go('https://mapltoursdr.com/transfers')
     attribution.markAgentAttribution('start_transfer_booking')
     expect(read(LAST)?.source).toBe('webmcp')
     await consent.resolveRegion(async () => 'IE')
@@ -361,7 +361,7 @@ describe('it can never break a page', () => {
     vi.stubGlobal('localStorage', { getItem: () => { throw new Error('SecurityError') }, setItem: () => { throw new Error('QuotaExceededError') }, removeItem: () => { throw new Error('SecurityError') } })
     const { consent, attribution } = await load()
     await consent.resolveRegion(async () => 'GB')
-    go('https://mapltours.do/?utm_source=google')
+    go('https://mapltoursdr.com/?utm_source=google')
     expect(() => attribution.captureAttribution()).not.toThrow()
     expect(() => consent.setConsent('yes')).not.toThrow()
     expect(() => attribution.storeHeldAttribution()).not.toThrow()

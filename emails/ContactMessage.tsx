@@ -42,7 +42,7 @@ export default function ContactMessage({
       <Text style={s.kicker}>New message</Text>
       <Heading style={s.heading}>{subject || 'Contact form submission'}</Heading>
       <Text style={s.heroLead}>
-        {name} just sent a message through the mapltours.do contact form. Hit
+        {name} just sent a message through the mapltoursdr.com contact form. Hit
         Reply to write back, their address is set as this email&rsquo;s
         reply-to.
       </Text>

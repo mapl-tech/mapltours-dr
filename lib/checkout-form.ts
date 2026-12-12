@@ -72,7 +72,7 @@ export function zonePickupErrors(pickup: string | undefined, zone: ZoneRule | un
   const e: FieldErrors = {}
   if (!zone || !pickup?.trim()) return e
   if (zone.needsArea && !zone.area) e.pickupArea = 'Choose the area your hotel or villa is in'
-  else if (zone.unsoldTitle) e[zone.needsArea ? 'pickupArea' : 'pickup'] = zone.unsoldLine ?? `${zone.unsoldTitle} is not sold online from there. Choose a pickup in one of our areas, or write to contact@mapltours.do for a price.`
+  else if (zone.unsoldTitle) e[zone.needsArea ? 'pickupArea' : 'pickup'] = zone.unsoldLine ?? `${zone.unsoldTitle} is not sold online from there. Choose a pickup in one of our areas, or write to contact@mapltoursdr.com for a price.`
   return e
 }
 

@@ -591,9 +591,9 @@ describe('telling a guest where a tour is booked from (owner, Nov 16 2026: "clea
     expect(zonesNotSold(GROUP.pricing)).toEqual([])
   })
   test('checkout names where it IS booked and the two things to do, never "choose another pickup"', () => {
-    expect(notSoldOnlineLine(tour(ATV).title, tour(ATV).pricing, region('la_romana'))).toBe('ATV Trail Ride in Puerto Plata is booked online only for pickups in Puerto Plata. For a pickup in La Romana, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
-    expect(notSoldOnlineLine(tour(DAMAJAGUA).title, tour(DAMAJAGUA).pricing, null)).toBe('Damajagua Falls: Climb, Jump & Slide is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
-    expect(notSoldOnlineLine('Test tour', AREA_SOUTH.pricing, region('samana'))).toBe('Test tour is booked online only for pickups from Punta Cana to Juan Dolio. For a pickup in Samaná, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect(notSoldOnlineLine(tour(ATV).title, tour(ATV).pricing, region('la_romana'))).toBe('ATV Trail Ride in Puerto Plata is booked online only for pickups in Puerto Plata. For a pickup in La Romana, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
+    expect(notSoldOnlineLine(tour(DAMAJAGUA).title, tour(DAMAJAGUA).pricing, null)).toBe('Damajagua Falls: Climb, Jump & Slide is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
+    expect(notSoldOnlineLine('Test tour', AREA_SOUTH.pricing, region('samana'))).toBe('Test tour is booked online only for pickups from Punta Cana to Juan Dolio. For a pickup in Samaná, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     for (const e of experiences) {
       for (const z of [...zonesNotSold(e.pricing), null]) {
         const s = notSoldOnlineLine(e.title, e.pricing, z)
@@ -615,7 +615,7 @@ describe('the checkout’s pickup rules for a tour priced by area (lib/checkout-
   })
   test('says where to get a price when the pickup is outside the tour’s areas', () => {
     // A place a list knows, in no region (none ships today; tests/unit/tour-zones.spec.ts adds one to the list).
-    expect(zonePickupErrors('Sans Souci Cruise Terminal, Santo Domingo', { needsArea: false, area: '', unsoldTitle: title }).pickup).toMatch(/not sold online from there\. Choose a pickup in one of our areas, or write to contact@mapltours\.do/)
+    expect(zonePickupErrors('Sans Souci Cruise Terminal, Santo Domingo', { needsArea: false, area: '', unsoldTitle: title }).pickup).toMatch(/not sold online from there\. Choose a pickup in one of our areas, or write to contact@mapltoursdr\.com/)
     expect(zonePickupErrors('Seaview Villa', { needsArea: true, area: 'elsewhere', unsoldTitle: title }).pickupArea).toMatch(/not sold online from there/)
     // The checkout passes the sentence that names where the tour IS booked; it is shown as given.
     const line = notSoldOnlineLine(title, tour(ATV).pricing, null)
@@ -710,7 +710,7 @@ describe('the tours as they are sold: one region, Puerto Plata, Sosúa & Cabaret
     expect(soldFromPhrase(atv.pricing)).toBe('in Puerto Plata')
     // No other region to name: the page keeps the line for a tour sold from every region.
     expect(notSoldAreasNote(atv.pricing)).toBe('Staying somewhere else? Write to us for a price.')
-    expect(notSoldOnlineLine(atv.title, atv.pricing, null)).toBe('ATV Trail Ride in Puerto Plata is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect(notSoldOnlineLine(atv.title, atv.pricing, null)).toBe('ATV Trail Ride in Puerto Plata is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     const line = [{ id: ATV, travelers: 2, date: '2027-06-15' }]
     expect(priceTourCart(line, {}, { zone: 'puerto_plata' }).total).toBe(216)
     try {

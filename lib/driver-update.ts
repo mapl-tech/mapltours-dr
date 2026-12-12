@@ -24,7 +24,7 @@ export type Leg = 'arrival' | 'departure'
 
 /** The pickup or drop-off line for a ride's airport: the day-of email's own (lib/airports airportLine). */
 export { airportLine } from './airports'
-export const SUPPORT_EMAIL = 'contact@mapltours.do'
+export const SUPPORT_EMAIL = 'contact@mapltoursdr.com'
 
 /** How long after landing an arrival update still helps: the guest may still be inside. */
 export const ARRIVAL_GRACE_MIN = 120

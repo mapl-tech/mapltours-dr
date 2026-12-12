@@ -36,8 +36,8 @@ let p: (text: string) => React.ReactElement
 
 beforeEach(async () => {
   process.env.RESEND_API_KEY = 'test'
-  process.env.EMAIL_FROM = 'MAPL Tours Dominican Republic <trips@mapltours.do>'
-  process.env.EMAIL_SUPPORT = 'contact@mapltours.do'
+  process.env.EMAIL_FROM = 'MAPL Tours Dominican Republic <trips@mapltoursdr.com>'
+  process.env.EMAIL_SUPPORT = 'contact@mapltoursdr.com'
   mail.calls = []
   mail.delay = 0
   mail.answer = { data: { data: [{ id: 'em_1' }, { id: 'em_2' }, { id: 'em_3' }], errors: [] }, error: null }
@@ -49,8 +49,8 @@ beforeEach(async () => {
 })
 
 const three = () => [
-  { to: 'a@example.com', subject: 'One', react: p('for a'), headers: { 'List-Unsubscribe': '<https://mapltours.do/stop?a>' }, tags: [{ name: 'type', value: 'travel_party_review' }] },
-  { to: 'b@example.com', subject: 'One', react: p('for b'), headers: { 'List-Unsubscribe': '<https://mapltours.do/stop?b>' } },
+  { to: 'a@example.com', subject: 'One', react: p('for a'), headers: { 'List-Unsubscribe': '<https://mapltoursdr.com/stop?a>' }, tags: [{ name: 'type', value: 'travel_party_review' }] },
+  { to: 'b@example.com', subject: 'One', react: p('for b'), headers: { 'List-Unsubscribe': '<https://mapltoursdr.com/stop?b>' } },
   { to: 'c@example.com', subject: 'One', react: p('for c') },
 ]
 
@@ -67,13 +67,13 @@ describe('sendEmailBatch', () => {
       expect(e).not.toHaveProperty('cc')
       expect(e).not.toHaveProperty('bcc')
       // The same sender and reply line as every other email.
-      expect(e.from).toBe('MAPL Tours Dominican Republic <trips@mapltours.do>')
-      expect(e.replyTo).toBe('contact@mapltours.do')
+      expect(e.from).toBe('MAPL Tours Dominican Republic <trips@mapltoursdr.com>')
+      expect(e.replyTo).toBe('contact@mapltoursdr.com')
       // HTML and a plain-text alternative, each the person's own words.
       expect(String(e.html)).toContain(`for ${String(e.to)[0]}`)
       expect(String(e.text)).toContain(`for ${String(e.to)[0]}`)
     }
-    expect(payload[0].headers).toEqual({ 'List-Unsubscribe': '<https://mapltours.do/stop?a>' })
+    expect(payload[0].headers).toEqual({ 'List-Unsubscribe': '<https://mapltoursdr.com/stop?a>' })
     expect(payload[0].tags).toEqual([{ name: 'type', value: 'travel_party_review' }])
     // Nothing empty is sent: Resend refuses empty arrays and objects.
     expect(payload[2]).not.toHaveProperty('headers')

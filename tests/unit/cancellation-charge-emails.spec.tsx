@@ -47,7 +47,7 @@ describe('the cancellation sentence in the emails', () => {
   test('the first cart reminder', async () => {
     const t = await text(AbandonedCart({
       firstName: 'Ada', bookingRef: 'MAPL-TEST', currency: 'USD', total: 108,
-      ctaUrl: 'https://mapltours.do/transfers/checkout', ctaLabel: 'Finish booking', kind: 'transfer',
+      ctaUrl: 'https://mapltoursdr.com/transfers/checkout', ctaLabel: 'Finish booking', kind: 'transfer',
       items: [{ title: 'Riu Negril', sub: 'One way', price: 108 }],
     }))
     expect(t).toContain('Flexible cancellation within 48 hours of booking, less a 10% administration charge plus taxes (if applicable).')

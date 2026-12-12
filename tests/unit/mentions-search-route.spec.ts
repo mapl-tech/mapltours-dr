@@ -66,7 +66,7 @@ const ask = async (q: string, experience?: number) => {
   const qs = new URLSearchParams({ q })
   if (experience) qs.set('experience', String(experience))
   // A new address each call, so the rate limit never decides a test.
-  const req = new NextRequest(`https://mapltours.do/api/mentions/search?${qs}`, { headers: { 'x-nf-client-connection-ip': `10.0.0.${ip++}` } })
+  const req = new NextRequest(`https://mapltoursdr.com/api/mentions/search?${qs}`, { headers: { 'x-nf-client-connection-ip': `10.0.0.${ip++}` } })
   const res = await GET(req)
   return { status: res.status, body: (await res.json()) as { people?: Array<Record<string, unknown>> } }
 }

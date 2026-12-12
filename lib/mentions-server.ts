@@ -25,7 +25,7 @@ import { defuseLinks, isUuid, splitMentions, mentionText, type MentionPerson } f
 export const RECIPIENT_DAILY_CAP = 6
 export const PAIR_COOLDOWN_MINUTES = 10
 export const QUOTE_MAX_CHARS = 280
-export const SITE = 'https://mapltours.do'
+export const SITE = 'https://mapltoursdr.com'
 export const UNSUBSCRIBE_PATH = '/api/mentions/unsubscribe'
 const TOKEN_PREFIX = 'mentions:v1:stop:'
 

@@ -35,7 +35,7 @@ import OpsAlert, { type OpsAlertProps } from '@/emails/OpsAlert'
  * cart unfulfilled.
  *
  * Configure in Stripe dashboard → Developers → Webhooks:
- *   Endpoint URL: https://mapltours.do/api/webhooks/stripe
+ *   Endpoint URL: https://mapltoursdr.com/api/webhooks/stripe
  *   Events:
  *     - payment_intent.succeeded
  *     - payment_intent.payment_failed

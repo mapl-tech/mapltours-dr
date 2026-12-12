@@ -138,7 +138,7 @@ async function prepareEdit(svc: Svc, editor: Editor, body: Record<string, unknow
   const loose = (v: unknown) => String(v ?? '').replace(/\s+/g, ' ').trim().toLowerCase()
   for (const k of locked) {
     if (loose(parsed.fields[k]) !== loose(row[k])) {
-      return { status: 403, json: { ok: false, field: k, message: "Only MAPL Tours Dominican Republic changes a fleet manager's name or sign-in email. Write to contact@mapltours.do." } }
+      return { status: 403, json: { ok: false, field: k, message: "Only MAPL Tours Dominican Republic changes a fleet manager's name or sign-in email. Write to contact@mapltoursdr.com." } }
     }
   }
   const after: DriverFields = { ...parsed.fields }

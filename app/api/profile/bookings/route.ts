@@ -63,7 +63,7 @@ export async function GET() {
   if (error) {
     console.error('[profile-bookings] query failed', { userId: user.id, error })
     return NextResponse.json(
-      { error: 'Could not load your bookings. Please refresh, and email contact@mapltours.do if this persists.' },
+      { error: 'Could not load your bookings. Please refresh, and email contact@mapltoursdr.com if this persists.' },
       { status: 500 },
     )
   }

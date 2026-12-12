@@ -484,5 +484,5 @@ export function referralRunSummary(r: ReferralRunReport): { subject: string; bod
   if (r.recordedLate) lines.push(`${r.recordedLate} commission${r.recordedLate === 1 ? '' : 's'} recorded late: the database could not record ${r.recordedLate === 1 ? 'it' : 'them'} when the booking was paid.`)
   const paid = r.payees.filter((d) => d.outcome === 'funded').reduce((s, d) => s + d.amountCents, 0)
   const subject = paid > 0 ? `Referral payouts: ${usd(paid)} sent, something needs a look` : 'Referral payouts: something needs a look'
-  return { subject, body: 'The referral payout run found something for a person. The lines below say what. Manage referrers at mapltours.do/admin/referrals.', lines: lines.slice(0, 80) }
+  return { subject, body: 'The referral payout run found something for a person. The lines below say what. Manage referrers at mapltoursdr.com/admin/referrals.', lines: lines.slice(0, 80) }
 }

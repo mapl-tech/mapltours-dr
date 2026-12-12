@@ -9,7 +9,7 @@
  *
  * Inert until launch: unless WISE_PAYOUTS_ENABLED is exactly '1' this
  * function does not even call the route (a dry run is asked for by hand:
- * `curl -H "Authorization: Bearer $CRON_SECRET" https://mapltours.do/api/payouts?dry=1`).
+ * `curl -H "Authorization: Bearer $CRON_SECRET" https://mapltoursdr.com/api/payouts?dry=1`).
  * The route keeps its own gate as well. The log line is counts only, never a
  * name. Overlapping or repeated runs are harmless: every part is claimed
  * in the ledger (driver_payout_items, one live item per part) before
@@ -23,7 +23,7 @@ export default async () => {
     console.log('[driver-payouts-cron] payouts are not switched on (WISE_PAYOUTS_ENABLED); nothing run')
     return new Response(JSON.stringify({ skipped: 'not enabled' }), { status: 200, headers: { 'content-type': 'application/json' } })
   }
-  const base = process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mapltours.do'
+  const base = process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mapltoursdr.com'
   const secret = process.env.CRON_SECRET
   if (!secret) {
     console.error('[driver-payouts-cron] CRON_SECRET not set')

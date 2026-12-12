@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "do.mapltours/booking",
+  "name": "com.mapltoursdr/booking",
   "title": "MAPL Tours Dominican Republic",
   "description": "Private airport rides to Puerto Plata, Sosúa and Cabarete from four airports, plus private tours",
   "version": "1.0.0",
-  "websiteUrl": "https://mapltours.do/connect",
-  "icons": [{ "src": "https://mapltours.do/mcp/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }],
-  "remotes": [{ "type": "streamable-http", "url": "https://mapltours.do/mcp" }]
+  "websiteUrl": "https://mapltoursdr.com/connect",
+  "icons": [{ "src": "https://mapltoursdr.com/mcp/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://mapltoursdr.com/mcp" }]
 }

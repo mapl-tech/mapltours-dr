@@ -43,7 +43,7 @@ export default function ClaimAccountCard({ email }: { email: string | null }) {
     })
     setBusy(false)
     if (error) {
-      setError('We could not send that link. Please try again, or email contact@mapltours.do.')
+      setError('We could not send that link. Please try again, or email contact@mapltoursdr.com.')
       return
     }
     setSent(true)

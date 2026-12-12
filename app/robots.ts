@@ -49,7 +49,7 @@ export default function robots(): MetadataRoute.Robots {
       ...aiBots.map((userAgent) => ({ userAgent, allow: '/', disallow: privatePaths })),
       ...userAgents.map((userAgent) => ({ userAgent, allow: ['/', '/checkout', '/transfers/checkout'], disallow: userAgentPrivate })),
     ],
-    sitemap: 'https://mapltours.do/sitemap.xml',
-    host: 'https://mapltours.do',
+    sitemap: 'https://mapltoursdr.com/sitemap.xml',
+    host: 'https://mapltoursdr.com',
   }
 }

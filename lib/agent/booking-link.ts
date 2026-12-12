@@ -3,7 +3,7 @@
  * to checkout.
  *
  * A remote assistant cannot reach the guest's browser cart (it lives in
- * localStorage), so the connector's booking tools return a mapltours.do/book
+ * localStorage), so the connector's booking tools return a mapltoursdr.com/book
  * link instead. Opening it fills the cart with exactly what the assistant
  * validated and lands on checkout with the ride's flights or the tour's date
  * and party already set; the guest adds contact details and pays there.
@@ -33,7 +33,7 @@ export const MAX_TOUR_GUESTS = 12
 const HOTEL_MAX = 120
 
 /** Where every link the connector hands out points. */
-export const SITE = 'https://mapltours.do'
+export const SITE = 'https://mapltoursdr.com'
 
 /**
  * The origin for the connector's links: always the public site, except a local
@@ -181,7 +181,7 @@ function parseRide(params: URLSearchParams, id: string, now: Date): ParsedHandof
   }
   for (const v of [land.value, pickup.value]) {
     if (v && !legBookable(v, now)) {
-      return refuse(`Pickups need ${MIN_LEAD_TIME_HOURS} hours' notice, and this one is now too soon to book online. Email contact@mapltours.do and we will try to fit you in.`, fare, 'Choose another time')
+      return refuse(`Pickups need ${MIN_LEAD_TIME_HOURS} hours' notice, and this one is now too soon to book online. Email contact@mapltoursdr.com and we will try to fit you in.`, fare, 'Choose another time')
     }
   }
   const arrivalFlight = flightNo(params.get('in'))

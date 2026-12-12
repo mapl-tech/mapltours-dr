@@ -593,11 +593,11 @@ describe('what the recovery email says', () => {
   test('it promises nothing that is not so: no "spot is held", and the button opens the checkout over https', async () => {
     const tour = await send({})
     expect(tour.text).not.toMatch(/spot is still held|locked in/i)
-    expect(tour.html).toContain('https://mapltours.do/checkout')
+    expect(tour.html).toContain('https://mapltoursdr.com/checkout')
     expect(tour.html).not.toMatch(/href="http:\/\/mapltours/)
     state.emails = []; state.reacts = []; state.updates = []
     const ride = await send({ booking_type: 'transfer', booking_items: [{ item_type: 'transfer', hotel: 'Viva Tangerine by Wyndham', airport: 'STI', zone: 'STI:cabarete', trip_type: 'round_trip', passengers: 2, price_per_person: 87, arrival_at: '2026-12-03T16:06:00+00:00', departure_at: '2026-12-10T09:00:00+00:00' }] })
-    expect(ride.html).toContain('https://mapltours.do/transfers/checkout')
+    expect(ride.html).toContain('https://mapltoursdr.com/transfers/checkout')
   })
 
   test('no em dash anywhere in it', async () => {
@@ -646,7 +646,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
   const stepOf = (e: Record<string, unknown>) => (e.tags as Array<{ name: string; value: string }>).find((t) => t.name === 'step')?.value
   const html = async (i = 0) => render(followSends()[i].react as ReactElement)
   const text = async (i = 0) => render(followSends()[i].react as ReactElement, { plainText: true })
-  const bookHref = (page: string) => page.match(/href="(https:\/\/mapltours\.do\/book\?[^"]+)"/)?.[1]?.replace(/&amp;/g, '&')
+  const bookHref = (page: string) => page.match(/href="(https:\/\/mapltoursdr\.com\/book\?[^"]+)"/)?.[1]?.replace(/&amp;/g, '&')
 
   beforeEach(() => {
     process.env.CART_REMINDER_SECRET = STOP_KEY
@@ -903,7 +903,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
     state.rows = [day7({ booking_items: [tourItem, { ...tourItem, experience_id: 108, title: 'Monkey Park & Plantation' }] })]
     await sweep()
     const page = await html()
-    expect(page).toContain('href="https://mapltours.do/checkout"')
+    expect(page).toContain('href="https://mapltoursdr.com/checkout"')
     expect(await text()).toContain('On the phone or computer you started on')
     expect(followSends()[0].subject).toBe('5% off your Dominican Republic trip')
   })
@@ -923,7 +923,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
       expect(plain).toMatch(/Stop these reminders/)
       expect(plain).toContain('MAPL Tours Dominican Republic')
       const headers = followSends()[0].headers as Record<string, string>
-      expect(headers['List-Unsubscribe']).toMatch(new RegExp(`^<https://mapltours\\.do/api/cart-reminders/stop\\?b=${ID}&t=[\\w-]+>$`))
+      expect(headers['List-Unsubscribe']).toMatch(new RegExp(`^<https://mapltoursdr\\.com/api/cart-reminders/stop\\?b=${ID}&t=[\\w-]+>$`))
       expect(headers['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click')
     }
   })

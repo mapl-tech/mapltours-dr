@@ -52,7 +52,7 @@ describe('no call to MAPL Tours Jamaica from this site', () => {
   test('the clip job is this repository\'s, asking this site', () => {
     expect(CLIP_COPIES_JOB.repository).toBe('mapl-tech/mapltours-dr')
     expect(CLIP_COPIES_JOB.workflowRef.startsWith('mapl-tech/mapltours-dr/')).toBe(true)
-    expect(CLIP_COPIES_AUDIENCE).toBe('https://mapltours.do/api/clip-copies')
+    expect(CLIP_COPIES_AUDIENCE).toBe('https://mapltoursdr.com/api/clip-copies')
     const script = fs.readFileSync(path.join(process.cwd(), 'scripts/encode-tour-clips.mjs'), 'utf8')
     expect(script).toContain(`'${CLIP_COPIES_AUDIENCE}'`)
   })

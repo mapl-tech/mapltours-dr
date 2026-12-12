@@ -18,7 +18,7 @@ import { FONT, GOLD_EDGE, GOLD_TINT, LINK, LINK_BLOCK, SUPPORT_SIZE } from './to
  * to it (lib/agent/booking-link).
  */
 
-export const MCP_URL = 'https://mapltours.do/mcp'
+export const MCP_URL = 'https://mapltoursdr.com/mcp'
 
 export interface Guide {
   id: 'muse' | 'claude' | 'chatgpt' | 'gemini' | 'perplexity'

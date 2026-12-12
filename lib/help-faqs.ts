@@ -108,7 +108,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
     faqs: [
       {
         q: 'What should I bring?',
-        a: 'Each experience has specific recommendations in its description. Generally: comfortable shoes, sunscreen, a water bottle, and a sense of adventure. We confirm your pickup time with you before the day, and anything you\'re unsure about goes to contact@mapltours.do.',
+        a: 'Each experience has specific recommendations in its description. Generally: comfortable shoes, sunscreen, a water bottle, and a sense of adventure. We confirm your pickup time with you before the day, and anything you\'re unsure about goes to contact@mapltoursdr.com.',
       },
       {
         q: 'Is transportation included?',
@@ -120,7 +120,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
       },
       {
         q: 'Are experiences suitable for children?',
-        a: `Many are family-friendly: the Puerto Plata city tour takes guests from age ${CITY_TOUR_AGE}. Some have limits: riding your own ATV starts at ${ATV_AGE}, and the climb at the Damajagua waterfalls at ${DAMAJAGUA_AGE}, though younger children can do the first fall with an adult. Each experience's details list its own. When in doubt, email contact@mapltours.do with your children's ages and we'll confirm for you.`,
+        a: `Many are family-friendly: the Puerto Plata city tour takes guests from age ${CITY_TOUR_AGE}. Some have limits: riding your own ATV starts at ${ATV_AGE}, and the climb at the Damajagua waterfalls at ${DAMAJAGUA_AGE}, though younger children can do the first fall with an adult. Each experience's details list its own. When in doubt, email contact@mapltoursdr.com with your children's ages and we'll confirm for you.`,
       },
     ],
   },
@@ -152,7 +152,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
       },
       {
         q: 'How do I delete my account?',
-        a: 'Contact contact@mapltours.do with your request. We\'ll process it within 48 hours and delete all your personal data in accordance with our privacy policy.',
+        a: 'Contact contact@mapltoursdr.com with your request. We\'ll process it within 48 hours and delete all your personal data in accordance with our privacy policy.',
       },
     ],
   },

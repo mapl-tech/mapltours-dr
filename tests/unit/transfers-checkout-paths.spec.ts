@@ -254,7 +254,7 @@ describe('POST /api/transfers/checkout: the intent says which site and booking i
     const data = await res.json()
     expect(res.status).toBe(200)
     const pi = intentOf(data.bookingId)
-    expect(pi.metadata).toMatchObject({ site: 'mapltours.do', booking_id: data.bookingId, booking_type: 'transfer' })
+    expect(pi.metadata).toMatchObject({ site: 'mapltoursdr.com', booking_id: data.bookingId, booking_type: 'transfer' })
     expect(pi.description).toBe(`MAPL Tours Dominican Republic MAPL-${String(data.bookingId).slice(0, 8).toUpperCase()}`)
     expect(pi.receipt_email).toBeUndefined()
   })

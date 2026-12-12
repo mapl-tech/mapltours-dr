@@ -58,7 +58,7 @@ describe('GET /api/geo', () => {
   test('answers from the Netlify header without calling anybody, and is never cached', async () => {
     const fetchSpy = vi.fn()
     vi.stubGlobal('fetch', fetchSpy)
-    const r = await GET(new Request('https://mapltours.do/api/geo', { headers: { 'x-nf-geo': nfGeo(US) } }))
+    const r = await GET(new Request('https://mapltoursdr.com/api/geo', { headers: { 'x-nf-geo': nfGeo(US) } }))
     expect(await r.json()).toEqual({ country: 'US', country_code: 'US' })
     noStore(r)
     expect(fetchSpy).not.toHaveBeenCalled()
@@ -66,19 +66,19 @@ describe('GET /api/geo', () => {
 
   test('without the header the popup gets null, and the language detector keeps its ipapi guess', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ country_code: 'FR' }), { status: 200 })))
-    const r = await GET(new Request('https://mapltours.do/api/geo'))
+    const r = await GET(new Request('https://mapltoursdr.com/api/geo'))
     expect(await r.json()).toEqual({ country: null, country_code: 'FR' })
     noStore(r)
   })
 
   test('an ipapi failure is two nulls, still no-store', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('down') }))
-    let r = await GET(new Request('https://mapltours.do/api/geo'))
+    let r = await GET(new Request('https://mapltoursdr.com/api/geo'))
     expect(await r.json()).toEqual({ country: null, country_code: null })
     noStore(r)
 
     vi.stubGlobal('fetch', vi.fn(async () => new Response('rate limited', { status: 429 })))
-    r = await GET(new Request('https://mapltours.do/api/geo'))
+    r = await GET(new Request('https://mapltoursdr.com/api/geo'))
     expect(await r.json()).toEqual({ country: null, country_code: null })
     noStore(r)
   })

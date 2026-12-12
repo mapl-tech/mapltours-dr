@@ -21,7 +21,7 @@ import { GET, POST } from '@/app/api/trip-tips/route'
 const SECRET = 'cron-secret-for-tests'
 const NOW = Date.parse('2026-10-01T14:00:00Z')
 const bearer = { authorization: `Bearer ${SECRET}` }
-const req = (path = '/api/trip-tips', headers: Record<string, string> = {}) => new NextRequest(`https://mapltours.do${path}`, { headers })
+const req = (path = '/api/trip-tips', headers: Record<string, string> = {}) => new NextRequest(`https://mapltoursdr.com${path}`, { headers })
 const ENV = ['CRON_SECRET', 'RESEND_API_KEY', 'HUBSPOT_SERVICE_KEY', 'TIPS_SEGMENT_ID', 'TRIP_TIPS_SECRET', 'TRIP_TIPS_ENABLED']
 
 describe('GET /api/trip-tips', () => {
@@ -136,14 +136,14 @@ describe('the cron function', () => {
     const mod = await import('@/netlify/functions/trip-tips-cron.mjs')
     expect(mod.config).toEqual({ schedule: '0 13 * * *' })
     process.env.CRON_SECRET = 'cron-secret-for-tests'
-    process.env.URL = 'https://mapltours.do'
+    process.env.URL = 'https://mapltoursdr.com'
     const calls: Array<{ url: string; init?: RequestInit }> = []
     vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => { calls.push({ url, init }); return new Response('{"ok":true}', { status: 200 }) }))
     vi.spyOn(console, 'log').mockImplementation(() => {})
     const r = await mod.default()
     expect(r.status).toBe(200)
     expect(calls).toHaveLength(1)
-    expect(calls[0].url).toBe('https://mapltours.do/api/trip-tips')
+    expect(calls[0].url).toBe('https://mapltoursdr.com/api/trip-tips')
     expect((calls[0].init?.headers as Record<string, string>).Authorization).toBe('Bearer cron-secret-for-tests')
   })
 

@@ -45,9 +45,9 @@ describe('signing', () => {
     expect(signStop(` ${EMAIL.toUpperCase()} `, SECRET)).toBe(want)
   })
 
-  test('the link is on mapltours.do and carries the address and the token', () => {
+  test('the link is on mapltoursdr.com and carries the address and the token', () => {
     const { url, e, t } = linkParts()
-    expect(url.startsWith('https://mapltours.do/api/trip-tips/unsubscribe?e=')).toBe(true)
+    expect(url.startsWith('https://mapltoursdr.com/api/trip-tips/unsubscribe?e=')).toBe(true)
     expect(Buffer.from(e, 'base64url').toString('utf8')).toBe(EMAIL)
     expect(verifyStop(e, t, SECRET)).toBe(EMAIL)
   })
@@ -96,7 +96,7 @@ describe('signing', () => {
       'List-Unsubscribe': `<${url}>, <${MAILTO_UNSUBSCRIBE}>`,
       'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
     })
-    expect(MAILTO_UNSUBSCRIBE).toBe('mailto:contact@mapltours.do?subject=stop')
+    expect(MAILTO_UNSUBSCRIBE).toBe('mailto:contact@mapltoursdr.com?subject=stop')
   })
 })
 
@@ -134,9 +134,9 @@ describe('the endpoint', () => {
 
   test('a broken link gets the way out by email, and nothing is called', async () => {
     const { f, calls } = resendFake()
-    const r = await handleUnsubscribe(new Request('https://mapltours.do/api/trip-tips/unsubscribe?e=abcd&t=nope'), env, f, log)
+    const r = await handleUnsubscribe(new Request('https://mapltoursdr.com/api/trip-tips/unsubscribe?e=abcd&t=nope'), env, f, log)
     expect(r.status).toBe(400)
-    expect(await r.text()).toContain('contact@mapltours.do')
+    expect(await r.text()).toContain('contact@mapltoursdr.com')
     expect(calls).toHaveLength(0)
   })
 
@@ -150,7 +150,7 @@ describe('the endpoint', () => {
   test('the page button records the stop: one PATCH, unsubscribed true, then the done page', async () => {
     const { e, t } = linkParts()
     const { f, calls } = resendFake()
-    const r = await handleUnsubscribe(new Request('https://mapltours.do/api/trip-tips/unsubscribe', {
+    const r = await handleUnsubscribe(new Request('https://mapltoursdr.com/api/trip-tips/unsubscribe', {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ e, t }).toString(),
@@ -193,7 +193,7 @@ describe('the endpoint', () => {
     }) as typeof fetch
     return { f, calls }
   }
-  const formPost = (e: string, t: string) => new Request('https://mapltours.do/api/trip-tips/unsubscribe', {
+  const formPost = (e: string, t: string) => new Request('https://mapltoursdr.com/api/trip-tips/unsubscribe', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: `e=${e}&t=${t}`,
@@ -226,7 +226,7 @@ describe('the endpoint', () => {
 
   test.each([500, 0])('a failed stop (%s) says so and offers the button again; one-click answers 502', async (status) => {
     const { url, e, t } = linkParts()
-    const page = await handleUnsubscribe(new Request('https://mapltours.do/api/trip-tips/unsubscribe', {
+    const page = await handleUnsubscribe(new Request('https://mapltoursdr.com/api/trip-tips/unsubscribe', {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: `e=${e}&t=${t}`,
@@ -243,7 +243,7 @@ describe('the endpoint', () => {
   test('a POST with a bad token records nothing', async () => {
     const { e } = linkParts()
     const { f, calls } = resendFake()
-    const r = await handleUnsubscribe(new Request(`https://mapltours.do/api/trip-tips/unsubscribe?e=${e}&t=${'A'.repeat(43)}`, {
+    const r = await handleUnsubscribe(new Request(`https://mapltoursdr.com/api/trip-tips/unsubscribe?e=${e}&t=${'A'.repeat(43)}`, {
       method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click',
     }), env, f, log)
     expect(r.status).toBe(400)
@@ -253,7 +253,7 @@ describe('the endpoint', () => {
   test('without the Resend key a valid stop cannot be recorded: 503, nothing called', async () => {
     const { e, t } = linkParts()
     const { f, calls } = resendFake()
-    const r = await handleUnsubscribe(new Request('https://mapltours.do/api/trip-tips/unsubscribe', {
+    const r = await handleUnsubscribe(new Request('https://mapltoursdr.com/api/trip-tips/unsubscribe', {
       method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `e=${e}&t=${t}`,
     }), { TRIP_TIPS_SECRET: SECRET }, f, log)
     expect(r.status).toBe(503)
@@ -271,7 +271,7 @@ describe('the endpoint', () => {
     const { f, calls } = resendFake()
     await handleUnsubscribe(new Request(url), env, f, log)
     await handleUnsubscribe(new Request(url, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' }), env, f, log)
-    await handleUnsubscribe(new Request('https://mapltours.do/api/trip-tips/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `e=${e}&t=${t}&unsubscribed=false` }), env, f, log)
+    await handleUnsubscribe(new Request('https://mapltoursdr.com/api/trip-tips/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `e=${e}&t=${t}&unsubscribed=false` }), env, f, log)
     expect(calls.length).toBeGreaterThan(0)
     for (const c of calls) expect(c.body).toEqual({ unsubscribed: true })
   })
@@ -289,7 +289,7 @@ describe('the page copy', () => {
       expect(text).not.toMatch(/MAPL TOURS/)
       expect(text).toContain('MAPL Tours Dominican Republic')
       // Owner, Sept 27 2026: no address. The footer names the brand and links the privacy page.
-      expect(html).toMatch(/<footer><p>MAPL Tours Dominican Republic\. <a href="https:\/\/mapltours\.do\/privacy">Privacy<\/a><\/p><\/footer>/)
+      expect(html).toMatch(/<footer><p>MAPL Tours Dominican Republic\. <a href="https:\/\/mapltoursdr\.com\/privacy">Privacy<\/a><\/p><\/footer>/)
       expect(html).not.toMatch(/Jimmy Cliff|Boulevard|St\. James/)
     }
   })

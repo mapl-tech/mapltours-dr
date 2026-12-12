@@ -10,7 +10,7 @@ import { hashTransferCart } from '@/lib/transfer-cart-hash'
 import { CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
 
 const NOW = new Date('2026-10-01T12:00:00Z')
-const ORIGIN = 'https://mapltours.do'
+const ORIGIN = 'https://mapltoursdr.com'
 // Casa Marina Beach & Reef in Sosúa, from Puerto Plata's airport (POP). Every hotel on the card is sold from
 // all four airports, so the traveller's assistant names the hotel with the airport they land at.
 const HOTEL = 'pop-casa-marina-beach-and-reef'
@@ -165,7 +165,7 @@ describe('refused before any token lookup', () => {
     ['short phone', { guest: { first_name: 'A', last_name: 'R', email: 'a@b.co', phone: '555' } }, 'guest.phone'],
     ['unknown hotel', { destination: 'Atlantis Resort Bahamas' }, 'No hotel matches'],
     // Off the north coast, even from an airport we meet flights at: quoted by email, never booked here.
-    ['a hotel off the rate card', { destination: 'Barceló Bávaro Palace', airport: 'PUJ' }, 'are quoted by email at contact@mapltours.do and cannot be booked online'],
+    ['a hotel off the rate card', { destination: 'Barceló Bávaro Palace', airport: 'PUJ' }, 'are quoted by email at contact@mapltoursdr.com and cannot be booked online'],
     // Casa Marina Beach & Reef is sold from Puerto Plata's, Santiago's, Santo Domingo's and Punta Cana's airports:
     // which one is the traveller's to say.
     ['a hotel sold from four airports, airport not given', { airport: undefined }, 'is on the rate card from 4 airports'],

@@ -7,7 +7,7 @@
  *
  * Inert until launch: unless REFERRAL_DIGESTS_ENABLED is exactly '1' this
  * function does not even call the route (a dry run is asked for by hand:
- * `curl -H "Authorization: Bearer $CRON_SECRET" "https://mapltours.do/api/referrals/digests?dry=1&kind=weekly"`).
+ * `curl -H "Authorization: Bearer $CRON_SECRET" "https://mapltoursdr.com/api/referrals/digests?dry=1&kind=weekly"`).
  * The route keeps its own gate as well. The log line is counts only, never a
  * name or an address. Repeated runs are harmless: each send is recorded in
  * referral_events and carries a Resend key per partner and day or month.
@@ -17,7 +17,7 @@ export default async () => {
     console.log('[referral-digests-cron] referral digests are not switched on (REFERRAL_DIGESTS_ENABLED); nothing run')
     return new Response(JSON.stringify({ skipped: 'not enabled' }), { status: 200, headers: { 'content-type': 'application/json' } })
   }
-  const base = process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mapltours.do'
+  const base = process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mapltoursdr.com'
   const secret = process.env.CRON_SECRET
   if (!secret) {
     console.error('[referral-digests-cron] CRON_SECRET not set')

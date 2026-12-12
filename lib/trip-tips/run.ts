@@ -50,8 +50,8 @@ import { SITE, contactPath, listUnsubscribeHeaders, unsubscribeUrl, verifyStop }
  */
 
 export const LEDGER_TABLE = 'trip_tips_log'
-export const TIPS_FROM = 'MAPL Tours Dominican Republic <contact@mapltours.do>'
-export const TIPS_REPLY_TO = 'contact@mapltours.do'
+export const TIPS_FROM = 'MAPL Tours Dominican Republic <contact@mapltoursdr.com>'
+export const TIPS_REPLY_TO = 'contact@mapltoursdr.com'
 /** Sends one run makes at most. Real volume is a handful a day. */
 export const MAX_SENDS = 25
 /** Stop starting new work after this; a synchronous Netlify function is cut off at 10 s. */

@@ -30,7 +30,7 @@ const st = vi.hoisted(() => ({
 
 vi.mock('@/lib/email/send', () => ({
   sendEmail: vi.fn(async () => ({ ok: true, id: 'em_1' })),
-  opsBcc: (guest: string, extra: (string | null)[] = []) => ['contact@mapltours.do', 'driver-inbox@example.com', ...extra.filter(Boolean)].filter((e) => e !== guest),
+  opsBcc: (guest: string, extra: (string | null)[] = []) => ['contact@mapltoursdr.com', 'driver-inbox@example.com', ...extra.filter(Boolean)].filter((e) => e !== guest),
 }))
 
 function builder(table: string) {
@@ -122,7 +122,7 @@ describe('sending to the guest', () => {
     const arg = sendMock.mock.calls[0][0]
     expect(arg.to).toBe('guest@example.com')
     expect(arg.subject).toBe('Your driver today: Devon Brown, silver Toyota Hiace (MAPL-ABCD1234)')
-    expect(arg.bcc).toEqual(['contact@mapltours.do', 'driver-inbox@example.com', 'devon@example.com'])
+    expect(arg.bcc).toEqual(['contact@mapltoursdr.com', 'driver-inbox@example.com', 'devon@example.com'])
     expect(arg.dedupe).toBe(`driver-update/${BOOKING_ID}/arrival/${DRIVER_ID}`)
     expect(arg.timeoutMs).toBeGreaterThan(0)
     expect(st.rpc).toEqual([{ fn: 'merge_dispatch', args: { p_booking_id: BOOKING_ID, p_patch: { driver_update_arrival_sent: new Date(NOW).toISOString(), driver_update_arrival_driver: 'Devon Brown' } } }])

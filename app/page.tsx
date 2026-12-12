@@ -3,7 +3,7 @@ import FeedView from '@/components/FeedView'
 import { cheapestFare } from '@/lib/airport-transfers'
 
 export const metadata: Metadata = {
-  alternates: { canonical: 'https://mapltours.do' },
+  alternates: { canonical: 'https://mapltoursdr.com' },
 }
 
 export default function Home() {

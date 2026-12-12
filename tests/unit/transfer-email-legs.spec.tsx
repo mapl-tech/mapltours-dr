@@ -159,7 +159,7 @@ describe('the confirmation copy follows the direction of the ride', () => {
     expect(text).toContain('Your driver will be waiting outside your hotel')
     expect(text).toContain('If your flight time changes, reply to this email and we will adjust your pickup')
     // The shared last step and the cancellation note are still there.
-    expect(text).toContain('Reach us any time at contact@mapltours.do')
+    expect(text).toContain('Reach us any time at contact@mapltoursdr.com')
     expect(text).toContain('Flexible cancellation within 48 hours of booking')
     for (const line of arrivalsCopy) expect(text, line).not.toContain(line)
     // House rule: no em dashes in guest copy.

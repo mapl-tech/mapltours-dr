@@ -136,7 +136,7 @@ function clip(over: Partial<Record<string, unknown>> = {}) {
 function call(body: unknown, secret: string | null = 'video_status_spec_secret') {
   const headers: Record<string, string> = { 'content-type': 'application/json' }
   if (secret !== null) headers['x-supabase-secret'] = secret
-  return POST(new Request('https://mapltours.do/api/hooks/video-status', {
+  return POST(new Request('https://mapltoursdr.com/api/hooks/video-status', {
     method: 'POST',
     headers,
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -148,8 +148,8 @@ const insert = (over: Partial<Record<string, unknown>> = {}) =>
 const update = (from: string, to: string, over: Partial<Record<string, unknown>> = {}) =>
   ({ type: 'UPDATE', table: 'user_tour_videos', schema: 'public', record: clip({ status: to, ...over }), old_record: clip({ status: from }) })
 
-const BRAND_FROM = 'MAPL Tours Dominican Republic <contact@mapltours.do>'
-const toUs = () => state.emails.filter((e) => e.to === 'contact@mapltours.do')
+const BRAND_FROM = 'MAPL Tours Dominican Republic <contact@mapltoursdr.com>'
+const toUs = () => state.emails.filter((e) => e.to === 'contact@mapltoursdr.com')
 const toGuest = () => state.emails.filter((e) => e.to === 'guest@example.com')
 const props = (e: SentEmail) => e.react.props
 
@@ -310,21 +310,21 @@ describe('video-status webhook: a new clip', () => {
   })
 
   it('a refused note to us does not cost the guest their email', async () => {
-    state.answer = (e) => Promise.resolve(e.to === 'contact@mapltours.do' ? { ok: false, error: 'refused' } : { ok: true })
+    state.answer = (e) => Promise.resolve(e.to === 'contact@mapltoursdr.com' ? { ok: false, error: 'refused' } : { ok: true })
     const res = await call(insert())
     expect(await res.json()).toEqual({ ok: true, sent: 'video_submitted', owner: 'failed' })
     expect(toGuest()).toHaveLength(1)
   })
 
   it('a throwing note to us does not cost the guest their email', async () => {
-    state.answer = (e) => (e.to === 'contact@mapltours.do' ? Promise.reject(new Error('boom')) : Promise.resolve({ ok: true }))
+    state.answer = (e) => (e.to === 'contact@mapltoursdr.com' ? Promise.reject(new Error('boom')) : Promise.resolve({ ok: true }))
     const res = await call(insert())
     expect(await res.json()).toEqual({ ok: true, sent: 'video_submitted', owner: 'failed' })
   })
 
   it('a hanging note to us gives up after 3 s and the guest is still told', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-    state.answer = (e) => (e.to === 'contact@mapltours.do' ? new Promise(() => {}) : Promise.resolve({ ok: true }))
+    state.answer = (e) => (e.to === 'contact@mapltoursdr.com' ? new Promise(() => {}) : Promise.resolve({ ok: true }))
     const pending = call(insert())
     await vi.advanceTimersByTimeAsync(2_999)
     let settled = false
@@ -352,7 +352,7 @@ describe('video-status webhook: a new clip', () => {
     expect(html).not.toContain('<b>bold</b>')
     expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;')
     // The button opens the queue on this clip, and says who to reply to.
-    expect(html).toContain(`https://mapltours.do/admin/videos?clip=${CLIP_ID}`)
+    expect(html).toContain(`https://mapltoursdr.com/admin/videos?clip=${CLIP_ID}`)
     expect(html).toContain('Reply to this email to write to Rick Hosey.')
     expect(html).toContain('Rick Hosey posted a clip from')
   })

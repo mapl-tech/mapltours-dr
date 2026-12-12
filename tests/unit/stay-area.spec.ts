@@ -168,8 +168,8 @@ describe('the price a page shows, for a tour sold from several regions (with the
   test('a tour not booked online from the area says so', () => {
     expect(shownPrice(monkeyPark, region('samana')).notSold).toBe(true)
     expect(shownPrice(monkeyPark, 'puerto_plata')).toMatchObject({ exact: true, notSold: false })
-    expect(notSoldFromLine(monkeyPark.title, region('samana'))).toBe("Monkey Park & Plantation isn't booked online from Samaná. Write to contact@mapltours.do and we will send you a price.")
-    expect(askPriceHref(monkeyPark.title, region('samana'))).toBe(`mailto:contact@mapltours.do?subject=${encodeURIComponent('Price for Monkey Park & Plantation from Samaná')}`)
+    expect(notSoldFromLine(monkeyPark.title, region('samana'))).toBe("Monkey Park & Plantation isn't booked online from Samaná. Write to contact@mapltoursdr.com and we will send you a price.")
+    expect(askPriceHref(monkeyPark.title, region('samana'))).toBe(`mailto:contact@mapltoursdr.com?subject=${encodeURIComponent('Price for Monkey Park & Plantation from Samaná')}`)
   })
 })
 

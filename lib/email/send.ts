@@ -32,7 +32,7 @@ const resend = process.env.RESEND_API_KEY
  * useful detail:
  *   • Wrapping quotes (`"MAPL <…>"`)
  *   • Smart unicode angle brackets (`MAPL ‹…›`)
- *   • Missing angle brackets (`MAPL Tours contact@mapltours.do`)
+ *   • Missing angle brackets (`MAPL Tours contact@mapltoursdr.com`)
  *   • Stray internal whitespace (`MAPL Tours <  trips@…  >`)
  *
  * Anything we can't repair cleanly falls back to a known-good default so
@@ -88,7 +88,7 @@ export interface SendEmailInput {
   subject: string
   react: React.ReactElement
   /** Override the default sender (EMAIL_FROM) for category-specific outboxes,
-   *  e.g. the contact form sending from `contact@mapltours.do`. */
+   *  e.g. the contact form sending from `contact@mapltoursdr.com`. */
   from?: string
   /** Override the default reply-to (support@…) for category-specific inboxes */
   replyTo?: string

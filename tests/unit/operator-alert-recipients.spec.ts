@@ -17,7 +17,7 @@ import { operatorAlertRecipients, confirmationBcc, opsBcc } from '../../lib/emai
  * driver every guest's name, phone and hotel is worse than mailing none.
  */
 
-const OPS = ['contact@mapltours.do']
+const OPS = ['contact@mapltoursdr.com']
 
 afterEach(() => {
   delete process.env.DRIVER_NOTIFY_EMAIL
@@ -29,7 +29,7 @@ describe('operatorAlertRecipients', () => {
   test('adds the named driver alongside operations', () => {
     process.env.DRIVER_NOTIFY_EMAIL = 'dispatch@ridepartner.example'
     expect(operatorAlertRecipients(OPS)).toEqual([
-      'contact@mapltours.do',
+      'contact@mapltoursdr.com',
       'dispatch@ridepartner.example',
     ])
   })
@@ -41,27 +41,27 @@ describe('operatorAlertRecipients', () => {
 
   test('adds NOBODY when several drivers exist and none is named', () => {
     process.env.DRIVER_ALLOWED_EMAILS = 'dispatch@example.com, second@example.com'
-    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltours.do'])
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('an explicit notify address still wins over a multi-driver allowlist', () => {
     process.env.DRIVER_ALLOWED_EMAILS = 'dispatch@example.com, second@example.com'
     process.env.DRIVER_NOTIFY_EMAIL = 'dispatch@example.com'
-    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltours.do', 'dispatch@example.com'])
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com', 'dispatch@example.com'])
   })
 
   test('never duplicates when the driver is already an operations address', () => {
-    process.env.DRIVER_NOTIFY_EMAIL = 'Contact@MaplTours.do'
-    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltours.do'])
+    process.env.DRIVER_NOTIFY_EMAIL = 'Contact@MaplToursDR.com'
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('with no driver configured at all, operations is unchanged', () => {
-    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltours.do'])
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('discards anything that is not an address', () => {
     process.env.DRIVER_NOTIFY_EMAIL = 'not-an-email'
-    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltours.do'])
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com'])
   })
 
   // Resend rejects the WHOLE send if any recipient is malformed, so a typo in
@@ -75,21 +75,21 @@ describe('operatorAlertRecipients', () => {
     ['dispatch@gmail..com', 'double dot'],
   ])('a malformed driver address (%s, %s) is dropped without killing the ops alert', (bad) => {
     process.env.DRIVER_NOTIFY_EMAIL = bad
-    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltours.do'])
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('surrounding whitespace is trimmed rather than treated as malformed', () => {
     process.env.DRIVER_NOTIFY_EMAIL = '  dispatch@ridepartner.example  '
     expect(operatorAlertRecipients(OPS)).toEqual([
-      'contact@mapltours.do',
+      'contact@mapltoursdr.com',
       'dispatch@ridepartner.example',
     ])
   })
 
   test('keeps multiple operations addresses and dedupes case-insensitively', () => {
     process.env.DRIVER_NOTIFY_EMAIL = 'dispatch@example.com'
-    expect(operatorAlertRecipients(['A@mapltours.do', 'a@mapltours.do', 'b@mapltours.do']))
-      .toEqual(['a@mapltours.do', 'b@mapltours.do', 'dispatch@example.com'])
+    expect(operatorAlertRecipients(['A@mapltoursdr.com', 'a@mapltoursdr.com', 'b@mapltoursdr.com']))
+      .toEqual(['a@mapltoursdr.com', 'b@mapltoursdr.com', 'dispatch@example.com'])
   })
 })
 
@@ -105,23 +105,23 @@ describe('operatorAlertRecipients', () => {
  */
 describe('confirmationBcc', () => {
   test('is operations only, never the driver', () => {
-    process.env.OPERATIONS_EMAIL = 'contact@mapltours.do'
+    process.env.OPERATIONS_EMAIL = 'contact@mapltoursdr.com'
     process.env.DRIVER_NOTIFY_EMAIL = 'dispatch@ridepartner.example'
-    expect(confirmationBcc('guest@example.com')).toEqual(['contact@mapltours.do'])
+    expect(confirmationBcc('guest@example.com')).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('still never BCCs the guest their own copy', () => {
-    process.env.OPERATIONS_EMAIL = 'contact@mapltours.do, guest@example.com'
-    expect(confirmationBcc('guest@example.com')).toEqual(['contact@mapltours.do'])
+    process.env.OPERATIONS_EMAIL = 'contact@mapltoursdr.com, guest@example.com'
+    expect(confirmationBcc('guest@example.com')).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('the day-of mail is unaffected and still reaches the driver', () => {
-    process.env.OPERATIONS_EMAIL = 'contact@mapltours.do'
+    process.env.OPERATIONS_EMAIL = 'contact@mapltoursdr.com'
     process.env.DRIVER_NOTIFY_EMAIL = 'dispatch@ridepartner.example'
     expect(opsBcc('guest@example.com')).toContain('dispatch@ridepartner.example')
   })
 
   test('falls back to the default inbox when OPERATIONS_EMAIL is unset', () => {
-    expect(confirmationBcc('guest@example.com')).toEqual(['contact@mapltours.do'])
+    expect(confirmationBcc('guest@example.com')).toEqual(['contact@mapltoursdr.com'])
   })
 })

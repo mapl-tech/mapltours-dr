@@ -7,7 +7,7 @@ import partnerMedia from '../../lib/partner-media.json'
 /** lib/partner-media.json: every partner file and its size. */
 const media = partnerMedia as { files: Array<{ file: string; tourPlanId?: number; width: number; height: number }> }
 const src = (p: string) => readFileSync(join(process.cwd(), p), 'utf8')
-const widthAsked = (url: string) => Number(new URL(url, 'https://mapltours.do').searchParams.get('w'))
+const widthAsked = (url: string) => Number(new URL(url, 'https://mapltoursdr.com').searchParams.get('w'))
 
 /**
  * What a tour's reel shows (lib/experiences reelMedia), Dec 5 2026: its own clip (none yet),

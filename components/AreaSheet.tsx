@@ -136,7 +136,7 @@ export default function AreaSheet() {
       </ul>
       <div className="area-sheet-foot">
         <p className="area-sheet-sure">{t('Nothing is charged until you pay at checkout.')}</p>
-        <p>{t('Staying elsewhere? Email')} <a href="mailto:contact@mapltours.do">contact@mapltours.do</a> {t('for a price.')}</p>
+        <p>{t('Staying elsewhere? Email')} <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a> {t('for a price.')}</p>
       </div>
     </dialog>
   )

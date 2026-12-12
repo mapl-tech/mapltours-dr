@@ -25,7 +25,7 @@ describe('Supabase Auth emails', () => {
       expect(AUTH_EMAILS[kind].helper, kind).toMatch(/browser/)
       expect(AUTH_EMAILS[kind].helper, kind).toContain(`It works once, within ${LINK_LIFETIME_HOURS} hour`)
       expect(fresh[kind].html, kind).toContain(AUTH_EMAILS[kind].helper)
-      expect(fresh[kind].html, kind).toContain('our sign-in service, to mapltours.do')
+      expect(fresh[kind].html, kind).toContain('our sign-in service, to mapltoursdr.com')
     }
     expect(FALLBACK_LINE).toContain('Supabase, our sign-in service')
   })
@@ -64,8 +64,8 @@ describe('Supabase Auth emails', () => {
     try {
       const fresh = await renderAuthEmails()
       for (const kind of KINDS) {
-        expect(fresh[kind].html, kind).toContain('https://mapltours.do/mapl-logo-email-plate.png')
-        expect(fresh[kind].html, kind).toContain('mailto:contact@mapltours.do')
+        expect(fresh[kind].html, kind).toContain('https://mapltoursdr.com/mapl-logo-email-plate.png')
+        expect(fresh[kind].html, kind).toContain('mailto:contact@mapltoursdr.com')
         expect(fresh[kind].html, kind).not.toContain('localhost')
       }
       expect(process.env.NEXT_PUBLIC_SITE_URL).toBe('http://localhost:3000')

@@ -322,7 +322,7 @@ describe('getStoredAttribution adds the booking browser as ua', () => {
   let store: Map<string, string>
 
   function browser(opts: { href?: string; referrer?: string; userAgent?: string | 'throws' | null } = {}) {
-    const u = new URL(opts.href ?? 'https://mapltours.do/transfers')
+    const u = new URL(opts.href ?? 'https://mapltoursdr.com/transfers')
     vi.stubGlobal('window', { location: { pathname: u.pathname, search: u.search, hostname: u.hostname } })
     vi.stubGlobal('document', { referrer: opts.referrer ?? '', cookie: '' })
     const nav: Record<string, unknown> = {}
@@ -347,12 +347,12 @@ describe('getStoredAttribution adds the booking browser as ua', () => {
   })
 
   test('a Muse visit in Chrome on Linux: the stored record is unchanged, the payload adds ua', () => {
-    browser({ href: 'https://mapltours.do/transfers?utm_source=muse', userAgent: CHROME_LINUX })
+    browser({ href: 'https://mapltoursdr.com/transfers?utm_source=muse', userAgent: CHROME_LINUX })
     captureAttribution()
     const stored = store.get(LAST)
     expect(stored).toBe(JSON.stringify({ source: 'muse', landing: '/transfers', ts: '2026-09-27T15:00:00.000Z' }))
 
-    browser({ href: 'https://mapltours.do/transfers/checkout', userAgent: CHROME_LINUX })
+    browser({ href: 'https://mapltoursdr.com/transfers/checkout', userAgent: CHROME_LINUX })
     const a = getStoredAttribution()
     expect(a).toEqual({
       source: 'muse', landing: '/transfers', ts: '2026-09-27T15:00:00.000Z',
@@ -366,7 +366,7 @@ describe('getStoredAttribution adds the booking browser as ua', () => {
   })
 
   test('nothing recorded is still null, whatever the browser', () => {
-    browser({ href: 'https://mapltours.do/checkout', userAgent: CHROME_LINUX })
+    browser({ href: 'https://mapltoursdr.com/checkout', userAgent: CHROME_LINUX })
     expect(getStoredAttribution()).toBeNull()
   })
 
@@ -430,7 +430,7 @@ describe('llms.txt asks agents to tag their links', () => {
     const body = await llmsTxt().text()
     const para = body.split('\n\n').find((p) => p.includes('utm_source')) ?? ''
     expect(para).toContain('add utm_source with your name to the first link you open')
-    expect(para).toContain('https://mapltours.do/transfers?utm_source=muse')
+    expect(para).toContain('https://mapltoursdr.com/transfers?utm_source=muse')
     expect(para).toContain('It changes no price, and checkout pages do not read it.')
     expect(para).not.toMatch(/[—–]/)
     // It sits in the section written for AI agents.

@@ -9,7 +9,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { isMaplAccount } from '@/lib/creator'
 import { isTourPaused } from '@/lib/tour-pause'
 
-const SITE_URL = 'https://mapltours.do'
+const SITE_URL = 'https://mapltoursdr.com'
 
 /** A paused tour (lib/tour-pause) is out of stock to search engines and shopping surfaces. */
 const availabilityOf = (exp: Experience) => (isTourPaused(exp.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock')

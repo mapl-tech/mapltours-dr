@@ -248,7 +248,7 @@ export async function bookAndPayTransfer(input: Record<string, unknown>, ctx: Pa
     return {
       status: 'already_paid',
       bookingRef: r,
-      message: `This exact ride is already booked and paid (${r}); nothing new was charged. It keeps the details it was booked with; for a change of flight, name or phone, write to contact@mapltours.do. The confirmation went to ${email}.`,
+      message: `This exact ride is already booked and paid (${r}); nothing new was charged. It keeps the details it was booked with; for a change of flight, name or phone, write to contact@mapltoursdr.com. The confirmation went to ${email}.`,
     }
   }
   if (state.kind === 'processing') {
@@ -302,7 +302,7 @@ export async function bookAndPayTransfer(input: Record<string, unknown>, ctx: Pa
     return { status: 'processing', ...(ref ? { bookingRef: ref } : {}), message: 'An earlier payment for this ride is still being confirmed. Do not pay again; the confirmation email follows as soon as it clears.' }
   }
   if (res.status === 503 && bookingId) {
-    return { error: 'payment_unknown', bookingRef: ref, message: `An earlier payment for this ride (${ref}) could not be checked just now. Do not pay again yet; try this call again in a minute, or write to contact@mapltours.do.` }
+    return { error: 'payment_unknown', bookingRef: ref, message: `An earlier payment for this ride (${ref}) could not be checked just now. Do not pay again yet; try this call again in a minute, or write to contact@mapltoursdr.com.` }
   }
   if (res.status !== 200 || typeof res.json.clientSecret !== 'string' || !bookingId) {
     const why = typeof res.json.error === 'string' ? res.json.error : 'The booking could not be created.'
@@ -377,7 +377,7 @@ export async function bookAndPayTransfer(input: Record<string, unknown>, ctx: Pa
     return {
       error: 'payment_unknown',
       bookingRef: ref,
-      message: `The payment result is not known yet (${ref}). Do not pay again. If it goes through, the confirmation email follows; if not, nothing is charged. The traveller can write to contact@mapltours.do.`,
+      message: `The payment result is not known yet (${ref}). Do not pay again. If it goes through, the confirmation email follows; if not, nothing is charged. The traveller can write to contact@mapltoursdr.com.`,
     }
   }
   const after = outcome.intent

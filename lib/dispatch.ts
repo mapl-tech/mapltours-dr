@@ -310,8 +310,8 @@ export function msgCustomerConfirmation(b: Bk): string {
     `Driver WhatsApp: ${b.driver_phone ?? '(to be confirmed)'}`,
     '',
     departureOnly
-      ? 'If you have any difficulty finding your driver, contact MAPL Tours Dominican Republic at contact@mapltours.do right away.'
-      : 'If you have any difficulty locating your driver after clearing customs, contact MAPL Tours Dominican Republic at contact@mapltours.do right away.',
+      ? 'If you have any difficulty finding your driver, contact MAPL Tours Dominican Republic at contact@mapltoursdr.com right away.'
+      : 'If you have any difficulty locating your driver after clearing customs, contact MAPL Tours Dominican Republic at contact@mapltoursdr.com right away.',
   )
   return d.join('\n')
 }

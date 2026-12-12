@@ -1,6 +1,6 @@
 /**
- * Proof for the official MCP Registry that mapltours.do owns the
- * do.mapltours/* server names (HTTP authentication,
+ * Proof for the official MCP Registry that mapltoursdr.com owns the
+ * com.mapltoursdr/* server names (HTTP authentication,
  * https://modelcontextprotocol.io/registry/authentication). It serves only the
  * PUBLIC half of an Ed25519 key, and the private half never enters this
  * repository.

@@ -20,7 +20,7 @@ import { CART_STOP_PATH, cartReminderSecret, verifyCartStop } from '@/lib/cart-r
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const SITE = 'https://mapltours.do'
+const SITE = 'https://mapltoursdr.com'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
@@ -33,10 +33,10 @@ function page(kind: 'confirm' | 'done' | 'invalid', action?: string): string {
          <p class="small"><a href="${SITE}">Back to MAPL Tours Dominican Republic</a></p>`
       : kind === 'done'
         ? `<h1>Done. No more reminders.</h1>
-           <p>Bookings you make still get their confirmation and trip details. If you change your mind, write to contact@mapltours.do.</p>
+           <p>Bookings you make still get their confirmation and trip details. If you change your mind, write to contact@mapltoursdr.com.</p>
            <p><a class="btn" href="${SITE}">Back to MAPL Tours Dominican Republic</a></p>`
         : `<h1>This link has expired or is not complete.</h1>
-           <p>Write to contact@mapltours.do and we will stop the reminders for you.</p>
+           <p>Write to contact@mapltoursdr.com and we will stop the reminders for you.</p>
            <p><a class="btn" href="${SITE}">Back to MAPL Tours Dominican Republic</a></p>`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Trip reminders | MAPL Tours Dominican Republic</title>

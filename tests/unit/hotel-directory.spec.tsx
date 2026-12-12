@@ -39,7 +39,7 @@ describe('/transfers links every hotel page', () => {
   })
 
   test('every hotel page in the sitemap is one of those links, on this site\'s own address', () => {
-    expect(SITE_ORIGIN).toBe('https://mapltours.do')
+    expect(SITE_ORIGIN).toBe('https://mapltoursdr.com')
     const host = SITE_ORIGIN.replace(/[.]/g, '\\.')
     const pages = sitemap()
       .map((e) => e.url)

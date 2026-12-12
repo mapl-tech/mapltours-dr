@@ -81,8 +81,8 @@ export function deniedMessage(d: ReferralDenied | 'unavailable', email?: string 
   switch (d) {
     case 'not_signed_in': return 'Sign in to open your referral page.'
     case 'unconfirmed': return 'Confirm your email address first: open the link we emailed you, then sign in again.'
-    case 'not_invited': return `This account${who} is not on our referral list. Sign in with the address your invitation was sent to, or write to contact@mapltours.do and we will add this one.`
-    case 'removed': return `Referrals for this account${who} have ended. If you think that is a mistake, write to contact@mapltours.do.`
+    case 'not_invited': return `This account${who} is not on our referral list. Sign in with the address your invitation was sent to, or write to contact@mapltoursdr.com and we will add this one.`
+    case 'removed': return `Referrals for this account${who} have ended. If you think that is a mistake, write to contact@mapltoursdr.com.`
     case 'unavailable': return 'We could not open your referral page just now. Wait a minute, then try again.'
   }
 }

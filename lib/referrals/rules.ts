@@ -7,7 +7,7 @@
  * their gmail, they go to their referral page; on the ferral page they can
  * create there coupon code and create different coupons, max 7; the coupons
  * should give 5% off and give the referrer a certain amount", then in the
- * question dialog "3% of what guest pays", "mapltours.do/referrals", and
+ * question dialog "3% of what guest pays", "mapltoursdr.com/referrals", and
  * "make sure everything is secure as well".
  *
  * What a referral code is: a row in `coupons` (migration 031/032) with a

@@ -352,8 +352,8 @@ export default function TransferConfirmed(props: TransferConfirmedProps) {
             )}
             <li className="mapl-body" style={s.step}>
               Reach us any time at{' '}
-              <Link href="mailto:contact@mapltours.do" style={{ color: '#1A1714', textDecoration: 'underline' }}>
-                contact@mapltours.do
+              <Link href="mailto:contact@mapltoursdr.com" style={{ color: '#1A1714', textDecoration: 'underline' }}>
+                contact@mapltoursdr.com
               </Link>
             </li>
           </ul>

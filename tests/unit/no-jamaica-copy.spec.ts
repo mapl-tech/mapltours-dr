@@ -126,7 +126,7 @@ describe('no inbox but this site\'s own ships in the source', () => {
     expect(files.length).toBeGreaterThan(300)
     expect(personalInboxes("const OPS = ['ops@gmail.com']")).toEqual(['ops@gmail.com'])
     expect(personalInboxes('to: "Someone.Else@GoogleMail.com"')).toEqual(['Someone.Else@GoogleMail.com'])
-    expect(personalInboxes('contact@mapltours.do')).toEqual([])
+    expect(personalInboxes('contact@mapltoursdr.com')).toEqual([])
     expect(JAMAICA_OPERATOR_INBOX.test("'someone.collinsadventuretours@example.com'")).toBe(true)
     // A comment is read past, as everywhere in this file: lib/pg-like explains a real bug with one.
     expect(personalInboxes(copyOf(path.join(ROOT, 'lib/pg-like.ts')))).toEqual([])

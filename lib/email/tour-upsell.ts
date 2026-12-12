@@ -36,10 +36,10 @@ import {
  * 10 2026), and nothing else is sent about them either.
  */
 
-export const UPSELL_FROM = 'MAPL Tours Dominican Republic <contact@mapltours.do>'
-export const UPSELL_REPLY_TO = 'contact@mapltours.do'
-const SITE = 'https://mapltours.do'
-const SUPPORT_EMAIL = 'contact@mapltours.do'
+export const UPSELL_FROM = 'MAPL Tours Dominican Republic <contact@mapltoursdr.com>'
+export const UPSELL_REPLY_TO = 'contact@mapltoursdr.com'
+const SITE = 'https://mapltoursdr.com'
+const SUPPORT_EMAIL = 'contact@mapltoursdr.com'
 const RESEND_API = 'https://api.resend.com'
 const MS_PER_DAY = 86_400_000
 

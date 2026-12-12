@@ -131,7 +131,7 @@ export default function ChatDemo({
         </You>
         <Assistant i={3}>
           Here is your booking link. Your flights and pickup times are filled in; check them, add your name and pay on
-          mapltours.do.
+          mapltoursdr.com.
           <span
             style={{
               marginTop: 12,
@@ -152,13 +152,13 @@ export default function ChatDemo({
               style={{ flex: '0 0 auto', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)' }}
             />
             <span style={{ minWidth: 0 }}>
-              <span style={{ display: 'block', fontSize: 15, lineHeight: 1.4, color: 'var(--text-secondary)' }}>mapltours.do</span>
+              <span style={{ display: 'block', fontSize: 15, lineHeight: 1.4, color: 'var(--text-secondary)' }}>mapltoursdr.com</span>
               <span style={{ display: 'block', fontSize: 15, fontWeight: 700, lineHeight: 1.4 }}>
                 Round trip, {airport} and {hotel}, {passengers} passengers
               </span>
               {fareUsd !== null && (
                 <span style={{ display: 'block', fontSize: 15, lineHeight: 1.4, color: 'var(--text-secondary)' }}>
-                  US${fareUsd} all in, paid on mapltours.do
+                  US${fareUsd} all in, paid on mapltoursdr.com
                 </span>
               )}
             </span>

@@ -164,7 +164,7 @@ describe('lib/payments-ready', () => {
   test('the guest is told what to do, in plain words, at this site\'s own address', () => {
     for (const message of [PAYMENTS_NOT_READY_MESSAGE, GIFTS_NOT_READY_MESSAGE]) {
       expect(message).toContain(CONTACT_EMAIL)
-      expect(CONTACT_EMAIL).toBe('contact@mapltours.do')
+      expect(CONTACT_EMAIL).toBe('contact@mapltoursdr.com')
       expect(message).not.toMatch(/[–—]/)
       expect(message).not.toMatch(/jamaica|mapltours\.com/i)
     }
@@ -228,7 +228,7 @@ describe('the gift card intent', () => {
     expect(res.status).toBe(200)
     const create = rec.stripe.find((c) => c.op === 'paymentIntents.create')!
     expect(create.params).toMatchObject({ amount: 10000, currency: 'usd' })
-    expect(create.params!.metadata).toEqual({ kind: 'do_gift_card', site: 'mapltours.do', gift_card_id: GIFT_ID })
+    expect(create.params!.metadata).toEqual({ kind: 'do_gift_card', site: 'mapltoursdr.com', gift_card_id: GIFT_ID })
     expect(create.params!.description).toBe(`MAPL Tours Dominican Republic GIFT-${GIFT_ID.slice(0, 8).toUpperCase()}`)
     // No Stripe receipt (it would come in the shared account's name), and no address in metadata
     // Stripe sends to both sites' webhooks.

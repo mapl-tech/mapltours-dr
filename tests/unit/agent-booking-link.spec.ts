@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { bookingLink, linkOrigin, parseHandoff, pickupText, viaOf, type Handoff } from '@/lib/agent/booking-link'
 
 const NOW = new Date('2026-10-01T12:00:00Z')
-const O = 'https://mapltours.do'
+const O = 'https://mapltoursdr.com'
 // Casa Marina Beach & Reef, Sosúa, from Puerto Plata's airport (POP). The id names the airport and the hotel.
 const RIDE = 'pop-casa-marina-beach-and-reef'
 // Monkey Park & Plantation: picks up at hotels from Maimón to Cabarete, Puerto Plata airport and the cruise terminals.
@@ -23,8 +23,8 @@ describe('linkOrigin: links always name the public site', () => {
     ['https://6abfa9bd03b6d300087ad7f1--mapltours-do.netlify.app/mcp?via=muse', O],
     ['https://deploy-preview-12--mapltours-do.netlify.app/mcp', O],
     ['https://mapltours-do.netlify.app/mcp', O],
-    ['https://www.mapltours.do/mcp', O],
-    ['https://mapltours.do/mcp', O],
+    ['https://www.mapltoursdr.com/mcp', O],
+    ['https://mapltoursdr.com/mcp', O],
     // The sister site's address is someone else's links, never this one's.
     ['https://mapltours.com/mcp', O],
     ['https://evil.example/mcp', O],

@@ -30,7 +30,7 @@ describe('confirming with a shared payment token', () => {
     vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
     confirm.mockResolvedValue({ id: 'pi_1', amount: 2200, currency: 'usd', status: 'succeeded' })
 
-    const out = await agentPayDeps('https://mapltours.do')!.confirmPaymentIntent('pi_1', 'spt_1', 'agentpay2:pi_1:spt_1')
+    const out = await agentPayDeps('https://mapltoursdr.com')!.confirmPaymentIntent('pi_1', 'spt_1', 'agentpay2:pi_1:spt_1')
 
     expect(out).toEqual({ intent: expect.objectContaining({ id: 'pi_1', status: 'succeeded' }) })
     expect(confirm).toHaveBeenCalledTimes(1)
@@ -44,6 +44,6 @@ describe('confirming with a shared payment token', () => {
   test('is not offered at all while payments are switched off', () => {
     vi.stubEnv('AGENT_PAYMENTS_ENABLED', '')
     vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x')
-    expect(agentPayDeps('https://mapltours.do')).toBeNull()
+    expect(agentPayDeps('https://mapltoursdr.com')).toBeNull()
   })
 })

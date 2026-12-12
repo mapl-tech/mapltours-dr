@@ -102,13 +102,13 @@ export function stayingLine(zone: TourZone): string {
 
 /** The sentence for a tour not booked online from the guest's area, and what to do instead. */
 export function notSoldFromLine(title: string, zone: TourZone): string {
-  return `${title} isn't booked online from ${AREA_TOWN[zone]}. Write to contact@mapltours.do and we will send you a price.`
+  return `${title} isn't booked online from ${AREA_TOWN[zone]}. Write to contact@mapltoursdr.com and we will send you a price.`
 }
 
 /** A mail to ask for a price from an area the tour is not booked online from. */
 export function askPriceHref(title: string, zone: TourZone): string {
   const subject = `Price for ${title} from ${AREA_TOWN[zone]}`
-  return `mailto:contact@mapltours.do?subject=${encodeURIComponent(subject)}`
+  return `mailto:contact@mapltoursdr.com?subject=${encodeURIComponent(subject)}`
 }
 
 /**

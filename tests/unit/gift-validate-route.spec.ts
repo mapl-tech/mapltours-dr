@@ -39,7 +39,7 @@ vi.mock('@/lib/supabase/service', () => ({
 import { POST } from '@/app/api/gifts/validate/route'
 
 const ask = async (code: unknown) => {
-  const res = await POST(new Request('https://mapltours.do/api/gifts/validate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) }))
+  const res = await POST(new Request('https://mapltoursdr.com/api/gifts/validate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) }))
   return { status: res.status, body: await res.json() }
 }
 const card = (over: Record<string, unknown> = {}) => ({ id: 'g1', code: 'MAPL-ACDE-FHJK', status: 'active', balance: 100, currency: 'usd', expires_at: null, ...over })
@@ -73,7 +73,7 @@ describe('the gift code check', () => {
     expect(used.body.message).toBe(unknown.body.message)
     expect(used.body.message).toBe(malformed.body.message)
     expect(used.body.message).toMatch(/frees up again 30 minutes later/)
-    expect(used.body.message).toMatch(/contact@mapltours\.do\b/)
+    expect(used.body.message).toMatch(/contact@mapltoursdr\.com\b/)
     expect(used.body.message).not.toMatch(/—/)
   })
 

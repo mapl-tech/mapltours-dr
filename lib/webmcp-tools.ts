@@ -1,6 +1,6 @@
 /**
  * WebMCP tools: what a visitor's in-browser agent (Gemini in Chrome and the
- * like) can do on mapltours.do without scraping the screen.
+ * like) can do on mapltoursdr.com without scraping the screen.
  *
  * https://developer.chrome.com/docs/ai/webmcp. The page registers each tool
  * with `document.modelContext.registerTool`; the browser hands the agent the
@@ -116,7 +116,7 @@ export interface WebMcpActions {
   onBookingStarted?: (tool: 'start_transfer_booking' | 'start_tour_booking') => void
   /** True while stripe.confirmPayment is in flight on this page (lib/payment-lock). */
   paymentInFlight?: () => boolean
-  /** Absolute origin for links in results, e.g. https://mapltours.do */
+  /** Absolute origin for links in results, e.g. https://mapltoursdr.com */
   origin: string
   now?: () => Date
 }
@@ -488,11 +488,11 @@ function tourSummary(exp: Experience, origin: string) {
  */
 /** The agent's sentence when a tour priced by area is not booked online from the traveller's area. */
 function notSoldForAgent(exp: Experience, zone: TourZone): string {
-  return `${exp.title} is not booked online for a pickup in ${TOUR_ZONE_LABEL[zone]}; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to contact@mapltours.do for a price, or offer another tour from list_tours.`
+  return `${exp.title} is not booked online for a pickup in ${TOUR_ZONE_LABEL[zone]}; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to contact@mapltoursdr.com for a price, or offer another tour from list_tours.`
 }
 /** The agent's sentence when the pickup is in no tour region at all (Punta Cana, Santo Domingo...). */
 function notBookedThereForAgent(exp: Experience): string {
-  return `${exp.title} is not booked online for a pickup there; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to contact@mapltours.do for a price.`
+  return `${exp.title} is not booked online for a pickup there; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to contact@mapltoursdr.com for a price.`
 }
 
 function priceForParty(exp: Experience, guests: number, zone: TourZone | null = null, pickup = '') {
@@ -606,7 +606,7 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
 
   const get_transfer_quote: WebMcpTool = {
     name: 'get_transfer_quote',
-    description: 'Exact all-in price in USD for a private airport transfer between a Dominican Republic airport and a hotel or villa (the destination id names both), per vehicle for up to 4 passengers (5 to 7 priced per person; 8 or more are quoted by email at contact@mapltours.do). Round trip or one way, either direction. Also says how long before the flight home the hotel pickup should be. Use before start_transfer_booking. Read-only.',
+    description: 'Exact all-in price in USD for a private airport transfer between a Dominican Republic airport and a hotel or villa (the destination id names both), per vehicle for up to 4 passengers (5 to 7 priced per person; 8 or more are quoted by email at contact@mapltoursdr.com). Round trip or one way, either direction. Also says how long before the flight home the hotel pickup should be. Use before start_transfer_booking. Read-only.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -625,11 +625,11 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       const tripType = tripTypeOf(input.trip_type) ?? 'round_trip'
       if (tripType === 'invalid') return { error: 'trip_type must be round_trip or one_way' }
       const passengers = Math.round(num(input.passengers, 2))
-      if (passengers < 1 || passengers > MAX_TRANSFER_PASSENGERS) return { error: `passengers must be between 1 and ${MAX_TRANSFER_PASSENGERS}; larger groups are quoted by email at contact@mapltours.do` }
+      if (passengers < 1 || passengers > MAX_TRANSFER_PASSENGERS) return { error: `passengers must be between 1 and ${MAX_TRANSFER_PASSENGERS}; larger groups are quoted by email at contact@mapltoursdr.com` }
       const dir = directionOf(input.direction)
       if (dir === 'invalid') return { error: 'direction must be airport_to_hotel or hotel_to_airport' }
       const quote = buildQuote(r.dest.id, tripType, passengers)
-      if (!quote) return { error: 'This destination is quoted individually. Email contact@mapltours.do with the dates.' }
+      if (!quote) return { error: 'This destination is quoted individually. Email contact@mapltoursdr.com with the dates.' }
       return describeQuote(quote, tripType === 'round_trip' || dir !== 'hotel_to_airport', origin, now())
     },
   }
@@ -683,7 +683,7 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
         bookable: ok,
         ...legs,
         earliestBookableLocalTime: earliestLocal(t),
-        ...(ok ? {} : { alternative: 'For a pickup sooner than that, the traveller can email contact@mapltours.do; it cannot be booked online.' }),
+        ...(ok ? {} : { alternative: 'For a pickup sooner than that, the traveller can email contact@mapltoursdr.com; it cannot be booked online.' }),
       }
     },
   }
@@ -749,10 +749,10 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       const t = now()
       const scheduled = [a.value, departureAt].filter((v): v is string => !!v)
       if (scheduled.some((v) => !legBookable(v, t))) {
-        return { error: `That pickup is inside the ${MIN_LEAD_TIME_HOURS}-hour booking window and cannot be booked online. The earliest bookable time is ${earliestLocal(t)} Dominican Republic time; sooner than that, the traveller can email contact@mapltours.do.` }
+        return { error: `That pickup is inside the ${MIN_LEAD_TIME_HOURS}-hour booking window and cannot be booked online. The earliest bookable time is ${earliestLocal(t)} Dominican Republic time; sooner than that, the traveller can email contact@mapltoursdr.com.` }
       }
       const quote = buildQuote(r.dest.id, tripType, passengers)
-      if (!quote) return { error: 'This destination is quoted individually. Email contact@mapltours.do.' }
+      if (!quote) return { error: 'This destination is quoted individually. Email contact@mapltoursdr.com.' }
 
       const id = actions.addTransferQuote(quote, { fromAirport })
       const patch: Parameters<WebMcpActions['updateTransferItem']>[1] = {}

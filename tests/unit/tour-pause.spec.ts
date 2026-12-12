@@ -85,7 +85,7 @@ describe('nobody can book it', () => {
     expect(go).toThrow(PricingError)
     try { go() } catch (e) {
       expect((e as PricingError).code).toBe('paused')
-      expect((e as PricingError).detail).toBe(`${exp.title} is not taking bookings right now. Remove it from your trip to book the rest, or write to contact@mapltours.do.`)
+      expect((e as PricingError).detail).toBe(`${exp.title} is not taking bookings right now. Remove it from your trip to book the rest, or write to contact@mapltoursdr.com.`)
     }
     // Beside a tour on sale from the same region too, which prices on its own: the cart is one booking.
     const zone = zonesSold(exp.pricing)[0] ?? null
@@ -97,7 +97,7 @@ describe('nobody can book it', () => {
 describe('agents are told, never handed it', () => {
   const NOW = new Date('2026-11-16T15:00:00Z')
   const actions = (calls: string[] = []): WebMcpActions => ({
-    origin: 'https://mapltours.do', now: () => NOW,
+    origin: 'https://mapltoursdr.com', now: () => NOW,
     addTransferQuote: () => 'x', updateTransferItem: () => {},
     addTour: (exp) => { calls.push(`addTour:${exp.id}`); return { added: true, replaced: [], sharedWith: [] } },
     navigate: (p) => { calls.push(`navigate:${p}`) },
@@ -134,7 +134,7 @@ describe('agents are told, never handed it', () => {
   })
 
   forEachPaused('a /book link made before the pause opens nothing and points to the others', (exp) => {
-    const link = bookingLink('https://mapltours.do', { kind: 'tour', slug: getSlug(exp), guests: 2, date: '2026-12-10' }, 'claude', 'start_tour_booking')
+    const link = bookingLink('https://mapltoursdr.com', { kind: 'tour', slug: getSlug(exp), guests: 2, date: '2026-12-10' }, 'claude', 'start_tour_booking')
     const parsed = parseHandoff(new URL(link).searchParams, NOW)
     expect(parsed.ok).toBe(false)
     expect(parsed).toMatchObject({ reason: `${exp.title} is not taking bookings right now.`, fallbackPath: '/explore', fallbackLabel: 'See our other tours' })
@@ -151,7 +151,7 @@ describe('no email offers it', () => {
   forEachPaused('a cart reminder for a cart holding it is not bookable, link or no link', (exp) => {
     const now = Date.parse('2026-11-16T15:00:00Z')
     const b = { booking_type: 'tour', booking_items: [{ experience_id: exp.id, date: '2026-12-10', travelers: 2 }] }
-    const link = bookingLink('https://mapltours.do', { kind: 'tour', slug: getSlug(exp), guests: 2, date: '2026-12-10' }, 'mcp', 'reminder_2')
+    const link = bookingLink('https://mapltoursdr.com', { kind: 'tour', slug: getSlug(exp), guests: 2, date: '2026-12-10' }, 'mcp', 'reminder_2')
     expect(stillBookable(b, link, now)).toBe(false)
     expect(stillBookable(b, null, now)).toBe(false)
     // The same cart with a tour on sale is.

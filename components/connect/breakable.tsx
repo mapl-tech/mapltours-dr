@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 
 /**
  * An address with line breaks allowed only after "//", after the host's "/"
- * and before "?", so a narrow screen wraps it as "https://mapltours.do/mcp"
+ * and before "?", so a narrow screen wraps it as "https://mapltoursdr.com/mcp"
  * over "?via=muse" instead of splitting a word. <wbr> adds no text, so a
  * manual copy of the selection is still the exact address. Wrap the result in
  * one inline element: inside a flex box, bare parts would each become a column.

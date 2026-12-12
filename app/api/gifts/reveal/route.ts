@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   // Without proof, the answer is the same whether the id exists, is a gift
   // purchase, or is anything else: a leaked id confirms nothing.
   const NO_PROOF =
-    'For security, a gift code only shows in the browser that paid for it. Check the email we sent, or contact contact@mapltours.do and we will resend it.'
+    'For security, a gift code only shows in the browser that paid for it. Check the email we sent, or contact contact@mapltoursdr.com and we will resend it.'
 
   let pi: Stripe.PaymentIntent
   try {
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          'For security we only show a gift code right after purchase. Check the email we sent, or contact contact@mapltours.do and we will resend it.',
+          'For security we only show a gift code right after purchase. Check the email we sent, or contact contact@mapltoursdr.com and we will resend it.',
       },
       { status: 410 },
     )

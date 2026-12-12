@@ -56,8 +56,8 @@ const SECRET = 'test-secret-for-travel-party-0123456789'
 const REF = 'MAPL-ABCD1234'
 const sendEmailMock = vi.mocked(sendEmail)
 
-const verify = (body: unknown, origin = 'https://mapltours.do') =>
-  VERIFY(new NextRequest('https://mapltours.do/api/travel-party/verify', {
+const verify = (body: unknown, origin = 'https://mapltoursdr.com') =>
+  VERIFY(new NextRequest('https://mapltoursdr.com/api/travel-party/verify', {
     method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify(body),
   }))
 
@@ -233,8 +233,8 @@ describe('the check (app/api/travel-party/verify)', () => {
     const f = fakeDb({ bookings: [rideBooking()] })
     env.svc = f.svc
     holdsLink()
-    const add = () => ADD(new NextRequest('https://mapltours.do/api/travel-party', {
-      method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://mapltours.do' },
+    const add = () => ADD(new NextRequest('https://mapltoursdr.com/api/travel-party', {
+      method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://mapltoursdr.com' },
       body: JSON.stringify({ bookingId: BOOKING_ID, email: 'friend9@example.com' }),
     }))
     expect((await add()).status).toBe(401)

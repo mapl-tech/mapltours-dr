@@ -747,7 +747,7 @@ describe('stripe webhook: the operator alert with no OPERATIONS_EMAIL set', () =
       expect(res.status).toBe(200)
       const alerts = operatorAlerts()
       expect(alerts).toHaveLength(1)
-      expect(alerts[0].to).toEqual(['contact@mapltours.do'])
+      expect(alerts[0].to).toEqual(['contact@mapltoursdr.com'])
     } finally {
       process.env.OPERATIONS_EMAIL = saved
     }

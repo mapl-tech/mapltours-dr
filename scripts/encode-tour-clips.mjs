@@ -43,8 +43,8 @@ import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 
 // This site's own route (lib/clip-copies CLIP_COPIES_AUDIENCE). The fork called MAPL Tours Jamaica's until Dec 12 2026.
-const ENDPOINT = process.env.CLIP_COPIES_URL || 'https://mapltours.do/api/clip-copies'
-const AUDIENCE = 'https://mapltours.do/api/clip-copies'
+const ENDPOINT = process.env.CLIP_COPIES_URL || 'https://mapltoursdr.com/api/clip-copies'
+const AUDIENCE = 'https://mapltoursdr.com/api/clip-copies'
 const ffmpeg = process.env.FFMPEG || 'ffmpeg'
 const check = process.argv.includes('--check')
 const clip = process.env.CLIP?.trim() || ''

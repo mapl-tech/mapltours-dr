@@ -16,12 +16,12 @@ function run(start: number, reports: Array<[number, number]>, view: FilmView = F
 
 describe('the film address: a reel, not a YouTube page', () => {
   test("YouTube's privacy-enhanced player, muted, inline, looping, with its own controls off and the start past the title card", () => {
-    const url = new URL(filmEmbedSrc('Wgn9HYDNTyo', 5, { autoplay: true, origin: 'https://mapltours.do' }))
+    const url = new URL(filmEmbedSrc('Wgn9HYDNTyo', 5, { autoplay: true, origin: 'https://mapltoursdr.com' }))
     expect(url.origin).toBe(FILM_HOST)
     expect(url.origin).toBe('https://www.youtube-nocookie.com')
     expect(url.pathname).toBe('/embed/Wgn9HYDNTyo')
     expect(Object.fromEntries(url.searchParams)).toEqual({
-      enablejsapi: '1', origin: 'https://mapltours.do',
+      enablejsapi: '1', origin: 'https://mapltoursdr.com',
       autoplay: '1', mute: '1', playsinline: '1',
       loop: '1', playlist: 'Wgn9HYDNTyo',
       controls: '0', rel: '0', iv_load_policy: '3', disablekb: '1', modestbranding: '1', fs: '0',
@@ -32,7 +32,7 @@ describe('the film address: a reel, not a YouTube page', () => {
   })
 
   test('only the reel on screen autoplays; a neighbour loads and waits', () => {
-    const near = new URL(filmEmbedSrc('Wgn9HYDNTyo', 5, { autoplay: false, origin: 'https://mapltours.do' }))
+    const near = new URL(filmEmbedSrc('Wgn9HYDNTyo', 5, { autoplay: false, origin: 'https://mapltoursdr.com' }))
     expect(near.searchParams.get('autoplay')).toBe('0')
   })
 })

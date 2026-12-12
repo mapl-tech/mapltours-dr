@@ -55,7 +55,7 @@ export default async function AdminDriverPreviewPage({ searchParams }: { searchP
       <Shell>
         <h1 style={{ fontWeight: 700, fontSize: 22 }}>Not authorised</h1>
         <p style={{ marginTop: 8, color: soft }}>This page is limited to MAPL Tours Dominican Republic admins.</p>
-        <p style={{ marginTop: 6, color: soft }}>Driving for MAPL Tours Dominican Republic? Your portal is at <Link href="/driver" style={{ color: ink, fontWeight: 600 }}>mapltours.do/driver</Link>.</p>
+        <p style={{ marginTop: 6, color: soft }}>Driving for MAPL Tours Dominican Republic? Your portal is at <Link href="/driver" style={{ color: ink, fontWeight: 600 }}>mapltoursdr.com/driver</Link>.</p>
       </Shell>
     )
   }

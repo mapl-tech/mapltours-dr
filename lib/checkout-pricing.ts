@@ -143,7 +143,7 @@ export function priceTourCart(
         'pickup_area',
         zone || options.pickupKnown
           ? notSoldOnlineLine(experience.title, experience.pricing, zone)
-          : `${experience.title} is priced by where you are staying. Choose your hotel or its area, or write to contact@mapltours.do for a price.`,
+          : `${experience.title} is priced by where you are staying. Choose your hotel or its area, or write to contact@mapltoursdr.com for a price.`,
       )
     }
     // `lineTotal` is what the CUSTOMER pays for this line (all-in, group-tier

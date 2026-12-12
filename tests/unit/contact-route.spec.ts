@@ -33,7 +33,7 @@ vi.mock('@/lib/email/send', () => ({
 import { POST } from '@/app/api/contact/route'
 
 const req = (body: Record<string, unknown>) =>
-  new NextRequest('https://mapltours.do/api/contact', {
+  new NextRequest('https://mapltoursdr.com/api/contact', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -61,7 +61,7 @@ describe('contact route', () => {
   test('a normal request reaches the inbox and the visitor gets the auto-reply', async () => {
     const r = await POST(req({ ...ask, website: '' }))
     expect(r.status).toBe(200)
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'guest@example.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'guest@example.com'])
     expect(sent[0].subject).toBe('MAPL Tours Dominican Republic · Contact · Unlisted hotel · Villa Test')
     const team = await teamText(sent[0].react)
     expect(team).toContain(REPLIED)
@@ -87,7 +87,7 @@ describe('contact route', () => {
     )))
     expect(r.status).toBe(200)
     expect(await r.json()).toEqual({ ok: true })
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'ann@example.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'ann@example.com'])
     expect(sent[0].subject).toBe('MAPL Tours Dominican Republic · Contact · Partner enquiry · Referrals: hotel, host or creator · The Vista Inn')
     const team = await teamText(sent[0].react)
     expect(team).toContain('Type: Referrals: hotel, host or creator')
@@ -97,7 +97,7 @@ describe('contact route', () => {
   test('an operator enquiry from the partner page still reaches the team and is answered', async () => {
     const r = await POST(req(partnerBody('Guided experience or tour', 'Irie Rafting Co', 'We run bamboo rafting on the Rio Grande.')))
     expect(r.status).toBe(200)
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'ann@example.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'ann@example.com'])
     expect(sent[0].subject).toBe('MAPL Tours Dominican Republic · Contact · Partner enquiry · Guided experience or tour · Irie Rafting Co')
   })
 
@@ -107,7 +107,7 @@ describe('contact route', () => {
     const r = await POST(req({ ...ask, website: 'https://example.com' }))
     expect(r.status).toBe(200)
     expect(sent).toHaveLength(1)
-    expect(sent[0].to).toBe('contact@mapltours.do')
+    expect(sent[0].to).toBe('contact@mapltoursdr.com')
     expect(sent[0].subject).toBe('[Check: hidden field filled] MAPL Tours Dominican Republic · Contact · Unlisted hotel · Villa Test')
     const team = await teamText(sent[0].react)
     expect(team).toContain('hidden anti-spam field came back filled with "https://example.com"')
@@ -193,7 +193,7 @@ describe('contact route', () => {
       expect(r.status).toBe(200)
       expect(await r.json()).toEqual({ ok: true })
     }
-    expect(sent.map((m) => m.to)).toEqual(Array(3).fill('contact@mapltours.do'))
+    expect(sent.map((m) => m.to)).toEqual(Array(3).fill('contact@mapltoursdr.com'))
     expect(sent[2].subject).toBe('[Check: no words] MAPL Tours Dominican Republic · Contact · message from Ienio Rllcet')
     const team = await teamText(sent[2].react)
     expect(team).toContain('6363537966')
@@ -251,7 +251,7 @@ describe('contact route', () => {
     await POST(req({ name: 'Sarah', email: 'sarah@example.com', subject: '', message: 'I would like a quote for a round trip to Negril on January 5.', website: '' }))
     await POST(req({ ...ask, website: '' }))
     await POST(req({ name: 'Ana', email: 'ana@example.com', subject: 'Question', message: 'Call me 8765551234', website: '' }))
-    expect(sent.map((m) => m.to)).toEqual(Array(3).fill('contact@mapltours.do'))
+    expect(sent.map((m) => m.to)).toEqual(Array(3).fill('contact@mapltoursdr.com'))
     expect(sent.map((m) => m.subject)).toEqual([
       '[Check: sent through Tor] MAPL Tours Dominican Republic · Contact · message from Sarah',
       '[Check: sent through Tor] MAPL Tours Dominican Republic · Contact · Unlisted hotel · Villa Test',
@@ -267,7 +267,7 @@ describe('contact route', () => {
 
   test('a message from an ordinary connection is still answered, after the Tor list is asked', async () => {
     await POST(req({ name: 'Ana', email: 'ana@example.com', subject: '', message: 'Do you go to Negril?', website: '' }))
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'ana@example.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'ana@example.com'])
     expect(sent[0].subject).toBe('MAPL Tours Dominican Republic · Contact · message from Ana')
     expect(net.asked).toEqual(['203.0.113.9'])
   })
@@ -280,11 +280,11 @@ describe('contact route', () => {
       website: '',
     }))
     await POST(req({ ...ask, subject: 'Unlisted hotel · 1234', kind: 'price_request', hotel: '1234', tripType: 'one_way', passengers: 2, website: '' }))
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'contact@mapltours.do'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'contact@mapltoursdr.com'])
     expect(sent.every((m) => m.subject.startsWith('[Check: no words] '))).toBe(true)
     sent.length = 0
     await POST(req({ name: 'Ana', email: 'ana@example.com', subject: '', message: 'Call me 8765551234', website: '' }))
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'ana@example.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'ana@example.com'])
     expect(sent[0].subject).toBe('MAPL Tours Dominican Republic · Contact · message from Ana')
   })
 
@@ -299,7 +299,7 @@ describe('contact route', () => {
 
   test('a real message from a dot-heavy Gmail still arrives and gets its reply', async () => {
     await POST(req({ name: 'Mary', email: 'mary.jane.watson.1990@gmail.com', subject: '', message: 'Can you pick us up at MBJ on Dec 3?', website: '' }))
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'mary.jane.watson.1990@gmail.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'mary.jane.watson.1990@gmail.com'])
   })
 
   test('one inbox gets two auto-replies an hour, counting Gmail dot and +tag variants as one; the team gets every message', async () => {
@@ -311,10 +311,10 @@ describe('contact route', () => {
     } finally {
       limits.replies = false
     }
-    expect(sent.filter((m) => m.to === 'contact@mapltours.do')).toHaveLength(5)
-    expect(sent.filter((m) => m.to !== 'contact@mapltours.do').map((m) => m.to)).toEqual(['jane.doe@gmail.com', 'janedoe@gmail.com', 'other@example.com'])
+    expect(sent.filter((m) => m.to === 'contact@mapltoursdr.com')).toHaveLength(5)
+    expect(sent.filter((m) => m.to !== 'contact@mapltoursdr.com').map((m) => m.to)).toEqual(['jane.doe@gmail.com', 'janedoe@gmail.com', 'other@example.com'])
     // The team's copy says which visitors heard from us.
-    const team = await Promise.all(sent.filter((m) => m.to === 'contact@mapltours.do').map((m) => teamText(m.react)))
+    const team = await Promise.all(sent.filter((m) => m.to === 'contact@mapltoursdr.com').map((m) => teamText(m.react)))
     expect(team.map((t) => t.includes(REPLIED))).toEqual([true, true, false, false, true])
     expect(team.map((t) => t.includes(NOT_REPLIED))).toEqual([false, false, true, true, false])
   })
@@ -327,7 +327,7 @@ describe('contact route', () => {
 
   test('a body that is not the form\'s shape is refused, never a crash', async () => {
     expect((await POST(req({ name: 1, email: ['guest@example.com'], message: { a: 1 }, website: 2 }))).status).toBe(400)
-    const raw = (body: string) => new NextRequest('https://mapltours.do/api/contact', {
+    const raw = (body: string) => new NextRequest('https://mapltoursdr.com/api/contact', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
     })
     expect((await POST(raw('null'))).status).toBe(400)
@@ -338,7 +338,7 @@ describe('contact route', () => {
   // A page on another site can post text/plain without asking (no CORS
   // preflight); JSON makes the browser ask, and this route never says yes.
   test('a post that is not JSON is refused before anything is sent', async () => {
-    const r = await POST(new NextRequest('https://mapltours.do/api/contact', {
+    const r = await POST(new NextRequest('https://mapltoursdr.com/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ name: 'Ana', email: 'ana@example.com', message: 'Do you do weddings?' }),
@@ -357,7 +357,7 @@ describe('contact route', () => {
       message: 'Call +1 (876) 555-0100 now or visit https://evil.example/claim to keep your account.',
       website: '',
     }))
-    expect(sent.map((m) => m.to)).toEqual(['contact@mapltours.do', 'victim@example.com'])
+    expect(sent.map((m) => m.to)).toEqual(['contact@mapltoursdr.com', 'victim@example.com'])
     const reply = await render(sent[1].react, { plainText: true })
     expect(reply).toMatch(/Thanks, there, we got it\./i)
     expect(reply).not.toMatch(/bit\.ly|PayPal|locked|555|evil|claim/i)

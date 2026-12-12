@@ -8,7 +8,7 @@ export interface ContactAutoReplyProps {
 
 /**
  * Branded auto-reply sent to anyone who submits the contact form on
- * mapltours.do. Confirms receipt and sets expectation on response time.
+ * mapltoursdr.com. Confirms receipt and sets expectation on response time.
  *
  * It carries nothing the visitor typed except a first name that passed the
  * name rule. The address is unverified, so anything echoed here (a link, a

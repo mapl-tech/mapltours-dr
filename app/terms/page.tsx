@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     'The terms that govern your use of MAPL Tours Dominican Republic, bookings, cancellations, liability, and your responsibilities as a traveler.',
   alternates: {
-    canonical: 'https://mapltours.do/terms',
+    canonical: 'https://mapltoursdr.com/terms',
   },
 }
 
@@ -20,7 +20,7 @@ export default function TermsPage() {
 
       <Section title="Agreement to terms">
         <p>
-          By accessing or using MAPL Tours Dominican Republic (mapltours.do), you agree to be bound by these Terms of Service.
+          By accessing or using MAPL Tours Dominican Republic (mapltoursdr.com), you agree to be bound by these Terms of Service.
           If you do not agree to these Terms, please do not use the service. We may update these Terms from time to
           time and your continued use of the platform after changes are posted constitutes acceptance of the revised Terms.
         </p>
@@ -84,7 +84,7 @@ export default function TermsPage() {
           <li>Arrive on time and follow all reasonable safety instructions from your driver, host and venue staff.</li>
           <li>Carry valid travel documents and any insurance required for your activity. We strongly recommend personal travel insurance.</li>
           <li>Treat our partners, fellow travelers, and the Jamaican communities you visit with respect.</li>
-          <li>Raise anything to do with your booking with us at contact@mapltours.do rather than with the driver or venue directly. We are your single point of contact before, during and after the trip, and we deal with our partners on your behalf.</li>
+          <li>Raise anything to do with your booking with us at contact@mapltoursdr.com rather than with the driver or venue directly. We are your single point of contact before, during and after the trip, and we deal with our partners on your behalf.</li>
         </ul>
       </Section>
 
@@ -127,7 +127,7 @@ export default function TermsPage() {
 
       <Section title="Intellectual property">
         <p>
-          All content on mapltours.do, including text, imagery, video, the MAPL Tours Dominican Republic name and logo, and the
+          All content on mapltoursdr.com, including text, imagery, video, the MAPL Tours Dominican Republic name and logo, and the
           underlying software, is owned by MAPL Tours Dominican Republic or licensed to us. You may not copy, reproduce, or commercially
           exploit any part of the platform without our written permission.
         </p>
@@ -143,8 +143,8 @@ export default function TermsPage() {
       <Section title="Contact">
         <p>
           Questions about these Terms? Email{' '}
-          <a href="mailto:contact@mapltours.do" style={{ color: 'var(--text-primary)', textDecoration: 'underline' }}>
-            contact@mapltours.do
+          <a href="mailto:contact@mapltoursdr.com" style={{ color: 'var(--text-primary)', textDecoration: 'underline' }}>
+            contact@mapltoursdr.com
           </a>
           .
         </p>

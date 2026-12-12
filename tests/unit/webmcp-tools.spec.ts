@@ -62,7 +62,7 @@ const NOW = new Date('2026-09-05T14:00:00Z')
 function fakeActions(overrides: Partial<WebMcpActions> = {}): WebMcpActions & { calls: string[] } {
   const calls: string[] = []
   return {
-    calls, origin: 'https://mapltours.do', now: () => NOW,
+    calls, origin: 'https://mapltoursdr.com', now: () => NOW,
     addTransferQuote: (q, o) => { calls.push(`addTransferQuote:${q.destinationId}:${q.tripType}:${q.passengers}:${o.fromAirport}`); return 'item-1' },
     updateTransferItem: (id, patch) => { calls.push(`updateTransferItem:${id}:${JSON.stringify(patch)}`) },
     addTour: (exp, guests, date, hotel) => { calls.push(`addTour:${exp.id}:${guests}:${date ?? ''}:${hotel ?? ''}`); return { added: true, replaced: [], sharedWith: [] } },
@@ -181,7 +181,7 @@ describe('WebMCP tool set', () => {
     // that includes the old card's towns and resorts: Punta Cana, Santo Domingo, Samaná.
     for (const query of ['Alto Cerro Constanza', 'Nagua', 'Bani', 'Baní', 'Villa Baní centro', 'Azua', 'Punta Cana', 'Barceló Bávaro Palace', 'Santo Domingo', 'Samaná']) {
       const r = (await t.execute({ query })) as R
-      expect(r, query).toEqual({ matches: [], hint: 'Places off the rate card (anywhere outside Puerto Plata city, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, such as Punta Cana, Santo Domingo or Samaná) are quoted by email at contact@mapltours.do and cannot be booked online.' })
+      expect(r, query).toEqual({ matches: [], hint: 'Places off the rate card (anywhere outside Puerto Plata city, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, such as Punta Cana, Santo Domingo or Samaná) are quoted by email at contact@mapltoursdr.com and cannot be booked online.' })
     }
     // A hotel on the card whose name carries an off-card town is that hotel, not the email. None on the north
     // coast does (the old card's Juan Dolio hotels did, in San Pedro de Macorís), so one row is given such a
@@ -205,7 +205,7 @@ describe('WebMCP tool set', () => {
     expect(r.priceUsd).toBe(q.priceUsd)
     expect(r.airport).toBe('Las Américas International Airport (SDQ)')
     expect(r.direction).toBe('airport_to_hotel_and_back')
-    expect(r.bookUrl).toBe('https://mapltours.do/transfers?to=sdq-casa-marina-beach-and-reef')
+    expect(r.bookUrl).toBe('https://mapltoursdr.com/transfers?to=sdq-casa-marina-beach-and-reef')
     // Sosúa is up to 3½ hours from Santo Domingo's airport: the pickup allows for the drive (Nov 29 2026, "Allow for the drive").
     expect(r.departurePickupGuide).toMatch(/^hotel pickup for the flight home from Casa Marina Beach & Reef is 6 hours before the flight departs/)
     expect(a.calls).toEqual([])
@@ -517,7 +517,7 @@ describe('WebMCP tool set', () => {
     expect(all.count).toBe(onSale.length)
     expect(all.tours.length).toBe(Math.min(12, onSale.length))
     expect(all.more).toBe(onSale.length > 12 ? true : undefined)
-    expect(all.urlPrefix).toBe('https://mapltours.do/experience/')
+    expect(all.urlPrefix).toBe('https://mapltoursdr.com/experience/')
     // area is where the traveller is staying: the tours that pick up there, whatever the place is called
     // (a town, an area, a hotel, a cruise terminal), though none of them goes to Sosúa or to the hotel.
     const soldIn = (zone: Parameters<typeof zoneSells>[1]) => onSale.filter((e) => zoneSells(e.pricing, zone)).map(getSlug)
@@ -766,12 +766,12 @@ describe('tours priced by where the traveller is staying (Nov 12 2026)', () => {
     // Punta Cana is in no pickup region: checkout would refuse the tour for it, so there is no price to quote,
     // only where it IS booked from (never Puerto Plata's price beside a Punta Cana stay).
     const puntaCana = (await t.execute({ tour: 'monkey-park-and-plantation', guests: 2, pickup_hotel: 'a villa in Punta Cana' })) as R
-    expect(puntaCana.priceForParty).toEqual({ guests: 2, bookableOnline: false, covers: 'Monkey Park & Plantation is not booked online for a pickup there; online it is booked only for pickups in Puerto Plata. The traveller can write to contact@mapltours.do for a price.' })
+    expect(puntaCana.priceForParty).toEqual({ guests: 2, bookableOnline: false, covers: 'Monkey Park & Plantation is not booked online for a pickup there; online it is booked only for pickups in Puerto Plata. The traveller can write to contact@mapltoursdr.com for a price.' })
     expect(puntaCana.priceForParty.priceUsd).toBeUndefined()
   })
 
   test('a tour not booked from the traveller\'s area is never quoted or put in the cart (a Puerto Plata tour from the made-up east coast)', async () => {
-    const SAY = 'Monkey Park & Plantation is not booked online for a pickup in Test East Coast; online it is booked only for pickups in Puerto Plata. The traveller can write to contact@mapltours.do for a price, or offer another tour from list_tours.'
+    const SAY = 'Monkey Park & Plantation is not booked online for a pickup in Test East Coast; online it is booked only for pickups in Puerto Plata. The traveller can write to contact@mapltoursdr.com for a price, or offer another tour from list_tours.'
     const { t } = tool('get_tour')
     const r = (await t.execute({ tour: 'monkey-park-and-plantation', guests: 4, pickup_hotel: MADE_UP.lodge })) as R
     expect(r.priceForParty).toEqual({ guests: 4, pickupArea: 'Test East Coast', bookableOnline: false, covers: SAY })
@@ -785,7 +785,7 @@ describe('tours priced by where the traveller is staying (Nov 12 2026)', () => {
 
   test('a pickup in a town off the card is refused before the cart, as checkout would; the airport by its own name and an unplaced villa go on', async () => {
     // Dec 10 2026: every tour picks up in one region, so a pickup in Punta Cana is in none.
-    const SAY = 'Monkey Park & Plantation is not booked online for a pickup there; online it is booked only for pickups in Puerto Plata. The traveller can write to contact@mapltours.do for a price.'
+    const SAY = 'Monkey Park & Plantation is not booked online for a pickup there; online it is booked only for pickups in Puerto Plata. The traveller can write to contact@mapltoursdr.com for a price.'
     const { t: start, a } = tool('start_tour_booking')
     for (const off of ['a villa in Punta Cana', 'Barceló Bávaro Palace, Bávaro', 'Santo Domingo, Zona Colonial']) {
       expect(await start.execute({ tour: 'monkey-park-and-plantation', guests: 2, date: '2026-12-12', pickup_hotel: off }), off).toEqual({ error: SAY })

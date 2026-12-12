@@ -63,7 +63,7 @@ vi.mock('../../lib/facebook-group', () => ({ get FACEBOOK_GROUP() { return fb.gr
  * Plata, rides from four airports).
  */
 
-const UNSUB = 'https://mapltours.do/api/trip-tips/unsubscribe?e=guest%40example.com&t=abc123'
+const UNSUB = 'https://mapltoursdr.com/api/trip-tips/unsubscribe?e=guest%40example.com&t=abc123'
 const base = { unsubscribeUrl: UNSUB }
 
 const FIXTURES: Record<Track, TipContext[]> = {
@@ -267,7 +267,7 @@ describe('the ten tips and their tracks', () => {
 
   test('no unsubscribe link means no email; no mailing address is needed', () => {
     expect(() => buildTip('p1_ride_costs', { ...base, track: 'PROSPECT', unsubscribeUrl: '' })).toThrow(/unsubscribe/)
-    expect(() => buildTip('p1_ride_costs', { ...base, track: 'PROSPECT', unsubscribeUrl: 'http://mapltours.do/x' })).toThrow(/unsubscribe/)
+    expect(() => buildTip('p1_ride_costs', { ...base, track: 'PROSPECT', unsubscribeUrl: 'http://mapltoursdr.com/x' })).toThrow(/unsubscribe/)
     expect(() => buildTip('p1_ride_costs', { ...base, track: 'PROSPECT', unsubscribeUrl: 'javascript:alert(1)' })).toThrow(/unsubscribe/)
     expect(() => buildTip('nope' as TipKey, { ...base, track: 'PROSPECT' })).toThrow(/unknown tip/)
     // Owner, Sept 27 2026: "Do not put our address". The one constant is null (tests/unit/trip-tips-postal.spec.ts sets it).
@@ -487,8 +487,8 @@ describe.each(CASES.map((c) => [name(c), c] as const))('%s', (_n, c) => {
     test('a booked guest’s button opens their booking, or prices the ride they have not booked', () => {
       const pill = tip.html.slice(tip.html.indexOf(PRIMARY_MARK))
       const href = /href="([^"]+)"/.exec(pill)![1]
-      if (key === 't1_airport_ride') expect(href).toMatch(/^https:\/\/mapltours\.do\/transfers[/?]/)
-      else expect(href).toMatch(/^https:\/\/mapltours\.do\/profile\?/)
+      if (key === 't1_airport_ride') expect(href).toMatch(/^https:\/\/mapltoursdr\.com\/transfers[/?]/)
+      else expect(href).toMatch(/^https:\/\/mapltoursdr\.com\/profile\?/)
     })
   }
 })
@@ -1199,7 +1199,7 @@ describe('photos: our partner’s own, email-safe, held back by the deploy guard
   }
 
   test('every photo is a file in public/media/partners/lasanc/email-tips: a progressive JPEG, 2:1, at most 1200 wide, 100 KB or less (the ride photo 90 or less), the size PHOTOS declares', () => {
-    expect(TIPS_MEDIA_BASE).toBe('https://mapltours.do/media/partners/lasanc/email-tips/')
+    expect(TIPS_MEDIA_BASE).toBe('https://mapltoursdr.com/media/partners/lasanc/email-tips/')
     for (const [name, p] of Object.entries(PHOTOS)) {
       const buf = readFileSync(join(DIR, p.file))
       const f = jpeg(buf)

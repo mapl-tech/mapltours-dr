@@ -62,7 +62,7 @@ import { fakeWise, memStore, ride, tour } from './payouts-fakes'
 const SECRET = 'cron-secret-for-tests'
 const NOW = Date.parse('2026-11-01T14:30:00Z')
 const bearer = { authorization: `Bearer ${SECRET}` }
-const req = (path = '/api/payouts', headers: Record<string, string> = {}) => new NextRequest(`https://mapltours.do${path}`, { headers })
+const req = (path = '/api/payouts', headers: Record<string, string> = {}) => new NextRequest(`https://mapltoursdr.com${path}`, { headers })
 const ENV = ['CRON_SECRET', 'WISE_API_TOKEN', 'WISE_PROFILE_ID', 'WISE_ENV', 'WISE_PAYOUT_RECIPIENTS', 'WISE_PAYOUTS_ENABLED', 'WISE_BALANCE_ID', 'WISE_TOUR_PAYEE', 'PAYOUT_FROM', 'PAYOUT_LEAD_BUSINESS_DAYS', 'PAYOUT_TRANSIT_BUSINESS_DAYS']
 
 beforeEach(() => {
@@ -238,7 +238,7 @@ describe('/api/webhooks/wise', () => {
   const body = (state_: string, transferId = 50000001, profileId = 154050700) =>
     JSON.stringify({ event_type: 'transfers#state-change', schema_version: '4.0.0', data: { resource: { type: 'transfer', id: transferId, profile_id: profileId }, current_state: state_, occurred_at: '2026-11-02T10:00:00.000Z' } })
   const hook = (raw: string, headers: Record<string, string> = {}) =>
-    new NextRequest('https://mapltours.do/api/webhooks/wise', { method: 'POST', body: raw, headers: { 'content-type': 'application/json', ...headers } })
+    new NextRequest('https://mapltoursdr.com/api/webhooks/wise', { method: 'POST', body: raw, headers: { 'content-type': 'application/json', ...headers } })
   const sig = (raw: string) => sign('RSA-SHA256', Buffer.from(raw), state.privateKey).toString('base64')
 
   test('refuses anything not signed by the key, before reading it', async () => {
@@ -293,7 +293,7 @@ describe('the cron', () => {
     const mod = await import('@/netlify/functions/driver-payouts-cron.mjs')
     await mod.default()
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit]
-    expect(url).toBe('https://mapltours.do/api/payouts')
+    expect(url).toBe('https://mapltoursdr.com/api/payouts')
     expect(new Headers(init.headers).get('authorization')).toBe(`Bearer ${SECRET}`)
     expect(mod.countsOnly(JSON.stringify({ funded: 1, plan: { payees: [{ payee: 'Collin' }] } }))).toBe('{"funded":1}')
     vi.unstubAllGlobals()

@@ -12,7 +12,7 @@
  * route never returns a raw address.
  */
 export default async () => {
-  const base = process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mapltours.do'
+  const base = process.env.URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://mapltoursdr.com'
   const secret = process.env.CRON_SECRET
   if (!secret) {
     console.error('[booking-sync-cron] CRON_SECRET not set')

@@ -582,7 +582,7 @@ describe('the email', async () => {
   const TourUpsell = (await import('../../emails/TourUpsell')).default
   const { upsellSubject, upsellHeadline, upsellPreheader, partyPhrase } = await import('../../emails/TourUpsell')
   const plan = (() => { const r = planUpsell(booking(), DUE, { hasTour: false }); if (!('plan' in r)) throw new Error('skip'); return r.plan })()
-  const props = upsellProps(plan, { unsubscribeUrl: 'https://mapltours.do/api/trip-tips/unsubscribe?e=x&t=y', postalAddress: null })
+  const props = upsellProps(plan, { unsubscribeUrl: 'https://mapltoursdr.com/api/trip-tips/unsubscribe?e=x&t=y', postalAddress: null })
   const escaped = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
   test('each button opens checkout with the tour, day, party and pickup filled in', () => {
@@ -600,11 +600,11 @@ describe('the email', async () => {
     expect(props.picks.filter((p) => p.shortest)).toHaveLength(0)
     // Three equal days: none is shorter, so none is marked. Marking one of three equal days would mislead. (The
     // region's 4-hour days, from the catalogue cut to them.)
-    const equal = upsellProps({ ...plan, picks: curateForStay(HOTELS.puerto_plata, plan.party, experiences.filter((e) => e.duration === '4 hrs')) }, { unsubscribeUrl: 'https://mapltours.do/x', postalAddress: null })
+    const equal = upsellProps({ ...plan, picks: curateForStay(HOTELS.puerto_plata, plan.party, experiences.filter((e) => e.duration === '4 hrs')) }, { unsubscribeUrl: 'https://mapltoursdr.com/x', postalAddress: null })
     expect(equal.picks.map((p) => p.duration)).toEqual(['4 hrs', '4 hrs', '4 hrs'])
     expect(equal.picks.filter((p) => p.shortest)).toHaveLength(0)
     // A family with a three-year-old starts with a 3-hour day (the buggy ride), then two of 4: exactly that one is marked.
-    const family = upsellProps({ ...plan, picks: curateForStay(HOTELS.puerto_plata, plan.party, experiences, { youngest: 3 }) }, { unsubscribeUrl: 'https://mapltours.do/x', postalAddress: null })
+    const family = upsellProps({ ...plan, picks: curateForStay(HOTELS.puerto_plata, plan.party, experiences, { youngest: 3 }) }, { unsubscribeUrl: 'https://mapltoursdr.com/x', postalAddress: null })
     expect(family.picks.map((p) => p.duration)).toEqual(['3 hrs', '4 hrs', '4 hrs'])
     expect(family.picks.filter((p) => p.shortest)).toHaveLength(1)
     expect(family.picks[0].shortest).toBe(true)
@@ -645,7 +645,7 @@ describe('the email', async () => {
     }
     expect(html).toContain('Book for Thu, Feb 11')
     expect(html).toContain('Stop these emails')
-    expect(text).toContain('https://mapltours.do/api/trip-tips/unsubscribe?e=x&t=y')
+    expect(text).toContain('https://mapltoursdr.com/api/trip-tips/unsubscribe?e=x&t=y')
     const words = text.replace(/https?:\/\/\S+/g, '')
     expect(words).not.toMatch(/[–—]/)
     expect(words).not.toMatch(/MAPL Tours(?! Dominican Republic)/)
@@ -698,7 +698,7 @@ describe('the send', async () => {
     expect(mail.to).toBe('taylor.guest@example.com')
     expect(mail.from).toBe(`${BRAND} <${CONTACT_EMAIL}>`)
     expect(mail.replyTo).toBe(CONTACT_EMAIL)
-    expect(mail.headers['List-Unsubscribe']).toMatch(/^<https:\/\/mapltours\.do\/api\/trip-tips\/unsubscribe\?e=.+&t=.+>, <mailto:contact@mapltours\.do\?subject=stop>$/)
+    expect(mail.headers['List-Unsubscribe']).toMatch(/^<https:\/\/mapltoursdr\.com\/api\/trip-tips\/unsubscribe\?e=.+&t=.+>, <mailto:contact@mapltoursdr\.com\?subject=stop>$/)
     expect(mail.headers['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click')
     expect(mail.idempotencyKey).toBe(`tour-upsell:${booking().id}`)
   })

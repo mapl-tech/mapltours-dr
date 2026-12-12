@@ -355,13 +355,13 @@ export default function HelpCenter() {
                   }}>
                     Email us
                   </p>
-                  <a href="mailto:contact@mapltours.do" style={{
+                  <a href="mailto:contact@mapltoursdr.com" style={{
                     fontSize: 15, fontWeight: 600, color: 'var(--text-primary)',
                     fontFamily: 'var(--font-dm-sans)',
                     textDecoration: 'underline', textUnderlineOffset: 3,
                     padding: '10px 4px',
                   }}>
-                    contact@mapltours.do
+                    contact@mapltoursdr.com
                   </a>
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 8 }}>
                     <Link href="/contact" className="btn-primary" style={{ height: 44 }}>
@@ -372,7 +372,7 @@ export default function HelpCenter() {
                       className="btn-outline"
                       style={{ height: 44 }}
                       onClick={async (e) => {
-                        const ok = await copyText('contact@mapltours.do', e.currentTarget)
+                        const ok = await copyText('contact@mapltoursdr.com', e.currentTarget)
                         setCopyState(ok ? 'copied' : 'failed')
                         window.setTimeout(() => setCopyState('idle'), 2500)
                       }}

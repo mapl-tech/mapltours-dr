@@ -39,7 +39,7 @@ function DriverLoginContent() {
     : started === 'failed'
       ? 'Google sign-in did not start. Try again in a moment.'
       : error === 'retired'
-        ? 'Your driver access has been turned off. If that is a mistake, ask your fleet manager or write to contact@mapltours.do.'
+        ? 'Your driver access has been turned off. If that is a mistake, ask your fleet manager or write to contact@mapltoursdr.com.'
         : error === 'unavailable'
           ? 'The portal could not check your access just now. Wait a minute, then sign in again.'
           : null
@@ -95,7 +95,7 @@ function DriverLoginContent() {
                 fontSize: 13, lineHeight: 1.5, margin: '18px 0 0', padding: '11px 14px', borderRadius: 10,
                 background: '#FCEDEA', border: '1px solid rgba(176,28,12,0.25)', color: '#B01C0C',
               }}>
-                That Google account is not approved for the driver portal. Sign in with the Gmail address MAPL Tours Dominican Republic approved, or contact contact@mapltours.do.
+                That Google account is not approved for the driver portal. Sign in with the Gmail address MAPL Tours Dominican Republic approved, or contact contact@mapltoursdr.com.
               </p>
             )}
 
@@ -124,7 +124,7 @@ function DriverLoginContent() {
           </div>
 
           <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.75)', textAlign: 'center', margin: '20px 0 0', lineHeight: 1.5, textShadow: '0 1px 8px rgba(0,0,0,0.5)' }}>
-            MAPL Tours Dominican Republic · contact@mapltours.do
+            MAPL Tours Dominican Republic · contact@mapltoursdr.com
           </p>
         </div>
       </div>

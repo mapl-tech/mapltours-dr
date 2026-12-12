@@ -161,7 +161,7 @@ describe('a browser that did not book the ride', () => {
     expect(text).toContain('Use the email you booked with')
     expect(text).toContain('Sign in to see my trip')
     expect(text).toContain('Create my account')
-    expect(text).toContain('contact@mapltours.do')
+    expect(text).toContain('contact@mapltoursdr.com')
     expect(text).not.toContain('\u2014')
   })
 

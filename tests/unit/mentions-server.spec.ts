@@ -92,7 +92,7 @@ describe('the stop link', () => {
   })
   test('the URL names the public site and the List-Unsubscribe headers carry it', () => {
     const url = stopUrl(ANA.toUpperCase(), SECRET)
-    expect(url).toBe(`https://mapltours.do/api/mentions/unsubscribe?u=${ANA}&t=${signStop(ANA, SECRET)}`)
+    expect(url).toBe(`https://mapltoursdr.com/api/mentions/unsubscribe?u=${ANA}&t=${signStop(ANA, SECRET)}`)
     expect(listUnsubscribeHeaders(url)).toEqual({
       'List-Unsubscribe': `<${url}>`,
       'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -158,7 +158,7 @@ describe('the email content', () => {
   })
   test('the link opens that comment, tagged for analytics; the subject says who and where', () => {
     expect(commentLink('dunns-river-falls-climb', COMMENT)).toBe(
-      `https://mapltours.do/experience/dunns-river-falls-climb?comment=${COMMENT}&utm_source=email&utm_medium=notification&utm_campaign=mention`,
+      `https://mapltoursdr.com/experience/dunns-river-falls-climb?comment=${COMMENT}&utm_source=email&utm_medium=notification&utm_campaign=mention`,
     )
     expect(subjectFor('@cara.lee', 'Bamboo Rafting')).toBe('@cara.lee tagged you on Bamboo Rafting')
   })
@@ -174,8 +174,8 @@ describe('the email renders', () => {
       { kind: 'text' as const, text: ' you have to try this <script>alert(1)</script> & the river' },
     ],
     truncated: false,
-    commentUrl: `https://mapltours.do/experience/bamboo-rafting?comment=${COMMENT}`,
-    stopUrl: `https://mapltours.do/api/mentions/unsubscribe?u=${ANA}&t=abc`,
+    commentUrl: `https://mapltoursdr.com/experience/bamboo-rafting?comment=${COMMENT}`,
+    stopUrl: `https://mapltoursdr.com/api/mentions/unsubscribe?u=${ANA}&t=abc`,
   }
 
   test('branded, with the button to the comment and the stop link', async () => {
@@ -345,7 +345,7 @@ describe('processMentionEmails', () => {
 describe('/api/mentions/unsubscribe', () => {
   beforeEach(() => { stops.length = 0; process.env.TRIP_TIPS_SECRET = SECRET; delete process.env.MENTIONS_SECRET })
   const route = unsubscribeRoute
-  const url = (u: string, t: string) => `https://mapltours.do/api/mentions/unsubscribe?u=${u}&t=${t}`
+  const url = (u: string, t: string) => `https://mapltoursdr.com/api/mentions/unsubscribe?u=${u}&t=${t}`
 
   test('GET shows a confirm page and records nothing', async () => {
     const res = await route.GET(new NextRequest(url(ANA, signStop(ANA, SECRET))))

@@ -12,13 +12,13 @@ vi.mock('@/lib/supabase/middleware', async () => {
 })
 
 describe('only the live site feeds the live pixel and GA', () => {
-  test.each(['mapltours.do', 'www.mapltours.do', 'MAPLTOURS.DO'])('%s is tracked', (h) => {
+  test.each(['mapltoursdr.com', 'www.mapltoursdr.com', 'MAPLTOURSDR.COM'])('%s is tracked', (h) => {
     expect(isTrackedHost(h)).toBe(true)
   })
   test.each([
-    'localhost', '127.0.0.1', 'bio.mapltours.do',
+    'localhost', '127.0.0.1', 'bio.mapltoursdr.com',
     '6ac51fe429617e00085ea824--mapltours.netlify.app', 'mapltours.netlify.app',
-    'mapltours.do.evil.example', '',
+    'mapltoursdr.com.evil.example', '',
   ])('%s is not', (h) => {
     expect(isTrackedHost(h)).toBe(false)
   })
@@ -26,14 +26,14 @@ describe('only the live site feeds the live pixel and GA', () => {
 
 describe("Stripe's client secret never reaches a tag", () => {
   test('withoutSecretParams drops the secrets and keeps what the confirm page reads', () => {
-    const u = withoutSecretParams('https://mapltours.do/transfers/confirm?payment_intent=pi_1&payment_intent_client_secret=pi_1_secret_x&redirect_status=succeeded')
+    const u = withoutSecretParams('https://mapltoursdr.com/transfers/confirm?payment_intent=pi_1&payment_intent_client_secret=pi_1_secret_x&redirect_status=succeeded')
     expect(u?.pathname + (u?.search ?? '')).toBe('/transfers/confirm?payment_intent=pi_1&redirect_status=succeeded')
-    const s = withoutSecretParams('https://mapltours.do/checkout/confirm?setup_intent=seti_1&setup_intent_client_secret=s')
+    const s = withoutSecretParams('https://mapltoursdr.com/checkout/confirm?setup_intent=seti_1&setup_intent_client_secret=s')
     expect(s?.search).toBe('?setup_intent=seti_1')
   })
 
   test('nothing to remove, or junk, is null and never throws', () => {
-    expect(withoutSecretParams('https://mapltours.do/checkout/confirm?payment_intent=pi_1&redirect_status=succeeded')).toBeNull()
+    expect(withoutSecretParams('https://mapltoursdr.com/checkout/confirm?payment_intent=pi_1&redirect_status=succeeded')).toBeNull()
     expect(withoutSecretParams('not a url')).toBeNull()
     expect(withoutSecretParams(undefined as unknown as string)).toBeNull()
   })
@@ -44,9 +44,9 @@ describe("Stripe's client secret never reaches a tag", () => {
     ['/checkout/confirm?payment_intent=pi_2&payment_intent_client_secret=pi_2_secret_y&redirect_status=succeeded', '/checkout/confirm?payment_intent=pi_2&redirect_status=succeeded'],
     ['/gifts?payment_intent=pi_3&payment_intent_client_secret=pi_3_secret_z&redirect_status=succeeded', '/gifts?payment_intent=pi_3&redirect_status=succeeded'],
   ])('the middleware sends %s to the same page without the secret', async (from, to) => {
-    const res = await middleware(new NextRequest(`https://mapltours.do${from}`))
+    const res = await middleware(new NextRequest(`https://mapltoursdr.com${from}`))
     expect(res.status).toBe(307)
-    expect(res.headers.get('location')).toBe(`https://mapltours.do${to}`)
+    expect(res.headers.get('location')).toBe(`https://mapltoursdr.com${to}`)
   })
 
   // Follow the middleware's redirects the way a browser would, at most `limit` hops.
@@ -64,10 +64,10 @@ describe("Stripe's client secret never reaches a tag", () => {
   }
 
   test('with a capital in the path too, the secret goes first and the case fix second: two hops, then the page', async () => {
-    const { hops, end } = await follow('https://mapltours.do/Checkout/confirm?payment_intent=pi_2&payment_intent_client_secret=s&redirect_status=succeeded')
+    const { hops, end } = await follow('https://mapltoursdr.com/Checkout/confirm?payment_intent=pi_2&payment_intent_client_secret=s&redirect_status=succeeded')
     expect(hops.map((h) => h.status)).toEqual([307, 308])
-    expect(hops[0].to).toBe('https://mapltours.do/Checkout/confirm?payment_intent=pi_2&redirect_status=succeeded')
-    expect(end).toBe('https://mapltours.do/checkout/confirm?payment_intent=pi_2&redirect_status=succeeded')
+    expect(hops[0].to).toBe('https://mapltoursdr.com/Checkout/confirm?payment_intent=pi_2&redirect_status=succeeded')
+    expect(end).toBe('https://mapltoursdr.com/checkout/confirm?payment_intent=pi_2&redirect_status=succeeded')
   })
 
   test.each([
@@ -77,20 +77,20 @@ describe("Stripe's client secret never reaches a tag", () => {
     '/checkout/confirm?setup_intent=seti_1&setup_intent_client_secret=x&redirect_status=succeeded',
     '/Gifts?payment_intent_client_secret=only',
   ])('%s ends within two hops with no secret left and nothing else lost', async (from) => {
-    const { hops, end } = await follow(`https://mapltours.do${from}`)
+    const { hops, end } = await follow(`https://mapltoursdr.com${from}`)
     expect(hops.length).toBeGreaterThan(0)
     expect(hops.length).toBeLessThanOrEqual(2)
     const after = new URL(end)
     expect(after.searchParams.has('payment_intent_client_secret')).toBe(false)
     expect(after.searchParams.has('setup_intent_client_secret')).toBe(false)
-    const before = new URL(`https://mapltours.do${from}`).searchParams
+    const before = new URL(`https://mapltoursdr.com${from}`).searchParams
     before.forEach((v, k) => {
       if (k !== 'payment_intent_client_secret' && k !== 'setup_intent_client_secret') expect(after.searchParams.getAll(k)).toContain(v)
     })
   })
 
   test('a return without a secret passes straight through', async () => {
-    const res = await middleware(new NextRequest('https://mapltours.do/transfers/confirm?payment_intent=pi_1&redirect_status=succeeded'))
+    const res = await middleware(new NextRequest('https://mapltoursdr.com/transfers/confirm?payment_intent=pi_1&redirect_status=succeeded'))
     expect(res.headers.get('location')).toBeNull()
     expect(res.headers.get('x-middleware-next')).toBe('1')
   })

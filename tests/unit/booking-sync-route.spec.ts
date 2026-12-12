@@ -21,7 +21,7 @@ import { GET, POST } from '@/app/api/booking-sync/route'
 const SECRET = 'cron-secret-for-tests'
 
 function req(path = '/api/booking-sync', headers: Record<string, string> = {}) {
-  return new NextRequest(`https://mapltours.do${path}`, { headers })
+  return new NextRequest(`https://mapltoursdr.com${path}`, { headers })
 }
 const bearer = { authorization: `Bearer ${SECRET}` }
 

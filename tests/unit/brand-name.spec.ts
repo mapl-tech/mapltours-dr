@@ -7,7 +7,7 @@ import { BRAND } from '../../lib/region'
 /**
  * The brand is written in full wherever guests, drivers or the team read it:
  * "MAPL Tours Dominican Republic" on this site (lib/region BRAND), as "MAPL
- * Tours Jamaica" is on mapltours.do. Never "MAPL Tours" alone (owner rule for
+ * Tours Jamaica" is on mapltoursdr.com. Never "MAPL Tours" alone (owner rule for
  * Jamaica, Oct 4 2026, restated Oct 22 2026 when about 100 stragglers were swept).
  *
  * "MAPL Tours Dominican Republic" is still tolerated here only because the fork's copy has

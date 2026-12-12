@@ -291,7 +291,7 @@ function Invite({ busy, run, setNote, startOpen, onInvited }: { busy: string | n
           <div className="adm-actions adm-ref-gap adm-ref-end">
             <div className="adm-ref-test-field">
               <label className="adm-label" htmlFor={`${id}-to`}>Send a test to</label>
-              <input id={`${id}-to`} className="adm-input" type="email" autoComplete="email" value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="contact@mapltours.do" />
+              <input id={`${id}-to`} className="adm-input" type="email" autoComplete="email" value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="contact@mapltoursdr.com" />
             </div>
             <button type="button" className="adm-btn" onClick={test} aria-busy={busy === 'test' || undefined} aria-disabled={!!busy || undefined}>{busy === 'test' ? 'Sending' : 'Send test'}</button>
           </div>

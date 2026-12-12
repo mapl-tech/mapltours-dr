@@ -1,4 +1,4 @@
-"""The one grade every partner photo on mapltours.do gets (Dec 10 2026, the owner: "The images need to be better").
+"""The one grade every partner photo on mapltoursdr.com gets (Dec 10 2026, the owner: "The images need to be better").
 
 Not part of the build. Run it on the partner's original (the `source` in lib/partner-media.json), never on a graded file,
 and record the edit there (`edit`). Needs python3 with numpy, opencv-python and Pillow.

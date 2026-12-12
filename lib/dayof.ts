@@ -22,7 +22,7 @@ export { legInstantMs }
 
 /** The airport a ride meets, as the day-of email's pickup or drop-off line prints it (lib/airports airportLine). */
 export { airportLine } from './airports'
-export const SUPPORT_EMAIL = 'contact@mapltours.do'
+export const SUPPORT_EMAIL = 'contact@mapltoursdr.com'
 
 export type Leg = 'arrival' | 'departure'
 

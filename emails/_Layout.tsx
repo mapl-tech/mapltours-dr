@@ -561,18 +561,18 @@ function SYSTEM_MONO_NUM(): string {
  * A local address keeps its scheme.
  */
 export function siteUrl(): string {
-  const url = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mapltours.do'
+  const url = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mapltoursdr.com'
   return /^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url) ? url : url.replace(/^http:\/\//, 'https://')
 }
 
 export function supportEmail(): string {
-  return process.env.EMAIL_SUPPORT ?? 'contact@mapltours.do'
+  return process.env.EMAIL_SUPPORT ?? 'contact@mapltoursdr.com'
 }
 
 function hostname(): string {
   try {
     return new URL(siteUrl()).hostname.replace(/^www\./, '')
   } catch {
-    return 'mapltours.do'
+    return 'mapltoursdr.com'
   }
 }

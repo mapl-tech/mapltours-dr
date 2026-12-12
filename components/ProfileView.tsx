@@ -259,7 +259,7 @@ function CancelBooking({ booking, onRequested }: { booking: ProfileBooking; onRe
       const res = await fetch(`/api/bookings/${booking.id}/cancel`, { method: 'POST' })
       const body = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setError(body.message ?? 'We could not cancel this booking. Please email contact@mapltours.do.')
+        setError(body.message ?? 'We could not cancel this booking. Please email contact@mapltoursdr.com.')
         return
       }
       onRequested()
@@ -1155,7 +1155,7 @@ export default function ProfileView() {
                 <button type="button" onClick={() => void refresh()} className="btn-primary" style={{ minHeight: 44, fontSize: 13.5 }}>
                   Try again
                 </button>
-                <a href="mailto:contact@mapltours.do" className="pf-tap pf-link" style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>
+                <a href="mailto:contact@mapltoursdr.com" className="pf-tap pf-link" style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>
                   Email us instead
                 </a>
               </div>
@@ -1320,8 +1320,8 @@ export default function ProfileView() {
               Flight moved, plans changed, or something not right? Quote your booking reference and we will sort it out.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <a href="mailto:contact@mapltours.do" className="pf-tap pf-link" style={{ fontSize: 13.5 }}>
-                <MessageCircle aria-hidden size={15} /> contact@mapltours.do
+              <a href="mailto:contact@mapltoursdr.com" className="pf-tap pf-link" style={{ fontSize: 13.5 }}>
+                <MessageCircle aria-hidden size={15} /> contact@mapltoursdr.com
               </a>
               <Link href="/help" className="pf-tap pf-link" style={{ fontSize: 13.5 }}>
                 <ShieldCheck aria-hidden size={15} /> Help centre

@@ -99,9 +99,9 @@ afterEach(() => {
 
 describe('first touch: capture', () => {
   test('ChatGPT first, the code email 23 h later: first stays chatgpt.com, last becomes bio / email', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     at(23 * HOUR)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email&utm_campaign=code')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email&utm_campaign=code')
 
     expect(read(FIRST)).toEqual({ source: 'chatgpt.com', referrer: 'https://chatgpt.com/', landing: '/', ts: iso() })
     // The last touch is written exactly as before this change, key for key.
@@ -117,49 +117,49 @@ describe('first touch: capture', () => {
   })
 
   test('the ChatGPT referrer alone, with no UTM, is a first touch', () => {
-    visit('https://mapltours.do/tours/rafting', 'https://chatgpt.com/c/abc')
+    visit('https://mapltoursdr.com/tours/rafting', 'https://chatgpt.com/c/abc')
     expect(read(FIRST)).toEqual({ referrer: 'https://chatgpt.com/c/abc', landing: '/tours/rafting', ts: iso() })
     expect(read(LAST)).toEqual({ referrer: 'https://chatgpt.com/c/abc', landing: '/tours/rafting', ts: iso() })
   })
 
   test('a direct revisit, or one from our own pages, changes neither record', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     at(23 * HOUR)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email')
     const first = store.getItem(FIRST)
     const last = store.getItem(LAST)
 
     at(2 * DAY)
-    visit('https://mapltours.do/explore')
-    visit('https://mapltours.do/transfers', 'https://mapltours.do/')
-    visit('https://mapltours.do/transfers', 'https://bio.mapltours.do/')
+    visit('https://mapltoursdr.com/explore')
+    visit('https://mapltoursdr.com/transfers', 'https://mapltoursdr.com/')
+    visit('https://mapltoursdr.com/transfers', 'https://bio.mapltoursdr.com/')
     expect(store.getItem(FIRST)).toBe(first)
     expect(store.getItem(LAST)).toBe(last)
   })
 
   test('later outside visits never overwrite a live first touch', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     const first = store.getItem(FIRST)
     at(DAY)
-    visit('https://mapltours.do/', 'https://www.google.com/')
+    visit('https://mapltoursdr.com/', 'https://www.google.com/')
     at(2 * DAY)
-    visit('https://mapltours.do/?utm_source=facebook&utm_medium=paid&fbclid=IwAR1')
+    visit('https://mapltoursdr.com/?utm_source=facebook&utm_medium=paid&fbclid=IwAR1')
     expect(store.getItem(FIRST)).toBe(first)
     expect(read(LAST)).toEqual({ source: 'facebook', medium: 'paid', fbclid: 'IwAR1', landing: '/', ts: iso(2 * DAY) })
   })
 
   test('a direct first landing is not a first touch; the first landing with signal is', () => {
-    visit('https://mapltours.do/')
+    visit('https://mapltoursdr.com/')
     expect(store.getItem(FIRST)).toBeNull()
     expect(read(LAST)).toEqual({ landing: '/', ts: iso() })
 
     at(HOUR)
-    visit('https://mapltours.do/explore?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/explore?utm_source=chatgpt.com')
     expect(read(FIRST)).toEqual({ source: 'chatgpt.com', landing: '/explore', ts: iso(HOUR) })
   })
 
   test('a click id alone is signal, and the first touch keeps the click id', () => {
-    visit('https://mapltours.do/?gclid=abc123')
+    visit('https://mapltoursdr.com/?gclid=abc123')
     expect(read(FIRST)).toEqual({ gclid: 'abc123', landing: '/', ts: iso() })
     expect(read(LAST)).toEqual({ gclid: 'abc123', landing: '/', ts: iso() })
     const a = getStoredAttribution()!
@@ -168,11 +168,11 @@ describe('first touch: capture', () => {
 
   test('an ad click with no UTM or referrer, then the code email: the ad keeps the first-touch credit', () => {
     // An Instagram in-app ad click: fbclid only, no url_tags, no referrer.
-    visit('https://mapltours.do/?fbclid=IwAR1')
+    visit('https://mapltoursdr.com/?fbclid=IwAR1')
     at(DAY)
-    visit('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     at(2 * DAY)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email')
 
     expect(read(FIRST)).toEqual({ fbclid: 'IwAR1', landing: '/', ts: iso() })
     const a = getStoredAttribution()!
@@ -185,23 +185,23 @@ describe('first touch: capture', () => {
 
     store.clear()
     at(0)
-    visit('https://mapltours.do/transfers?gclid=g1')
+    visit('https://mapltoursdr.com/transfers?gclid=g1')
     at(HOUR)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email')
     expect(firstTouchLabel(getStoredAttribution())).toBe('google / ads')
   })
 
   test('nothing is captured on checkout and confirm pages, for either record', () => {
-    visit('https://mapltours.do/checkout?utm_source=chatgpt.com')
-    visit('https://mapltours.do/transfers/checkout', 'https://chatgpt.com/')
-    visit('https://mapltours.do/transfers/confirm?payment_intent=pi_x', 'https://hooks.stripe.com/')
+    visit('https://mapltoursdr.com/checkout?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/transfers/checkout', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/transfers/confirm?payment_intent=pi_x', 'https://hooks.stripe.com/')
     expect(store.getItem(FIRST)).toBeNull()
     expect(store.getItem(LAST)).toBeNull()
   })
 
   test('the first touch uses the last touch\'s scrubbing and length caps', () => {
     const long = 'x'.repeat(500)
-    visit(`https://mapltours.do/?utm_source=chat%00gpt${long}&utm_campaign=%0Aspring%0A`, `https://chatgpt.com/${long}`)
+    visit(`https://mapltoursdr.com/?utm_source=chat%00gpt${long}&utm_campaign=%0Aspring%0A`, `https://chatgpt.com/${long}`)
     const first = read(FIRST)
     const last = read(LAST)
     for (const k of ['source', 'campaign', 'referrer', 'landing', 'ts']) expect(first[k]).toBe(last[k])
@@ -217,11 +217,11 @@ describe('first touch: coming back from sign-in or payment is not how anyone fou
   // visit replaces it); these tests pin that it still writes them byte for
   // byte, while the first touch, which nothing replaces for 90 days, skips them.
   const returns: Array<[string, string, string]> = [
-    ['Google sign-in, back through /auth/callback', 'https://mapltours.do/experience/martha-brae-rafting', 'https://accounts.google.com/'],
-    ['Apple sign-in', 'https://mapltours.do/saved', 'https://appleid.apple.com/'],
-    ['a Supabase auth page', 'https://mapltours.do/saved', 'https://abcdefghij.supabase.co/'],
-    ['a Stripe redirect page', 'https://mapltours.do/gifts', 'https://hooks.stripe.com/'],
-    ['stripe.com itself', 'https://mapltours.do/', 'https://stripe.com/'],
+    ['Google sign-in, back through /auth/callback', 'https://mapltoursdr.com/experience/martha-brae-rafting', 'https://accounts.google.com/'],
+    ['Apple sign-in', 'https://mapltoursdr.com/saved', 'https://appleid.apple.com/'],
+    ['a Supabase auth page', 'https://mapltoursdr.com/saved', 'https://abcdefghij.supabase.co/'],
+    ['a Stripe redirect page', 'https://mapltoursdr.com/gifts', 'https://hooks.stripe.com/'],
+    ['stripe.com itself', 'https://mapltoursdr.com/', 'https://stripe.com/'],
   ]
   for (const [name, href, ref] of returns) {
     test(`${name}: no first touch; the last touch is written as before`, () => {
@@ -233,7 +233,7 @@ describe('first touch: coming back from sign-in or payment is not how anyone fou
   }
 
   test('a gift-card payment return from a provider page, params still in the address bar', () => {
-    visit('https://mapltours.do/gifts?payment_intent=pi_1&payment_intent_client_secret=pi_1_secret_2&redirect_status=succeeded', 'https://pay.klarna.com/')
+    visit('https://mapltoursdr.com/gifts?payment_intent=pi_1&payment_intent_client_secret=pi_1_secret_2&redirect_status=succeeded', 'https://pay.klarna.com/')
     expect(store.getItem(FIRST)).toBeNull()
     expect(store.getItem(LAST)).toBe(JSON.stringify({ referrer: 'https://pay.klarna.com/', landing: '/gifts', ts: iso() }))
   })
@@ -241,46 +241,46 @@ describe('first touch: coming back from sign-in or payment is not how anyone fou
   test('the same return after GiftCardsView scrubbed the address bar: the navigation entry still shows it', () => {
     // Child effects run before LayoutShell's, so GiftCardsView's replaceState
     // can empty location.search before captureAttribution reads it.
-    navigationEntry('https://mapltours.do/gifts?payment_intent=pi_1&payment_intent_client_secret=pi_1_secret_2&redirect_status=succeeded')
-    visit('https://mapltours.do/gifts', 'https://acs.examplebank.com/')
+    navigationEntry('https://mapltoursdr.com/gifts?payment_intent=pi_1&payment_intent_client_secret=pi_1_secret_2&redirect_status=succeeded')
+    visit('https://mapltoursdr.com/gifts', 'https://acs.examplebank.com/')
     expect(store.getItem(FIRST)).toBeNull()
     expect(store.getItem(LAST)).toBe(JSON.stringify({ referrer: 'https://acs.examplebank.com/', landing: '/gifts', ts: iso() }))
   })
 
   test('a setup_intent return counts too', () => {
-    visit('https://mapltours.do/profile?setup_intent=seti_1&redirect_status=succeeded', 'https://acs.examplebank.com/')
+    visit('https://mapltoursdr.com/profile?setup_intent=seti_1&redirect_status=succeeded', 'https://acs.examplebank.com/')
     expect(store.getItem(FIRST)).toBeNull()
   })
 
   test('a Supabase email link (?code=) opened from webmail is not a first touch', () => {
-    visit('https://mapltours.do/profile?code=4f1c2d', 'https://mail.google.com/')
-    visit('https://mapltours.do/login?code=9a8b7c', 'https://outlook.live.com/')
+    visit('https://mapltoursdr.com/profile?code=4f1c2d', 'https://mail.google.com/')
+    visit('https://mapltoursdr.com/login?code=9a8b7c', 'https://outlook.live.com/')
     expect(store.getItem(FIRST)).toBeNull()
     expect(read(LAST)).toEqual({ referrer: 'https://outlook.live.com/', landing: '/login', ts: iso() })
   })
 
   test('a campaign link that also carries code= is still a first touch', () => {
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email&code=JAMAICA5', 'https://mail.google.com/')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email&code=JAMAICA5', 'https://mail.google.com/')
     expect(read(FIRST)).toEqual({ source: 'bio', medium: 'email', referrer: 'https://mail.google.com/', landing: '/transfers', ts: iso() })
   })
 
   test('hosts that only look like sign-in or payment hosts are ordinary referrers', () => {
-    visit('https://mapltours.do/', 'https://stripe.com.example.net/')
+    visit('https://mapltoursdr.com/', 'https://stripe.com.example.net/')
     expect(read(FIRST)).toEqual({ referrer: 'https://stripe.com.example.net/', landing: '/', ts: iso() })
     store.clear()
-    visit('https://mapltours.do/', 'https://notsupabase.co/')
+    visit('https://mapltoursdr.com/', 'https://notsupabase.co/')
     expect(read(FIRST)).toEqual({ referrer: 'https://notsupabase.co/', landing: '/', ts: iso() })
     store.clear()
-    visit('https://mapltours.do/', 'https://www.google.com/')
+    visit('https://mapltoursdr.com/', 'https://www.google.com/')
     expect(read(FIRST)).toEqual({ referrer: 'https://www.google.com/', landing: '/', ts: iso() })
   })
 
   test('a sign-in return leaves the slot open for the real first touch', () => {
-    visit('https://mapltours.do/experience/martha-brae-rafting', 'https://accounts.google.com/')
+    visit('https://mapltoursdr.com/experience/martha-brae-rafting', 'https://accounts.google.com/')
     at(DAY)
-    visit('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     at(2 * DAY)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email')
     const a = getStoredAttribution()!
     expect(attributionLabel(a)).toBe('bio / email')
     expect(firstTouchLabel(a)).toBe('chatgpt.com')
@@ -288,18 +288,18 @@ describe('first touch: coming back from sign-in or payment is not how anyone fou
   })
 
   test('a first touch from before the sign-in is kept', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     const first = store.getItem(FIRST)
     at(HOUR)
-    visit('https://mapltours.do/saved', 'https://accounts.google.com/')
+    visit('https://mapltoursdr.com/saved', 'https://accounts.google.com/')
     expect(store.getItem(FIRST)).toBe(first)
   })
 
   test('Navigation Timing that throws: the address bar and referrer still decide', () => {
     navigationEntry('throws')
-    visit('https://mapltours.do/saved', 'https://accounts.google.com/')
+    visit('https://mapltoursdr.com/saved', 'https://accounts.google.com/')
     expect(store.getItem(FIRST)).toBeNull()
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     expect(read(FIRST)).toEqual({ source: 'chatgpt.com', landing: '/', ts: iso() })
   })
 })
@@ -309,34 +309,34 @@ describe('first touch: expiry', () => {
     // Written while the device clock ran a year fast, then the clock was fixed.
     store.setItem(FIRST, JSON.stringify({ source: 'chatgpt.com', landing: '/', ts: iso(365 * DAY) }))
     expect(getStoredAttribution()).toBeNull()
-    visit('https://mapltours.do/?utm_source=google&utm_medium=cpc')
+    visit('https://mapltoursdr.com/?utm_source=google&utm_medium=cpc')
     expect(read(FIRST)).toEqual({ source: 'google', medium: 'cpc', landing: '/', ts: iso() })
     expect(getStoredAttribution()!.first_source).toBe('google')
   })
 
   test('a few hours of clock skew is tolerated', () => {
     store.setItem(FIRST, JSON.stringify({ source: 'chatgpt.com', landing: '/', ts: iso(6 * HOUR) }))
-    visit('https://mapltours.do/?utm_source=google&utm_medium=cpc')
+    visit('https://mapltoursdr.com/?utm_source=google&utm_medium=cpc')
     expect(read(FIRST).source).toBe('chatgpt.com')
     expect(getStoredAttribution()!.first_source).toBe('chatgpt.com')
   })
 
   test('live for 90 days, then absent; the next landing with signal becomes the new first touch', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
 
     at(89 * DAY)
-    visit('https://mapltours.do/?utm_source=google&utm_medium=cpc')
+    visit('https://mapltoursdr.com/?utm_source=google&utm_medium=cpc')
     expect(read(FIRST).source).toBe('chatgpt.com')
     expect(getStoredAttribution()!.first_source).toBe('chatgpt.com')
 
     at(91 * DAY)
     expect(firstKeys(getStoredAttribution())).toEqual([])
-    visit('https://mapltours.do/explore') // direct: does not start a first touch
+    visit('https://mapltoursdr.com/explore') // direct: does not start a first touch
     expect(read(FIRST).source).toBe('chatgpt.com')
     expect(firstKeys(getStoredAttribution())).toEqual([])
 
     at(92 * DAY)
-    visit('https://mapltours.do/?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/?utm_source=bio&utm_medium=email')
     expect(read(FIRST)).toEqual({ source: 'bio', medium: 'email', landing: '/', ts: iso(92 * DAY) })
   })
 })
@@ -354,19 +354,19 @@ describe('first touch: corrupt storage counts as absent', () => {
   ]
   for (const raw of corrupt) {
     test(`stored ${raw}`, () => {
-      visit('https://mapltours.do/?utm_source=google&utm_medium=cpc')
+      visit('https://mapltoursdr.com/?utm_source=google&utm_medium=cpc')
       store.setItem(FIRST, raw)
       const a = getStoredAttribution()
       expect(a).toEqual({ source: 'google', medium: 'cpc', landing: '/', ts: iso() })
 
       at(HOUR)
-      visit('https://mapltours.do/explore?utm_source=bio&utm_medium=email')
+      visit('https://mapltoursdr.com/explore?utm_source=bio&utm_medium=email')
       expect(read(FIRST)).toEqual({ source: 'bio', medium: 'email', landing: '/explore', ts: iso(HOUR) })
     })
   }
 
   test('a tampered first touch reaches the payload as scrubbed, capped strings only', () => {
-    visit('https://mapltours.do/?utm_source=google')
+    visit('https://mapltoursdr.com/?utm_source=google')
     store.setItem(FIRST, JSON.stringify({ source: { x: 1 }, medium: 5, campaign: 'a\u0000b', referrer: 'r'.repeat(400), extra: 'no', ts: iso() }))
     const a = getStoredAttribution()!
     expect(a.first_source).toBeUndefined()
@@ -384,7 +384,7 @@ describe('first touch: storage that throws', () => {
       setItem: () => { throw new Error('SecurityError') },
     }
     vi.stubGlobal('localStorage', broken)
-    page('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    page('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     expect(() => captureAttribution()).not.toThrow()
     expect(() => markAgentAttribution('start_tour_booking')).not.toThrow()
     expect(getStoredAttribution()).toBeNull()
@@ -392,7 +392,7 @@ describe('first touch: storage that throws', () => {
 
   test('no localStorage at all', () => {
     vi.stubGlobal('localStorage', undefined)
-    page('https://mapltours.do/?utm_source=chatgpt.com')
+    page('https://mapltoursdr.com/?utm_source=chatgpt.com')
     expect(() => captureAttribution()).not.toThrow()
     expect(() => markAgentAttribution('start_tour_booking')).not.toThrow()
     expect(getStoredAttribution()).toBeNull()
@@ -412,12 +412,12 @@ describe('first touch: storage that throws', () => {
       quota.data.set(k, String(v))
     }
     vi.stubGlobal('localStorage', quota)
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     expect(quota.getItem(FIRST)).toBeNull()
     expect(quota.getItem(LAST)).toBe(JSON.stringify({ source: 'chatgpt.com', landing: '/', ts: iso() }))
     expect(getStoredAttribution()).toEqual({ source: 'chatgpt.com', landing: '/', ts: iso() })
 
-    page('https://mapltours.do/tours/x')
+    page('https://mapltoursdr.com/tours/x')
     markAgentAttribution('start_tour_booking')
     expect(read(LAST, quota)).toEqual({ source: 'webmcp', medium: 'browser-agent', content: 'start_tour_booking', landing: '/tours/x', ts: iso() })
   })
@@ -431,7 +431,7 @@ describe('first touch: storage that throws', () => {
       return realGet(k)
     }
     vi.stubGlobal('localStorage', blind)
-    visit('https://mapltours.do/?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/?utm_source=bio&utm_medium=email')
     markAgentAttribution('start_transfer_booking')
     expect(JSON.parse(blind.data.get(FIRST)!)).toEqual({ source: 'chatgpt.com', landing: '/', ts: iso() })
     expect(read(LAST, blind)).toEqual({ source: 'webmcp', medium: 'browser-agent', content: 'start_transfer_booking', landing: '/', ts: iso() })
@@ -454,10 +454,10 @@ describe('first touch: opt-out parity with the last touch', () => {
   ]
 
   function journey(): { first: string | null; last: string | null; payload: Record<string, unknown> | null; optedOut: boolean } {
-    visit('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     at(23 * HOUR)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email')
-    visit('https://mapltours.do/explore')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/explore')
     return { first: store.getItem(FIRST), last: store.getItem(LAST), payload: getStoredAttribution(), optedOut: trackingOptedOut() }
   }
 
@@ -484,7 +484,7 @@ describe('first touch: opt-out parity with the last touch', () => {
 
 describe('markAgentAttribution and the first touch', () => {
   test('with no first touch, the agent stamp becomes it', () => {
-    page('https://mapltours.do/tours/rafting')
+    page('https://mapltoursdr.com/tours/rafting')
     markAgentAttribution('start_tour_booking')
     const stamp = { source: 'webmcp', medium: 'browser-agent', content: 'start_tour_booking', landing: '/tours/rafting', ts: iso() }
     expect(read(FIRST)).toEqual(stamp)
@@ -493,7 +493,7 @@ describe('markAgentAttribution and the first touch', () => {
 
   test('the seed carries the referrer the stamp keeps', () => {
     store.setItem(LAST, JSON.stringify({ referrer: 'https://www.perplexity.ai/', landing: '/', ts: iso() }))
-    page('https://mapltours.do/transfers')
+    page('https://mapltoursdr.com/transfers')
     markAgentAttribution('start_transfer_booking')
     const stamp = { referrer: 'https://www.perplexity.ai/', source: 'webmcp', medium: 'browser-agent', content: 'start_transfer_booking', landing: '/transfers', ts: iso() }
     expect(read(FIRST)).toEqual(stamp)
@@ -501,10 +501,10 @@ describe('markAgentAttribution and the first touch', () => {
   })
 
   test('an existing first touch is left alone; the last touch is stamped as before', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com', 'https://chatgpt.com/')
     const first = store.getItem(FIRST)
     at(HOUR)
-    page('https://mapltours.do/tours/rafting')
+    page('https://mapltoursdr.com/tours/rafting')
     markAgentAttribution('start_tour_booking')
     expect(store.getItem(FIRST)).toBe(first)
     expect(store.getItem(LAST)).toBe(JSON.stringify({
@@ -516,9 +516,9 @@ describe('markAgentAttribution and the first touch', () => {
   })
 
   test('an expired first touch is replaced by the agent stamp', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     at(100 * DAY)
-    page('https://mapltours.do/')
+    page('https://mapltoursdr.com/')
     markAgentAttribution('start_tour_booking')
     expect(read(FIRST)).toEqual({ source: 'webmcp', medium: 'browser-agent', content: 'start_tour_booking', landing: '/', ts: iso(100 * DAY) })
   })
@@ -526,12 +526,12 @@ describe('markAgentAttribution and the first touch', () => {
 
 describe('getStoredAttribution with a first touch', () => {
   test('merges last touch, first touch, GA and Meta cookies and the opt-out flag', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     at(HOUR)
-    visit('https://mapltours.do/transfers?utm_source=bio&utm_medium=email')
+    visit('https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email')
     cookieJar = '_ga=GA1.1.111.222; _ga_TEST0STREAM=GS2.1.s1747323152$o2$g0; _fbp=fb.1.1725000000000.987654321'
     windowExtras = { globalPrivacyControl: true }
-    page('https://mapltours.do/checkout')
+    page('https://mapltoursdr.com/checkout')
     expect(getStoredAttribution()).toEqual({
       source: 'bio', medium: 'email', landing: '/transfers', ts: iso(HOUR),
       first_source: 'chatgpt.com', first_landing: '/', first_ts: iso(),
@@ -542,26 +542,26 @@ describe('getStoredAttribution with a first touch', () => {
   })
 
   test('a first touch with no last touch still reaches the checkout', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com')
     store.removeItem(LAST)
     expect(getStoredAttribution()).toEqual({ first_source: 'chatgpt.com', first_landing: '/', first_ts: iso() })
   })
 
   test('nothing stored and no cookies is still null', () => {
-    page('https://mapltours.do/checkout')
+    page('https://mapltoursdr.com/checkout')
     expect(getStoredAttribution()).toBeNull()
   })
 
   test('without a first touch the payload is exactly the last touch, as before', () => {
     store.setItem(LAST, JSON.stringify({ source: 'google', medium: 'cpc', gclid: 'g1', landing: '/', ts: iso() }))
-    page('https://mapltours.do/checkout')
+    page('https://mapltoursdr.com/checkout')
     expect(getStoredAttribution()).toEqual({ source: 'google', medium: 'cpc', gclid: 'g1', landing: '/', ts: iso() })
   })
 
   test('first_* keys never replace a last-touch key', () => {
-    visit('https://mapltours.do/?utm_source=chatgpt.com&utm_medium=ai&utm_campaign=c1&utm_term=t1&utm_content=x1', 'https://chatgpt.com/')
+    visit('https://mapltoursdr.com/?utm_source=chatgpt.com&utm_medium=ai&utm_campaign=c1&utm_term=t1&utm_content=x1', 'https://chatgpt.com/')
     at(HOUR)
-    visit('https://mapltours.do/tours?utm_source=bio&utm_medium=email&utm_campaign=c2&utm_term=t2&utm_content=x2', 'https://mail.google.com/')
+    visit('https://mapltoursdr.com/tours?utm_source=bio&utm_medium=email&utm_campaign=c2&utm_term=t2&utm_content=x2', 'https://mail.google.com/')
     const a = getStoredAttribution()!
     expect(a).toMatchObject({ source: 'bio', medium: 'email', campaign: 'c2', term: 't2', content: 'x2', referrer: 'https://mail.google.com/', landing: '/tours', ts: iso(HOUR) })
     expect(a).toMatchObject({
@@ -719,7 +719,7 @@ describe('readers of bookings.attribution ignore every first_* key', () => {
 describe('first touch: seeded once from a record written before this browser kept first touches', () => {
   const SINCE = 'mapl-first-touch-since'
   const PRE = iso(-6 * DAY)
-  const email = 'https://mapltours.do/transfers?utm_source=bio&utm_medium=email&utm_campaign=bio_coupon'
+  const email = 'https://mapltoursdr.com/transfers?utm_source=bio&utm_medium=email&utm_campaign=bio_coupon'
   const emailTouch = (offset = 0) => ({ referrer: 'https://mail.google.com/', source: 'bio', medium: 'email', campaign: 'bio_coupon', landing: '/transfers', ts: iso(offset) })
   const oldLast = (rec: Record<string, unknown>) => store.setItem(LAST, JSON.stringify(rec))
   const chatgpt = { referrer: 'https://chatgpt.com/', landing: '/transfers', ts: PRE }
@@ -741,7 +741,7 @@ describe('first touch: seeded once from a record written before this browser kep
   test('the seed happens on the first page load, even a direct one, and leaves the last touch alone', () => {
     oldLast(chatgpt)
     const last = store.getItem(LAST)
-    visit('https://mapltours.do/tours')
+    visit('https://mapltoursdr.com/tours')
     expect(read(FIRST)).toEqual(chatgpt)
     expect(store.getItem(LAST)).toBe(last)
     // A booking now carries it, even with no outside landing since.
@@ -750,9 +750,9 @@ describe('first touch: seeded once from a record written before this browser kep
 
   test('a sign-in or payment return as the first page load still seeds, and records nothing from the return', () => {
     for (const [href, ref] of [
-      ['https://mapltours.do/saved', 'https://accounts.google.com/'],
-      ['https://mapltours.do/profile?code=4f1c2d', 'https://mail.google.com/'],
-      ['https://mapltours.do/gifts?payment_intent=pi_1&redirect_status=succeeded', 'https://pay.klarna.com/'],
+      ['https://mapltoursdr.com/saved', 'https://accounts.google.com/'],
+      ['https://mapltoursdr.com/profile?code=4f1c2d', 'https://mail.google.com/'],
+      ['https://mapltoursdr.com/gifts?payment_intent=pi_1&redirect_status=succeeded', 'https://pay.klarna.com/'],
     ]) {
       store.clear()
       oldLast(chatgpt)
@@ -766,12 +766,12 @@ describe('first touch: seeded once from a record written before this browser kep
   })
 
   test('the stamp is written once and never moves; later records never seed', () => {
-    visit('https://mapltours.do/?utm_source=google&utm_medium=cpc')
+    visit('https://mapltoursdr.com/?utm_source=google&utm_medium=cpc')
     expect(store.getItem(SINCE)).toBe(iso())
     at(HOUR)
     // A sign-in return writes a last touch but, deliberately, no first touch.
     store.removeItem(FIRST)
-    visit('https://mapltours.do/saved', 'https://accounts.google.com/')
+    visit('https://mapltoursdr.com/saved', 'https://accounts.google.com/')
     at(2 * HOUR)
     visit(email, 'https://mail.google.com/')
     expect(store.getItem(SINCE)).toBe(iso())
@@ -831,7 +831,7 @@ describe('first touch: seeded once from a record written before this browser kep
     expect(getStoredAttribution()?.first_source).toBe('chatgpt.com')
     at(-6 * DAY + 91 * DAY)
     expect(firstKeys(getStoredAttribution())).toEqual([])
-    visit('https://mapltours.do/?utm_source=google&utm_medium=cpc')
+    visit('https://mapltoursdr.com/?utm_source=google&utm_medium=cpc')
     expect(read(FIRST)).toEqual({ source: 'google', medium: 'cpc', landing: '/', ts: iso(-6 * DAY + 91 * DAY) })
   })
 
@@ -843,13 +843,13 @@ describe('first touch: seeded once from a record written before this browser kep
 
   test('an expired or future-dated old record writes nothing, even on a direct landing', () => {
     oldLast({ ...chatgpt, ts: iso(-91 * DAY) })
-    visit('https://mapltours.do/tours')
+    visit('https://mapltoursdr.com/tours')
     expect(store.getItem(FIRST)).toBeNull()
 
     store.clear()
     store.setItem(SINCE, iso(30 * DAY))
     oldLast({ ...chatgpt, ts: iso(5 * DAY) })
-    visit('https://mapltours.do/tours')
+    visit('https://mapltoursdr.com/tours')
     expect(store.getItem(FIRST)).toBeNull()
   })
 
@@ -940,14 +940,14 @@ describe('first touch: seeded once from a record written before this browser kep
 
   test('checkout pages neither stamp nor seed', () => {
     oldLast(chatgpt)
-    visit('https://mapltours.do/checkout')
+    visit('https://mapltoursdr.com/checkout')
     expect(store.getItem(SINCE)).toBeNull()
     expect(store.getItem(FIRST)).toBeNull()
   })
 
   test('an agent-started booking seeds from the old record and stamps the last touch as before', () => {
     oldLast(chatgpt)
-    page('https://mapltours.do/transfers')
+    page('https://mapltoursdr.com/transfers')
     markAgentAttribution('start_transfer_booking')
     expect(read(FIRST)).toEqual(chatgpt)
     expect(store.getItem(LAST)).toBe(JSON.stringify({
@@ -956,7 +956,7 @@ describe('first touch: seeded once from a record written before this browser kep
 
     store.clear()
     oldLast({ referrer: 'https://accounts.google.com/', landing: '/saved', ts: PRE })
-    page('https://mapltours.do/transfers')
+    page('https://mapltoursdr.com/transfers')
     markAgentAttribution('start_transfer_booking')
     expect(read(FIRST)?.source).toBe('webmcp')
   })
@@ -964,7 +964,7 @@ describe('first touch: seeded once from a record written before this browser kep
 
 describe('first touch: pages only reached coming back are never a first touch', () => {
   test('a booking email link to /profile or the login bounce keeps no first touch; the last touch is as before', () => {
-    for (const href of ['https://mapltours.do/profile', 'https://mapltours.do/login?redirect=%2Fprofile', 'https://mapltours.do/driver', 'https://mapltours.do/admin/bookings']) {
+    for (const href of ['https://mapltoursdr.com/profile', 'https://mapltoursdr.com/login?redirect=%2Fprofile', 'https://mapltoursdr.com/driver', 'https://mapltoursdr.com/admin/bookings']) {
       store.clear()
       visit(href, 'https://mail.google.com/')
       expect(store.getItem(FIRST), href).toBeNull()
@@ -973,7 +973,7 @@ describe('first touch: pages only reached coming back are never a first touch', 
   })
 
   test('a campaign tag or click id on those pages is a real landing', () => {
-    for (const href of ['https://mapltours.do/profile?utm_source=bio&utm_medium=email', 'https://mapltours.do/login?gclid=Cj0abc', 'https://mapltours.do/profile?fbclid=IwAR1']) {
+    for (const href of ['https://mapltoursdr.com/profile?utm_source=bio&utm_medium=email', 'https://mapltoursdr.com/login?gclid=Cj0abc', 'https://mapltoursdr.com/profile?fbclid=IwAR1']) {
       store.clear()
       visit(href, 'https://mail.google.com/')
       expect(read(FIRST), href)?.not.toBeNull()
@@ -981,7 +981,7 @@ describe('first touch: pages only reached coming back are never a first touch', 
   })
 
   test('/gifts and look-alike paths are ordinary landings', () => {
-    for (const href of ['https://mapltours.do/gifts', 'https://mapltours.do/profiles-of-drivers']) {
+    for (const href of ['https://mapltoursdr.com/gifts', 'https://mapltoursdr.com/profiles-of-drivers']) {
       store.clear()
       visit(href, 'https://www.google.com/')
       expect(read(FIRST), href).toEqual({ referrer: 'https://www.google.com/', landing: new URL(href).pathname, ts: iso() })

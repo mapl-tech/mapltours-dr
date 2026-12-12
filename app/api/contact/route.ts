@@ -12,7 +12,7 @@ import PriceRequestAutoReply, { PRICE_REQUEST_REPLY_SUBJECT } from '@/emails/Pri
  * Contact form handler.
  *
  * Two emails per submission:
- *   1. Ops alert → contact@mapltours.do  (replyTo = visitor's email,
+ *   1. Ops alert → contact@mapltoursdr.com  (replyTo = visitor's email,
  *      so hitting "Reply" in their inbox goes straight to the visitor)
  *   2. Branded auto-reply → the visitor, confirming receipt. It carries
  *      nothing they typed beyond a checked first name (or a checked hotel on
@@ -183,14 +183,14 @@ export async function POST(req: NextRequest) {
   const { firstName } = guestNames({ full_name: name })
 
   // Both messages are sent FROM the contact inbox so visitors see a
-  // consistent sender ("MAPL Tours Dominican Republic <contact@mapltours.do>") and any
+  // consistent sender ("MAPL Tours Dominican Republic <contact@mapltoursdr.com>") and any
   // bounce / out-of-office reply lands back in the contact inbox where
   // it can be handled.
-  const CONTACT_FROM = 'MAPL Tours Dominican Republic <contact@mapltours.do>'
+  const CONTACT_FROM = 'MAPL Tours Dominican Republic <contact@mapltoursdr.com>'
 
   // 3. Ops alert, load-bearing. Failure = 500 so the user can retry.
   const opsRes = await sendEmail({
-    to: 'contact@mapltours.do',
+    to: 'contact@mapltoursdr.com',
     from: CONTACT_FROM,
     subject:
       (trapped ? '[Check: hidden field filled] ' : wordless ? '[Check: no words] ' : tor ? '[Check: sent through Tor] ' : '') +
@@ -213,7 +213,7 @@ export async function POST(req: NextRequest) {
   if (!opsRes.ok) {
     console.error('[contact] ops email failed', opsRes.error)
     return NextResponse.json(
-      { error: 'We couldn’t deliver your message right now. Please try again or email contact@mapltours.do directly.' },
+      { error: 'We couldn’t deliver your message right now. Please try again or email contact@mapltoursdr.com directly.' },
       { status: 500 },
     )
   }

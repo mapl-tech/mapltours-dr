@@ -42,7 +42,7 @@ describe('llms.txt transfer rates', () => {
       const rt = getTransferPrice(dest.id, 'round_trip')
       if (ow === null || rt === null) continue
       // Each row links the hotel's own page (Dec 12 2026, as MAPL Tours Jamaica's llms.txt has since Dec 8).
-      expect(sections[dest.airport], dest.id).toContain(`- [${dest.name}](https://mapltours.do/transfers/${dest.id}): $${ow} one-way / $${rt} round-trip`)
+      expect(sections[dest.airport], dest.id).toContain(`- [${dest.name}](https://mapltoursdr.com/transfers/${dest.id}): $${ow} one-way / $${rt} round-trip`)
     }
   })
 
@@ -58,7 +58,7 @@ describe('llms.txt transfer rates', () => {
       const rt = getTransferPrice(dest.id, 'round_trip')
       if (ow === null || rt === null) continue
       expect(body).toContain(
-        `- [${dest.name}](https://mapltours.do/transfers/${dest.id}): $${ow} one-way / $${rt} round-trip (reopening ${dest.reopens})`,
+        `- [${dest.name}](https://mapltoursdr.com/transfers/${dest.id}): $${ow} one-way / $${rt} round-trip (reopening ${dest.reopens})`,
       )
     }
   })

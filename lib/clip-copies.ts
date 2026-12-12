@@ -18,7 +18,7 @@ import { clipDerivativePaths } from './video-rules'
  */
 
 export const GITHUB_OIDC_ISSUER = 'https://token.actions.githubusercontent.com'
-export const CLIP_COPIES_AUDIENCE = 'https://mapltours.do/api/clip-copies'
+export const CLIP_COPIES_AUDIENCE = 'https://mapltoursdr.com/api/clip-copies'
 // This site's own repository (GitHub ids read from its API on Dec 12 2026). Until then the fork still named MAPL Tours
 // Jamaica's repo here, and its script called mapltours.com.
 export const CLIP_COPIES_JOB = {

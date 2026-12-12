@@ -85,7 +85,7 @@ describe('the arrival email, line by line', () => {
     expect(props.steps[2].find((p) => p.b)?.t).toBe('your name')
     expect(props.notes).toEqual([
       'We will confirm your driver for the ride back to the airport on November 25 closer to the day.',
-      'Anything at all, reply to this email or write to contact@mapltours.do and a person will answer. Booking reference MAPL-ABCD1234.',
+      'Anything at all, reply to this email or write to contact@mapltoursdr.com and a person will answer. Booking reference MAPL-ABCD1234.',
     ])
   })
 

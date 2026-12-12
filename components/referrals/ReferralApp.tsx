@@ -315,7 +315,7 @@ function Welcome({ view, terms, example, onAccepted }: { view: ReferrerView; ter
               {busy ? 'Saving' : 'Agree and continue'}
             </button>
           </div>
-          <p className="ref-hint ref-after">Questions? Write to <a href="mailto:contact@mapltours.do">contact@mapltours.do</a>.</p>
+          <p className="ref-hint ref-after">Questions? Write to <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a>.</p>
         </form>
       </section>
 
@@ -416,7 +416,7 @@ function Dashboard({ view, take, terms, example, lastSignInAt, provider, codeInp
   const doneNext = firstLive ? 'You are ready: share your code with your guests.'
     : view.me.status !== 'active' ? 'Your codes are paused for now, as the note at the top says.'
     : view.codes.some((c) => c.state === 'paused') ? 'Resume a code under Codes to start sharing it.'
-    : 'MAPL Tours Dominican Republic has paused your codes for now. Write to contact@mapltours.do to ask why.'
+    : 'MAPL Tours Dominican Republic has paused your codes for now. Write to contact@mapltoursdr.com to ask why.'
 
   // The dark card at the top: the next payout once anything is booked; before that, the code to share.
   // While the set-up card or its finished state is up, it waits (one next step at a time).
@@ -437,7 +437,7 @@ function Dashboard({ view, take, terms, example, lastSignInAt, provider, codeInp
             <div className="ref-after">
               <TermsButton id="ref-terms-open" onOpen={(el) => { setTermsFrom(el); setTermsOpen(true) }}>The referral terms</TermsButton>
             </div>
-            <p className="ref-hint ref-after-sm">Questions? Write to <a href="mailto:contact@mapltours.do">contact@mapltours.do</a>.</p>
+            <p className="ref-hint ref-after-sm">Questions? Write to <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a>.</p>
           </div>
         </div>
       </div>
@@ -458,7 +458,7 @@ function Dashboard({ view, take, terms, example, lastSignInAt, provider, codeInp
       </div>
       {view.latest && <p className="ref-latest">{view.latest}</p>}
       {view.me.status === 'paused' && (
-        <p className="ref-note" role="status">MAPL Tours Dominican Republic has paused your codes and payouts for now. Write to <a href="mailto:contact@mapltours.do">contact@mapltours.do</a> to ask why.</p>
+        <p className="ref-note" role="status">MAPL Tours Dominican Republic has paused your codes and payouts for now. Write to <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a> to ask why.</p>
       )}
 
       {setup.next && (
@@ -815,7 +815,7 @@ function Codes({ view, take, fresh, onFocused, note, setNote, onMade }: {
                 </dl>
               )}
               {c.state === 'paused' && <p className="ref-code-off">Guests cannot use it until you resume it.</p>}
-              {c.state === 'held' && <p className="ref-code-off">MAPL Tours Dominican Republic has paused this code. Write to <a href="mailto:contact@mapltours.do">contact@mapltours.do</a> to ask why.</p>}
+              {c.state === 'held' && <p className="ref-code-off">MAPL Tours Dominican Republic has paused this code. Write to <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a> to ask why.</p>}
               {/* The card's actions, its retire question and its answer: one block, so an empty answer line takes no room. */}
               <div className="ref-code-foot">
                 <div className="ref-code-actions">

@@ -924,8 +924,8 @@ export default function DriverDashboard({
 
       <p style={{ fontSize: 12, color: faint, lineHeight: 1.6, marginTop: 24 }}>
         {showPay
-          ? 'Times are Dominican Republic time. Pay is your agreed rate per trip; round trips are paid in two halves, one before each leg. Questions: contact@mapltours.do.'
-          : 'Times are Dominican Republic time. Questions about a ride: ask your fleet manager, or write to contact@mapltours.do.'}
+          ? 'Times are Dominican Republic time. Pay is your agreed rate per trip; round trips are paid in two halves, one before each leg. Questions: contact@mapltoursdr.com.'
+          : 'Times are Dominican Republic time. Questions about a ride: ask your fleet manager, or write to contact@mapltoursdr.com.'}
       </p>
 
       {isFleet && (

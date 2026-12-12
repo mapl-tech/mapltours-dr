@@ -6,7 +6,7 @@ import { TRIP_TIPS_POSTAL_ADDRESS } from './postal'
  * Trip tips unsubscribe: the signed link in every tip, the page behind it, and
  * what a stop records.
  *
- *   https://mapltours.do/api/trip-tips/unsubscribe?e=<base64url(email)>&t=<token>
+ *   https://mapltoursdr.com/api/trip-tips/unsubscribe?e=<base64url(email)>&t=<token>
  *   token = base64url(HMAC-SHA256(TRIP_TIPS_SECRET, "trip-tips:v1:stop:" + lower-cased email))
  *
  * The same URL is the https half of the List-Unsubscribe header, so it answers
@@ -27,8 +27,8 @@ import { TRIP_TIPS_POSTAL_ADDRESS } from './postal'
 
 export const TOKEN_PREFIX = 'trip-tips:v1:stop:'
 export const UNSUBSCRIBE_PATH = '/api/trip-tips/unsubscribe'
-export const SITE = 'https://mapltours.do'
-export const MAILTO_UNSUBSCRIBE = 'mailto:contact@mapltours.do?subject=stop'
+export const SITE = 'https://mapltoursdr.com'
+export const MAILTO_UNSUBSCRIBE = 'mailto:contact@mapltoursdr.com?subject=stop'
 
 /**
  * The address a link may carry: exactly the shape the job mails (lower case,
@@ -142,10 +142,10 @@ export const COPY = {
   button: 'Stop these emails',
   doneHeading: 'You are off the list',
   done: 'Done. No more trip tips or tour ideas to this address. Emails about a booking you make still reach you.',
-  broken: 'That link did not work. To stop these emails, email contact@mapltours.do with the word stop and we will take you off the list.',
-  sorry: 'Sorry, this page cannot change your emails right now. Please try again later, or email contact@mapltours.do with the word stop.',
+  broken: 'That link did not work. To stop these emails, email contact@mapltoursdr.com with the word stop and we will take you off the list.',
+  sorry: 'Sorry, this page cannot change your emails right now. Please try again later, or email contact@mapltoursdr.com with the word stop.',
   retry: 'That did not go through. Please tap the button again in a moment.',
-  home: 'Go to mapltours.do',
+  home: 'Go to mapltoursdr.com',
 } as const
 
 // The bio's /tips page system (bio netlify/lib/tips-page.mts), so the page a

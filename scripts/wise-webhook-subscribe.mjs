@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Subscribes https://mapltours.do/api/webhooks/wise to Wise's
+ * Subscribes https://mapltoursdr.com/api/webhooks/wise to Wise's
  * `transfers#state-change` for the business profile: the go-live step that
  * lets the driver payouts hear when a payment lands or comes back
  * (GO-LIVE.md section 10). Without --yes it only lists the subscriptions.
@@ -11,7 +11,7 @@
  * Wise documents this endpoint for user tokens; if it refuses the personal
  * token, create the same subscription in Wise's web settings instead (the
  * webhooks page next to API tokens): event "Transfer status change", URL
- * https://mapltours.do/api/webhooks/wise.
+ * https://mapltoursdr.com/api/webhooks/wise.
  */
 import fs from 'node:fs'
 
@@ -28,7 +28,7 @@ function envValue(name) {
 const token = envValue('WISE_API_TOKEN')
 const profileId = Number(envValue('WISE_PROFILE_ID'))
 const host = envValue('WISE_ENV') === 'sandbox' ? 'https://api.wise-sandbox.com' : 'https://api.wise.com'
-const url = process.env.WEBHOOK_URL || 'https://mapltours.do/api/webhooks/wise'
+const url = process.env.WEBHOOK_URL || 'https://mapltoursdr.com/api/webhooks/wise'
 if (!token || !profileId) {
   console.error('WISE_API_TOKEN and WISE_PROFILE_ID must be set (environment or .env.local)')
   process.exit(1)

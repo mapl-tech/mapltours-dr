@@ -130,16 +130,16 @@ describe('the area pages are linked from everywhere a traveller or a crawler loo
 
   test('the sitemap lists every area page', () => {
     const urls = sitemap().map((u) => u.url)
-    for (const a of TRANSFER_AREAS) expect(urls).toContain(`https://mapltours.do${areaPath(a)}`)
+    for (const a of TRANSFER_AREAS) expect(urls).toContain(`https://mapltoursdr.com${areaPath(a)}`)
   })
 
   test('llms.txt has an area section, and links every hotel row to its own page', async () => {
     const body = await llms().text()
     expect(body).toContain('## Airport transfers by area')
-    for (const a of TRANSFER_AREAS) expect(body).toContain(`[${areaHeading(a)}](https://mapltours.do${areaPath(a)})`)
+    for (const a of TRANSFER_AREAS) expect(body).toContain(`[${areaHeading(a)}](https://mapltoursdr.com${areaPath(a)})`)
     for (const d of DESTINATIONS) {
       if (getTransferPrice(d.id, 'one_way') == null) continue
-      expect(body, d.id).toContain(`[${d.name}](https://mapltours.do/transfers/${d.id})`)
+      expect(body, d.id).toContain(`[${d.name}](https://mapltoursdr.com/transfers/${d.id})`)
     }
   })
 

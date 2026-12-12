@@ -51,12 +51,12 @@ describe('the terms', () => {
 
 describe('the emails', () => {
   test('the invitation names the address to sign in with and the real rates', async () => {
-    const html = await render(createElement(ReferralInvite, { firstName: 'Ann', email: 'ann@example.com', discountPercent: '5%', commissionPercent: '3%', pageUrl: 'https://mapltours.do/referrals', supportEmail: 'contact@mapltours.do' }))
-    const text = await render(createElement(ReferralInvite, { firstName: 'Ann', email: 'ann@example.com', discountPercent: '5%', commissionPercent: '3%', pageUrl: 'https://mapltours.do/referrals', supportEmail: 'contact@mapltours.do' }), { plainText: true })
+    const html = await render(createElement(ReferralInvite, { firstName: 'Ann', email: 'ann@example.com', discountPercent: '5%', commissionPercent: '3%', pageUrl: 'https://mapltoursdr.com/referrals', supportEmail: 'contact@mapltoursdr.com' }))
+    const text = await render(createElement(ReferralInvite, { firstName: 'Ann', email: 'ann@example.com', discountPercent: '5%', commissionPercent: '3%', pageUrl: 'https://mapltoursdr.com/referrals', supportEmail: 'contact@mapltoursdr.com' }), { plainText: true })
     expect(text).toContain('ann@example.com')
     expect(text).toContain('5% off airport rides and tours')
     expect(text).toContain('You earn 3% of what they pay')
-    expect(html).toContain('href="https://mapltours.do/referrals"')
+    expect(html).toContain('href="https://mapltoursdr.com/referrals"')
     expect(html).not.toMatch(/token=|\?t=|secret/i)
     // Paid monthly, on the 1st (owner, Nov 28 2026): the invitation says the terms' day, never Monday.
     expect(text).toContain('We pay you on the 1st of each month, free, into your Wise US-dollar account.')
@@ -68,7 +68,7 @@ describe('the emails', () => {
   })
 
   test('the payout account notice: last four only, and what to do if it was not them', async () => {
-    const props = { firstName: 'Ann', kind: 'changed' as const, last4: '4567', holder: 'Ann Lee', previousLast4: '1111', startsText: 'Sunday, November 29', pageUrl: 'https://mapltours.do/referrals', supportEmail: 'contact@mapltours.do' }
+    const props = { firstName: 'Ann', kind: 'changed' as const, last4: '4567', holder: 'Ann Lee', previousLast4: '1111', startsText: 'Sunday, November 29', pageUrl: 'https://mapltoursdr.com/referrals', supportEmail: 'contact@mapltoursdr.com' }
     const text = await render(createElement(ReferralPayoutAccount, props), { plainText: true })
     expect(text).toContain('ending 4567')
     expect(text).toContain('The account ending 1111 is no longer used')
@@ -88,7 +88,7 @@ describe('the emails', () => {
       // Made-up but consistent figures: a Punta Cana round trip to Barceló Bávaro Palace for two
       // ($87) less 5% is $82.65, and 3% of that is $2.48; Monkeyland from Punta Cana for two ($228)
       // less 5% is $216.60, and 3% of that is $6.50; together $8.98.
-      firstName: 'Ann', amount: 'US$8.98', last4: '4567', pageUrl: 'https://mapltours.do/referrals', supportEmail: 'contact@mapltours.do',
+      firstName: 'Ann', amount: 'US$8.98', last4: '4567', pageUrl: 'https://mapltoursdr.com/referrals', supportEmail: 'contact@mapltoursdr.com',
       lines: [
         { what: 'Airport ride, round trip', days: 'Nov 25 to Nov 29', code: 'BONITA5', guestPaid: 'US$82.65', commission: 'US$2.48' },
         { what: 'Monkeyland & Plantation from Punta Cana', days: 'Dec 2', code: 'BONITA5', guestPaid: 'US$216.60', commission: 'US$6.50' },

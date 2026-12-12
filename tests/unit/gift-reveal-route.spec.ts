@@ -46,7 +46,7 @@ import { POST } from '@/app/api/gifts/reveal/route'
 import { PROOF_COOKIE, addProof } from '@/lib/confirm-proof'
 
 const reveal = (cookie?: string) =>
-  POST(new NextRequest('https://mapltours.do/api/gifts/reveal', {
+  POST(new NextRequest('https://mapltoursdr.com/api/gifts/reveal', {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(cookie ? { cookie: `${PROOF_COOKIE}=${encodeURIComponent(cookie)}` } : {}) },
     body: JSON.stringify({ paymentIntentId: 'pi_gift123' }),

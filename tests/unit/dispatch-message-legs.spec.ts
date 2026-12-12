@@ -91,7 +91,7 @@ describe('both messages name the brand in full (owner rule: "MAPL Tours Dominica
   test.each(shapes)('the customer message for %s', (_name, b) => {
     const m = customerMsg(b)
     expect(m).toContain('Your MAPL Tours Dominican Republic airport transfer is confirmed.')
-    expect(m).toContain('contact MAPL Tours Dominican Republic at contact@mapltours.do right away.')
+    expect(m).toContain('contact MAPL Tours Dominican Republic at contact@mapltoursdr.com right away.')
     expect(m).not.toMatch(/MAPL Tours(?! Dominican Republic)/)
   })
 
@@ -108,7 +108,7 @@ describe('the customer confirmation message', () => {
     expect(m).toContain(`Drop-off: ${AIRPORT}`)
     expect(m).toContain('Hotel pickup: 2:30 PM Dominican Republic time')
     expect(m).toContain('Your driver will pick you up at your hotel and take you to Gregorio Luperón International Airport (POP).')
-    expect(m).toContain('If you have any difficulty finding your driver, contact MAPL Tours Dominican Republic at contact@mapltours.do right away.')
+    expect(m).toContain('If you have any difficulty finding your driver, contact MAPL Tours Dominican Republic at contact@mapltoursdr.com right away.')
     expect(m).toContain('Driver: Rafael Peña')
     expect(m).not.toContain('ARRIVAL')
     expect(m).not.toContain('arrivals area')

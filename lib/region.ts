@@ -12,7 +12,7 @@
 export const BRAND = 'MAPL Tours Dominican Republic'
 export const COUNTRY = 'Dominican Republic'
 export const COUNTRY_CODE = 'DO'
-export const SITE_HOST = 'mapltours.do'
+export const SITE_HOST = 'mapltoursdr.com'
 export const SITE_ORIGIN = `https://${SITE_HOST}`
 /** The mailbox guests and partners write to. It has to exist before launch (GO-LIVE). */
 export const CONTACT_EMAIL = `contact@${SITE_HOST}`

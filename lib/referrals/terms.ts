@@ -21,7 +21,7 @@ export function referralTerms(percent: number | string): TermsSection[] {
   return [
     {
       title: 'Your codes',
-      body: `You can hold up to ${MAX_LIVE_CODES} codes at a time. Each one gives your guests ${REFERRAL_DISCOUNT_PERCENT}% off airport rides and tours booked at mapltours.do. One discount code per booking.`,
+      body: `You can hold up to ${MAX_LIVE_CODES} codes at a time. Each one gives your guests ${REFERRAL_DISCOUNT_PERCENT}% off airport rides and tours booked at mapltoursdr.com. One discount code per booking.`,
     },
     {
       title: 'What you earn',

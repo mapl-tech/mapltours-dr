@@ -108,7 +108,7 @@ describe('what the booker reads about an address', () => {
 
 /* ── The emails ─────────────────────────────────────────────────────── */
 
-const STOP = 'https://mapltours.do/api/travel-party/stop?p=11111111-1111-4111-8111-111111111111&t=sig'
+const STOP = 'https://mapltoursdr.com/api/travel-party/stop?p=11111111-1111-4111-8111-111111111111&t=sig'
 
 const rideProps = {
   bookingRef: 'MAPL-ABCD1234',
@@ -117,7 +117,7 @@ const rideProps = {
   transfers: [{ destination: 'Casa Marina Beach & Reef', tripType: 'round_trip' as const, passengers: 3, arrivalAt: '2026-11-25T15:09:00+00:00', arrivalFlight: 'aa1311', departureAt: '2026-12-02T09:30:00+00:00', departureFlight: 'aa922', airport: 'POP', zone: 'POP:sosua' }],
   tours: [],
   pickup: null,
-  supportEmail: 'contact@mapltours.do',
+  supportEmail: 'contact@mapltoursdr.com',
   stopUrl: STOP,
 }
 
@@ -169,7 +169,7 @@ describe("a party member's copy of the confirmation", () => {
 
 describe("a party member's cancellation notice", () => {
   test('the trip is off, the trip only, never money', async () => {
-    const text = await render(TravelPartyCancelled({ bookingRef: 'MAPL-ABCD1234', addedBy: 'Ana', isTransfer: true, lines: ['Airport ride · Casa Marina Beach & Reef · arrival Wed, Nov 25'], supportEmail: 'contact@mapltours.do' }), { plainText: true })
+    const text = await render(TravelPartyCancelled({ bookingRef: 'MAPL-ABCD1234', addedBy: 'Ana', isTransfer: true, lines: ['Airport ride · Casa Marina Beach & Reef · arrival Wed, Nov 25'], supportEmail: 'contact@mapltoursdr.com' }), { plainText: true })
     expect(text.toLowerCase()).toContain('this airport ride is cancelled.')
     expect(text).toContain('Airport ride · Casa Marina Beach & Reef · arrival Wed, Nov 25')
     expect(text).toContain('ask Ana or write to')
@@ -181,7 +181,7 @@ describe("a party member's cancellation notice", () => {
 const dayOf = {
   bookingRef: 'MAPL-ABCD1234', firstName: 'Ana', leg: 'arrival' as const, whenLabel: 'Wed, Nov 25, 3:09 PM', dayLabel: 'Today' as const,
   pickupLabel: airportLine('POP'), dropoffLabel: 'Casa Marina Beach & Reef', flight: 'AA1311', passengers: 3,
-  driverName: 'Devon Brown', driverPhone: '+1 809 555 0100', driverVehicle: 'Toyota Noah, black', driverPlate: 'PJ 1234', supportEmail: 'contact@mapltours.do',
+  driverName: 'Devon Brown', driverPhone: '+1 809 555 0100', driverVehicle: 'Toyota Noah, black', driverPlate: 'PJ 1234', supportEmail: 'contact@mapltoursdr.com',
 }
 
 describe('the driver details before pickup', () => {
@@ -260,7 +260,7 @@ describe("the booker's confirmation", () => {
     transfers: rideProps.transfers.map((t) => ({ ...t, zone: 'POP:sosua', priceUsd: 108 })),
   }
   test('carries the travel party link only when there is one', async () => {
-    const url = 'https://mapltours.do/travel-party?b=abcd1234-6c73-444e-83c6-1f79f15a59d1&trip_proof=b_x'
+    const url = 'https://mapltoursdr.com/travel-party?b=abcd1234-6c73-444e-83c6-1f79f15a59d1&trip_proof=b_x'
     const withLink = await render(TransferConfirmed({ ...base, travelPartyUrl: url }))
     expect(withLink).toContain('Traveling with others?')
     expect(withLink).toContain('Add your travel party')
@@ -280,7 +280,7 @@ describe("the booker's confirmation", () => {
       bookingRef: 'MAPL-ABCD1234', firstName: 'Ana', phone: null, pickup: null, dropoff: null, totalPaid: 156, currency: 'USD',
       items: [{ title: 'Monkey Park & Plantation', destination: 'Puerto Plata', date: '2026-11-26', travelers: 2, linePrice: 156 }],
     }
-    expect(await render(BookingConfirmed({ ...tour, travelPartyUrl: 'https://mapltours.do/travel-party?b=x' }))).toContain('Add your travel party')
+    expect(await render(BookingConfirmed({ ...tour, travelPartyUrl: 'https://mapltoursdr.com/travel-party?b=x' }))).toContain('Add your travel party')
     expect(await render(BookingConfirmed(tour))).not.toContain('Add your travel party')
   })
 })

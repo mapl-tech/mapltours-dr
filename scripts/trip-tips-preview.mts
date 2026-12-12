@@ -25,7 +25,7 @@ mkdirSync(dir, { recursive: true })
 const localMedia = `${pathToFileURL(resolve(dirname(fileURLToPath(import.meta.url)), '../public/media/partners/lasanc/email-tips')).href}/`
 
 const base = {
-  unsubscribeUrl: 'https://mapltours.do/api/trip-tips/unsubscribe?e=preview%40example.com&t=preview-token',
+  unsubscribeUrl: 'https://mapltoursdr.com/api/trip-tips/unsubscribe?e=preview%40example.com&t=preview-token',
 }
 
 /** Maya has not booked anything. */

@@ -141,12 +141,31 @@ await api('PATCH', `/projects/${ref}/config/auth`, {
   site_url: SITE,
   // The live domain and its www, the Netlify site and its previews, and the two local dev ports. Only domains we
   // hold: a return address on a domain anyone could register would hand them sign-in codes (mapltours.do came
-  // out on Dec 12 2026 for that reason; it is not registered).
+  // out on Dec 12 2026 for that reason: it is not registered).
   uri_allow_list: [`${SITE}/**`, 'https://www.mapltoursdr.com/**', 'https://mapltours-dr.netlify.app/**', 'https://*--mapltours-dr.netlify.app/**', 'http://localhost:3000/**', 'http://localhost:3200/**'].join(','),
   mailer_autoconfirm: false,
   external_email_enabled: true,
 })
 console.log('Auth: site URL, redirect addresses and email sign-in set.')
+
+// The mail server (Dec 12 2026; owner: share MAPL Tours Jamaica's Resend account). Resend's SMTP with this site's own
+// sending-only key, which can send from mapltoursdr.com and nothing else (DR_RESEND_API_KEY in .env.local; the
+// account's other key is Jamaica's). With it Supabase mails any guest, not only its own team, and takes the branded
+// emails below. 60 an hour across the project: room for a busy day, short of letting anyone flood an inbox.
+if (env.DR_RESEND_API_KEY) {
+  await api('PATCH', `/projects/${ref}/config/auth`, {
+    smtp_host: 'smtp.resend.com',
+    smtp_port: '465',
+    smtp_user: 'resend',
+    smtp_pass: env.DR_RESEND_API_KEY,
+    smtp_admin_email: `contact@${new URL(SITE).hostname}`,
+    smtp_sender_name: 'MAPL Tours Dominican Republic',
+    rate_limit_email_sent: 60,
+  })
+  console.log(`Auth: mail server set (Resend, sending as contact@${new URL(SITE).hostname}).`)
+} else {
+  console.log('Auth: no DR_RESEND_API_KEY in .env.local, so no mail server is set (GO-LIVE.md).')
+}
 
 // The emails Supabase sends (sign-up confirmation, sign-in link, password reset) are the branded ones in
 // supabase/templates, rendered from emails/AuthEmail.tsx by scripts/build-auth-emails.mts. Supabase takes them only

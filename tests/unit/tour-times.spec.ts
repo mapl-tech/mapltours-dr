@@ -142,7 +142,7 @@ describe('tour times', () => {
     // in llms.txt, and get_tour answers that it is paused.)
     const buggy = byId(105)
     const pickup = 'Pickup at hotels in Puerto Plata, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, at Gregorio Luperón airport (POP), and at the Amber Cove and Taino Bay cruise terminals.'
-    expect(body).toContain('[Countryside Buggy Ride for Two](https://mapltours.do/experience/countryside-buggy-ride-for-two): Puerto Plata. Adventure. About 3 hrs, hotel to hotel.')
+    expect(body).toContain('[Countryside Buggy Ride for Two](https://mapltoursdr.com/experience/countryside-buggy-ride-for-two): Puerto Plata. Adventure. About 3 hrs, hotel to hotel.')
     expect(body).toContain(pickup)
     expect(body).not.toContain('From your hotel and back')
     // A full day reads as one. No tour runs a full day today, so a made-up ready-made day (a package: the blog's
@@ -164,7 +164,7 @@ describe('tour times', () => {
       vi.resetModules()
     }
     const actions: WebMcpActions = {
-      origin: 'https://mapltours.do', now: () => new Date('2026-10-05T15:00:00Z'),
+      origin: 'https://mapltoursdr.com', now: () => new Date('2026-10-05T15:00:00Z'),
       addTransferQuote: () => 'x', updateTransferItem: () => {}, addTour: () => ({ added: true, replaced: [], sharedWith: [] }),
       navigate: () => {}, onBookingStarted: () => {},
     }

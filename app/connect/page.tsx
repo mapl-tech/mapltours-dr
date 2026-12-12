@@ -198,7 +198,7 @@ export default function ConnectPage() {
     {
       // The payoff, last and full width. Four before it keep the grid whole.
       title: 'Set up the booking',
-      text: `It tells you what is included and how cancellation works, then makes a mapltours.do link that opens checkout with your ride or tour, dates and party already filled in.${
+      text: `It tells you what is included and how cancellation works, then makes a mapltoursdr.com link that opens checkout with your ride or tour, dates and party already filled in.${
         payOn ? ' Where your assistant can pay for you, it can also book your airport ride right in the chat once you approve the price.' : ''
       }`,
     },
@@ -290,7 +290,7 @@ export default function ConnectPage() {
               <span>
                 {payOn
                   ? 'No sign-in and nothing to install. Nothing is booked or charged until you approve the exact price.'
-                  : 'No sign-in and nothing to install. It books and charges nothing on its own: you check the details and pay on mapltours.do.'}
+                  : 'No sign-in and nothing to install. It books and charges nothing on its own: you check the details and pay on mapltoursdr.com.'}
               </span>
             </p>
           </div>
@@ -404,8 +404,8 @@ export default function ConnectPage() {
                 {
                   lead: 'It never books or charges on its own.',
                   text: payOn
-                    ? 'Your assistant hands you a link, and you check every detail on mapltours.do and pay there, by card, or with Apple Pay, Google Pay or Link where your device offers them. Where your assistant can pay for you, it books an airport ride only after you approve the exact price in your wallet, and never charges the same ride twice. Tours are always booked on mapltours.do.'
-                    : 'Your assistant hands you a link. You check every detail on mapltours.do and pay there, by card, or with Apple Pay, Google Pay or Link where your device offers them.',
+                    ? 'Your assistant hands you a link, and you check every detail on mapltoursdr.com and pay there, by card, or with Apple Pay, Google Pay or Link where your device offers them. Where your assistant can pay for you, it books an airport ride only after you approve the exact price in your wallet, and never charges the same ride twice. Tours are always booked on mapltoursdr.com.'
+                    : 'Your assistant hands you a link. You check every detail on mapltoursdr.com and pay there, by card, or with Apple Pay, Google Pay or Link where your device offers them.',
                 },
                 payOn
                   ? {
@@ -530,7 +530,7 @@ export default function ConnectPage() {
                 ))}
               </span>
               <span style={{ display: 'block', marginTop: 8 }}>
-                All read-only. The two start_ tools return a mapltours.do/book link that opens checkout filled in.
+                All read-only. The two start_ tools return a mapltoursdr.com/book link that opens checkout filled in.
               </span>
             </Fact>
             {payOn && (
@@ -546,7 +546,7 @@ export default function ConnectPage() {
               {/* Too long for one line on a 320px screen: the wrapping style, with breaks only after
                   the slashes (the file name stays whole, so a line never ends on its hyphen). */}
               <a href="/mcp/icon-512.png" className="tap-target" style={LINK_BLOCK}>
-                mapltours.do/
+                mapltoursdr.com/
                 <wbr />
                 mcp/
                 <wbr />
@@ -565,7 +565,7 @@ export default function ConnectPage() {
             </Fact>
             <Fact term="For AI agents">
               <a href="/llms.txt" className="tap-target" style={LINK}>
-                mapltours.do/llms.txt
+                mapltoursdr.com/llms.txt
               </a>
             </Fact>
             <Fact term="Contact">

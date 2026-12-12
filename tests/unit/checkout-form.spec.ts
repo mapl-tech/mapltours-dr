@@ -328,7 +328,7 @@ describe('ride messages say what to do', () => {
   test('a flight inside the notice says how to arrange it, by email', () => {
     const e = validateTransferForm({ contact, minDateTime: min, legs: { ...base, arrivalAt: '2026-09-06T09:00' } })
     expect(e.arrivalAt).toMatch(/12 hours/)
-    expect(e.arrivalAt).toMatch(/contact@mapltours\.do/)
+    expect(e.arrivalAt).toMatch(/contact@mapltoursdr\.com/)
     expect(e.arrivalAt).not.toMatch(/choose a later time/)
   })
 

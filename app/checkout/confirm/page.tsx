@@ -702,8 +702,8 @@ function Success({ data }: { data: ConfirmData }) {
             <li>· Flexible cancellation within 48 hours of booking. Request it from your Profile page, or reply to your confirmation email, and we will review it. Refunds are less a {ADMIN_CHARGE_PERCENT} administration charge plus taxes (if applicable).</li>
             <li>
               · Questions? Email{' '}
-              <Link href="mailto:contact@mapltours.do" style={{ color: 'var(--text-primary)', textDecoration: 'underline' }}>
-                contact@mapltours.do
+              <Link href="mailto:contact@mapltoursdr.com" style={{ color: 'var(--text-primary)', textDecoration: 'underline' }}>
+                contact@mapltoursdr.com
               </Link>{' '}
               with your booking ref.
             </li>

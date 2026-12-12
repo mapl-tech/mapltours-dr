@@ -24,7 +24,7 @@ describe('llms.txt: paying in a browser for a traveller who approved it', () => 
 
   test('the paragraph is there, in plain words, and names the two checkout pages', () => {
     expect(section).toContain('If you can complete a purchase in a browser for a traveller who has approved it')
-    expect(section).toContain('https://mapltours.do/transfers/checkout for an airport ride and https://mapltours.do/checkout for tours')
+    expect(section).toContain('https://mapltoursdr.com/transfers/checkout for an airport ride and https://mapltoursdr.com/checkout for tours')
     expect(section).toContain('No account or sign-in is needed.')
     // The checkout pages exist where it says.
     expect(src('app/transfers/checkout/page.tsx').length).toBeGreaterThan(0)

@@ -83,7 +83,7 @@ async function tellOfficeAboutName(actorLabel: string, name: string, what: 'adde
       react: createElement(OpsAlert, {
         title: `${name} is not set up for payment`,
         body: `${lead} The payout job pays rides by the driver's name, and ${name} is not on WISE_PAYOUT_RECIPIENTS, so any ride ${name} drives is held, not paid, until the name is added on Netlify (with the ride partner's recipient id, if the partner is paid for this driver) and the site is redeployed.`,
-        lines: [`Driver: ${name}`, `By: ${actorLabel}`, 'Drivers: https://mapltours.do/admin/drivers'],
+        lines: [`Driver: ${name}`, `By: ${actorLabel}`, 'Drivers: https://mapltoursdr.com/admin/drivers'],
       }),
       tags: [{ name: 'type', value: 'driver_roster' }],
       dedupe: `driver-roster/${what}/${name.toLowerCase()}`,
@@ -146,7 +146,7 @@ export async function PATCH(req: Request) {
   if (readErr) return NextResponse.json({ ok: false, message: 'The driver could not be read. Try again.' }, { status: 500 })
   if (!current) return NextResponse.json({ ok: false, message: 'That driver is not on the list.' }, { status: 404 })
   if (current.role === 'fleet_manager') {
-    return NextResponse.json({ ok: false, message: 'Only MAPL Tours Dominican Republic retires a fleet manager. Write to contact@mapltours.do.' }, { status: 403 })
+    return NextResponse.json({ ok: false, message: 'Only MAPL Tours Dominican Republic retires a fleet manager. Write to contact@mapltoursdr.com.' }, { status: 403 })
   }
   if (body.action === 'retire' && current.active) {
     const blocked = await retireBlock(g.svc, current.name, Date.now())

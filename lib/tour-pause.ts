@@ -47,7 +47,7 @@ export function pausedCheckoutLine(title: string): string {
 
 /** From the checkout server, which a guest only meets with an old cart or a hand-made request. */
 export function pausedServerLine(title: string): string {
-  return `${pausedLine(title)} Remove it from your trip to book the rest, or write to contact@mapltours.do.`
+  return `${pausedLine(title)} Remove it from your trip to book the rest, or write to contact@mapltoursdr.com.`
 }
 
 /** To an AI agent, with its next step. */

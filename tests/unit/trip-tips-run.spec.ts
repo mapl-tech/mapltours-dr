@@ -98,12 +98,12 @@ describe('a real send', () => {
     const [post] = emailPosts(w)
     const body = post.body as Record<string, unknown>
     expect(body).toMatchObject({ from: TIPS_FROM, to: [ANA], reply_to: TIPS_REPLY_TO, subject: 'Subject p1_ride_costs' })
-    expect(TIPS_FROM).toBe('MAPL Tours Dominican Republic <contact@mapltours.do>')
+    expect(TIPS_FROM).toBe('MAPL Tours Dominican Republic <contact@mapltoursdr.com>')
     expect(body.tags).toEqual([{ name: 'campaign', value: 'trip_tips' }, { name: 'tip', value: 'p1_ride_costs' }])
 
     const h = body.headers as Record<string, string>
     expect(h['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click')
-    const m = /^<(https:\/\/mapltours\.do\/api\/trip-tips\/unsubscribe\?e=([A-Za-z0-9_-]+)&t=([A-Za-z0-9_-]+))>, <mailto:contact@mapltours\.do\?subject=stop>$/.exec(h['List-Unsubscribe'])
+    const m = /^<(https:\/\/mapltoursdr\.com\/api\/trip-tips\/unsubscribe\?e=([A-Za-z0-9_-]+)&t=([A-Za-z0-9_-]+))>, <mailto:contact@mapltoursdr\.com\?subject=stop>$/.exec(h['List-Unsubscribe'])
     expect(m).not.toBeNull()
     expect(verifyStop(m![2], m![3], SECRET)).toBe(ANA)
     expect(String(body.html)).toContain(m![1].replace(/&/g, '&amp;'))
@@ -499,7 +499,7 @@ describe('with the real email builder', () => {
       expect(b.text).not.toMatch(/Jimmy Cliff|Boulevard|St\. James/)
       // Every tip that goes out carries one of our partner's photos, cut for email and served from
       // this site (held back by the deploy guard until the partner agrees), and the text version none.
-      expect(b.html).toMatch(/<img src="https:\/\/mapltours\.do\/media\/partners\/lasanc\/email-tips\/[a-z-]+\.jpg"/)
+      expect(b.html).toMatch(/<img src="https:\/\/mapltoursdr\.com\/media\/partners\/lasanc\/email-tips\/[a-z-]+\.jpg"/)
       expect(b.text).not.toMatch(/\.jpg/)
     }
     expect(emailPosts(w).map((p) => tipOf(p.body)).sort()).toEqual(['p1_ride_costs', 'r1_before_you_fly'])

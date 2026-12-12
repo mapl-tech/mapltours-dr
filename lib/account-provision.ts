@@ -133,7 +133,7 @@ async function generateMagicLink(
   email: string,
 ): Promise<string | undefined> {
   try {
-    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mapltours.do').replace(/\/$/, '')
+    const site = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mapltoursdr.com').replace(/\/$/, '')
     const { data, error } = await supabase.auth.admin.generateLink({
       type: 'magiclink',
       email,

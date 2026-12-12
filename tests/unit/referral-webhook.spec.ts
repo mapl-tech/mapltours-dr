@@ -62,7 +62,7 @@ import { POST as WEBHOOK } from '@/app/api/webhooks/wise/route'
 
 const body = (s: string, transferId = 777) =>
   JSON.stringify({ event_type: 'transfers#state-change', schema_version: '4.0.0', data: { resource: { type: 'transfer', id: transferId, profile_id: 9001 }, current_state: s, occurred_at: '2026-12-07T15:00:00.000Z' } })
-const hook = (raw: string) => new NextRequest('https://mapltours.do/api/webhooks/wise', {
+const hook = (raw: string) => new NextRequest('https://mapltoursdr.com/api/webhooks/wise', {
   method: 'POST', body: raw, headers: { 'x-signature-sha256': sign('RSA-SHA256', Buffer.from(raw), state.privateKey).toString('base64') },
 })
 

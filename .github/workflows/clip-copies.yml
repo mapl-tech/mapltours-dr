@@ -1,9 +1,9 @@
 # Phone copies of new tour clips (lib/clip-copies, scripts/encode-tour-clips.mjs).
-# Every 15 minutes it asks mapltours.do which clips need copies; nearly every
+# Every 15 minutes it asks mapltoursdr.com which clips need copies; nearly every
 # run finds none and ends in seconds. The site trusts this job by GitHub's OIDC
 # token (id-token: write), so there is no secret to keep here.
 #
-# The schedule is OFF until mapltours.do serves this site (GO-LIVE.md): before
+# The schedule is OFF until mapltoursdr.com serves this site (GO-LIVE.md): before
 # that every run would fail. Turn it on at launch by restoring the two lines
 # under `schedule:`. Until Dec 12 2026 this fork's copy asked MAPL Tours
 # Jamaica's site.

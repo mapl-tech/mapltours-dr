@@ -190,7 +190,7 @@ describe('/api/clip-copies', () => {
   const jwksFetches: RequestInit[] = []
   const call = async (query = '', bearer?: string) => {
     const t = bearer ?? (await token())
-    return GET(new NextRequest(`https://mapltours.do/api/clip-copies${query}`, { headers: { authorization: `Bearer ${t}` } }))
+    return GET(new NextRequest(`https://mapltoursdr.com/api/clip-copies${query}`, { headers: { authorization: `Bearer ${t}` } }))
   }
   const handRun = async () => token({ event_name: 'workflow_dispatch' })
 
@@ -219,7 +219,7 @@ describe('/api/clip-copies', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   test('no token, or one that is not the job’s, is 401 and reads nothing', async () => {
-    const none = await GET(new NextRequest('https://mapltours.do/api/clip-copies'))
+    const none = await GET(new NextRequest('https://mapltoursdr.com/api/clip-copies'))
     expect(none.status).toBe(401)
     expect((await call('', await token({ ref: 'refs/heads/feature' }))).status).toBe(401)
     expect(db.signed).toEqual([])

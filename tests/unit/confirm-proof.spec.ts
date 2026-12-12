@@ -158,7 +158,7 @@ describe('a signed-in guest', () => {
 
 describe('the checkout routes hand the proof to the browser that asked', () => {
   const req = (cookie?: string) =>
-    new NextRequest('https://mapltours.do/api/transfers/checkout', {
+    new NextRequest('https://mapltoursdr.com/api/transfers/checkout', {
       method: 'POST',
       headers: cookie ? { cookie: `${PROOF_COOKIE}=${cookie}` } : {},
     })
@@ -220,16 +220,16 @@ describe('the middleware keeps the secret as proof on a confirmation page', () =
   }
 
   test.each(['/transfers/confirm', '/checkout/confirm', '/gifts'])('%s: the secret leaves the address and lands in the cookie', async (path) => {
-    const res = await middleware(new NextRequest(`https://mapltours.do${path}?payment_intent=pi_3U6DqsAbc&payment_intent_client_secret=${SECRET}&redirect_status=succeeded`))
+    const res = await middleware(new NextRequest(`https://mapltoursdr.com${path}?payment_intent=pi_3U6DqsAbc&payment_intent_client_secret=${SECRET}&redirect_status=succeeded`))
     expect(res.status).toBe(307)
-    expect(res.headers.get('location')).toBe(`https://mapltours.do${path}?payment_intent=pi_3U6DqsAbc&redirect_status=succeeded`)
+    expect(res.headers.get('location')).toBe(`https://mapltoursdr.com${path}?payment_intent=pi_3U6DqsAbc&redirect_status=succeeded`)
     expect(cookieOf(res)).toEqual([SECRET])
     expect(res.headers.get('set-cookie')).toMatch(/HttpOnly/i)
   })
 
   test('adds to the proofs already held', async () => {
     const held = addProof('', bookingProof(OTHER)!)
-    const res = await middleware(new NextRequest(`https://mapltours.do/transfers/confirm?payment_intent=pi_3U6DqsAbc&payment_intent_client_secret=${SECRET}&redirect_status=succeeded`, {
+    const res = await middleware(new NextRequest(`https://mapltoursdr.com/transfers/confirm?payment_intent=pi_3U6DqsAbc&payment_intent_client_secret=${SECRET}&redirect_status=succeeded`, {
       headers: { cookie: `${PROOF_COOKIE}=${encodeURIComponent(held)}` },
     }))
     expect(cookieOf(res)).toEqual([SECRET, bookingProof(OTHER)])
@@ -240,7 +240,7 @@ describe('the middleware keeps the secret as proof on a confirmation page', () =
     ['a page with nothing to unlock', `/explore?payment_intent=pi_3U6DqsAbc&payment_intent_client_secret=${SECRET}`],
     ['no intent named', `/transfers/confirm?payment_intent_client_secret=${SECRET}`],
   ])('%s: the secret is still dropped, and nothing is kept', async (_label, path) => {
-    const res = await middleware(new NextRequest(`https://mapltours.do${path}`))
+    const res = await middleware(new NextRequest(`https://mapltoursdr.com${path}`))
     expect(res.status).toBe(307)
     expect(res.headers.get('location')).not.toContain('client_secret')
     expect(cookieOf(res)).toBeNull()

@@ -50,8 +50,8 @@ import { BOOKING_ID, fakeDb, member, rideBooking } from './travel-party-fakes'
 const sendEmailMock = vi.mocked(sendEmail)
 const SECRET = 'test-secret-for-travel-party-0123456789'
 
-const call = (method: 'POST' | 'DELETE', body: unknown, origin = 'https://mapltours.do') =>
-  (method === 'POST' ? POST : DELETE)(new NextRequest('https://mapltours.do/api/travel-party', {
+const call = (method: 'POST' | 'DELETE', body: unknown, origin = 'https://mapltoursdr.com') =>
+  (method === 'POST' ? POST : DELETE)(new NextRequest('https://mapltoursdr.com/api/travel-party', {
     method, headers: { 'content-type': 'application/json', origin }, body: JSON.stringify(body),
   }))
 
@@ -292,16 +292,16 @@ describe("the middleware and the booker's email link", () => {
   const proof = () => bookingProof(BOOKING_ID)!
 
   test('the proof leaves the address before the page exists and lands in the HttpOnly cookie', async () => {
-    const res = await middleware(new NextRequest(`https://mapltours.do/travel-party?b=${BOOKING_ID}&trip_proof=${proof()}`))
+    const res = await middleware(new NextRequest(`https://mapltoursdr.com/travel-party?b=${BOOKING_ID}&trip_proof=${proof()}`))
     expect(res.status).toBe(307)
-    expect(res.headers.get('location')).toBe(`https://mapltours.do/travel-party?b=${BOOKING_ID}`)
+    expect(res.headers.get('location')).toBe(`https://mapltoursdr.com/travel-party?b=${BOOKING_ID}`)
     expect(cookieOf(res)).toEqual([proof()])
     expect(res.headers.get('set-cookie')).toMatch(/HttpOnly/i)
   })
 
   test('on any other page it is dropped from the address and never kept', async () => {
     for (const path of ['/explore', '/transfers/confirm', '/checkout/confirm', '/']) {
-      const res = await middleware(new NextRequest(`https://mapltours.do${path}?trip_proof=${proof()}`))
+      const res = await middleware(new NextRequest(`https://mapltoursdr.com${path}?trip_proof=${proof()}`))
       expect(res.status).toBe(307)
       expect(res.headers.get('location')).not.toContain('trip_proof')
       expect(cookieOf(res)).toBeNull()
@@ -309,8 +309,8 @@ describe("the middleware and the booker's email link", () => {
   })
 
   test('something not shaped like a proof is dropped and not kept', async () => {
-    const res = await middleware(new NextRequest(`https://mapltours.do/travel-party?b=${BOOKING_ID}&trip_proof=pi_3U6DqsAbc_secret_XyZ`))
-    expect(res.headers.get('location')).toBe(`https://mapltours.do/travel-party?b=${BOOKING_ID}`)
+    const res = await middleware(new NextRequest(`https://mapltoursdr.com/travel-party?b=${BOOKING_ID}&trip_proof=pi_3U6DqsAbc_secret_XyZ`))
+    expect(res.headers.get('location')).toBe(`https://mapltoursdr.com/travel-party?b=${BOOKING_ID}`)
     expect(cookieOf(res)).toBeNull()
   })
 })

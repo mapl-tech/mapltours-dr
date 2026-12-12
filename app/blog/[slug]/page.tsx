@@ -20,7 +20,7 @@ import Arrow from '@/components/ui/Arrow'
 import { experiences, priceUnitLabel, slugify, tourPrice } from '@/lib/experiences'
 import partnerMedia from '@/lib/partner-media.json'
 
-const SITE_URL = 'https://mapltours.do'
+const SITE_URL = 'https://mapltoursdr.com'
 
 /**
  * Where a post's photo was taken, for the caption under it: the place of the tour whose page the photo

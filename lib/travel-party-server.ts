@@ -29,7 +29,7 @@ import {
  * has its own Resend idempotency key, so a retry is delivered once.
  */
 
-const SUPPORT_EMAIL = 'contact@mapltours.do'
+const SUPPORT_EMAIL = 'contact@mapltoursdr.com'
 export const PARTY_TABLE = 'booking_party'
 /** A party copy waits at most this long, so a slow mail service never holds a cron run or a page. */
 const PARTY_SEND_TIMEOUT_MS = 2500

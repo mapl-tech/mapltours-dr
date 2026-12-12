@@ -75,7 +75,7 @@ describe('server-side Meta purchase (Conversions API)', () => {
     const p = buildPurchaseEvent({ ...booking, booking_type: 'tour', pickup: null, dropoff: null }, NOW)
     if ('skipped' in p) throw new Error('unexpected skip')
     const ev = (p.body.data as Record<string, unknown>[])[0]
-    expect(ev.event_source_url).toBe('https://mapltours.do/checkout/confirm')
+    expect(ev.event_source_url).toBe('https://mapltoursdr.com/checkout/confirm')
     expect((ev.custom_data as { contents: unknown }).contents).toEqual([{ id: 'tour', quantity: 1, item_price: 199 }])
   })
 

@@ -192,7 +192,7 @@ export async function setCodeStatus(svc: DB, r: ReferrerRow, user: SessionUser, 
   switch ((data as { result?: string } | null)?.result) {
     case 'done':
     case 'unchanged': return { ok: true }
-    case 'held': return { ok: false, status: 409, message: 'MAPL Tours Dominican Republic has paused this code. Write to contact@mapltours.do to ask why.' }
+    case 'held': return { ok: false, status: 409, message: 'MAPL Tours Dominican Republic has paused this code. Write to contact@mapltoursdr.com to ask why.' }
     case 'retired': return { ok: false, status: 409, message: 'That code is retired and cannot come back. Make a new one instead.' }
     default: return { ok: false, status: 404, message: 'That code was not found. Reload the page.' }
   }

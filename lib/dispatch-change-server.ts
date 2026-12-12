@@ -254,7 +254,7 @@ async function alertNotEmailed(
     ...ctx.plan.legs.map((l) => `${rideLabel(l.leg)}: ${rideDayLong(l.at)} ${clockWords(l.at)}`),
     `Changed by: ${ctx.actor.label}`,
     ...(ctx.detail ? [`Detail: ${ctx.detail}`] : []),
-    `Dispatch: https://mapltours.do/admin/dispatch/${ctx.b.id}`,
+    `Dispatch: https://mapltoursdr.com/admin/dispatch/${ctx.b.id}`,
   ]
   return tellOffice(`Guest not emailed about a change: ${ref}`, `Guest not emailed: ${ref}`, body, lines, `dispatch-change/${ctx.changeId}/office/${why}`)
 }
@@ -265,7 +265,7 @@ async function alertPayeeUnset(ctx: { b: Bk; actor: { label: string }; changeId:
     `New driver not set up for payment: ${ctx.name}`,
     `${ctx.name} is not set up for payment`,
     `${ctx.actor.label} put ${ctx.name} on ${ref}. ${ctx.name} is not on WISE_PAYOUT_RECIPIENTS, so the payout job holds this ride's payment until the name is added on Netlify (with the ride partner's recipient id, if the partner is paid for this driver) and the site is redeployed.`,
-    [`Booking: ${ref}`, `Driver: ${ctx.name}`, `Changed by: ${ctx.actor.label}`, `Dispatch: https://mapltours.do/admin/dispatch/${ctx.b.id}`],
+    [`Booking: ${ref}`, `Driver: ${ctx.name}`, `Changed by: ${ctx.actor.label}`, `Dispatch: https://mapltoursdr.com/admin/dispatch/${ctx.b.id}`],
     `dispatch-change/${ctx.changeId}/office/payee`,
   )
 }

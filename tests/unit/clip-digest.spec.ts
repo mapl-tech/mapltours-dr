@@ -18,7 +18,7 @@ const env = vi.hoisted(() => {
   const saved = Object.fromEntries(keys.map((k) => [k, process.env[k]]))
   process.env.CRON_SECRET = 'clip_digest_spec_secret'
   delete process.env.RESEND_API_KEY
-  process.env.NEXT_PUBLIC_SITE_URL = 'http://mapltours.do' // production's value; emails must still say https
+  process.env.NEXT_PUBLIC_SITE_URL = 'http://mapltoursdr.com' // production's value; emails must still say https
   return { keys, saved }
 })
 
@@ -110,7 +110,7 @@ afterAll(() => {
 /** Tour 104: Damajagua Falls: Climb, Jump & Slide. */
 const FALLS = experiences.find((e) => e.id === 104)!
 const OTHER = experiences.find((e) => e.kind !== 'package' && e.id !== 104)!
-const SITE = 'https://mapltours.do'
+const SITE = 'https://mapltoursdr.com'
 
 function clip(over: Partial<ReviewedClip> = {}): ReviewedClip {
   return { id: 'c1', experience_id: FALLS.id, status: 'approved', admin_notes: null, caption: null, reviewed_at: '2026-10-04T20:00:00Z', ...over }
@@ -119,7 +119,7 @@ function clip(over: Partial<ReviewedClip> = {}): ReviewedClip {
 function call(secret: string | null = 'clip_digest_spec_secret', query = '') {
   const headers: Record<string, string> = {}
   if (secret !== null) headers.authorization = `Bearer ${secret}`
-  return GET(new NextRequest(`https://mapltours.do/api/clip-digest${query}`, { headers }))
+  return GET(new NextRequest(`https://mapltoursdr.com/api/clip-digest${query}`, { headers }))
 }
 
 beforeEach(() => {
@@ -356,7 +356,7 @@ describe('/api/clip-digest', () => {
     db.claims = { u1: [clip({ id: 'a' })] }
     db.users = { u1: { email: 'one@example.com' } }
     await call()
-    expect((db.emails[0].react.props.approved as { link: string }[])[0].link).toBe(`https://mapltours.do/experience/${slugify(FALLS.title)}?clip=a`)
+    expect((db.emails[0].react.props.approved as { link: string }[])[0].link).toBe(`https://mapltoursdr.com/experience/${slugify(FALLS.title)}?clip=a`)
   })
 })
 

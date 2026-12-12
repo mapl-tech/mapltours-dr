@@ -202,7 +202,7 @@ vi.mock('@/lib/supabase/service', () => ({
 import { GET } from '@/app/api/report/bookings/route'
 
 function req(qs: string, headers: Record<string, string> = {}) {
-  return new NextRequest(`https://mapltours.do/api/report/bookings${qs}`, { headers })
+  return new NextRequest(`https://mapltoursdr.com/api/report/bookings${qs}`, { headers })
 }
 const GOOD = `?since=${SINCE}&until=${UNTIL}`
 

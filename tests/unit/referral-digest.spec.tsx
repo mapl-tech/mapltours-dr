@@ -312,7 +312,7 @@ describe('privacy and words', () => {
 /* ── The emails ──────────────────────────────────────────────────────── */
 
 describe('the emails', () => {
-  const common = { pageUrl: 'https://mapltours.do/referrals', supportEmail: 'contact@mapltours.do' }
+  const common = { pageUrl: 'https://mapltoursdr.com/referrals', supportEmail: 'contact@mapltoursdr.com' }
   const news = planDigests(rows(), [], MON_DEC_14).news[0]
 
   test('the weekly news, in the letterhead', async () => {
@@ -380,7 +380,7 @@ vi.mock('@/lib/payouts/notify', () => ({ opsRecipients: () => ['ops@example.com'
 import { GET, POST } from '@/app/api/referrals/digests/route'
 
 describe('the run and the route', () => {
-  const SITE = 'https://mapltours.do'
+  const SITE = 'https://mapltoursdr.com'
   const call = (q = '', auth = 'Bearer s3cret') => GET(new NextRequest(`${SITE}/api/referrals/digests${q}`, { headers: auth ? { authorization: auth } : {} }))
   const json = async (r: Response) => ({ status: r.status, body: await r.json() })
 

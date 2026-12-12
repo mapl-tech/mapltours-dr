@@ -10,7 +10,7 @@ test('sendEmail passes headers and the idempotency key to Resend, and nothing ex
   process.env.RESEND_API_KEY = 'test'
   const { sendEmail } = await import('../../lib/email/send')
   const { createElement } = await import('react')
-  const headers = { 'List-Unsubscribe': '<https://mapltours.do/api/trip-tips/unsubscribe?e=x&t=y>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
+  const headers = { 'List-Unsubscribe': '<https://mapltoursdr.com/api/trip-tips/unsubscribe?e=x&t=y>', 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
   expect((await sendEmail({ to: 'a@example.com', subject: 's', react: createElement('p', null, 'hi'), headers, idempotencyKey: 'k1' })).ok).toBe(true)
   const [payload, options] = calls[0] as [Record<string, unknown>, Record<string, unknown>]
   expect(payload.headers).toEqual(headers)

@@ -7,7 +7,7 @@
  *     (buildQuote / tourPrice, which checkout also uses), same answers.
  *   - The two booking tools run the WebMCP booking tools' own validation
  *     unchanged, capturing the validated ride or tour (capture.ts) and
- *     returning a mapltours.do/book link built from it (booking-link.ts). A
+ *     returning a mapltoursdr.com/book link built from it (booking-link.ts). A
  *     remote booking can never accept a ride the in-browser path refuses.
  *   - book_and_pay_transfer (agent-pay.ts) is listed only when agent payments
  *     are switched on AND the assistant's directory allows payment tools:
@@ -43,7 +43,7 @@ export interface ConnectorTool {
 }
 
 export interface ConnectorContext {
-  /** Absolute origin for links, e.g. https://mapltours.do */
+  /** Absolute origin for links, e.g. https://mapltoursdr.com */
   origin: string
   /** Which assistant this endpoint was added to (/mcp?via=...). */
   via: Via
@@ -113,7 +113,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
     name: 'start_transfer_booking',
     title: 'Get a booking link for a ride',
     description:
-      'Make a mapltours.do booking link for an airport transfer. The traveller opens it on checkout with the ride, flights and times filled in, adds name, email and phone, and pays there (card, Apple Pay, Google Pay or Link). Books and charges nothing by itself. A one-way needs direction: airport_to_hotel takes arrival_at and arrival_flight; hotel_to_airport takes departure_at (or departure_flight_at) and departure_flight. Confirm the ride and its price (get_transfer_quote) with the traveller first.',
+      'Make a mapltoursdr.com booking link for an airport transfer. The traveller opens it on checkout with the ride, flights and times set, adds name, email and phone, and pays there (card, Apple Pay, Google Pay or Link). Books and charges nothing by itself. A one-way needs direction: airport_to_hotel takes arrival_at and arrival_flight; hotel_to_airport takes departure_at (or departure_flight_at) and departure_flight. Confirm the ride and its price (get_transfer_quote) with the traveller first.',
     inputSchema: browserRide.inputSchema,
     annotations: readOnly('Get a booking link for a ride'),
     execute: async (input) => {
@@ -141,7 +141,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
   const start_tour_booking: ConnectorTool = {
     name: 'start_tour_booking',
     title: 'Get a booking link for a tour',
-    description: `Make a mapltours.do booking link for a tour on a date for a party size. The traveller opens it and lands on checkout with the tour, date and guests filled in; they add contact details, accept the activity waiver and pay there. Books and charges nothing by itself. Needs ${MIN_LEAD_TIME_HOURS} hours' notice; get_tour gives the earliest date and the exact price. Confirm tour, date, guests and price with the traveller first.`,
+    description: `Make a mapltoursdr.com booking link for a tour on a date for a party size. The traveller opens it and lands on checkout with the tour, date and guests filled in; they add contact details, accept the activity waiver and pay there. Books and charges nothing by itself. Needs ${MIN_LEAD_TIME_HOURS} hours' notice; get_tour gives the earliest date and the exact price. Confirm tour, date, guests and price with the traveller first.`,
     // The date is required here: without one, checkout would open on a
     // default day the traveller never chose.
     inputSchema: { ...tourSchema, required: ['tour', 'guests', 'date'] },
@@ -177,7 +177,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
     annotations: readOnly('Booking terms'),
     execute: async () => ({
       rides: {
-        pricing: `One all-in price per vehicle for 1 to 4 passengers; 5 to ${MAX_TRANSFER_PASSENGERS} are priced per person; larger groups are quoted by email at contact@mapltours.do. Nothing is added at checkout.`,
+        pricing: `One all-in price per vehicle for 1 to 4 passengers; 5 to ${MAX_TRANSFER_PASSENGERS} are priced per person; larger groups are quoted by email at contact@mapltoursdr.com. Nothing is added at checkout.`,
         includes: [
           'private driver',
           'meet and greet at the airport arrivals with a name sign',
@@ -196,7 +196,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
       cancellation: CANCELLATION,
       payment: 'Paid in US dollars when booking, by card, or by Apple Pay, Google Pay or Link where the device offers them. Stripe processes the payment.',
       currency: 'USD',
-      contact: 'contact@mapltours.do',
+      contact: 'contact@mapltoursdr.com',
       terms: `${origin}/terms`,
       privacy: `${origin}/privacy`,
     }),

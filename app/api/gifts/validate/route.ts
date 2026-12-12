@@ -34,7 +34,7 @@ import { releaseStaleGiftClaims, STALE_RESERVATION_MINUTES } from '@/lib/gift-re
 // hit-detector, which is exactly what this endpoint must not be.
 // It also says, to everyone alike, when a held card frees up: the one case
 // where the code is right and waiting is the fix.
-const UNUSABLE = `That code cannot be used right now. Check it and try again. A gift card applied to a checkout that was not finished frees up again ${STALE_RESERVATION_MINUTES} minutes later. Still stuck? Write to contact@mapltours.do.`
+const UNUSABLE = `That code cannot be used right now. Check it and try again. A gift card applied to a checkout that was not finished frees up again ${STALE_RESERVATION_MINUTES} minutes later. Still stuck? Write to contact@mapltoursdr.com.`
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'

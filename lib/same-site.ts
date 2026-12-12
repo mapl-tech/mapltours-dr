@@ -13,7 +13,7 @@ import { SITE_ORIGIN } from '@/lib/site-origin'
 export function sameSiteRequest(req: Request): boolean {
   const origin = req.headers.get('origin')
   if (!origin) return false
-  const allowed = new Set([SITE_ORIGIN, 'https://www.mapltours.do'])
+  const allowed = new Set([SITE_ORIGIN, SITE_ORIGIN.replace('https://', 'https://www.')])
   try { allowed.add(new URL(req.url).origin) } catch { /* no URL: only the site */ }
   const fwd = req.headers.get('x-forwarded-host')
   if (fwd && /^[a-z0-9.-]+(:\d+)?$/i.test(fwd)) allowed.add(`https://${fwd}`)

@@ -20,7 +20,7 @@ import { PARTY_STOP_PATH, partySecret, stopPartyMember, verifyPartyStop } from '
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const SITE = 'https://mapltours.do'
+const SITE = 'https://mapltoursdr.com'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
@@ -36,7 +36,7 @@ function page(kind: 'confirm' | 'done' | 'invalid', action?: string): string {
            <p>We have not kept your address for anything else. If you change your mind, ask the person who booked to forward their emails.</p>
            <p><a class="btn" href="${SITE}">Back to MAPL Tours Dominican Republic</a></p>`
         : `<h1>This link has expired or is not complete.</h1>
-           <p>Write to contact@mapltours.do and we will stop the emails for you.</p>
+           <p>Write to contact@mapltoursdr.com and we will stop the emails for you.</p>
            <p><a class="btn" href="${SITE}">Back to MAPL Tours Dominican Republic</a></p>`
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Trip emails | MAPL Tours Dominican Republic</title>

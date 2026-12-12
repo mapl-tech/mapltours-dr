@@ -13,7 +13,7 @@ import type { EarningStatus } from './rules'
  * words they are handed already do.
  */
 export function shareMessage(code: string, discountPercent: number): string {
-  return `Save ${discountPercent}% on MAPL Tours Dominican Republic airport rides and tours with my code ${code} at mapltours.do. I earn a commission when you book with my code.`
+  return `Save ${discountPercent}% on MAPL Tours Dominican Republic airport rides and tours with my code ${code} at mapltoursdr.com. I earn a commission when you book with my code.`
 }
 
 /**

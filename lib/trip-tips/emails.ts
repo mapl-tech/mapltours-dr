@@ -173,7 +173,7 @@ export const TIP_TRACK = {
 
 export const SITE = SITE_ORIGIN
 
-/** Every site link: mapltours.do, attributed to this series; `content` names the tip and the slot. */
+/** Every site link: mapltoursdr.com, attributed to this series; `content` names the tip and the slot. */
 export const siteLink = (path: string, content: string) =>
   `${SITE}${path}${path.includes('?') ? '&' : '?'}utm_source=trip_tips&utm_medium=email&utm_campaign=trip_tips&utm_content=${content}`
 
@@ -977,7 +977,7 @@ const homeLine = (home: string) => `Your hotel pickup is ${home}. Be in the lobb
 const codeLine = () => `${POPUP_CODE} takes ${POPUP_PERCENT}% off your first ride or tour, once per email.`
 
 /**
- * app/safety/page.tsx: "Write to contact@mapltours.do and a person replies
+ * app/safety/page.tsx: "Write to contact@mapltoursdr.com and a person replies
  * within 24 hours." The tips come from and reply to that address. "One of
  * us" is that person, in the first person plural the brand speaks in; every
  * reply line in the series uses the same words, and every email ends on its

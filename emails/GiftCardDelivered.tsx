@@ -93,7 +93,7 @@ export default function GiftCardDelivered({
         <Section style={s.cardBody} className="mapl-pad">
           <Text style={s.body}>
             1. Choose your experiences or an airport transfer at{' '}
-            <Link href={siteUrl()}>mapltours.do</Link>.
+            <Link href={siteUrl()}>mapltoursdr.com</Link>.
           </Text>
           <Text style={{ ...s.body, marginTop: 8 }}>
             2. At checkout, enter the code above in the gift card field.

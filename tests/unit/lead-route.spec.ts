@@ -21,7 +21,7 @@ const sha = (s: string) => createHash('sha256').update(s).digest('hex')
 const nfGeo = (code: string) => Buffer.from(JSON.stringify({ city: 'X', country: { code } }), 'utf8').toString('base64')
 
 function req(body: unknown, headers: Record<string, string> = {}) {
-  return new NextRequest('https://mapltours.do/api/lead', {
+  return new NextRequest('https://mapltoursdr.com/api/lead', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0 (iPhone)', cookie: '_fbp=fb.1.1700000000000.123456; other=x', ...headers },
     body: JSON.stringify(body),
@@ -50,14 +50,14 @@ describe('POST /api/lead (the 5% code popup)', () => {
   })
 
   test('a good address goes to the bio function as the site channel, then to the main pixel with the browser event id', async () => {
-    const r = await POST(req({ email: 'Guest@Example.com ', place: 'explore', page: 'https://mapltours.do/explore?utm_source=ig', eventId: 'evt-12345678' }))
+    const r = await POST(req({ email: 'Guest@Example.com ', place: 'explore', page: 'https://mapltoursdr.com/explore?utm_source=ig', eventId: 'evt-12345678' }))
     expect(r.status).toBe(200)
     expect(await r.json()).toEqual({ ok: true, code: 'DOMINICAN5', tips: false })
 
     const up = calls.find((c) => c.url.includes('lead.example.test/api/lead'))!
     // A popup from before the box existed sends no tips fields: that is no consent.
     expect(up.body).toEqual({
-      email: 'guest@example.com', source: 'popup-explore', page: 'https://mapltours.do/explore?utm_source=ig', channel: 'site',
+      email: 'guest@example.com', source: 'popup-explore', page: 'https://mapltoursdr.com/explore?utm_source=ig', channel: 'site',
       optIn: false, optInDefault: 'checked', country: null,
     })
     expect('eventId' in up.body).toBe(false)
@@ -67,7 +67,7 @@ describe('POST /api/lead (the 5% code popup)', () => {
     const ev = (meta.body.data as Array<Record<string, unknown>>)[0]
     expect(ev.event_name).toBe('Lead')
     expect(ev.event_id).toBe('evt-12345678')
-    expect(ev.event_source_url).toBe('https://mapltours.do/explore?utm_source=ig')
+    expect(ev.event_source_url).toBe('https://mapltoursdr.com/explore?utm_source=ig')
     const ud = ev.user_data as Record<string, unknown>
     expect(ud.em).toEqual([sha('guest@example.com')])
     expect(ud.client_ip_address).toBe('203.0.113.9')
@@ -86,7 +86,7 @@ describe('POST /api/lead (the 5% code popup)', () => {
   })
 
   test('no event id from the browser (tracking declined): the email still goes, Meta hears nothing', async () => {
-    const r = await POST(req({ email: 'guest@example.com', place: 'home', page: 'https://mapltours.do/' }))
+    const r = await POST(req({ email: 'guest@example.com', place: 'home', page: 'https://mapltoursdr.com/' }))
     expect(r.status).toBe(200)
     expect(calls.some((c) => c.url.includes('graph.facebook.com'))).toBe(false)
     expect(calls.some((c) => c.url.includes('lead.example.test'))).toBe(true)
@@ -118,7 +118,7 @@ describe('POST /api/lead (the 5% code popup)', () => {
   })
 
   test('the transfers page is a known place', async () => {
-    await POST(req({ email: 'guest@example.com', place: 'transfers', page: 'https://mapltours.do/transfers' }))
+    await POST(req({ email: 'guest@example.com', place: 'transfers', page: 'https://mapltoursdr.com/transfers' }))
     expect(calls.find((c) => c.url.includes('lead.example.test'))!.body.source).toBe('popup-transfers')
   })
 
@@ -270,7 +270,7 @@ describe('buildLeadEvent', () => {
 
   test('an off-site source url falls back to the home page', () => {
     const p = buildLeadEvent({ email: 'a@b.co', eventId: 'evt-12345678', sourceUrl: 'https://evil.example/x' }, 1_700_000_000_000)
-    expect('body' in p && (p.body.data as Array<Record<string, unknown>>)[0].event_source_url).toBe('https://mapltours.do/')
+    expect('body' in p && (p.body.data as Array<Record<string, unknown>>)[0].event_source_url).toBe('https://mapltoursdr.com/')
     expect('body' in p && (p.body.data as Array<Record<string, unknown>>)[0].event_time).toBe(1_700_000_000)
   })
 })
@@ -284,7 +284,7 @@ describe('without a lead function of its own', () => {
     vi.stubGlobal('fetch', fetchSpy)
     try {
       const { POST: post } = await import('@/app/api/lead/route')
-      const r = await post(req({ email: 'guest@example.com', place: 'home', page: 'https://mapltours.do/' }))
+      const r = await post(req({ email: 'guest@example.com', place: 'home', page: 'https://mapltoursdr.com/' }))
       expect(r.status).toBe(503)
       expect(fetchSpy).not.toHaveBeenCalled()
     } finally {

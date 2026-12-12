@@ -591,7 +591,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
       if (!res.ok) {
         setAskError(
           data.error ||
-            'We could not send that. Please email contact@mapltours.do and we will price it.',
+            'We could not send that. Please email contact@mapltoursdr.com and we will price it.',
         )
         setAskState('idle')
         return

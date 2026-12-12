@@ -475,7 +475,7 @@ describe('POST /api/checkout: the intent says which site and booking it is for',
     const data = await res.json()
     expect(res.status).toBe(200)
     const pi = intentOf(data.bookingId)
-    expect(pi.metadata).toMatchObject({ site: 'mapltours.do', booking_id: data.bookingId, booking_type: 'tour' })
+    expect(pi.metadata).toMatchObject({ site: 'mapltoursdr.com', booking_id: data.bookingId, booking_type: 'tour' })
     expect(pi.description).toBe(`MAPL Tours Dominican Republic MAPL-${String(data.bookingId).slice(0, 8).toUpperCase()}`)
     expect(pi.receipt_email).toBeUndefined()
   })
@@ -901,7 +901,7 @@ describe('POST /api/checkout: tours priced by where the guest is staying', () =>
   it('refuses a pickup outside every zone and says how to get a price', async () => {
     const res = await post({ amount: total(2), items: cart(2), customer: at(OUTSIDE), waiverAccepted: true })
     expect(res.status).toBe(400)
-    expect((await res.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect((await res.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     // A guest staying off the north coast types their resort, which no list
     // knows: it names a town off the card (Bávaro), so it is in no region and
     // no area could change that (lib/tour-zone-of, Dec 12 2026). Refused in
@@ -909,7 +909,7 @@ describe('POST /api/checkout: tours priced by where the guest is staying', () =>
     // choose an area.
     const off = await post({ amount: total(2), items: cart(2), customer: at(OFF_THE_COAST), waiverAccepted: true })
     expect(off.status).toBe(400)
-    expect((await off.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect((await off.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
   })
@@ -927,7 +927,7 @@ describe('POST /api/checkout: tours priced by where the guest is staying', () =>
     const res = await post({ amount: total(2), items: cart(2), customer: at(place, { pickupArea: 'puerto_plata' }), waiverAccepted: true })
     expect(res.status).toBe(400)
     const { error } = await res.json()
-    expect(error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect(error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     expect(error).not.toMatch(/[–—]/)
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
@@ -957,7 +957,7 @@ describe('POST /api/checkout: tours priced by where the guest is staying', () =>
     expect(amount).toBe(311)
     const elsewhere = await post({ amount, items, customer: at(HOTEL.test_east), waiverAccepted: true })
     expect(elsewhere.status).toBe(400)
-    expect((await elsewhere.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup in Test East, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect((await elsewhere.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup in Test East, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
     const home = await post({ amount, items, customer: at(HOTEL.puerto_plata), waiverAccepted: true })
@@ -1065,7 +1065,7 @@ describe('POST /api/checkout: a tour priced per person by where the guest is sta
     expect((await noArea.json()).error).toMatch(/priced by where you are staying/)
     const outside = await post({ amount: priced('test_west', 2), items: raft(2), customer: at(OUTSIDE), waiverAccepted: true })
     expect(outside.status).toBe(400)
-    expect((await outside.json()).error).toMatch(/is booked online only for pickups from Test West to Test East\. For a pickup there, write to contact@mapltours\.do and we will send you a price, or remove it from your trip\.$/)
+    expect((await outside.json()).error).toMatch(/is booked online only for pickups from Test West to Test East\. For a pickup there, write to contact@mapltoursdr\.com and we will send you a price, or remove it from your trip\.$/)
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
   })
@@ -1179,7 +1179,7 @@ describe('POST /api/checkout: tours priced for the party, from their one region'
   it('is refused outside its region like any tour priced by area, before any row or intent exists', async () => {
     const res = await post({ amount: 180, items: one(105, 2), customer: at(HOTEL.test_east), waiverAccepted: true })
     expect(res.status).toBe(400)
-    expect((await res.json()).error).toBe('Countryside Buggy Ride for Two is booked online only for pickups in Puerto Plata. For a pickup in Test East, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect((await res.json()).error).toBe('Countryside Buggy Ride for Two is booked online only for pickups in Puerto Plata. For a pickup in Test East, write to contact@mapltoursdr.com and we will send you a price, or remove it from your trip.')
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
   })
@@ -1203,7 +1203,7 @@ describe('POST /api/checkout: a paused tour (lib/tour-pause) is refused before a
   it('alone, at its own price: 400, the reason, nothing created', async () => {
     const res = await post({ amount: 228, items: one(101, 2), customer, waiverAccepted: true })
     expect(res.status).toBe(400)
-    expect((await res.json()).error).toBe('Puerto Plata City Tour with Lunch is not taking bookings right now. Remove it from your trip to book the rest, or write to contact@mapltours.do.')
+    expect((await res.json()).error).toBe('Puerto Plata City Tour with Lunch is not taking bookings right now. Remove it from your trip to book the rest, or write to contact@mapltoursdr.com.')
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
   })

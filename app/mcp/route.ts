@@ -1,5 +1,5 @@
 /**
- * https://mapltours.do/mcp: the MAPL Tours Dominican Republic connector, a remote Model
+ * https://mapltoursdr.com/mcp: the MAPL Tours Dominican Republic connector, a remote Model
  * Context Protocol server any AI assistant can add (Meta's Muse, ChatGPT,
  * Claude, Gemini, Perplexity, Copilot...). The tools live in lib/agent.
  *
@@ -65,7 +65,7 @@ function buildServer(request?: Request): McpServer {
           out = await tool.execute((args && typeof args === 'object' ? args : {}) as Record<string, unknown>)
         } catch (err) {
           console.error('[mcp] tool threw', tool.name, err instanceof Error ? err.message : err)
-          out = { error: 'Something went wrong on our side. Nothing was booked or charged; try again in a moment, or email contact@mapltours.do.' }
+          out = { error: 'Something went wrong on our side. Nothing was booked or charged; try again in a moment, or email contact@mapltoursdr.com.' }
         }
         const failed = typeof out.error === 'string'
         console.info('[mcp]', JSON.stringify({ tool: tool.name, via, ok: !failed, ms: Date.now() - started }))
@@ -163,7 +163,7 @@ export function OPTIONS(): Response {
   return withCors(new Response(null, { status: 204 }))
 }
 
-const ABOUT = 'This is the MAPL Tours Dominican Republic connector for AI assistants (Model Context Protocol, POST only). How to add it: https://mapltours.do/connect\n'
+const ABOUT = 'This is the MAPL Tours Dominican Republic connector for AI assistants (Model Context Protocol, POST only). How to add it: https://mapltoursdr.com/connect\n'
 
 const notHere = () => withCors(new Response(ABOUT, { status: 405, headers: { Allow: 'POST, OPTIONS', 'Content-Type': 'text/plain; charset=utf-8' } }))
 

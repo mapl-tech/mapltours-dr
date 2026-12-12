@@ -5,7 +5,7 @@
  * is set (digits with country code, e.g. 18295551234); an unset number hides
  * the button rather than pointing at a chat nobody answers.
  */
-export const SUPPORT_EMAIL = 'contact@mapltours.do'
+export const SUPPORT_EMAIL = 'contact@mapltoursdr.com'
 /** The sender for the clip emails, under the company's full name. The other
  *  emails use EMAIL_FROM, whose display name is the owner's to change. */
 export const BRAND_FROM = `MAPL Tours Dominican Republic <${SUPPORT_EMAIL}>`

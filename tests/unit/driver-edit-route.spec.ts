@@ -235,7 +235,7 @@ const admins = () => { db.adminUser = { id: 'u-admin', email: 'Owner@Example.com
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const call = async (fn: (r: Request) => Promise<any>, body: Row) => {
-  const res = await fn(new Request('https://mapltours.do/api/x', { method: 'PATCH', body: JSON.stringify(body) }))
+  const res = await fn(new Request('https://mapltoursdr.com/api/x', { method: 'PATCH', body: JSON.stringify(body) }))
   return { status: res.status, json: await res.json() }
 }
 const devon = () => db.tables.drivers[0]
@@ -412,7 +412,7 @@ describe('commit: saved only as confirmed', () => {
     // The ride card offers the email again, and the follow-up sends the new-details email, not a "new driver" one.
     db.mailFails = []
     const kimChange = changes().find((c) => c.booking_id === KIM)!
-    const res = await changePOST(new Request('https://mapltours.do/api/driver/change', { method: 'POST', body: JSON.stringify({ mode: 'email', changeId: kimChange.id, email: 'send' }) }))
+    const res = await changePOST(new Request('https://mapltoursdr.com/api/driver/change', { method: 'POST', body: JSON.stringify({ mode: 'email', changeId: kimChange.id, email: 'send' }) }))
     expect(res.status).toBe(200)
     const again = toGuest('kim@example.com').at(-1)!
     expect(again.subject).toBe('Your driver today: updated details (MAPL-BBBB5678)')
@@ -497,7 +497,7 @@ describe("a fleet manager's own details", () => {
   test("never a fleet manager's name or sign-in email, from the portal; the saved address kept exactly as it is", async () => {
     const name = await call(fleetPATCH, { id: LEE, ...fields(lee()), name: 'Lee Grantham', mode: 'plan' })
     expect(name.status).toBe(403)
-    expect(name.json).toMatchObject({ field: 'name', message: "Only MAPL Tours Dominican Republic changes a fleet manager's name or sign-in email. Write to contact@mapltours.do." })
+    expect(name.json).toMatchObject({ field: 'name', message: "Only MAPL Tours Dominican Republic changes a fleet manager's name or sign-in email. Write to contact@mapltoursdr.com." })
     const email = await call(fleetPATCH, { id: LEE, ...fields(lee()), email: 'lee.g@example.com', mode: 'plan' })
     expect(email.status).toBe(403)
     expect(email.json.field).toBe('email')

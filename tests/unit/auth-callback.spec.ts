@@ -6,7 +6,7 @@ import { describe, test, expect, vi, beforeEach } from 'vitest'
  *
  * The bug this pins (found Oct 2026, fixed Nov 13): the redirect was built
  * from the request's own URL, and behind the custom domain a Netlify function
- * sees its per-deploy host. A guest who had just signed in on mapltours.do
+ * sees its per-deploy host. A guest who had just signed in on mapltoursdr.com
  * was sent to <deploy id>--mapltours.netlify.app/profile, where they have no
  * cookies, and saw the login page as if sign-in had failed.
  */
@@ -35,44 +35,44 @@ const go = async (path: string) => {
 beforeEach(() => { auth.fail = false; auth.codes = [] })
 
 describe('the sign-in callback always returns to the public site', () => {
-  test('seen through the per-deploy host, it still sends the guest to mapltours.do', async () => {
+  test('seen through the per-deploy host, it still sends the guest to mapltoursdr.com', async () => {
     const r = await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fprofile`)
     expect(r.status).toBeGreaterThanOrEqual(300)
-    expect(r.to).toBe('https://mapltours.do/profile')
+    expect(r.to).toBe('https://mapltoursdr.com/profile')
     expect(auth.codes).toEqual(['abc'])
   })
 
   test('the page that asked for sign-in gets the guest back', async () => {
-    expect((await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fsaved`)).to).toBe('https://mapltours.do/saved')
-    expect((await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fdriver`)).to).toBe('https://mapltours.do/driver')
-    expect((await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fadmin%2Fbookings`)).to).toBe('https://mapltours.do/admin/bookings')
-    expect((await go(`${DEPLOY}/auth/callback?code=abc`)).to).toBe('https://mapltours.do/profile')
+    expect((await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fsaved`)).to).toBe('https://mapltoursdr.com/saved')
+    expect((await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fdriver`)).to).toBe('https://mapltoursdr.com/driver')
+    expect((await go(`${DEPLOY}/auth/callback?code=abc&redirect=%2Fadmin%2Fbookings`)).to).toBe('https://mapltoursdr.com/admin/bookings')
+    expect((await go(`${DEPLOY}/auth/callback?code=abc`)).to).toBe('https://mapltoursdr.com/profile')
   })
 
   test('nothing in the address can send the guest off the site', async () => {
     for (const bad of ['%2F%2Fevil.com', 'https%3A%2F%2Fevil.com', '%2F%5Cevil.com', '%2Fprofile%3Fnext%3D%2F%2Fevil.com']) {
       const r = await go(`${DEPLOY}/auth/callback?code=abc&redirect=${bad}`)
-      expect(r.to).toBe('https://mapltours.do/profile')
+      expect(r.to).toBe('https://mapltoursdr.com/profile')
     }
   })
 
   test('a password-reset link lands on the form that sets the new password', async () => {
-    expect((await go(`${DEPLOY}/auth/callback?code=abc&type=recovery`)).to).toBe('https://mapltours.do/login/reset')
+    expect((await go(`${DEPLOY}/auth/callback?code=abc&type=recovery`)).to).toBe('https://mapltoursdr.com/login/reset')
   })
 
   test('a link that does not work goes to the login page, which says so', async () => {
     auth.fail = true
-    expect((await go(`${DEPLOY}/auth/callback?code=used&redirect=%2Fprofile`)).to).toBe('https://mapltours.do/login?error=auth')
-    expect((await go(`${DEPLOY}/auth/callback`)).to).toBe('https://mapltours.do/login?error=auth')
+    expect((await go(`${DEPLOY}/auth/callback?code=used&redirect=%2Fprofile`)).to).toBe('https://mapltoursdr.com/login?error=auth')
+    expect((await go(`${DEPLOY}/auth/callback`)).to).toBe('https://mapltoursdr.com/login?error=auth')
     // A failed reset link never reaches the new-password form.
-    expect((await go(`${DEPLOY}/auth/callback?code=used&type=recovery`)).to).toBe('https://mapltours.do/login?error=auth')
+    expect((await go(`${DEPLOY}/auth/callback?code=used&type=recovery`)).to).toBe('https://mapltoursdr.com/login?error=auth')
   })
 
   test('a local dev server keeps its own address', async () => {
     expect((await go('http://localhost:3100/auth/callback?code=abc&redirect=%2Fsaved')).to).toBe('http://localhost:3100/saved')
     expect(siteOrigin(new URL('http://127.0.0.1:3000/x'))).toBe('http://127.0.0.1:3000')
-    expect(siteOrigin(new URL('https://mapltours.do/x'))).toBe('https://mapltours.do')
-    expect(siteOrigin(new URL('https://deploy-preview-12--mapltours.netlify.app/x'))).toBe('https://mapltours.do')
+    expect(siteOrigin(new URL('https://mapltoursdr.com/x'))).toBe('https://mapltoursdr.com')
+    expect(siteOrigin(new URL('https://deploy-preview-12--mapltours.netlify.app/x'))).toBe('https://mapltoursdr.com')
   })
 
   test('the driver portal is a place sign-in may return to', () => {

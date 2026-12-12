@@ -125,7 +125,7 @@ import { GET as ADMIN_GET, POST as ADMIN_POST, PATCH as ADMIN_PATCH } from '@/ap
 import { NextRequest } from 'next/server'
 import { TERMS_VERSION } from '@/lib/referrals/rules'
 
-const SITE = 'https://mapltours.do'
+const SITE = 'https://mapltoursdr.com'
 const req = (path: string, method: string, body?: unknown, headers: Record<string, string> = { origin: SITE, 'content-type': 'application/json' }) =>
   new NextRequest(`${SITE}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
 const json = async (r: Response) => ({ status: r.status, body: await r.json() })
@@ -273,9 +273,9 @@ describe('/api/admin/referrals', () => {
   test('a test invitation goes to one address, marked, and writes nothing', async () => {
     db.user = { id: 'admin-1', email: 'owner@example.com', email_confirmed_at: '2026-01-01T00:00:00Z' }
     const before = db.tables.referrers.length
-    const r = await json(await ADMIN_POST(req('/api/admin/referrals', 'POST', { action: 'test_invite', to: 'contact@mapltours.do', name: 'Sam Hill' })))
+    const r = await json(await ADMIN_POST(req('/api/admin/referrals', 'POST', { action: 'test_invite', to: 'contact@mapltoursdr.com', name: 'Sam Hill' })))
     expect(r.status).toBe(200)
-    expect(db.mail[0]).toMatchObject({ to: 'contact@mapltours.do', subject: expect.stringMatching(/^\[Test\] /) })
+    expect(db.mail[0]).toMatchObject({ to: 'contact@mapltoursdr.com', subject: expect.stringMatching(/^\[Test\] /) })
     expect(db.mail[0].bcc).toBeUndefined()
     expect(db.tables.referrers.length).toBe(before)
   })

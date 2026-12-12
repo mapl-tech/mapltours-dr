@@ -19,7 +19,7 @@ const base = {
   // Made up: this site's own Tripadvisor listing does not exist yet (REVIEW_URL). The one this
   // test used to carry is MAPL Tours Jamaica's.
   reviewUrl: 'https://www.tripadvisor.ca/UserReviewEdit-g147288-d00000000',
-  supportEmail: 'contact@mapltours.do',
+  supportEmail: 'contact@mapltoursdr.com',
 }
 
 /** react-email escapes apostrophes, so compare on decoded text. */
@@ -187,7 +187,7 @@ describe('compliance holds', () => {
 
   test('offers the private route in addition to the review, not instead of it', async () => {
     const html = decode(await transfer())
-    expect(html).toContain('contact@mapltours.do')
+    expect(html).toContain('contact@mapltoursdr.com')
     expect(html).toMatch(/leave the review as well/i)
   })
 

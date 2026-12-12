@@ -17,7 +17,7 @@ import type { Note } from '@/components/admin/AdminUi'
  * server; this card only shows and sends it.
  */
 
-const TEST_DEFAULT = 'contact@mapltours.do'
+const TEST_DEFAULT = 'contact@mapltoursdr.com'
 
 interface Props {
   booking: Bk

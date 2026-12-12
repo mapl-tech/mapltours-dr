@@ -721,7 +721,7 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
                   },
                   {
                     title: 'Sign in and make your codes',
-                    body: `Your invitation opens your own dashboard at mapltours.do/referrals. Make up to ${spell(referral.maxCodes).toLowerCase()} codes, one for each place you share them.`,
+                    body: `Your invitation opens your own dashboard at mapltoursdr.com/referrals. Make up to ${spell(referral.maxCodes).toLowerCase()} codes, one for each place you share them.`,
                   },
                   {
                     title: 'Add your Wise account, then share',

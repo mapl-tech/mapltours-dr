@@ -28,7 +28,7 @@ const HOTEL = 'pop-casa-marina-beach-and-reef'
 // Monkey Park & Plantation: picks up at hotels from Maimón to Cabarete, Puerto Plata airport and the cruise terminals.
 const TOUR = 'monkey-park-and-plantation'
 
-async function connect(via: string, era: 'legacy' | 'modern', host = 'mapltours.do') {
+async function connect(via: string, era: 'legacy' | 'modern', host = 'mapltoursdr.com') {
   const client = new Client(
     { name: 'mapl-test', version: '1.0.0' },
     era === 'modern' ? { versionNegotiation: { mode: { pin: '2026-07-28' } } } : {},
@@ -98,7 +98,7 @@ describe.each(['legacy', 'modern'] as const)('%s-era client', (era) => {
     const s = struct(r)
     expect(s.status).toBe('booking_link_ready')
     const url = new URL(String(s.bookingUrl))
-    expect(url.origin + url.pathname).toBe('https://mapltours.do/book')
+    expect(url.origin + url.pathname).toBe('https://mapltoursdr.com/book')
     expect(url.searchParams.get('utm_source')).toBe('muse')
     expect(url.searchParams.get('utm_medium')).toBe('ai_agent')
     const parsed = parseHandoff(url.searchParams, new Date('2026-10-01T12:00:00Z'))
@@ -123,14 +123,14 @@ describe.each(['legacy', 'modern'] as const)('%s-era client', (era) => {
     await client.close()
   })
 
-  test("links name mapltours.do even when the function sees Netlify's per-deploy host", async () => {
+  test("links name mapltoursdr.com even when the function sees Netlify's per-deploy host", async () => {
     // Behind the custom domain the request URL is <deploy id>--<site>.netlify.app.
     const client = await connect('muse', era, '6abfa9bd03b6d300087ad7f1--mapltours-do.netlify.app')
     const quote = await client.callTool({ name: 'get_transfer_quote', arguments: { destination: HOTEL, trip_type: 'round_trip', passengers: 2 } })
     const tour = await client.callTool({ name: 'start_tour_booking', arguments: { tour: TOUR, guests: 2, date: '2027-03-07' } })
     for (const r of [quote, tour]) {
       const url = new URL(String(struct(r).bookingUrl))
-      expect(url.origin + url.pathname).toBe('https://mapltours.do/book')
+      expect(url.origin + url.pathname).toBe('https://mapltoursdr.com/book')
     }
     await client.close()
   })
@@ -175,20 +175,20 @@ describe('the payment tool', () => {
 
 describe('HTTP edges', () => {
   test('a client asking GET for a stream, and DELETE, get 405 with a pointer to the connect page', async () => {
-    for (const res of [GET(new Request('https://mapltours.do/mcp', { headers: { accept: 'text/event-stream' } })), DELETE()]) {
+    for (const res of [GET(new Request('https://mapltoursdr.com/mcp', { headers: { accept: 'text/event-stream' } })), DELETE()]) {
       expect(res.status).toBe(405)
       expect(res.headers.get('Allow')).toBe('POST, OPTIONS')
-      expect(await res.text()).toContain('https://mapltours.do/connect')
+      expect(await res.text()).toContain('https://mapltoursdr.com/connect')
     }
   })
 
   test('a person or a reachability check reading the address gets 200 and what it is', async () => {
     for (const accept of ['text/html', '*/*', '']) {
-      const res = GET(new Request('https://mapltours.do/mcp', { headers: accept ? { accept } : {} }))
+      const res = GET(new Request('https://mapltoursdr.com/mcp', { headers: accept ? { accept } : {} }))
       expect(res.status, accept).toBe(200)
-      expect(await res.text()).toContain('https://mapltours.do/connect')
+      expect(await res.text()).toContain('https://mapltoursdr.com/connect')
     }
-    const head = HEAD(new Request('https://mapltours.do/mcp'))
+    const head = HEAD(new Request('https://mapltoursdr.com/mcp'))
     expect(head.status).toBe(200)
     expect(await head.text()).toBe('')
   })
@@ -203,7 +203,7 @@ describe('HTTP edges', () => {
   test('no subscription streams, and the tool list says it never changes', async () => {
     const meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} }
     const post = (id: number, method: string, params: Record<string, unknown>) =>
-      POST(new Request('https://mapltours.do/mcp', {
+      POST(new Request('https://mapltoursdr.com/mcp', {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2026-07-28', 'mcp-method': method },
         body: JSON.stringify({ jsonrpc: '2.0', id, method, params: { ...params, _meta: meta } }),
@@ -218,7 +218,7 @@ describe('HTTP edges', () => {
 
   test('server/discover names the server and both protocol eras', async () => {
     const res = await POST(
-      new Request('https://mapltours.do/mcp', {
+      new Request('https://mapltoursdr.com/mcp', {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2026-07-28', 'mcp-method': 'server/discover' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'server/discover', params: { _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} } } }),
@@ -235,7 +235,7 @@ describe('simple clients and directory checkers', () => {
   // Spec clients accept JSON and SSE; checkers often send one, the fetch default, or nothing.
   const rpc = (accept: string | null, method: string, params: Record<string, unknown> = {}, id: number | null = 1) =>
     POST(
-      new Request('https://mapltours.do/mcp?via=muse', {
+      new Request('https://mapltoursdr.com/mcp?via=muse', {
         method: 'POST',
         headers: { 'content-type': 'application/json', ...(accept === null ? {} : { accept }) },
         body: JSON.stringify(id === null ? { jsonrpc: '2.0', method, params } : { jsonrpc: '2.0', id, method, params }),
@@ -273,7 +273,7 @@ describe('simple clients and directory checkers', () => {
     expect(list.result.tools.map((t: { name: string }) => t.name)).toEqual(NAMES)
     const call = await (await rpc('application/json', 'tools/call', { name: 'get_transfer_quote', arguments: { destination: HOTEL, trip_type: 'round_trip', passengers: 2 } })).json()
     expect(call.result.structuredContent.priceUsd).toBe(getTransferPrice(HOTEL, 'round_trip', 2))
-    expect(String(call.result.structuredContent.bookingUrl)).toMatch(/^https:\/\/mapltours\.do\/book\?/)
+    expect(String(call.result.structuredContent.bookingUrl)).toMatch(/^https:\/\/mapltoursdr\.com\/book\?/)
   })
 
   test('a client that asks for SSE alone still gets SSE', async () => {

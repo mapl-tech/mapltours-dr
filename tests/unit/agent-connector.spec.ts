@@ -36,7 +36,7 @@ vi.mock('@/components/checkout/one-page/pickup-places', async (orig) => {
 
 const NOW = new Date('2026-10-01T12:00:00Z')
 const now = () => NOW
-const O = 'https://mapltours.do'
+const O = 'https://mapltoursdr.com'
 const tools = buildConnectorTools({ origin: O, via: 'muse', now })
 const tool = (name: string) => tools.find((t) => t.name === name)!
 
@@ -161,7 +161,7 @@ describe('every tool', () => {
 
   test('a group too big to book online learns where to go before it asks', () => {
     // Through /mcp the SDK's schema check answers 8+ passengers with only "must be <= 7".
-    expect(tool('get_transfer_quote').description).toContain('8 or more are quoted by email at contact@mapltours.do')
+    expect(tool('get_transfer_quote').description).toContain('8 or more are quoted by email at contact@mapltoursdr.com')
   })
 
   test('nothing listed without the payment switch can charge', () => {

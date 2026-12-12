@@ -274,7 +274,7 @@ export default function TravelPartyGate({
         <p key={problem.n} id={ids.error} className="tp-error" role={problem.alert ? 'alert' : undefined}>{problem.text}</p>
       )}
       <p className="tp-gate-help">
-        {PARTY_COPY.gateHelp} <a href="mailto:contact@mapltours.do">contact@mapltours.do</a>.
+        {PARTY_COPY.gateHelp} <a href="mailto:contact@mapltoursdr.com">contact@mapltoursdr.com</a>.
       </p>
     </form>
   )
