@@ -7166,11 +7166,10 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 .photo-eyebrow--quiet { color: var(--text-on-dark); font-weight: 500; letter-spacing: 0.2em; }
 
 /* ── Where are you headed? (components/transfers/AreaCarousel, Dec 12 2026) ──────────────
-   The six ride areas as map cards in a row that scrolls sideways (owner: "A drawn map card for all six"). The maps use
-   the area pages' own colours (.tm), set here too because those live on the area page's wrapper. */
+   The six ride areas as photo cards in a row that scrolls sideways (owner: "I want image here for the pictures, they
+   can even be tour images"). */
 .areas {
   --areas-gap: 12px;
-  --town-sea: #DCE8F6; --town-land: #FBF8F1; --town-shore: #A9BBCF; --town-road: var(--brand-navy);
   padding: 72px 0 40px; background: var(--bg-warm);
   border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   overflow: hidden;
@@ -7224,22 +7223,10 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 }
 @media (prefers-reduced-motion: reduce) { .areas-card, .areas-card:hover { transition: none; transform: none; } }
 .areas-card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-.areas-map { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--town-sea); border-bottom: 1px solid var(--border); }
-.areas-map svg { display: block; width: 100%; height: 100%; }
-.areas-map-sea { fill: var(--town-sea); }
-.areas-map-land { fill: var(--town-land); stroke: var(--town-shore); stroke-width: 1.5px; stroke-linejoin: round; }
-.areas-map-road-under { fill: none; stroke: #fff; stroke-width: 8px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
-.areas-map-road { fill: none; stroke: var(--town-road); stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin: round; }
-.areas-map-airport { fill: var(--brand-navy); stroke: #fff; stroke-width: 2.5px; }
-.areas-map-here { fill: var(--cta); stroke: #fff; stroke-width: 2.5px; }
-.areas-map-halo { fill: var(--cta); opacity: 0.22; }
-.areas-pin {
-  position: absolute; transform: translate(-50%, calc(-100% - 10px));
-  padding: 2px 8px; border-radius: 9999px; background: #fff; box-shadow: 0 1px 2px rgba(0, 27, 61, 0.16);
-  font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--text-primary); white-space: nowrap; pointer-events: none;
-}
-.areas-pin--here { background: var(--brand-navy); color: #fff; transform: translate(-50%, 10px); }
-.areas-pin--here.areas-pin--above { transform: translate(-50%, calc(-100% - 12px)); }
+.areas-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #DCE8F6; }
+.areas-photo img { transition: transform 0.6s var(--ease-out); }
+@media (hover: hover) { .areas-card:hover .areas-photo img { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .areas-photo img, .areas-card:hover .areas-photo img { transition: none; transform: none; } }
 /* Every card the height of the tallest (a two-line name), its button at the foot. */
 .areas-info { display: flex; flex: 1; flex-direction: column; padding: 16px; }
 .areas-name { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
