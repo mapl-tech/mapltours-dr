@@ -48,7 +48,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <div className="adm-bar-in">
           <Link href={isAdmin ? '/admin/bookings' : '/'} className="adm-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/mapl-logo.svg" alt="MAPL Tours Dominican Republic" width={134} height={32} className="adm-brand-logo" />
+            <img src="/mapl-logo.svg" alt="MAPL Tours Dominican Republic" width={84} height={44} className="adm-brand-logo" />
             <span className="adm-brand-tag">Admin</span>
           </Link>
           <Link href="/" className="adm-bar-out">

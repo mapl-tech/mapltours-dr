@@ -4534,7 +4534,9 @@ a.pf-stat:hover { background: var(--surface); }
   padding: 4px clamp(16px, 3vw, 48px);
 }
 .adm-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: inherit; text-decoration: none; flex-shrink: 0; }
-.adm-brand-logo { display: block; height: 32px; width: auto; }
+/* 44px: the Dominican lockup is taller than Jamaica's (978x510 against 978x453), so at 32px its two-line
+   "DOMINICAN REPUBLIC" was a few pixels high (Dec 12 2026; the site's header went to 47px for the same reason). */
+.adm-brand-logo { display: block; height: 44px; width: auto; margin: -6px 0; }
 .adm-brand-tag {
   padding-left: 12px; border-left: 1px solid var(--border-strong);
   font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
