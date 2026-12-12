@@ -7165,6 +7165,95 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 }
 .photo-eyebrow--quiet { color: var(--text-on-dark); font-weight: 500; letter-spacing: 0.2em; }
 
+/* ── Where are you headed? (components/transfers/AreaCarousel, Dec 12 2026) ──────────────
+   The six ride areas as map cards in a row that scrolls sideways (owner: "A drawn map card for all six"). The maps use
+   the area pages' own colours (.tm), set here too because those live on the area page's wrapper. */
+.areas {
+  --areas-gap: 12px;
+  --town-sea: #DCE8F6; --town-land: #FBF8F1; --town-shore: #A9BBCF; --town-road: var(--brand-navy);
+  padding: 72px 0 40px; background: var(--bg-warm);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+@media (min-width: 768px) { .areas { --areas-gap: 16px; } }
+.areas-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.areas-kicker {
+  margin: 0; font-family: var(--font-dm-sans); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-text);
+}
+.areas-title {
+  margin: 10px 0 0; font-family: var(--font-dm-sans); font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary);
+}
+.areas-title em { font-style: italic; font-weight: 500; }
+.areas-sub { margin: 8px 0 0; max-width: 34em; font-family: var(--font-dm-sans); font-size: 16px; line-height: 1.5; color: var(--text-secondary); }
+.areas-controls { display: flex; gap: 8px; margin-left: auto; }
+.areas-controls[hidden] { display: none; }
+.areas-btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid #8A857C; background: #fff; color: var(--text-primary);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.areas-btn:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) { .areas-btn:not(:disabled):hover { background: var(--brand-navy); color: #fff; } }
+.areas-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* Native scrolling with snap points: a finger, a trackpad, the keyboard and a screen reader move it the usual way. */
+.areas-track {
+  display: flex; gap: var(--areas-gap); list-style: none;
+  max-width: 1180px; margin: 0 auto; padding: 8px 16px 14px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+@media (min-width: 768px) { .areas-track { padding-inline: 24px; scroll-padding-inline: 24px; } }
+.areas-track::-webkit-scrollbar { display: none; }
+.areas-track > li { flex: 0 0 auto; display: flex; scroll-snap-align: start; }
+/* The edge with more cards past it fades, so the row says it goes on; at each end that side is crisp again. */
+.areas-track[data-more-end] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
+.areas-track[data-more-start] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px); mask-image: linear-gradient(90deg, transparent, #000 64px); }
+.areas-track[data-more-start][data-more-end] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent); }
+.areas-card {
+  display: flex; flex-direction: column; width: min(78vw, 300px); padding: 0;
+  border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+  background: #fff; color: var(--text-primary); text-align: left; font-family: var(--font-dm-sans);
+  cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .areas-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .areas-card:hover .areas-go { background: #001B3D; }
+}
+@media (prefers-reduced-motion: reduce) { .areas-card, .areas-card:hover { transition: none; transform: none; } }
+.areas-card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.areas-map { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--town-sea); border-bottom: 1px solid var(--border); }
+.areas-map svg { display: block; width: 100%; height: 100%; }
+.areas-map-sea { fill: var(--town-sea); }
+.areas-map-land { fill: var(--town-land); stroke: var(--town-shore); stroke-width: 1.5px; stroke-linejoin: round; }
+.areas-map-road-under { fill: none; stroke: #fff; stroke-width: 8px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.areas-map-road { fill: none; stroke: var(--town-road); stroke-width: 3.5px; stroke-linecap: round; stroke-linejoin: round; }
+.areas-map-airport { fill: var(--brand-navy); stroke: #fff; stroke-width: 2.5px; }
+.areas-map-here { fill: var(--cta); stroke: #fff; stroke-width: 2.5px; }
+.areas-map-halo { fill: var(--cta); opacity: 0.22; }
+.areas-pin {
+  position: absolute; transform: translate(-50%, calc(-100% - 10px));
+  padding: 2px 8px; border-radius: 9999px; background: #fff; box-shadow: 0 1px 2px rgba(0, 27, 61, 0.16);
+  font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--text-primary); white-space: nowrap; pointer-events: none;
+}
+.areas-pin--here { background: var(--brand-navy); color: #fff; transform: translate(-50%, 10px); }
+.areas-pin--here.areas-pin--above { transform: translate(-50%, calc(-100% - 12px)); }
+/* Every card the height of the tallest (a two-line name), its button at the foot. */
+.areas-info { display: flex; flex: 1; flex-direction: column; padding: 16px; }
+.areas-name { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.areas-drive { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--text-secondary); }
+.areas-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; margin: 10px 0 14px; font-size: 14px; color: var(--text-secondary); }
+.areas-price strong { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.areas-go {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: auto;
+  border-radius: 999px; background: var(--brand-navy); color: #fff; font-size: 15px; font-weight: 700;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.areas-foot { margin: 12px auto 0; font-family: var(--font-dm-sans); font-size: 15px; color: var(--text-secondary); }
+.areas-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ── The quote under the quote card's Book button (components/transfers/PickupQuote, Dec 12 2026) ── */
 .pickup-quote {
   margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--border);

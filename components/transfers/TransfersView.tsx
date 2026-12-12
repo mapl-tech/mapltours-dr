@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useMemo, useState, useId, isValidElement, cloneElement, useEffect, useRef } from 'react'
+import { Fragment, useMemo, useState, useId, isValidElement, cloneElement, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { getImageProps } from 'next/image'
@@ -43,25 +43,9 @@ import {
 } from '@/lib/airport-transfers-content'
 import ReviewCarousel from '@/components/ReviewCarousel'
 import PickupQuote from './PickupQuote'
+import AreaCarousel from './AreaCarousel'
 import type { AreaLink } from '@/lib/transfer-areas'
 
-/* High-intent shortcut routes, these are the searches that convert. Click
-   one and the quote calculator preselects, then we scroll the user there
-   so they can hit "Book" in two taps. Prices are read from the live ZONES
-   table so they stay in sync with rate changes. */
-const POPULAR_ROUTES: Array<{
-  destinationId: string
-  label: string
-  /** SEO + screen-reader copy for the long-tail keyword */
-  searchPhrase: string
-}> = [
-  { destinationId: 'pop-vh-gran-ventana-beach-resort', label: 'POP → Playa Dorada', searchPhrase: 'Puerto Plata airport to Playa Dorada private transfer' },
-  { destinationId: 'pop-casa-marina-beach-and-reef', label: 'POP → Sosúa', searchPhrase: 'Puerto Plata airport to Sosúa transfer' },
-  { destinationId: 'pop-viva-tangerine-by-wyndham', label: 'POP → Cabarete', searchPhrase: 'Puerto Plata airport to Cabarete transfer' },
-  { destinationId: 'pop-riu-bachata', label: 'POP → Maimón', searchPhrase: 'Puerto Plata airport to Maimón and Amber Cove transfer' },
-  { destinationId: 'sti-vh-gran-ventana-beach-resort', label: 'STI → Playa Dorada', searchPhrase: 'Santiago airport to Puerto Plata transfer' },
-  { destinationId: 'sdq-vh-gran-ventana-beach-resort', label: 'SDQ → Playa Dorada', searchPhrase: 'Santo Domingo airport to Puerto Plata transfer' },
-]
 
 /** A zone's drive without its airport, to follow a place name: "about 25 min", "20–25 min". */
 const driveIn = (z: TransferZone) => {
@@ -126,12 +110,6 @@ const ROUTE_GUIDE: Array<{ id: string; heading: string; travel: string; destinat
     body: 'Landing in Punta Cana and staying on the north coast? This is the longest ride we drive, right across the island in a private air-conditioned minivan, with comfort stops along the way.',
   },
 ]
-
-/** The drive to a destination, as its zone states it, without the airport ("25–35 min"). */
-const driveOf = (destinationId: string) => {
-  const d = getDestination(destinationId)
-  return d ? ZONES[d.zone].duration.replace(/ from [A-Z]{3}$/, '') : ''
-}
 
 /** Text that names one of our airports: its code, or the word "airport". */
 const AIRPORT_TEXT = new RegExp(`\\b(${AIRPORT_CODES.join('|')})\\b|\\bairport\\b`, 'i')
@@ -534,6 +512,25 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
     card?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+  // An area card: back to the quote card with the hotel list open on that area, once the page has stopped moving
+  // (opening it mid-scroll fought the picker's own scroll into view; MAPL Tours Jamaica's AreaCarousel, the same way).
+  const [browse, setBrowse] = useState<string | null>(null)
+  const clearBrowse = useCallback(() => setBrowse(null), [])
+  const browseArea = (query: string) => {
+    const card = document.getElementById('quote')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let done = false
+    const open = () => {
+      if (done) return
+      done = true
+      window.removeEventListener('scrollend', open)
+      setBrowse(query)
+    }
+    window.addEventListener('scrollend', open)
+    window.setTimeout(open, reduce ? 50 : 900)
+    card?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }
+
   // Prefill the calculator from a popular-route tile, then scroll the user
   // to the booking card. Two taps from cold land to checkout: tile, then
   // "Book for $X →".
@@ -648,45 +645,6 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
     </>
   )
 
-  const routesSection = (
-      <section className="xfer-routes-section" aria-label="Popular airport-transfer routes">
-        <div className="container" style={{ maxWidth: 1100 }}>
-          <div className="xfer-routes-head">
-            <Kicker>Most-booked routes</Kicker>
-            <h2 className="xfer-routes-h2">Tap a route to book in two taps.</h2>
-          </div>
-          <div className="xfer-routes-grid">
-            {POPULAR_ROUTES.map((r) => {
-              const q = buildQuote(r.destinationId, 'round_trip', 1)
-              if (!q) return null
-              return (
-                <button
-                  key={r.destinationId}
-                  type="button"
-                  className="xfer-route-tile"
-                  onClick={() => selectRoute(r.destinationId)}
-                  aria-label={`${r.searchPhrase}, round-trip from ${formatPrice(q.priceUsd)}`}
-                >
-                  <div className="xfer-route-tile-top">
-                    <span className="xfer-route-tile-label"><RouteText text={r.label} /></span>
-                    <span className="xfer-route-tile-time">{driveOf(r.destinationId)}</span>
-                  </div>
-                  <div className="xfer-route-tile-bottom">
-                    <span className="xfer-route-tile-amount">
-                      <span className="xfer-route-tile-from">From</span>
-                      <span className="xfer-route-tile-price">{formatPrice(q.priceUsd)}</span>
-                    </span>
-                    <span className="xfer-route-tile-rt">round-trip</span>
-                  </div>
-                  {/* On a phone the row ends on the arrow alone (styles below). */}
-                  <span className="xfer-route-tile-cta"><span className="xfer-route-tile-cta-text">Book</span><Arrow /></span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-  )
 
   return (
     <div
@@ -818,6 +776,8 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
                     onQueryChange={setHotelQuery}
                     onNotListed={openNotListed}
                     airport={airport}
+                    browse={pickupOffer === 'hotels' ? browse : null}
+                    onBrowsed={clearBrowse}
                   />
                 </Field>
               </div>
@@ -850,6 +810,8 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
                     onQueryChange={setHotelQuery}
                     onNotListed={openNotListed}
                     airport={airport}
+                    browse={dropoffOffer === 'hotels' ? browse : null}
+                    onBrowsed={clearBrowse}
                   />
                 </Field>
               </div>
@@ -1093,7 +1055,6 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
       </section>
 
       {hotel ? <HotelDetails hotel={hotel} trustItems={trustItems} /> : null}
-      {hotel ? routesSection : null}
 
       {/* Phones put the quote card first; the trust strip follows it here.
           /transfers does the same on wide screens (--wide, Dec 5 2026): in the
@@ -1123,8 +1084,9 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
         }
       />
 
-      {/* ───────────── POPULAR ROUTES (high-intent capture), after the card and its trust strip ───────────── */}
-      {hotel ? null : routesSection}
+      {/* ───────────── WHERE ARE YOU HEADED: the six areas as map cards; a tap opens the hotel list on that area
+          (components/transfers/AreaCarousel, Dec 12 2026). It took the place of six popular-route tiles. ───────────── */}
+      <AreaCarousel onPick={browseArea} />
 
       {/* ───────────── WHY MAPL Tours (value prop) ───────────── */}
       <section className="xfer-why-section">
@@ -1454,107 +1416,6 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
           color: var(--text-primary);
           font-weight: 700;
           font-family: var(--font-dm-sans);
-        }
-
-        /* Popular routes section */
-        .xfer-routes-section {
-          padding: 40px 20px 16px;
-        }
-        .xfer-routes-head {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 16px;
-          margin-bottom: 20px;
-          flex-wrap: wrap;
-        }
-        .xfer-routes-h2 {
-          font-family: var(--font-dm-sans);
-          font-weight: 700;
-          font-size: clamp(1.15rem, 2vw, 1.4rem);
-          letter-spacing: -0.01em;
-          color: var(--text-primary);
-        }
-        /* Three a row from 900px, so six routes sit 3 + 3 with each route on
-           one line (auto-fit gave 4 + 2, with "Playa Dorada" broken over two
-           lines); two on a tablet; rows on a phone (below). */
-        .xfer-routes-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 16px;
-        }
-        @media (min-width: 900px) {
-          .xfer-routes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        .xfer-route-tile {
-          position: relative;
-          text-align: left;
-          padding: 18px 20px 16px;
-          border-radius: var(--r-lg);
-          border: 1px solid var(--border);
-          background: #fff;
-          cursor: pointer;
-          transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          font-family: var(--font-dm-sans);
-        }
-        .xfer-route-tile:hover {
-          transform: translateY(-3px);
-          box-shadow: var(--shadow-md);
-          border-color: var(--border-strong);
-        }
-        .xfer-route-tile-top {
-          display: flex;
-          align-items: baseline;
-          justify-content: space-between;
-          gap: 10px;
-        }
-        .xfer-route-tile-label {
-          font-family: var(--font-dm-sans);
-          font-weight: 700;
-          font-size: 16px;
-          letter-spacing: -0.005em;
-          color: var(--text-primary);
-        }
-        .xfer-route-tile-time {
-          font-size: 13px;
-          color: var(--text-tertiary);
-          font-weight: 600;
-          letter-spacing: 0.02em;
-        }
-        .xfer-route-tile-bottom {
-          display: flex;
-          align-items: baseline;
-          gap: 6px;
-        }
-        .xfer-route-tile-amount { display: inline-flex; align-items: baseline; gap: 6px; }
-        .xfer-route-tile-from {
-          font-size: 13px;
-          color: var(--text-tertiary);
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          font-weight: 700;
-        }
-        .xfer-route-tile-price {
-          font-family: var(--font-dm-sans);
-          font-weight: 800;
-          font-size: 26px;
-          letter-spacing: -0.005em;
-          color: var(--text-primary);
-          font-feature-settings: 'tnum' 1;
-        }
-        .xfer-route-tile-rt {
-          font-size: 13px;
-          color: var(--text-tertiary);
-        }
-        .xfer-route-tile-cta {
-          font-size: 13px;
-          font-weight: 700;
-          color: var(--text-primary);
-          letter-spacing: 0.04em;
-          margin-top: 2px;
         }
 
         /* Quote-card live activity strip */
@@ -2014,7 +1875,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
           .xfer-page > .xfer-hero { order: 0; }
           .xfer-page > .xfer-quote-section { order: 1; }
           .xfer-page > .xfer-trust-mobile { order: 2; }
-          .xfer-page > .xfer-routes-section { order: 3; }
+          .xfer-page > .xfer-areas { order: 3; }
           .xfer-page > .xfer-why-section { order: 4; }
           /* The rate card keeps the page's 48px rhythm on a tablet too (its own rule gives 64/72 from 768). */
           .xfer-page > .fare-section { order: 5; padding: 48px 0; }
@@ -2070,23 +1931,6 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
           .xfer-sticky-cta[data-hidden='true'] { display: none; }
           .xfer-final-cta { padding-bottom: 120px; }
           .xfer-savings-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-          .xfer-routes-section { padding: 28px 0 8px; }
-          /* Route tiles as rows on a phone (Dec 11 2026): the route and its
-             drive, the fare, an arrow. Six stacked cards ran to 1,032px. */
-          .xfer-routes-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-          .xfer-route-tile {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto auto;
-            align-items: center;
-            column-gap: 12px;
-            min-height: 64px;
-            padding: 12px 16px;
-          }
-          .xfer-route-tile-top { flex-direction: column; align-items: flex-start; gap: 2px; }
-          .xfer-route-tile-bottom { flex-direction: column; align-items: flex-end; gap: 0; }
-          .xfer-route-tile-price { font-size: 20px; }
-          .xfer-route-tile-cta { margin-top: 0; }
-          .xfer-route-tile-cta-text { display: none; }
           .xfer-hero-price-strip { font-size: 13px; }
         }
         /* Paragraphs are 16px below 1024px, the site's rule (.body-copy). */
@@ -2097,9 +1941,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
         }
         @media (prefers-reduced-motion: reduce) {
           .xfer-faq-item summary::after,
-          .xfer-guide-item summary::after,
-          .xfer-route-tile { transition: none; }
-          .xfer-route-tile:hover { transform: none; }
+          .xfer-guide-item summary::after { transition: none; }
         }
       `}</style>
     </div>

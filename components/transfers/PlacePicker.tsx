@@ -92,6 +92,8 @@ export default function PlacePicker({
   onQueryChange,
   onNotListed,
   airport,
+  browse,
+  onBrowsed,
 }: {
   /** Injected by <Field> so its <label htmlFor> reaches the input. */
   id?: string
@@ -121,6 +123,12 @@ export default function PlacePicker({
   onNotListed?: (query: string) => void
   /** The airport the ride meets: a hotel box offers only the hotels served from it. */
   airport?: AirportCode
+  /**
+   * An area's name from the "Where are you headed?" cards (AreaCarousel): the box takes the focus, searches it and
+   * opens its list on that area's hotels, then says so through onBrowsed so the page can let it go.
+   */
+  browse?: string | null
+  onBrowsed?: () => void
 }) {
   const listId = useId()
   const [open, setOpen] = useState(false)
@@ -128,6 +136,16 @@ export default function PlacePicker({
   const [active, setActive] = useState(0)
   const wrapRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (!browse) return
+    inputRef.current?.focus({ preventScroll: true })
+    setQuery(browse)
+    setActive(0)
+    setOpen(true)
+    onBrowsed?.()
+  }, [browse, onBrowsed])
 
   const chosen: TransferDestination | undefined = useMemo(
     () => DESTINATIONS.find((d) => d.id === value),
@@ -290,6 +308,7 @@ export default function PlacePicker({
           className={`pp-lead pp-lead-${open || !chosenLabel ? 'search' : isAirport ? 'airport' : 'hotel'}`}
         />
         <input
+          ref={inputRef}
           id={id}
           className="field-input pp-input"
           role="combobox"
