@@ -224,7 +224,7 @@ const rideBooking = {
   driver_name: 'Devon Brown', driver_phone: '+1 809 555 0100', driver_vehicle: 'Toyota Noah minivan, black', driver_plate: 'PJ 1234',
   dispatch: { dayof_arrival_sent: '2026-11-18T06:00:54.936Z' },
   booking_items: [{
-    hotel: 'Riu Bachata', airport: 'STI', zone: 'STI:maimon', trip_type: 'round_trip', passengers: 2,
+    hotel: 'Senator Puerto Plata Spa Resort', airport: 'STI', zone: 'STI:maimon', trip_type: 'round_trip', passengers: 2,
     arrival_at: '2026-11-18T13:09:00+00:00', arrival_flight: '521', departure_at: '2026-11-25T16:22:00+00:00', departure_flight: '922',
   }],
 }

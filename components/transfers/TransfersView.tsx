@@ -83,8 +83,8 @@ const ROUTE_GUIDE: Array<{ id: string; heading: string; travel: string; destinat
     id: 'pop-to-cofresi-and-maimon',
     heading: 'Puerto Plata airport (POP) to Cofresí and Maimón',
     travel: `Cofresí ${driveIn('POP:cofresi')}, Maimón ${driveIn('POP:maimon')}`,
-    destinationId: 'pop-riu-bachata',
-    body: 'West of the city are the Lifestyle resort at Cofresí and the Riu hotels at Maimón, beside the Amber Cove cruise terminal: the farthest hotels from the airport, on the other side of Puerto Plata.'
+    destinationId: 'pop-senator-puerto-plata-spa-resort',
+    body: 'West of the city are the Lifestyle resort at Cofresí and the Senator and Playabachata resorts at Maimón, beside the Amber Cove cruise terminal: the farthest hotels from the airport, on the other side of Puerto Plata.'
       + (oneFareFrom('POP') ? ' The fare from POP is the same as to the beaches nearer the airport.' : ''),
   },
   {

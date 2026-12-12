@@ -25,7 +25,9 @@ export const INDEXED_RIDE_AIRPORT = 'POP'
  * (CLAUDE.md, "Rides"). Their pages stay up for anyone who books by the old name, out of search results, until the
  * hotel list is fixed with Lasanc.
  */
-export const OUTDATED_HOTEL_IDS: ReadonlySet<string> = new Set(['riu-bachata', 'riu-mambo', 'riu-merengue'])
+// Empty since Dec 12 2026: the three Riu rows left the card and their pages redirect (next.config.mjs). Kept so a
+// name found out of date later can be held out of search until it is fixed.
+export const OUTDATED_HOTEL_IDS: ReadonlySet<string> = new Set<string>()
 
 /** Whether a hotel ride page belongs in search results and the sitemap. */
 export function isIndexedRidePage(d: Pick<TransferDestination, 'id' | 'airport' | 'hotelId'>): boolean {

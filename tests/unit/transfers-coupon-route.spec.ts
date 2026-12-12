@@ -88,8 +88,8 @@ function builder(table: string) {
 }
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: () => ({ from: (t: string) => builder(t) }) }))
 
-// A one-way ride from Puerto Plata airport to Riu Bachata, next year, with the flight the route insists on.
-const DEST = 'pop-riu-bachata'
+// A one-way ride from Puerto Plata airport to Senator Puerto Plata Spa Resort, next year, with the flight the route insists on.
+const DEST = 'pop-senator-puerto-plata-spa-resort'
 const item = { destinationId: DEST, tripType: 'one_way' as const, passengers: 2, fromAirport: true, arrivalAt: '2027-06-15T14:30', arrivalFlight: 'AA1234' }
 const gross = getTransferPrice(DEST, 'one_way', 2)!
 const cost = driverCost(DEST, 'one_way', 2)!

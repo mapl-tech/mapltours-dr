@@ -43,7 +43,7 @@ import { GET } from '../../app/api/profile/bookings/route'
  */
 
 // Puerto Plata rides: a stored ride names its airport (booking_items.airport) and its zone.
-const ride = { hotel: 'Riu Bachata', airport: 'POP', zone: 'POP:maimon' }
+const ride = { hotel: 'Senator Puerto Plata Spa Resort', airport: 'POP', zone: 'POP:maimon' }
 const arrival = { ...ride, trip_type: 'one_way', arrival_at: '2026-10-18T21:05:00+00:00', departure_at: null }
 const departure = { ...ride, trip_type: 'one_way', arrival_at: null, departure_at: '2026-10-18T14:30:00+00:00' }
 const round = {
@@ -53,31 +53,31 @@ const round = {
 
 describe('transferTitle', () => {
   test('an airport-to-hotel ride reads the airport to the hotel, as it always did', () => {
-    expect(transferTitle(arrival)).toBe('Airport transfer: POP to Riu Bachata')
+    expect(transferTitle(arrival)).toBe('Airport transfer: POP to Senator Puerto Plata Spa Resort')
   })
 
   test('a hotel-to-airport one-way reads the hotel to the airport', () => {
-    expect(transferTitle(departure)).toBe('Airport transfer: Riu Bachata to POP')
+    expect(transferTitle(departure)).toBe('Airport transfer: Senator Puerto Plata Spa Resort to POP')
   })
 
   test('a round trip keeps its label and starts at the airport', () => {
-    expect(transferTitle(round)).toBe('Airport transfer (round trip): POP to Riu Bachata')
+    expect(transferTitle(round)).toBe('Airport transfer (round trip): POP to Senator Puerto Plata Spa Resort')
   })
 
   test('falls back to the destination, then to "your hotel"', () => {
-    expect(transferTitle({ destination: 'Riu Bachata', airport: 'POP', arrival_at: arrival.arrival_at })).toBe('Airport transfer: POP to Riu Bachata')
+    expect(transferTitle({ destination: 'Senator Puerto Plata Spa Resort', airport: 'POP', arrival_at: arrival.arrival_at })).toBe('Airport transfer: POP to Senator Puerto Plata Spa Resort')
     expect(transferTitle({ airport: 'POP', departure_at: departure.departure_at })).toBe('Airport transfer: your hotel to POP')
   })
 
   test("names the ride's own airport: the stored code, else its zone's, else 'the airport'", () => {
     // Four airports, not one (lib/airports rideAirport).
-    expect(transferTitle({ hotel: 'Riu Bachata', airport: 'SDQ', zone: 'SDQ:maimon', arrival_at: arrival.arrival_at })).toBe('Airport transfer: SDQ to Riu Bachata')
+    expect(transferTitle({ hotel: 'Senator Puerto Plata Spa Resort', airport: 'SDQ', zone: 'SDQ:maimon', arrival_at: arrival.arrival_at })).toBe('Airport transfer: SDQ to Senator Puerto Plata Spa Resort')
     expect(transferTitle({ hotel: 'Casa Marina Beach & Reef', zone: 'STI:sosua', departure_at: departure.departure_at })).toBe('Airport transfer: Casa Marina Beach & Reef to STI')
-    expect(transferTitle({ hotel: 'Riu Bachata', arrival_at: arrival.arrival_at })).toBe('Airport transfer: the airport to Riu Bachata')
+    expect(transferTitle({ hotel: 'Senator Puerto Plata Spa Resort', arrival_at: arrival.arrival_at })).toBe('Airport transfer: the airport to Senator Puerto Plata Spa Resort')
   })
 
   test('a ride with no timestamps at all keeps the old reading', () => {
-    expect(transferTitle({ ...ride, trip_type: 'one_way' })).toBe('Airport transfer: POP to Riu Bachata')
+    expect(transferTitle({ ...ride, trip_type: 'one_way' })).toBe('Airport transfer: POP to Senator Puerto Plata Spa Resort')
   })
 })
 
@@ -86,20 +86,20 @@ describe('the cancellation and refund emails', () => {
 
   test('a hotel-to-airport one-way carries its direction and its pickup date', () => {
     const [item] = shapeItems(transferBooking, [{ ...departure, passengers: 2 }])
-    expect(item.title).toBe('Airport transfer: Riu Bachata to POP')
+    expect(item.title).toBe('Airport transfer: Senator Puerto Plata Spa Resort to POP')
     expect(item.date).toBe('2026-10-18')
     expect(item.travelers).toBe(2)
   })
 
   test('an airport-to-hotel one-way is unchanged', () => {
     const [item] = shapeItems(transferBooking, [{ ...arrival, passengers: 3 }])
-    expect(item.title).toBe('Airport transfer: POP to Riu Bachata')
+    expect(item.title).toBe('Airport transfer: POP to Senator Puerto Plata Spa Resort')
     expect(item.date).toBe('2026-10-18')
   })
 
   test('a round trip is dated by its arrival, as before', () => {
     const [item] = shapeItems(transferBooking, [{ ...round, passengers: 2 }])
-    expect(item.title).toBe('Airport transfer (round trip): POP to Riu Bachata')
+    expect(item.title).toBe('Airport transfer (round trip): POP to Senator Puerto Plata Spa Resort')
     expect(item.date).toBe('2026-10-18')
   })
 
@@ -125,8 +125,8 @@ describe("the guest's Profile", () => {
     ]
     const res = await GET()
     const { data } = (await res.json()) as { data: Array<{ booking_items: Array<{ title: string; date: string }> }> }
-    expect(data[0].booking_items[0].title).toBe('Airport transfer: Riu Bachata to POP')
+    expect(data[0].booking_items[0].title).toBe('Airport transfer: Senator Puerto Plata Spa Resort to POP')
     expect(data[0].booking_items[0].date).toBe('2026-10-18')
-    expect(data[1].booking_items[0].title).toBe('Airport transfer: POP to Riu Bachata')
+    expect(data[1].booking_items[0].title).toBe('Airport transfer: POP to Senator Puerto Plata Spa Resort')
   })
 })

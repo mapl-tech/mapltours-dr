@@ -66,9 +66,9 @@ describe('the table itself', () => {
   test('one hotel is one name, province and area, with one row per airport it is sold from', () => {
     const byHotel = new Map<string, typeof DESTINATIONS>()
     for (const d of DESTINATIONS) if (d.hotelId) byHotel.set(d.hotelId, [...(byHotel.get(d.hotelId) ?? []), d])
-    // 46 north-coast hotels (Dec 10 2026), each with its 4 rows, and 24 area rows: 208.
-    expect(DESTINATIONS).toHaveLength(208)
-    expect(byHotel.size).toBe(46)
+    // 43 north-coast hotels (Dec 12 2026: the three old Riu names left), each with its 4 rows, and 24 area rows: 196.
+    expect(DESTINATIONS).toHaveLength(196)
+    expect(byHotel.size).toBe(43)
     let multi = 0
     for (const [hotel, rows] of Array.from(byHotel.entries())) {
       expect(new Set(rows.map((r) => r.name)).size, hotel).toBe(1)
@@ -78,9 +78,9 @@ describe('the table itself', () => {
       if (rows.length > 1) multi++
     }
     // Every north-coast hotel is sold from all four airports: Puerto Plata, Santiago, Santo Domingo and Punta Cana.
-    expect(multi).toBe(46)
-    expect(byHotel.get('riu-bachata')!.map((d) => d.id)).toEqual([
-      'pop-riu-bachata', 'sti-riu-bachata', 'sdq-riu-bachata', 'puj-riu-bachata',
+    expect(multi).toBe(43)
+    expect(byHotel.get('senator-puerto-plata-spa-resort')!.map((d) => d.id)).toEqual([
+      'pop-senator-puerto-plata-spa-resort', 'sti-senator-puerto-plata-spa-resort', 'sdq-senator-puerto-plata-spa-resort', 'puj-senator-puerto-plata-spa-resort',
     ])
   })
 
@@ -234,10 +234,13 @@ describe('the type-ahead finds what guests actually type', () => {
 
   test('the airport the guest flies into decides which rows are offered', () => {
     const ids = (q: string, airport?: TransferAirport) => searchDestinations(q, 40, airport).map((d) => d.id)
-    expect(ids('riu', 'POP')).toEqual(['pop-riu-bachata', 'pop-riu-mambo', 'pop-riu-merengue'])
-    expect(ids('riu', 'SDQ')).toEqual(['sdq-riu-bachata', 'sdq-riu-mambo', 'sdq-riu-merengue'])
-    // Without an airport, every airport's row of the hotel is offered.
-    expect(ids('riu bachata')).toEqual(['pop-riu-bachata', 'sti-riu-bachata', 'sdq-riu-bachata', 'puj-riu-bachata'])
+    // "Riu" is the old name of two hotels at Maimón (Senator since 2017): both, from the airport chosen.
+    expect(ids('riu', 'POP').sort()).toEqual(['pop-playabachata-resort', 'pop-senator-puerto-plata-spa-resort'])
+    expect(ids('riu', 'SDQ').sort()).toEqual(['sdq-playabachata-resort', 'sdq-senator-puerto-plata-spa-resort'])
+    // Without an airport, every airport's row of the hotel is offered, the old name's own hotel first:
+    // "riu bachata" is Senator Puerto Plata, ahead of Playabachata, which both words also hit.
+    expect(ids('riu bachata').slice(0, 4)).toEqual(['pop-senator-puerto-plata-spa-resort', 'sti-senator-puerto-plata-spa-resort', 'sdq-senator-puerto-plata-spa-resort', 'puj-senator-puerto-plata-spa-resort'])
+    expect(ids('riu merengue', 'POP')).toEqual(['pop-playabachata-resort'])
     // Bávaro, near Punta Cana airport, is not on the card from any airport (Dec 10 2026: the north coast only).
     expect(ids('bavaro', 'PUJ')).toEqual([])
     expect(ids('bavaro')).toEqual([])
@@ -291,9 +294,12 @@ describe('the type-ahead finds what guests actually type', () => {
 describe('the type-ahead forgives what phones produce', () => {
   const ids = (q: string, airport?: TransferAirport) => searchDestinations(q, 40, airport).map((d) => d.id)
   const first = (q: string, airport?: TransferAirport) => searchDestinations(q, 40, airport)[0]?.name ?? ''
+  /** The Riu complex at Maimón under today's names (Senator since 2017; the old rows left the card on Dec 12 2026). */
+  const RIU_NOW = ['Playabachata Resort', 'Senator Puerto Plata Spa Resort']
 
   test('a one-letter typo still finds the brand', () => {
-    expect(first('Rui', 'POP')).toMatch(/^Riu/)
+    // "Riu" is the complex at Maimón Senator bought in 2017: a typo of it still finds its two hotels by today's names.
+    expect(RIU_NOW).toContain(first('Rui', 'POP'))
     expect(first('barclo', 'POP')).toMatch(/^Barceló/)
     expect(first('iberstar', 'POP')).toMatch(/^Iberostar/)
     expect(first('ocidental', 'POP')).toBe('Occidental Allegro Playa Dorada')
@@ -303,12 +309,12 @@ describe('the type-ahead forgives what phones produce', () => {
   test('a typo never pollutes an exact list', () => {
     // A three-letter token has to start a word: "bar" (Barceló) is inside
     // "Costambar" and "Cabarete", and "ali" (Alicia) inside "Agualina" and
-    // "Bali Hai". "riu" and its typo "Rui" list the three Riu resorts, nothing else.
+    // "Bali Hai". "riu" and its typo "Rui" list the two hotels of the Riu complex (their names since 2017), nothing else.
     for (const airport of [undefined, 'SDQ'] as const) {
       for (const q of ['riu', 'Rui']) {
         const r = searchDestinations(q, 40, airport)
         expect(r.length, `${q} ${airport}`).toBeGreaterThan(0)
-        expect(r.every((d) => d.name.startsWith('Riu ')), `${q} ${airport}`).toBe(true)
+        expect(r.every((d) => RIU_NOW.includes(d.name)), `${q} ${airport}`).toBe(true)
       }
       const bar = searchDestinations('bar', 40, airport)
       expect(bar.length, `bar ${airport}`).toBeGreaterThan(0)
@@ -317,13 +323,13 @@ describe('the type-ahead forgives what phones produce', () => {
       expect(ali[0]?.name, `ali ${airport}`).toBe('Alicia Beach Hotel')
       expect(ali.some((d) => d.area === 'cabarete'), `ali ${airport}`).toBe(false)
     }
-    expect(ids('riu', 'SDQ')).toEqual(['sdq-riu-bachata', 'sdq-riu-mambo', 'sdq-riu-merengue'])
+    expect(ids('riu', 'SDQ').sort()).toEqual(['sdq-playabachata-resort', 'sdq-senator-puerto-plata-spa-resort'])
   })
 
   test('filler words are ignored', () => {
-    expect(first('the riu hotel', 'POP')).toMatch(/^Riu/)
-    expect(first('riu resorts mambo', 'POP')).toBe('Riu Mambo')
-    expect(first('hotel riu', 'POP')).toMatch(/^Riu/)
+    expect(RIU_NOW).toContain(first('the riu hotel', 'POP'))
+    expect(first('riu resorts merengue', 'POP')).toBe('Playabachata Resort')
+    expect(RIU_NOW).toContain(first('hotel riu', 'POP'))
   })
 
   test('a former name, kept in brackets on the card, finds the row', () => {
@@ -351,7 +357,7 @@ describe('the type-ahead forgives what phones produce', () => {
     expect(ids('costa dorada', 'POP')).toContain('pop-vh-gran-ventana-beach-resort')
     expect(ids('bergantin', 'POP')).toContain('pop-iberostar-waves-costa-dorada')
     expect(ids('costambar', 'POP')).toContain('pop-cofresi-eagle-village')
-    expect(ids('amber cove', 'POP')).toContain('pop-riu-bachata')
+    expect(ids('amber cove', 'POP')).toContain('pop-senator-puerto-plata-spa-resort')
     expect(ids('playa alicia', 'POP')).toContain('pop-casa-marina-beach-and-reef')
     expect(ids('encuentro', 'POP')).toContain('pop-viva-tangerine-by-wyndham')
     expect(ids('kite beach', 'POP')).toContain('pop-agualina-kite-resort')
@@ -424,19 +430,19 @@ describe('the type-ahead forgives what phones produce', () => {
 
   test('before anything is typed, the popular resorts come first, then the areas', () => {
     const r = searchDestinations('')
-    expect(r[0].id).toBe('pop-riu-bachata')
+    expect(r[0].id).toBe('pop-senator-puerto-plata-spa-resort')
     // Each from its home airport, Puerto Plata's, the nearest to every hotel we serve.
-    expect(r.slice(0, 12).map((d) => d.id)).toEqual([
-      'pop-riu-bachata', 'pop-riu-merengue', 'pop-riu-mambo', 'pop-lifestyle-holidays-vacation-resort',
-      'pop-senator-puerto-plata-spa-resort', 'pop-iberostar-waves-costa-dorada', 'pop-viva-heavens-by-wyndham',
+    expect(r.slice(0, 9).map((d) => d.id)).toEqual([
+      'pop-senator-puerto-plata-spa-resort', 'pop-lifestyle-holidays-vacation-resort',
+      'pop-iberostar-waves-costa-dorada', 'pop-viva-heavens-by-wyndham',
       'pop-cooee-at-grand-paradise-playa-dorada', 'pop-vh-gran-ventana-beach-resort', 'pop-casa-marina-beach-and-reef',
       'pop-viva-tangerine-by-wyndham', 'pop-playabachata-resort',
     ])
-    expect(r[12].id.endsWith('-other')).toBe(true)
+    expect(r[9].id.endsWith('-other')).toBe(true)
     // From Santiago: its popular resorts, then its area rows.
-    expect(searchDestinations('', 40, 'STI').slice(0, 18).map((d) => d.id)).toEqual([
-      'sti-riu-bachata', 'sti-riu-merengue', 'sti-riu-mambo', 'sti-lifestyle-holidays-vacation-resort',
-      'sti-senator-puerto-plata-spa-resort', 'sti-iberostar-waves-costa-dorada', 'sti-viva-heavens-by-wyndham',
+    expect(searchDestinations('', 40, 'STI').slice(0, 15).map((d) => d.id)).toEqual([
+      'sti-senator-puerto-plata-spa-resort', 'sti-lifestyle-holidays-vacation-resort',
+      'sti-iberostar-waves-costa-dorada', 'sti-viva-heavens-by-wyndham',
       'sti-cooee-at-grand-paradise-playa-dorada', 'sti-vh-gran-ventana-beach-resort', 'sti-casa-marina-beach-and-reef',
       'sti-viva-tangerine-by-wyndham', 'sti-playabachata-resort',
       'sti-puerto-plata-other', 'sti-playa-dorada-other', 'sti-cofresi-other', 'sti-maimon-other', 'sti-sosua-other', 'sti-cabarete-other',
@@ -465,7 +471,10 @@ describe('a full name from a booking finds the row', () => {
     expect(ids('Viva Heavens by Wyndham, A Trademark All Inclusive', 'POP')).toEqual(['pop-viva-heavens-by-wyndham'])
     expect(ids('Viva Tangerine by Wyndham, A Trademark Adults All Inclusive', 'POP')).toEqual(['pop-viva-tangerine-by-wyndham'])
     expect(ids('Iberostar Waves Costa Dorada - All Inclusive Family Resort', 'POP')).toEqual(['pop-iberostar-waves-costa-dorada'])
-    expect(ids('Hotel Riu Mambo - All Inclusive 24h', 'POP')).toEqual(['pop-riu-mambo'])
+    // A former name pasted as the booking site writes it is the hotel it became (Riu Bachata is Senator's since 2017).
+    expect(ids('Hotel Riu Bachata - All Inclusive 24h', 'POP')).toEqual(['pop-senator-puerto-plata-spa-resort'])
+    // Riu Mambo left the card (what it became is not confirmed): nothing, so the guest books Maimón's "Other" row.
+    expect(ids('Hotel Riu Mambo - All Inclusive 24h', 'POP')).toEqual([])
     expect(ids('VH Gran Ventana Beach Resort All Inclusive Family Rooms', 'POP')).toEqual(['pop-vh-gran-ventana-beach-resort'])
     expect(ids('Senator Puerto Plata Spa Resort - All Inclusive Family Resort', 'SDQ')).toEqual(['sdq-senator-puerto-plata-spa-resort'])
     // Before the airport is chosen: that hotel from every airport that sells it, and nothing else.
@@ -478,8 +487,8 @@ describe('a full name from a booking finds the row', () => {
     expect(ids('Sunscape Puerto Plata All Inclusive Adults Kids Club', 'POP')).toEqual(['pop-sunscape-puerto-plata'])
     expect(ids('Emotions by Hodelpa Puerto Plata All Inclusive Kids Club', 'POP')).toEqual(['pop-emotions-by-hodelpa-puerto-plata'])
     expect(ids('Occidental Allegro Playa Dorada Kids Club', 'POP')).toEqual(['pop-occidental-allegro-playa-dorada'])
-    expect(ids('Riu Mambo All Inclusive Adults', 'POP')).toEqual(['pop-riu-mambo'])
-    expect(ids('Riu Merengue All Inclusive Kids Club', 'POP')).toEqual(['pop-riu-merengue'])
+    expect(ids('Riu Bachata All Inclusive Adults', 'POP')).toEqual(['pop-senator-puerto-plata-spa-resort'])
+    expect(ids('Riu Merengue All Inclusive Kids Club', 'POP')).toEqual(['pop-playabachata-resort'])
   })
 
   test('a resort\'s own name with the region after it is that resort, not its sibling named for the region', () => {
@@ -489,9 +498,9 @@ describe('a full name from a booking finds the row', () => {
     // Puerto Plata) in its place.
     const wrong: string[] = []
     const r0 = ids('Riu Bachata Adults Only Puerto Plata', 'POP')
-    if (r0.join() !== 'pop-riu-bachata') wrong.push(`Riu Bachata Adults Only Puerto Plata: ${r0.join(', ') || 'nothing'}`)
+    if (r0.join() !== 'pop-senator-puerto-plata-spa-resort') wrong.push(`Riu Bachata Adults Only Puerto Plata: ${r0.join(', ') || 'nothing'}`)
     const hotels = DESTINATIONS.filter((x) => x.airport === 'POP' && !x.id.endsWith('-other'))
-    expect(hotels).toHaveLength(46)
+    expect(hotels).toHaveLength(43)
     for (const d of hotels) {
       const r = searchDestinations(`${d.name}, Puerto Plata`, 40, 'POP')
       if (r.length && r[0].id !== d.id) wrong.push(`${d.name}, Puerto Plata: ${r[0].name}${r.some((x) => x.id === d.id) ? '' : ' (and not offered at all)'}`)
@@ -518,7 +527,7 @@ describe('a full name from a booking finds the row', () => {
       expect(ids(q), q).toEqual([])
     }
     // The country's full name says nothing about which place: the hotel is still found.
-    expect(ids('Riu Bachata, Puerto Plata, República Dominicana', 'POP')).toEqual(['pop-riu-bachata'])
+    expect(ids('Riu Bachata, Puerto Plata, República Dominicana', 'POP')).toEqual(['pop-senator-puerto-plata-spa-resort'])
     expect(ids('Casa Marina Beach & Reef Sosúa República Dominicana', 'POP')[0]).toBe('pop-casa-marina-beach-and-reef')
     expect(ids('Iberostar Waves Costa Dorada', 'POP')).toEqual(['pop-iberostar-waves-costa-dorada'])
   })

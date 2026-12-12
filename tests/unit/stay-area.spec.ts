@@ -317,7 +317,7 @@ describe('checkout', () => {
       expect(isAreaPickup(d.name), d.id).toBe(true)
     }
     // Resorts guests name most (lib/airport-transfers POPULAR_HOTEL_IDS), one in each of the region's areas.
-    for (const name of ['Riu Bachata', 'Lifestyle Holidays Vacation Resort', 'Iberostar Waves Costa Dorada', 'Casa Marina Beach & Reef', 'Viva Tangerine by Wyndham']) {
+    for (const name of ['Senator Puerto Plata Spa Resort', 'Lifestyle Holidays Vacation Resort', 'Iberostar Waves Costa Dorada', 'Casa Marina Beach & Reef', 'Viva Tangerine by Wyndham']) {
       expect(areaPickups('puerto_plata'), name).toContain(name)
     }
     // Our tour partner picks up at the hotel, at Puerto Plata's airport and at both cruise piers; it meets no tour

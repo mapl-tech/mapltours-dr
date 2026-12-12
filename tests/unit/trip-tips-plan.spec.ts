@@ -480,9 +480,9 @@ describe('trips', () => {
   })
 
   test('a TOUR guest\'s facts carry the tour\'s pickup place as the hotel; RIDE and BOTH keep the ride\'s hotel', () => {
-    const t: TipBooking = { ...tour([16]), pickup: 'Riu Bachata' }
-    expect(plan({ bookings: [t] })).toMatchObject({ send: true, key: 't1_airport_ride', facts: { hotel: 'Riu Bachata', passengers: null } })
-    const both = plan({ bookings: [ride({ arriveIn: 16, departIn: 23, hotel: 'Sample Resort Cabarete' }), { ...tour([18]), pickup: 'Riu Bachata' }] })
+    const t: TipBooking = { ...tour([16]), pickup: 'Senator Puerto Plata Spa Resort' }
+    expect(plan({ bookings: [t] })).toMatchObject({ send: true, key: 't1_airport_ride', facts: { hotel: 'Senator Puerto Plata Spa Resort', passengers: null } })
+    const both = plan({ bookings: [ride({ arriveIn: 16, departIn: 23, hotel: 'Sample Resort Cabarete' }), { ...tour([18]), pickup: 'Senator Puerto Plata Spa Resort' }] })
     expect(both).toMatchObject({ send: true, track: 'BOTH', facts: { hotel: 'Sample Resort Cabarete' } })
   })
 })

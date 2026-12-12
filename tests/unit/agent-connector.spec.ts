@@ -53,12 +53,13 @@ const TOUR = 'monkey-park-and-plantation'
 // fallback among them; then an id, a name with the airport the traveller lands
 // at, the same name without one (sold from four airports: ambiguous), a resort
 // off the north coast (Punta Cana: quoted by email), and nothing at all.
-const SPREAD = DESTINATIONS.filter((_, i) => i % 23 === 0)
+// Every 23rd row, and an area's "Other hotel or villa" row by name (the card's 196 rows since Dec 12 2026 put none at a multiple of 23).
+const SPREAD = [...DESTINATIONS.filter((_, i) => i % 23 === 0), DESTINATIONS.find((d) => d.id === 'sdq-cabarete-other')!]
 const rides: Array<Record<string, unknown>> = [
   ...SPREAD.map((d) => ({ destination: d.id })),
   { destination: HOTEL },
-  { destination: 'Riu Bachata', airport: 'STI' },
-  { destination: 'Riu Bachata' },
+  { destination: 'Senator Puerto Plata Spa Resort', airport: 'STI' },
+  { destination: 'Senator Puerto Plata Spa Resort' },
   { destination: 'Barceló Bávaro Palace' },
   { destination: 'nowhere at all' },
 ]

@@ -121,8 +121,8 @@ describe('the hotel points (lib/transfer-points.json)', () => {
 describe('which hotels a place may be priced as', () => {
   test('only hotels with a point, never an area row, and none taken out on the Dominican card', () => {
     const ids = PRICE_REFERENCES.map((r) => r.id)
-    // 17 hotels with a point (Dec 10 2026), each from all four airports.
-    expect(ids.length).toBe(68)
+    // 16 hotels with a point (Dec 12 2026: the three Riu rows left, their points with Senator and Playabachata), each from all four airports.
+    expect(ids.length).toBe(64)
     expect(ids.some((id) => id.endsWith('-other'))).toBe(false)
     // MAPL Tours Jamaica's owner took one hotel out (its south coast goes to a hand-priced quote); nothing here.
     expect(NOT_A_PRICE_REFERENCE).toEqual({})
@@ -134,7 +134,7 @@ describe('which hotels a place may be priced as', () => {
   })
 
   test('a place at a hotel is priced as that hotel, at no distance, from the airport the guest chose', () => {
-    expect(nearestReference(pt('pop-riu-bachata').lat, pt('pop-riu-bachata').lng, 'POP')).toEqual({ id: 'pop-riu-bachata', distanceM: 0 })
+    expect(nearestReference(pt('pop-senator-puerto-plata-spa-resort').lat, pt('pop-senator-puerto-plata-spa-resort').lng, 'POP')).toEqual({ id: 'pop-senator-puerto-plata-spa-resort', distanceM: 0 })
     expect(placeVerdict(pt('sti-casa-marina-beach-and-reef').lat, pt('sti-casa-marina-beach-and-reef').lng, 'STI')).toEqual({ kind: 'priced', hotelId: 'sti-casa-marina-beach-and-reef', distanceM: 0 })
   })
 
@@ -157,21 +157,21 @@ describe('which hotels a place may be priced as', () => {
 
   test('two hotels mapped at one spot go to the same answer every time: the dearer fare, then the id', async () => {
     // No two hotels on the north-coast card share a point (Dec 10 2026), so one is moved onto another's here: Riu
-    // Mambo onto Riu Merengue's, at the same fare from Puerto Plata airport.
+    // Mambo onto Playabachata Resort's, at the same fare from Puerto Plata airport.
     const fromPop = PRICE_REFERENCES.filter((r) => r.airport === 'POP')
     expect(new Set(fromPop.map((r) => `${r.lat},${r.lng}`)).size).toBe(fromPop.length)
     vi.resetModules()
     vi.doMock('@/lib/transfer-points.json', async (importOriginal) => {
       const real = (await importOriginal()) as { default: typeof pointsFile }
-      return { default: { ...real.default, points: { ...real.default.points, 'pop-riu-mambo': real.default.points['pop-riu-merengue'] } } }
+      return { default: { ...real.default, points: { ...real.default.points, 'pop-senator-puerto-plata-spa-resort': real.default.points['pop-playabachata-resort'] } } }
     })
     try {
       const m = await import('@/lib/unlisted-place-server')
-      const p = pt('pop-riu-merengue')
+      const p = pt('pop-playabachata-resort')
       const a = m.nearestReference(p.lat, p.lng, 'POP')!
       const b = m.nearestReference(p.lat, p.lng, 'POP')!
       expect(a).toEqual(b)
-      expect(a).toEqual({ id: 'pop-riu-mambo', distanceM: 0 }) // same fare; 'pop-riu-ma' sorts before 'pop-riu-me'
+      expect(a).toEqual({ id: 'pop-playabachata-resort', distanceM: 0 }) // same fare; 'pop-p' sorts before 'pop-s'
     } finally {
       vi.doUnmock('@/lib/transfer-points.json')
       vi.resetModules()
@@ -321,7 +321,7 @@ describe("the checkout's check", () => {
 
   test('any other hotel, an area row, extra keys, no key, or an expired token: refused with the one sentence', () => {
     const refused = [
-      verifyPlaceForRide({ token }, 'pop-ahnvee-resort-and-sports' === hotelId.hotelId ? 'pop-riu-bachata' : 'pop-ahnvee-resort-and-sports', NOW, env),
+      verifyPlaceForRide({ token }, 'pop-ahnvee-resort-and-sports' === hotelId.hotelId ? 'pop-senator-puerto-plata-spa-resort' : 'pop-ahnvee-resort-and-sports', NOW, env),
       verifyPlaceForRide({ token }, 'pop-sosua-other', NOW, env),
       verifyPlaceForRide({ token, hotelId: hotelId.hotelId }, hotelId.hotelId, NOW, env),
       verifyPlaceForRide({}, hotelId.hotelId, NOW, env),
@@ -338,7 +338,7 @@ describe("the checkout's check", () => {
   test('a signed place that is not within 3 km of any hotel (Constanza) never passes, whatever it names', () => {
     const k = signPlaceClaim(claimAt(CONSTANZA.lat, CONSTANZA.lng), SECRET)
     // Rows of every airport, an area row, and a row that left the card on Dec 10 2026.
-    for (const d of ['pop-casa-marina-beach-and-reef', 'sti-lifestyle-holidays-vacation-resort', 'sdq-cabarete-other', 'puj-riu-bachata', 'puj-barcelo-bavaro-palace']) {
+    for (const d of ['pop-casa-marina-beach-and-reef', 'sti-lifestyle-holidays-vacation-resort', 'sdq-cabarete-other', 'puj-senator-puerto-plata-spa-resort', 'puj-barcelo-bavaro-palace']) {
       expect(verifyPlaceForRide({ token: k }, d, NOW, env).ok, d).toBe(false)
     }
   })

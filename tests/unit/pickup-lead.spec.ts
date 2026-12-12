@@ -95,7 +95,7 @@ describe('zonePickupLeadMin: by the drive the rate card shows guests', () => {
 
   test('every hotel on the rate card takes its zone\'s lead, a resort one lead per airport, and an unknown id 3½ hours', () => {
     for (const d of DESTINATIONS) expect(pickupLeadMinFor(d.id), d.id).toBe(zonePickupLeadMin(d.zone))
-    expect(pickupLeadMinFor('puj-riu-bachata')).toBe(480)
+    expect(pickupLeadMinFor('puj-senator-puerto-plata-spa-resort')).toBe(480)
     // Casa Marina Beach & Reef, Sosúa, flying home from four airports.
     expect(pickupLeadMinFor('pop-casa-marina-beach-and-reef')).toBe(210)
     expect(pickupLeadMinFor('sti-casa-marina-beach-and-reef')).toBe(235)

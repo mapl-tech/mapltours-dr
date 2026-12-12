@@ -70,18 +70,18 @@ describe('departureFlightRecord: what the transfers checkout stores beside the r
   })
 
   test('the pickup worked out is the hotel\'s own lead, as checkout suggested it (Nov 29 2026, "Allow for the drive")', () => {
-    // Riu Bachata from Punta Cana airport (5–5½ hrs): 8 hours before the flight. Casa Marina Beach & Reef
-    // from Santiago's (80–85 min): 3 hours 55 minutes. Riu Bachata from Puerto Plata's (35–40 min): 3½.
-    expect(departureFlightRecord({ ...home, destinationId: 'puj-riu-bachata', departureAt: '2026-12-07T08:30', departureFlightAt: '2026-12-07T16:30' })).toEqual({
+    // Senator Puerto Plata from Punta Cana airport (5–5½ hrs): 8 hours before the flight. Casa Marina Beach & Reef
+    // from Santiago's (80–85 min): 3 hours 55 minutes. Senator Puerto Plata from Puerto Plata's (35–40 min): 3½.
+    expect(departureFlightRecord({ ...home, destinationId: 'puj-senator-puerto-plata-spa-resort', departureAt: '2026-12-07T08:30', departureFlightAt: '2026-12-07T16:30' })).toEqual({
       departure_flight_at: '2026-12-07T16:30:00.000Z',
       departure_pickup_calculated_at: '2026-12-07T08:30:00.000Z',
     })
     expect(departureFlightRecord({ ...home, destinationId: 'sti-casa-marina-beach-and-reef', departureAt: '2026-12-07T12:35', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T12:35:00.000Z')
-    expect(departureFlightRecord({ ...home, destinationId: 'pop-riu-bachata', departureAt: '2026-12-07T13:00', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T13:00:00.000Z')
+    expect(departureFlightRecord({ ...home, destinationId: 'pop-senator-puerto-plata-spa-resort', departureAt: '2026-12-07T13:00', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T13:00:00.000Z')
     // The same resort flying home from two airports: Casa Marina from Puerto Plata's own airport is 3½ hours.
     expect(departureFlightRecord({ ...home, destinationId: 'pop-casa-marina-beach-and-reef', departureAt: '2026-12-07T13:00', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T13:00:00.000Z')
-    // The guest moved the Riu Bachata pickup from Punta Cana's to 1:00 PM: we still record the 8:30 AM we set.
-    expect(departureFlightRecord({ ...home, destinationId: 'puj-riu-bachata', departureAt: '2026-12-07T13:00', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T08:30:00.000Z')
+    // The guest moved the Senator Puerto Plata pickup from Punta Cana's to 1:00 PM: we still record the 8:30 AM we set.
+    expect(departureFlightRecord({ ...home, destinationId: 'puj-senator-puerto-plata-spa-resort', departureAt: '2026-12-07T13:00', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T08:30:00.000Z')
     // An unknown hotel id takes 3½ hours, never a throw.
     expect(departureFlightRecord({ ...home, destinationId: 'no-such-hotel', departureAt: '2026-12-07T13:00', departureFlightAt: '2026-12-07T16:30' })?.departure_pickup_calculated_at).toBe('2026-12-07T13:00:00.000Z')
     expect(calculatedPickup('2026-12-07T16:30', 480)).toBe('2026-12-07T08:30')

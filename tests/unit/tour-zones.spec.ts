@@ -92,8 +92,8 @@ describe('every ride area is in the tour region, or deliberately in none', () =>
     const province = (id: string) => ZONES[DESTINATIONS.find((d) => d.id === id)!.zone].province
     // Every hotel on the ride card is in Puerto Plata province, and in the region by its area.
     expect(Array.from(new Set(Object.values(ZONES).map((z) => z.province)))).toEqual(['Puerto Plata'])
-    expect(province('pop-riu-bachata')).toBe('Puerto Plata')
-    expect(zoneOf('pop-riu-bachata')).toBe('puerto_plata')
+    expect(province('pop-senator-puerto-plata-spa-resort')).toBe('Puerto Plata')
+    expect(zoneOf('pop-senator-puerto-plata-spa-resort')).toBe('puerto_plata')
     // A hotel in an area of the same province that our tour partner does not pick up in (made up: Luperón, on the
     // coast west of Maimón, where no ride is sold) is in no region, where the province alone would sell it the tours.
     const luperon = { area: 'luperon', parish: 'Puerto Plata' }

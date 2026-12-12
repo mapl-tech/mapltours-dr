@@ -131,8 +131,8 @@ describe('the commission', () => {
         }
       }
     }
-    // 208 rows on the card (Dec 10 2026), both trips, 1 to 7 guests: 2,912.
-    expect(checked).toBeGreaterThanOrEqual(2_912)
+    // 196 rows on the card (Dec 12 2026), both trips, 1 to 7 guests: 2,744.
+    expect(checked).toBeGreaterThanOrEqual(2_744)
   })
 
   test('figures that cannot be read owe nothing', () => {

@@ -137,7 +137,7 @@ describe('reading the trip off the booking', () => {
     // The stay area is the hotel's tour region, named by its town. One region since Dec 10 2026, Puerto Plata,
     // from Cofresí and Maimón in the west to Sosúa and Cabarete in the east.
     expect(stayArea('Cofresí Palm Beach & Spa Resort')).toBe('Puerto Plata')
-    expect(stayArea('Riu Bachata')).toBe('Puerto Plata')
+    expect(stayArea('Senator Puerto Plata Spa Resort')).toBe('Puerto Plata')
     expect(stayArea('Casa Marina Beach & Reef')).toBe('Puerto Plata')
     for (const [zone, hotel] of Object.entries(HOTELS) as [TourZone, string][]) expect(stayArea(hotel), hotel).toBe(ZONE_TOWN[zone])
     // Bávaro and La Romana left the ride card with the old partners, and are in no tour region now.

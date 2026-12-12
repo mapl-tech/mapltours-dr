@@ -53,15 +53,15 @@ async function loadStoreWith(seed: string | null) {
 
 describe('a rehydrated transfers cart follows the live rate table', () => {
   test('a fare saved before a rate change comes back at the live fare, for the party size', async () => {
-    const store = await loadStoreWith(savedCart({ destinationId: 'pop-riu-bachata', tripType: 'round_trip', passengers: 6, priceUsd: 99 }))
+    const store = await loadStoreWith(savedCart({ destinationId: 'pop-senator-puerto-plata-spa-resort', tripType: 'round_trip', passengers: 6, priceUsd: 99 }))
     const { getTransferPrice, getDestination, ZONES } = await import('../../lib/airport-transfers')
     const item = store.getState().items[0]
-    const live = getTransferPrice('pop-riu-bachata', 'round_trip', 6)
+    const live = getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip', 6)
     expect(live).not.toBe(99)
     expect(item.priceUsd).toBe(live)
     expect(store.getState().grandTotal()).toBe(live)
     // The name, province and zone are the live ones too.
-    expect(item.destinationName).toBe(getDestination('pop-riu-bachata')!.name)
+    expect(item.destinationName).toBe(getDestination('pop-senator-puerto-plata-spa-resort')!.name)
     expect(item.parish).toBe('Puerto Plata')
     expect(item.zone).toBe('POP:maimon')
     expect(item.zoneLabel).toBe(ZONES['POP:maimon'].label)

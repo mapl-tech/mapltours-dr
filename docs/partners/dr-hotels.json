@@ -394,55 +394,14 @@
    "datNames": [
     "Playabachata Spa Resort, Puerto Plata Maimón"
    ],
-   "lat": null,
-   "lon": null,
-   "osm": null,
-   "lasancNames": [
-    "Playabachata Resort"
-   ]
-  },
-  {
-   "id": "riu-bachata",
-   "name": "Riu Bachata",
-   "area": "maimon",
-   "datNames": [
-    "Club Hotel Riu Bachata, Puerto Plata Maimón"
-   ],
-   "lat": 19.834013,
-   "lon": -70.7704647,
-   "osm": "node/354627549",
-   "lasancNames": [
-    "RIU Bachata"
-   ]
-  },
-  {
-   "id": "riu-mambo",
-   "name": "Riu Mambo",
-   "area": "maimon",
-   "datNames": [
-    "Riu Mambo, Puerto Plata Maimón"
-   ],
-   "lat": 19.8332371,
-   "lon": -70.7649585,
-   "osm": "node/349129742",
-   "lasancNames": [
-    "RIU Mambo"
-   ]
-  },
-  {
-   "id": "riu-merengue",
-   "name": "Riu Merengue",
-   "area": "maimon",
-   "datNames": [
-    "Riu Merengue, Puerto Plata Maimón",
-    "Club Hotel Riu Mrengue, Puerto Plata Maimón"
-   ],
    "lat": 19.8333542,
    "lon": -70.7674704,
    "osm": "node/354627440",
    "lasancNames": [
+    "Playabachata Resort",
     "RIU Merengue"
-   ]
+   ],
+   "formerly": "Formerly Riu Merengue: Senator Hotels & Resorts bought Riu Merengue, Riu Mambo and Riu Bachata in December 2017 (Diario Libre, Dec 3 2017); Riu Merengue is now Playabachata and Riu Bachata Senator Puerto Plata (Paxnews, 2018). The old row and its OpenStreetMap point came here on Dec 12 2026 (owner: \"Remove the three old names\"); Riu Mambo, whose fate is not confirmed, left the list."
   },
   {
    "id": "senator-puerto-plata-spa-resort",
@@ -451,12 +410,14 @@
    "datNames": [
     "Senator Puerto Plata Spa Resort, Puerto Plata Maimón"
    ],
-   "lat": null,
-   "lon": null,
-   "osm": null,
+   "lat": 19.834013,
+   "lon": -70.7704647,
+   "osm": "node/354627549",
    "lasancNames": [
-    "Senator Puerto Plata Spa Resort"
-   ]
+    "Senator Puerto Plata Spa Resort",
+    "RIU Bachata"
+   ],
+   "formerly": "Formerly Riu Bachata: Senator Hotels & Resorts bought Riu Merengue, Riu Mambo and Riu Bachata in December 2017 (Diario Libre, Dec 3 2017); Riu Merengue is now Playabachata and Riu Bachata Senator Puerto Plata (Paxnews, 2018). The old row and its OpenStreetMap point came here on Dec 12 2026 (owner: \"Remove the three old names\"); Riu Mambo, whose fate is not confirmed, left the list."
   },
   {
    "id": "tucan-apartments-costambar",

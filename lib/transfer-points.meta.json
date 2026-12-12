@@ -163,53 +163,37 @@
    "src": "osm:node/1405141122",
    "name": "Lifestyle Holidays Vacation Resort"
   },
-  "pop-riu-bachata": {
-   "src": "osm:node/354627549",
-   "name": "Riu Bachata"
-  },
-  "pop-riu-mambo": {
-   "src": "osm:node/349129742",
-   "name": "Riu Mambo"
-  },
-  "pop-riu-merengue": {
+  "pop-playabachata-resort": {
    "src": "osm:node/354627440",
-   "name": "Riu Merengue"
+   "name": "Playabachata Resort"
   },
-  "sti-riu-bachata": {
+  "pop-senator-puerto-plata-spa-resort": {
    "src": "osm:node/354627549",
-   "name": "Riu Bachata"
+   "name": "Senator Puerto Plata Spa Resort"
   },
-  "sti-riu-mambo": {
-   "src": "osm:node/349129742",
-   "name": "Riu Mambo"
-  },
-  "sti-riu-merengue": {
+  "sti-playabachata-resort": {
    "src": "osm:node/354627440",
-   "name": "Riu Merengue"
+   "name": "Playabachata Resort"
   },
-  "sdq-riu-bachata": {
+  "sti-senator-puerto-plata-spa-resort": {
    "src": "osm:node/354627549",
-   "name": "Riu Bachata"
+   "name": "Senator Puerto Plata Spa Resort"
   },
-  "sdq-riu-mambo": {
-   "src": "osm:node/349129742",
-   "name": "Riu Mambo"
-  },
-  "sdq-riu-merengue": {
+  "sdq-playabachata-resort": {
    "src": "osm:node/354627440",
-   "name": "Riu Merengue"
+   "name": "Playabachata Resort"
   },
-  "puj-riu-bachata": {
+  "sdq-senator-puerto-plata-spa-resort": {
    "src": "osm:node/354627549",
-   "name": "Riu Bachata"
+   "name": "Senator Puerto Plata Spa Resort"
   },
-  "puj-riu-mambo": {
-   "src": "osm:node/349129742",
-   "name": "Riu Mambo"
-  },
-  "puj-riu-merengue": {
+  "puj-playabachata-resort": {
    "src": "osm:node/354627440",
-   "name": "Riu Merengue"
+   "name": "Playabachata Resort"
+  },
+  "puj-senator-puerto-plata-spa-resort": {
+   "src": "osm:node/354627549",
+   "name": "Senator Puerto Plata Spa Resort"
   },
   "pop-ahnvee-resort-and-sports": {
    "src": "osm:node/5343543031",
@@ -337,14 +321,6 @@
   "puj-dominican-dream-villas-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
   "puj-edificio-coral-cofresi": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
   "puj-tucan-apartments-costambar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "pop-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "pop-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "sti-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "sti-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "sdq-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "sdq-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "puj-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
-  "puj-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
   "pop-alicia-beach-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
   "pop-anton-reef": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
   "pop-apartamentos-esmeralda": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",

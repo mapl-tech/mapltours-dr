@@ -835,7 +835,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
     // As the ride checkout stores it: the hotel, sold from all four airports, and the zone of the one it was booked
     // from, Puerto Plata (POP).
     const ride = {
-      item_type: 'transfer', hotel: 'Riu Bachata', destination: 'Riu Bachata', airport: 'POP', zone: 'POP:maimon',
+      item_type: 'transfer', hotel: 'Senator Puerto Plata Spa Resort', destination: 'Senator Puerto Plata Spa Resort', airport: 'POP', zone: 'POP:maimon',
       trip_type: 'round_trip', passengers: 1, arrival_at: `${land}:00+00:00`, arrival_flight: 'AA 1234',
       departure_at: `${out}:00+00:00`, departure_flight: 'AA 4321', line_total: 120, price_per_person: 120,
     }
@@ -843,7 +843,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
     // the email quotes today's fare, and the code comes off today's fare (what the link's
     // checkout charges). Today's round trip: the zone's $50 x 1.8 = $90; x 1.15 = 103.50;
     // + 0.30 = 103.80; / 0.963 = 107.79, rounded up to $108.
-    const fare = getTransferPrice('pop-riu-bachata', 'round_trip', 1)!
+    const fare = getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip', 1)!
     expect(fare).toBe(108)
     expect(fare).toBeLessThan(120)
     state.rows = [day7({ booking_type: 'transfer', total_paid: 120, booking_fee: 30, booking_items: [ride] })]
@@ -861,7 +861,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
     expect(await text()).toContain('Your private airport ride is saved.')
     const p = new URL(bookHref(page)!).searchParams
     expect([p.get('ride'), p.get('trip'), p.get('pax'), p.get('land'), p.get('in'), p.get('pickup'), p.get('out')])
-      .toEqual(['pop-riu-bachata', 'round_trip', '1', land, 'AA 1234', out, 'AA 4321'])
+      .toEqual(['pop-senator-puerto-plata-spa-resort', 'round_trip', '1', land, 'AA 1234', out, 'AA 4321'])
 
     state.rows = [day3({ booking_type: 'transfer', total_paid: 66, booking_fee: 16, booking_items: [{ ...ride, trip_type: 'one_way', arrival_at: null, arrival_flight: null, line_total: 66 }] })]
     state.sends = []; state.updates = []
@@ -876,13 +876,13 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
   test('a ride saved before a fare change is quoted at today\'s fare; a cart with a code keeps the total it was saved with', async () => {
     const out = new Date(Date.now() + 20 * DAY).toISOString().slice(0, 10) + 'T09:00'
     const home = {
-      item_type: 'transfer', hotel: 'Riu Bachata', destination: 'Riu Bachata', airport: 'POP', zone: 'POP:maimon',
+      item_type: 'transfer', hotel: 'Senator Puerto Plata Spa Resort', destination: 'Senator Puerto Plata Spa Resort', airport: 'POP', zone: 'POP:maimon',
       trip_type: 'one_way', passengers: 2, arrival_at: null, arrival_flight: null,
       departure_at: `${out}:00+00:00`, departure_flight: 'AA 4321', line_total: 66, price_per_person: 66,
     }
     // Today's one-way for two: the zone's $50; x 1.15 = 57.50; + 0.30 = 57.80; / 0.963 = 60.02,
     // rounded up to $61. The cart was saved at $66.
-    const fare = getTransferPrice('pop-riu-bachata', 'one_way', 2)!
+    const fare = getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 2)!
     expect(fare).toBe(61)
     state.rows = [day3({ booking_type: 'transfer', total_paid: 66, booking_fee: 16, booking_items: [home] })]
     await sweep()
@@ -929,7 +929,7 @@ describe('the follow-ups: day 3 without the code, day 7 with it', () => {
   })
 
   test('one email per inbox per run, even with two carts due', async () => {
-    state.rows = [day3(), day7({ id: 'ffffffff-1111-2222-3333-444444444444', created_at: ago(171), booking_type: 'transfer', booking_items: [{ item_type: 'transfer', hotel: 'Riu Bachata', airport: 'POP', zone: 'POP:maimon', trip_type: 'one_way', passengers: 1, departure_at: `${future}T09:00:00+00:00`, departure_flight: 'AA 1', line_total: 61 }], total_paid: 61, booking_fee: 11 })]
+    state.rows = [day3(), day7({ id: 'ffffffff-1111-2222-3333-444444444444', created_at: ago(171), booking_type: 'transfer', booking_items: [{ item_type: 'transfer', hotel: 'Senator Puerto Plata Spa Resort', airport: 'POP', zone: 'POP:maimon', trip_type: 'one_way', passengers: 1, departure_at: `${future}T09:00:00+00:00`, departure_flight: 'AA 1', line_total: 61 }], total_paid: 61, booking_fee: 11 })]
     await sweep()
     expect(followSends()).toHaveLength(1)
   })

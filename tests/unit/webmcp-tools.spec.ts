@@ -89,12 +89,12 @@ afterAll(() => { process.env.TZ = ORIGINAL_TZ })
  *   sti-casa-marina-beach-and-reef  the same hotel from Santiago (STI), up to 85 min: 3 hours 55 minutes
  *   sdq-casa-marina-beach-and-reef  from Santo Domingo (SDQ), up to 3½ hours: 6 hours
  *   puj-casa-marina-beach-and-reef  from Punta Cana (PUJ), up to 5½ hours: 8 hours
- *   sti-riu-bachata                 Maimón from Santiago (STI), about 75 min: 3 hours 45 minutes
- *   sdq-riu-bachata                 the same resort from Santo Domingo (SDQ), up to 3½ hours: 6 hours
+ *   sti-senator-puerto-plata-spa-resort Maimón from Santiago (STI), about 75 min: 3 hours 45 minutes
+ *   sdq-senator-puerto-plata-spa-resort the same resort from Santo Domingo (SDQ), up to 3½ hours: 6 hours
  * Each lead is the drive plus 2½ hours at the airport, never under 3½ (lib/booking-window pickupLeadForDrive).
  */
 const SOSUA = 'pop-casa-marina-beach-and-reef'
-const MAIMON = 'sti-riu-bachata'
+const MAIMON = 'sti-senator-puerto-plata-spa-resort'
 const CASA_MARINA = ['pop-casa-marina-beach-and-reef', 'sti-casa-marina-beach-and-reef', 'sdq-casa-marina-beach-and-reef', 'puj-casa-marina-beach-and-reef']
 
 /*
@@ -465,14 +465,14 @@ describe('WebMCP tool set', () => {
 
   test('start_transfer_booking sets the departure pickup from the flight home when only that is known, by the hotel\'s zone', async () => {
     const { t, a } = tool('start_transfer_booking')
-    // Riu Bachata in Maimón from Santiago's airport, about 75 minutes away: 3 hours 45 minutes before the flight (Nov 29 2026, "Allow for the drive").
+    // Senator Puerto Plata in Maimón from Santiago's airport, about 75 minutes away: 3 hours 45 minutes before the flight (Nov 29 2026, "Allow for the drive").
     const r = (await t.execute({ destination: MAIMON, trip_type: 'round_trip', passengers: 2, arrival_at: '2026-10-10T14:30', departure_flight_at: '2026-10-17T13:30', departure_flight: 'AA4321' })) as R
     expect(r.status).toBe('checkout_opened')
     // The flight time itself is kept with the ride, for the booking's record (lib/ride-times).
     expect(a.calls[1]).toBe('updateTransferItem:item-1:{"arrivalAt":"2026-10-10T14:30","departureAt":"2026-10-17T09:45","departureFlight":"AA4321","departureFlightAt":"2026-10-17T13:30"}')
     expect(r.departurePickupSet).toMatch(/2026-10-17T09:45, 3 hours 45 minutes before the 2026-10-17T13:30 flight/)
     // The same resort from Santo Domingo's airport, up to 3½ hours away: 6 hours. Sosúa from Puerto Plata's: 3½.
-    const sdq = (await tool('start_transfer_booking').t.execute({ destination: 'sdq-riu-bachata', trip_type: 'one_way', direction: 'hotel_to_airport', passengers: 2, departure_flight_at: '2026-12-07T16:30', departure_flight: 'B6922' })) as R
+    const sdq = (await tool('start_transfer_booking').t.execute({ destination: 'sdq-senator-puerto-plata-spa-resort', trip_type: 'one_way', direction: 'hotel_to_airport', passengers: 2, departure_flight_at: '2026-12-07T16:30', departure_flight: 'B6922' })) as R
     expect(sdq.departurePickupSet).toMatch(/^2026-12-07T10:30, 6 hours before the 2026-12-07T16:30 flight/)
     const sosua = (await tool('start_transfer_booking').t.execute({ destination: SOSUA, trip_type: 'one_way', direction: 'hotel_to_airport', passengers: 2, departure_flight_at: '2026-12-07T16:30', departure_flight: 'B6922' })) as R
     expect(sosua.departurePickupSet).toMatch(/^2026-12-07T13:00, 3 hours 30 minutes before the 2026-12-07T16:30 flight/)

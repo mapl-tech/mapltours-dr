@@ -182,7 +182,7 @@
    "driveMaxMin": 40,
    "baseRate": 50,
    "extraPerPerson": 10,
-   "measuredHotels": 3
+   "measuredHotels": 2
   },
   {
    "code": "STI:maimon",
@@ -196,7 +196,7 @@
    "driveMaxMin": 75,
    "baseRate": 110,
    "extraPerPerson": 22,
-   "measuredHotels": 3
+   "measuredHotels": 2
   },
   {
    "code": "SDQ:maimon",
@@ -206,11 +206,11 @@
    "province": "Puerto Plata",
    "home": false,
    "duration": "3–3½ hrs from SDQ",
-   "driveMin": 202,
+   "driveMin": 203,
    "driveMaxMin": 210,
    "baseRate": 220,
    "extraPerPerson": 44,
-   "measuredHotels": 3
+   "measuredHotels": 2
   },
   {
    "code": "PUJ:maimon",
@@ -220,11 +220,11 @@
    "province": "Puerto Plata",
    "home": false,
    "duration": "5–5½ hrs from PUJ",
-   "driveMin": 326,
+   "driveMin": 327,
    "driveMaxMin": 330,
    "baseRate": 460,
    "extraPerPerson": 92,
-   "measuredHotels": 3
+   "measuredHotels": 2
   },
   {
    "code": "POP:sosua",
@@ -1132,27 +1132,6 @@
    "zone": "POP:maimon"
   },
   {
-   "id": "pop-riu-bachata",
-   "hotelId": "riu-bachata",
-   "name": "Riu Bachata",
-   "parish": "Puerto Plata",
-   "zone": "POP:maimon"
-  },
-  {
-   "id": "pop-riu-mambo",
-   "hotelId": "riu-mambo",
-   "name": "Riu Mambo",
-   "parish": "Puerto Plata",
-   "zone": "POP:maimon"
-  },
-  {
-   "id": "pop-riu-merengue",
-   "hotelId": "riu-merengue",
-   "name": "Riu Merengue",
-   "parish": "Puerto Plata",
-   "zone": "POP:maimon"
-  },
-  {
    "id": "pop-senator-puerto-plata-spa-resort",
    "hotelId": "senator-puerto-plata-spa-resort",
    "name": "Senator Puerto Plata Spa Resort",
@@ -1170,27 +1149,6 @@
    "id": "sti-playabachata-resort",
    "hotelId": "playabachata-resort",
    "name": "Playabachata Resort",
-   "parish": "Puerto Plata",
-   "zone": "STI:maimon"
-  },
-  {
-   "id": "sti-riu-bachata",
-   "hotelId": "riu-bachata",
-   "name": "Riu Bachata",
-   "parish": "Puerto Plata",
-   "zone": "STI:maimon"
-  },
-  {
-   "id": "sti-riu-mambo",
-   "hotelId": "riu-mambo",
-   "name": "Riu Mambo",
-   "parish": "Puerto Plata",
-   "zone": "STI:maimon"
-  },
-  {
-   "id": "sti-riu-merengue",
-   "hotelId": "riu-merengue",
-   "name": "Riu Merengue",
    "parish": "Puerto Plata",
    "zone": "STI:maimon"
   },
@@ -1216,27 +1174,6 @@
    "zone": "SDQ:maimon"
   },
   {
-   "id": "sdq-riu-bachata",
-   "hotelId": "riu-bachata",
-   "name": "Riu Bachata",
-   "parish": "Puerto Plata",
-   "zone": "SDQ:maimon"
-  },
-  {
-   "id": "sdq-riu-mambo",
-   "hotelId": "riu-mambo",
-   "name": "Riu Mambo",
-   "parish": "Puerto Plata",
-   "zone": "SDQ:maimon"
-  },
-  {
-   "id": "sdq-riu-merengue",
-   "hotelId": "riu-merengue",
-   "name": "Riu Merengue",
-   "parish": "Puerto Plata",
-   "zone": "SDQ:maimon"
-  },
-  {
    "id": "sdq-senator-puerto-plata-spa-resort",
    "hotelId": "senator-puerto-plata-spa-resort",
    "name": "Senator Puerto Plata Spa Resort",
@@ -1254,27 +1191,6 @@
    "id": "puj-playabachata-resort",
    "hotelId": "playabachata-resort",
    "name": "Playabachata Resort",
-   "parish": "Puerto Plata",
-   "zone": "PUJ:maimon"
-  },
-  {
-   "id": "puj-riu-bachata",
-   "hotelId": "riu-bachata",
-   "name": "Riu Bachata",
-   "parish": "Puerto Plata",
-   "zone": "PUJ:maimon"
-  },
-  {
-   "id": "puj-riu-mambo",
-   "hotelId": "riu-mambo",
-   "name": "Riu Mambo",
-   "parish": "Puerto Plata",
-   "zone": "PUJ:maimon"
-  },
-  {
-   "id": "puj-riu-merengue",
-   "hotelId": "riu-merengue",
-   "name": "Riu Merengue",
    "parish": "Puerto Plata",
    "zone": "PUJ:maimon"
   },

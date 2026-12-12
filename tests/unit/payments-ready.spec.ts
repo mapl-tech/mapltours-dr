@@ -100,7 +100,7 @@ const tourOrder = {
 }
 const rideOrder = {
   amount: 61,
-  items: [{ destinationId: 'pop-riu-bachata', tripType: 'one_way', passengers: 2, fromAirport: true, arrivalAt: '2027-06-15T14:30', arrivalFlight: 'AA1234' }],
+  items: [{ destinationId: 'pop-senator-puerto-plata-spa-resort', tripType: 'one_way', passengers: 2, fromAirport: true, arrivalAt: '2027-06-15T14:30', arrivalFlight: 'AA1234' }],
   customer: { email: 'guest@example.com', firstName: 'Guest', lastName: 'Example', phone: '+1 555 0100' },
 }
 const giftOrder = { amount: 100, recipientName: 'Ana', recipientEmail: 'friend@example.com', senderName: 'Leo', purchaserEmail: 'buyer@example.com', message: 'Enjoy' }

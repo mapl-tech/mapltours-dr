@@ -64,12 +64,12 @@ describe('handoffFromBooking', () => {
   // card, is sold from all four airports, so its name is four rate-card rows; the zone stored with the line,
   // Santiago's (STI), names the one it was booked as.
   const ride = {
-    hotel: 'Riu Bachata', airport: 'STI', zone: 'STI:maimon', trip_type: 'round_trip', passengers: 3,
+    hotel: 'Senator Puerto Plata Spa Resort', airport: 'STI', zone: 'STI:maimon', trip_type: 'round_trip', passengers: 3,
     arrival_at: '2027-01-10T14:30:00+00:00', arrival_flight: 'AA 1234', departure_at: '2027-01-17T09:00:00+00:00', departure_flight: 'AA 4321',
   }
   test('a ride: hotel by its exact name, wall-clock legs, flights; nothing personal', () => {
     const h = handoffFromBooking({ booking_type: 'transfer', email: 'x@example.com', first_name: 'X', booking_items: [ride] })
-    expect(h).toEqual({ kind: 'ride', destinationId: 'sti-riu-bachata', tripType: 'round_trip', passengers: 3, fromAirport: true, arrivalAt: '2027-01-10T14:30', arrivalFlight: 'AA 1234', departureAt: '2027-01-17T09:00', departureFlight: 'AA 4321' })
+    expect(h).toEqual({ kind: 'ride', destinationId: 'sti-senator-puerto-plata-spa-resort', tripType: 'round_trip', passengers: 3, fromAirport: true, arrivalAt: '2027-01-10T14:30', arrivalFlight: 'AA 1234', departureAt: '2027-01-17T09:00', departureFlight: 'AA 4321' })
     const link = followUpLink('https://mapltoursdr.com', h!, 2)
     expect(link).not.toMatch(/example\.com|first_name/)
     // /book reads it back as the same ride (flight numbers in their compact form).
@@ -95,7 +95,7 @@ describe('handoffFromBooking', () => {
     // The hotel's name alone is four rows, one per airport: without the zone or the airport it names none.
     expect(handoffFromBooking({ booking_type: 'transfer', booking_items: [{ ...ride, zone: null, airport: null }] })).toBeNull()
     // With the airport alone, the row of that airport.
-    expect(handoffFromBooking({ booking_type: 'transfer', booking_items: [{ ...ride, zone: null }] })).toMatchObject({ destinationId: 'sti-riu-bachata' })
+    expect(handoffFromBooking({ booking_type: 'transfer', booking_items: [{ ...ride, zone: null }] })).toMatchObject({ destinationId: 'sti-senator-puerto-plata-spa-resort' })
     expect(handoffFromBooking({ booking_type: 'tour', booking_items: [{ experience_id: 104, date: '2027-01-10', travelers: 2 }, { experience_id: 101, date: '2027-01-11', travelers: 2 }] })).toBeNull()
     expect(handoffFromBooking({ booking_type: 'tour', booking_items: [] })).toBeNull()
     expect(handoffFromBooking({ booking_type: 'tour', booking_items: [{ experience_id: 99999, date: '2027-01-10', travelers: 2 }] })).toBeNull()

@@ -30,6 +30,12 @@ const nextConfig = {
     { source: '/tt', destination: '/?utm_source=tiktok&utm_medium=bio', permanent: false },
     // MAPL Tours Jamaica's redirects for its old blog and tour addresses did not come across:
     // this domain has no old addresses.
+    // The three Riu names at Maimón left the ride card on Dec 12 2026 (owner: "Remove the three old names"): Senator
+    // bought the complex in 2017 and renamed two of them, now on the card under today's names; Riu Mambo's fate is not
+    // confirmed, so its pages go to the area's page. Permanent, from every airport's row.
+    { source: '/transfers/:airport(pop|sti|sdq|puj)-riu-bachata', destination: '/transfers/:airport-senator-puerto-plata-spa-resort', permanent: true },
+    { source: '/transfers/:airport(pop|sti|sdq|puj)-riu-merengue', destination: '/transfers/:airport-playabachata-resort', permanent: true },
+    { source: '/transfers/:airport(pop|sti|sdq|puj)-riu-mambo', destination: '/transfers/to/maimon', permanent: true },
   ],
   headers: async () => [
     // Videos — immutable, 1 year

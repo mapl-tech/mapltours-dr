@@ -28,7 +28,9 @@ import { HOME_AIRPORT, TRANSFER_AREAS, areaName, areaPath, areaZone, type Transf
  * confirms what to call them, so a guest who books by the old name still gets a ride; nothing written for assistants
  * names them, so no assistant recommends a hotel name that no longer exists.
  */
-export const OUT_OF_DATE_HOTEL_IDS: ReadonlySet<string> = new Set(['riu-bachata', 'riu-mambo', 'riu-merengue'])
+// Empty since Dec 12 2026: the three Riu rows left the card (owner: "Remove the three old names"), and their hotels
+// are on it under today's names. Kept so a name found out of date later has its place.
+export const OUT_OF_DATE_HOTEL_IDS: ReadonlySet<string> = new Set<string>()
 
 /** A named hotel on the card, its out-of-date names aside. */
 export const isListedHotel = (d: Pick<TransferDestination, 'hotelId'>) => !!d.hotelId && !OUT_OF_DATE_HOTEL_IDS.has(d.hotelId)

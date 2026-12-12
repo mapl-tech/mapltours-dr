@@ -107,7 +107,7 @@ const FIXTURES: Record<Track, TipContext[]> = {
         { title: 'Monkey Park & Plantation', date: '2026-12-08', experienceId: 108, travelers: 2 },
       ],
     },
-    { ...base, track: 'TOUR', hotel: 'Riu Bachata', tours: [{ title: 'A tour we no longer list', date: '2026-12-12', experienceId: 999, travelers: 9 }], passengers: 9 },
+    { ...base, track: 'TOUR', hotel: 'Senator Puerto Plata Spa Resort', tours: [{ title: 'A tour we no longer list', date: '2026-12-12', experienceId: 999, travelers: 9 }], passengers: 9 },
     // A guest off a cruise ship: the tour picks them up at the terminal (the checkout's own place name).
     { ...base, track: 'TOUR', firstName: 'Lee', hotel: 'Amber Cove Cruise Port', tours: [{ title: 'Puerto Plata City Tour + Cable Car', date: '2026-12-12', experienceId: 102, travelers: 2 }], passengers: 2 },
     // A zone names one row: the builder's exact-fare path (a stored zone would pick it; the planner passes none for a tour).
@@ -143,7 +143,7 @@ const FIXTURES: Record<Track, TipContext[]> = {
       ...base,
       track: 'BOTH',
       firstName: 'Sam',
-      hotel: 'Riu Bachata',
+      hotel: 'Senator Puerto Plata Spa Resort',
       zone: 'POP:maimon',
       arrival: null,
       departure: { date: '2026-11-12', time: '09:15', flight: 'AA 456' },
@@ -720,7 +720,7 @@ describe('the numbers and names come from the site', () => {
     expect(u).toContain('booked for 2 tours, starting Tuesday, December 8')
     // A party too big to price online, at a hotel every airport serves: those fares for up to 4, and the quote.
     const big = pick('t1_airport_ride', 2).text
-    expect(big).toContain(destinationsByName('Riu Bachata').map((d) => `${AIRPORTS[d.airport].city} (${d.airport}): ${money(getTransferPrice(d.id, 'round_trip', 4)!)}`).join('\n'))
+    expect(big).toContain(destinationsByName('Senator Puerto Plata Spa Resort').map((d) => `${AIRPORTS[d.airport].city} (${d.airport}): ${money(getTransferPrice(d.id, 'round_trip', 4)!)}`).join('\n'))
     expect(big).toContain('For 9 of you, reply with your hotel and your dates, and one of us will quote the ride within 24 hours.')
   })
 
@@ -750,7 +750,7 @@ describe('the numbers and names come from the site', () => {
       expect(destinationsByName(p.name)).toEqual([])
     }
     expect(cruiseTerminal('  taino bay cruise port ')).toBe('Taino Bay')
-    for (const other of ['Riu Bachata', 'Gregorio Luperón International Airport (POP)', 'Other hotel or villa (tell us in the note)', '', null, undefined]) expect(cruiseTerminal(other), String(other)).toBeNull()
+    for (const other of ['Senator Puerto Plata Spa Resort', 'Gregorio Luperón International Airport (POP)', 'Other hotel or villa (tell us in the note)', '', null, undefined]) expect(cruiseTerminal(other), String(other)).toBeNull()
     const t1 = pick('t1_airport_ride', 3)
     expect(t1.subject).toBe('Flying in as well? Your airport ride')
     expect(t1.preheader).toBe('Your guide picks you up just outside the Amber Cove cruise terminal. Flying in as well? Here are our airport fares.')
@@ -875,9 +875,9 @@ describe('the numbers and names come from the site', () => {
 
   test('b2 with only the ride home describes that ride, never an airport pickup', () => {
     const t = buildTip('b2_week_before', FIXTURES.BOTH[2])
-    // The ride's own airport, from its zone (POP:maimon): Riu Bachata's ride goes to Puerto Plata (POP).
-    expect(t.text).toMatch(/\[done\] Ride booked\. From Riu Bachata to [^,.]*\(POP\), hotel pickup Thursday, November 12, 9:15 am Dominican Republic time\./)
-    expect(t.text).toContain('[done] Ride booked. From Riu Bachata to Puerto Plata airport (POP), hotel pickup')
+    // The ride's own airport, from its zone (POP:maimon): Senator Puerto Plata Spa Resort's ride goes to Puerto Plata (POP).
+    expect(t.text).toMatch(/\[done\] Ride booked\. From Senator Puerto Plata Spa Resort to [^,.]*\(POP\), hotel pickup Thursday, November 12, 9:15 am Dominican Republic time\./)
+    expect(t.text).toContain('[done] Ride booked. From Senator Puerto Plata Spa Resort to Puerto Plata airport (POP), hotel pickup')
     expect(t.text).toContain('before your hotel pickup')
     for (const s of [t.text, t.subject, t.preheader]) {
       // No landing: no "From <airport>", no arrival, no flight home item, no entry form; only the exit's e-Ticket.
@@ -917,7 +917,7 @@ describe('the numbers and names come from the site', () => {
       joinedAtMs: null,
       ledger: [],
       bookings: [
-        rideBooking({ email, departure: '2026-11-12T09:15', hotel: 'Riu Bachata', zone: 'POP:maimon', paidAt: '2026-10-01T00:00:00Z' }),
+        rideBooking({ email, departure: '2026-11-12T09:15', hotel: 'Senator Puerto Plata Spa Resort', zone: 'POP:maimon', paidAt: '2026-10-01T00:00:00Z' }),
         tourBooking({ email, dates: ['2026-11-08'], experienceId: 108, paidAt: '2026-10-01T00:00:00Z' }),
       ],
     }, Date.parse('2026-11-01T14:00:00Z'))
@@ -925,7 +925,7 @@ describe('the numbers and names come from the site', () => {
     if (!d.send) return
     const t = buildTip(d.key, { ...d.facts, track: d.track, ...base })
     expect(t.text).not.toMatch(/when you land|Landing|Flying home/)
-    expect(t.text).toMatch(/From Riu Bachata to [^,.]*\(POP\), hotel pickup Thursday, November 12, 9:15 am Dominican Republic time\./)
+    expect(t.text).toMatch(/From Senator Puerto Plata Spa Resort to [^,.]*\(POP\), hotel pickup Thursday, November 12, 9:15 am Dominican Republic time\./)
   })
 })
 
@@ -1056,7 +1056,7 @@ describe('every ride fare leads with the round trip (owner, Sept 27 2026: "it sh
       expect(t.html).not.toMatch(/>One way</)
     }
     // A hotel sold from four airports: its own round trip from each (for up to 4 when the party needs a quote).
-    for (const [i, hotel, pax] of [[0, 'Casa Marina Beach & Reef', 3], [2, 'Riu Bachata', 4]] as const) {
+    for (const [i, hotel, pax] of [[0, 'Casa Marina Beach & Reef', 3], [2, 'Senator Puerto Plata Spa Resort', 4]] as const) {
       const t = pick('t1_airport_ride', i)
       expect(fareTable(t.html)).toEqual({ head: 'Round trip', values: destinationsByName(hotel).map((d) => money(getTransferPrice(d.id, 'round_trip', pax)!)) })
       expect(t.html).not.toMatch(/>One way</)

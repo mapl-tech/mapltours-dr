@@ -173,7 +173,7 @@ describe('the stats under the name', () => {
         booking({ id: '2', booking_items: [item({ experience_id: elsewhere.id })] }),
         booking({ id: '3', booking_items: [
           item({ experience_id: 0, destination: 'Casa Marina Beach & Reef' }),
-          item({ experience_id: 0, destination: 'Riu Bachata' }),
+          item({ experience_id: 0, destination: 'Senator Puerto Plata Spa Resort' }),
         ] }),
       ]
       const s = profileStats(rows, TODAY)
@@ -294,8 +294,8 @@ describe('transfer legs and titles', () => {
   })
 
   test('airline jargon is expanded for the guest: each airport code reads as its town\'s airport', () => {
-    expect(readableTitle(item({ title: 'Airport transfer: PUJ to Riu Bachata' })))
-      .toBe('Airport transfer: Punta Cana airport to Riu Bachata')
+    expect(readableTitle(item({ title: 'Airport transfer: PUJ to Senator Puerto Plata Spa Resort' })))
+      .toBe('Airport transfer: Punta Cana airport to Senator Puerto Plata Spa Resort')
     expect(readableTitle(item({ title: 'Airport transfer: Casa Marina Beach & Reef to POP' })))
       .toBe('Airport transfer: Casa Marina Beach & Reef to Puerto Plata airport')
     for (const [code, town] of [['SDQ', 'Santo Domingo'], ['STI', 'Santiago']]) {

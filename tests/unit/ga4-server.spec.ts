@@ -16,7 +16,7 @@ const booking = {
   currency: 'usd',
   // As the ride checkout writes them: the airport's label, then the rate-card hotel.
   pickup: 'Gregorio Luperón International Airport (POP)',
-  dropoff: 'Riu Bachata',
+  dropoff: 'Senator Puerto Plata Spa Resort',
   paid_at: '2026-09-07T15:00:00.000Z',
   attribution: { source: 'google', medium: 'cpc', gclid: 'abc', ga_client_id: '1234567890.1725000000', ga_session_id: '1747323152' },
 }
@@ -36,7 +36,7 @@ describe('server-side GA4 purchase', () => {
     const ev = (p.body.events as { name: string; params: Record<string, unknown> }[])[0]
     expect(ev.name).toBe('purchase')
     expect(ev.params).toMatchObject({ transaction_id: 'MAPL-9A93BC39', value: 199, currency: 'USD', session_id: '1747323152', engagement_time_msec: 1 })
-    expect(ev.params.items).toEqual([{ item_id: 'airport-transfer', item_name: 'Airport transfer: Gregorio Luperón International Airport (POP) to Riu Bachata', item_category: 'transfer', price: 199, quantity: 1 }])
+    expect(ev.params.items).toEqual([{ item_id: 'airport-transfer', item_name: 'Airport transfer: Gregorio Luperón International Airport (POP) to Senator Puerto Plata Spa Resort', item_category: 'transfer', price: 199, quantity: 1 }])
   })
 
   test('skips rather than guesses: no secret, no client id, no amount, stale timestamp', () => {
@@ -95,18 +95,18 @@ describe('a ride to a guest\'s own place (lib/unlisted-place)', () => {
       if ('skipped' in r) throw new Error('skipped')
       return (r.body.events as { params: { items: Array<{ item_name: string }> } }[])[0].params.items[0].item_name
     }
-    expect(named('Gregorio Luperón International Airport (POP)', 'Riu Bachata'))
-      .toBe('Airport transfer: Gregorio Luperón International Airport (POP) to Riu Bachata')
+    expect(named('Gregorio Luperón International Airport (POP)', 'Senator Puerto Plata Spa Resort'))
+      .toBe('Airport transfer: Gregorio Luperón International Airport (POP) to Senator Puerto Plata Spa Resort')
     // Each of the four airports is named, and a ride home runs hotel to airport.
     for (const code of AIRPORT_CODES) {
-      expect(named(airportLabel(code), 'Riu Bachata'), code).toBe(`Airport transfer: ${airportLabel(code)} to Riu Bachata`)
+      expect(named(airportLabel(code), 'Senator Puerto Plata Spa Resort'), code).toBe(`Airport transfer: ${airportLabel(code)} to Senator Puerto Plata Spa Resort`)
     }
     expect(named('Casa Marina Beach & Reef', 'Las Américas International Airport (SDQ)'))
       .toBe('Airport transfer: Casa Marina Beach & Reef to Las Américas International Airport (SDQ)')
     // A name that is not on this site's list (another site's airport) is not either.
-    expect(named('Sangster International Airport (MBJ)', 'Riu Bachata')).toBe('Airport transfer')
+    expect(named('Sangster International Airport (MBJ)', 'Senator Puerto Plata Spa Resort')).toBe('Airport transfer')
     // Nor an airport or a hotel that left the card on Dec 10 2026.
-    expect(named('La Romana International Airport (LRM)', 'Riu Bachata')).toBe('Airport transfer')
+    expect(named('La Romana International Airport (LRM)', 'Senator Puerto Plata Spa Resort')).toBe('Airport transfer')
     expect(named('Punta Cana International Airport (PUJ)', 'Barceló Bávaro Palace')).toBe('Airport transfer')
   })
 })

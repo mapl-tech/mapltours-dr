@@ -7,7 +7,7 @@
  * Kept apart from lib/tour-zones because it reads the 200 transfer hotels;
  * the catalog, which every page loads, only needs the zone names.
  */
-import { DESTINATIONS, type TransferDestination } from './airport-transfers'
+import { DESTINATIONS, aliasOf, type TransferDestination } from './airport-transfers'
 import { PICKUP_PLACES } from '@/components/checkout/one-page/pickup-places'
 import { isTourZone, TOUR_ZONE_OF_AREA, type TourZone } from './tour-zones'
 
@@ -48,6 +48,18 @@ export function inTownOffTheCard(text: string | null | undefined): boolean {
 }
 
 /**
+ * A hotel on the ride card by its name, or by a name it carried before (lib/airport-transfers NAME_ALIASES): a guest
+ * who types "Riu Bachata" means Senator Puerto Plata, its name since 2017, and is not asked which area it is in.
+ */
+function knownHotel(name: string): TransferDestination | undefined {
+  return DESTINATIONS.find((d) => {
+    if (norm(d.name) === name) return true
+    const alias = aliasOf(d)
+    return alias ? norm(alias) === name : false
+  })
+}
+
+/**
  * The zone a tour is picked up from.
  *  1. A place on the checkout's pickup list: that place's zone, or none.
  *  2. A transfer hotel, by its exact name (a tour email's or an agent's link
@@ -66,7 +78,7 @@ export function zoneOfPickup(pickup: string | null | undefined, area?: string | 
   if (!name) return null
   const listed = PICKUP_PLACES.find((p) => norm(p.name) === name)
   if (listed) return listed.zone ?? null
-  const hotel = DESTINATIONS.find((d) => norm(d.name) === name)
+  const hotel = knownHotel(name)
   if (hotel) return zoneOfDestination(hotel)
   if (inTownOffTheCard(name)) return null
   return isTourZone(area) ? area : null
@@ -97,7 +109,7 @@ export function zoneFromPlaceText(text: string | null | undefined): TourZone | n
   // the region but which stands outside it must not be sold the region's tours (checkout would then refuse them,
   // as zoneOfPickup gives it no zone).
   const name = norm(text ?? '')
-  if (name && (PICKUP_PLACES.some((p) => norm(p.name) === name) || DESTINATIONS.some((d) => norm(d.name) === name))) return null
+  if (name && (PICKUP_PLACES.some((p) => norm(p.name) === name) || knownHotel(name))) return null
   // Accents off, so "Bávaro" and "Bavaro" read alike (a regex \b does not see á as a letter).
   const t = norm(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   if (!t) return null
@@ -117,5 +129,5 @@ export function zoneFromPlaceText(text: string | null | undefined): TourZone | n
 export function pickupNeedsArea(pickup: string | null | undefined): boolean {
   const name = norm(pickup ?? '')
   if (!name) return false
-  return !PICKUP_PLACES.some((p) => norm(p.name) === name) && !DESTINATIONS.some((d) => norm(d.name) === name) && !inTownOffTheCard(name)
+  return !PICKUP_PLACES.some((p) => norm(p.name) === name) && !knownHotel(name) && !inTownOffTheCard(name)
 }

@@ -126,9 +126,8 @@ describe('advertised "from" prices', () => {
  */
 describe('Maimón & Amber Cove, from each airport that sells it', () => {
   const HOTELS = [
-    'riu-bachata',
-    'riu-mambo',
-    'riu-merengue',
+    'senator-puerto-plata-spa-resort',
+    'playabachata-resort',
     'playabachata-resort',
     'senator-puerto-plata-spa-resort',
   ]
@@ -160,20 +159,20 @@ describe('Maimón & Amber Cove, from each airport that sells it', () => {
     }
   })
 
-  test('Riu Bachata quotes the current rate card', () => {
+  test('Senator Puerto Plata Spa Resort quotes the current rate card', () => {
     // Worked out by hand, (rate x 1.15 + 0.30) / 0.963 rounded up, round trip 1.8 x the rate:
     //   from Puerto Plata, US$50:   (57.50 + 0.30) / 0.963 = 60.02, $61; 90 -> (103.50 + 0.30) / 0.963 = 107.79, $108
     //   from Santiago, US$110:      (126.50 + 0.30) / 0.963 = 131.67, $132; 198 -> (227.70 + 0.30) / 0.963 = 236.76, $237
     //   from Santo Domingo, US$220: (253.00 + 0.30) / 0.963 = 263.03, $264; 396 -> (455.40 + 0.30) / 0.963 = 473.21, $474
     //   from Punta Cana, US$460:    (529.00 + 0.30) / 0.963 = 549.64, $550; 828 -> (952.20 + 0.30) / 0.963 = 989.10, $990
-    expect(getTransferPrice('pop-riu-bachata', 'one_way')).toBe(61)
-    expect(getTransferPrice('pop-riu-bachata', 'round_trip')).toBe(108)
-    expect(getTransferPrice('sti-riu-bachata', 'one_way')).toBe(132)
-    expect(getTransferPrice('sti-riu-bachata', 'round_trip')).toBe(237)
-    expect(getTransferPrice('sdq-riu-bachata', 'one_way')).toBe(264)
-    expect(getTransferPrice('sdq-riu-bachata', 'round_trip')).toBe(474)
-    expect(getTransferPrice('puj-riu-bachata', 'one_way')).toBe(550)
-    expect(getTransferPrice('puj-riu-bachata', 'round_trip')).toBe(990)
+    expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way')).toBe(61)
+    expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip')).toBe(108)
+    expect(getTransferPrice('sti-senator-puerto-plata-spa-resort', 'one_way')).toBe(132)
+    expect(getTransferPrice('sti-senator-puerto-plata-spa-resort', 'round_trip')).toBe(237)
+    expect(getTransferPrice('sdq-senator-puerto-plata-spa-resort', 'one_way')).toBe(264)
+    expect(getTransferPrice('sdq-senator-puerto-plata-spa-resort', 'round_trip')).toBe(474)
+    expect(getTransferPrice('puj-senator-puerto-plata-spa-resort', 'one_way')).toBe(550)
+    expect(getTransferPrice('puj-senator-puerto-plata-spa-resort', 'round_trip')).toBe(990)
   })
 
   test('a round trip still beats two one-ways', () => {
@@ -264,10 +263,10 @@ describe('no transfer sells below fully loaded cost', () => {
  */
 describe('parties of five or more', () => {
   test('whole party switches to the per-person rate', () => {
-    // Riu Bachata from POP (US$50 the vehicle, US$10 a head): 5 x 10 = 50, 6 x 10 = 60, 7 x 10 = 70.
-    expect(driverCost('pop-riu-bachata', 'one_way', 5)).toBe(50)
-    expect(driverCost('pop-riu-bachata', 'one_way', 6)).toBe(60)
-    expect(driverCost('pop-riu-bachata', 'one_way', 7)).toBe(70)
+    // Senator Puerto Plata Spa Resort from POP (US$50 the vehicle, US$10 a head): 5 x 10 = 50, 6 x 10 = 60, 7 x 10 = 70.
+    expect(driverCost('pop-senator-puerto-plata-spa-resort', 'one_way', 5)).toBe(50)
+    expect(driverCost('pop-senator-puerto-plata-spa-resort', 'one_way', 6)).toBe(60)
+    expect(driverCost('pop-senator-puerto-plata-spa-resort', 'one_way', 7)).toBe(70)
     // Casa Marina Beach & Reef from PUJ (US$460 the vehicle, US$92 a head): 5 x 92 = 460, 7 x 92 = 644.
     expect(driverCost('puj-casa-marina-beach-and-reef', 'one_way', 5)).toBe(460)
     expect(driverCost('puj-casa-marina-beach-and-reef', 'one_way', 7)).toBe(644)
@@ -313,34 +312,34 @@ describe('parties of five or more', () => {
   })
 
   test('markup and fees apply on top of the 5+ driver rate', () => {
-    const cost = driverCost('pop-riu-bachata', 'one_way', 6) as number
-    const price = getTransferPrice('pop-riu-bachata', 'one_way', 6) as number
+    const cost = driverCost('pop-senator-puerto-plata-spa-resort', 'one_way', 6) as number
+    const price = getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 6) as number
     // Customer price must exceed driver cost plus the margin: the card
     // gross-up sits on top of that floor.
     expect(price).toBeGreaterThan(cost * 1.1)
     // And it must be the same derivation the 1-4 fare uses: strictly more
     // expensive than the 4-person fare for the same route.
-    expect(price).toBeGreaterThan(getTransferPrice('pop-riu-bachata', 'one_way', 4) as number)
+    expect(price).toBeGreaterThan(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 4) as number)
   })
 
   test('round-trip pricing scales with the party too', () => {
-    const oneWay = getTransferPrice('pop-riu-bachata', 'one_way', 6) as number
-    const roundTrip = getTransferPrice('pop-riu-bachata', 'round_trip', 6) as number
+    const oneWay = getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 6) as number
+    const roundTrip = getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip', 6) as number
     expect(roundTrip).toBeGreaterThan(oneWay)
-    expect(roundTrip).toBeGreaterThan(getTransferPrice('pop-riu-bachata', 'round_trip', 4) as number)
+    expect(roundTrip).toBeGreaterThan(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip', 4) as number)
   })
 
   test('1-4 passengers keep the exact legacy fare', () => {
     for (const pax of [1, 2, 3, 4]) {
-      expect(getTransferPrice('pop-riu-bachata', 'one_way', pax)).toBe(
-        getTransferPrice('pop-riu-bachata', 'one_way'),
+      expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', pax)).toBe(
+        getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way'),
       )
     }
   })
 
   test('buildQuote clamps to the vehicle and prices the clamped party', () => {
-    const q = buildQuote('pop-riu-bachata', 'one_way', 9)
+    const q = buildQuote('pop-senator-puerto-plata-spa-resort', 'one_way', 9)
     expect(q?.passengers).toBe(7)
-    expect(q?.priceUsd).toBe(getTransferPrice('pop-riu-bachata', 'one_way', 7))
+    expect(q?.priceUsd).toBe(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 7))
   })
 })

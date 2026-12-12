@@ -54,13 +54,13 @@ describe('adding a ride with a place', () => {
   test('a place priced as another hotel is refused outright: nothing is added, the old line stays', async () => {
     const store = await loadStoreWith(null)
     const { buildQuote } = await import('../../lib/airport-transfers')
-    store.getState().addQuote(buildQuote('pop-riu-bachata', 'round_trip', 2)!)
+    store.getState().addQuote(buildQuote('pop-senator-puerto-plata-spa-resort', 'round_trip', 2)!)
     // Even another hotel in the same area (Sosúa), at the same fare.
     store.getState().addQuote(buildQuote('pop-ahnvee-resort-and-sports', 'one_way', 2)!, { place: PLACE })
     // The same resort from Santo Domingo airport is another ride, at another fare.
     store.getState().addQuote(buildQuote('sdq-casa-marina-beach-and-reef', 'one_way', 2)!, { place: PLACE })
     expect(store.getState().items).toHaveLength(1)
-    expect(store.getState().items[0].destinationId).toBe('pop-riu-bachata')
+    expect(store.getState().items[0].destinationId).toBe('pop-senator-puerto-plata-spa-resort')
     expect(store.getState().items[0].place).toBeUndefined()
   })
 })
@@ -84,9 +84,9 @@ describe('changing the ride', () => {
     expect(item.place).toBeUndefined()
 
     store.getState().addQuote(buildQuote('pop-casa-marina-beach-and-reef', 'one_way', 2)!, { place: PLACE })
-    store.getState().reviseItem(store.getState().items[0].id, { destinationId: 'pop-riu-bachata' })
+    store.getState().reviseItem(store.getState().items[0].id, { destinationId: 'pop-senator-puerto-plata-spa-resort' })
     item = store.getState().items[0]
-    expect(item.destinationId).toBe('pop-riu-bachata')
+    expect(item.destinationId).toBe('pop-senator-puerto-plata-spa-resort')
     expect(item.place).toBeUndefined()
   })
 })
@@ -101,7 +101,7 @@ describe('a saved cart on reload', () => {
   })
 
   test('a place that does not look right, or names another hotel, drops the whole line (never a ride to the hotel)', async () => {
-    for (const bad of [{ ...PLACE, hotelId: 'pop-riu-bachata' }, { ...PLACE, hotelId: 'sdq-casa-marina-beach-and-reef' }, { ...PLACE, token: '' }, { ...PLACE, distanceM: 9000 }, 'Villa Serenity', null]) {
+    for (const bad of [{ ...PLACE, hotelId: 'pop-senator-puerto-plata-spa-resort' }, { ...PLACE, hotelId: 'sdq-casa-marina-beach-and-reef' }, { ...PLACE, token: '' }, { ...PLACE, distanceM: 9000 }, 'Villa Serenity', null]) {
       const store = await loadStoreWith(saved({ place: bad }))
       expect(store.getState().items, JSON.stringify(bad)).toEqual([])
     }

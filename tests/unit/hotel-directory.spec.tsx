@@ -142,8 +142,12 @@ describe('the sitemap dates only what has a date of its own', () => {
       expect(d.id.endsWith('-other'), d.id).toBe(false)
       expect(OUTDATED_HOTEL_IDS.has(d.hotelId ?? ''), d.id).toBe(false)
     }
-    for (const id of ['pop-riu-bachata', 'pop-riu-mambo', 'pop-riu-merengue', 'sti-casa-marina-beach-and-reef', 'pop-sosua-other']) {
+    for (const id of ['sti-casa-marina-beach-and-reef', 'pop-sosua-other']) {
       expect(urls.has(`${SITE_ORIGIN}/transfers/${id}`), id).toBe(false)
+    }
+    // The Riu complex's hotels under today's names are in (their old rows left the card on Dec 12 2026).
+    for (const id of ['pop-senator-puerto-plata-spa-resort', 'pop-playabachata-resort']) {
+      expect(urls.has(`${SITE_ORIGIN}/transfers/${id}`), id).toBe(true)
     }
   })
 

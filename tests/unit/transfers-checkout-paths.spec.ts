@@ -210,8 +210,8 @@ function builder(table: string) {
 }
 vi.mock('@/lib/supabase/service', () => ({ createServiceClient: () => ({ from: (t: string) => builder(t) }) }))
 
-// ── fixtures: a one-way ride from Puerto Plata airport to Riu Bachata (3½ hours before a flight home), next year ──
-const DEST = 'pop-riu-bachata'
+// ── fixtures: a one-way ride from Puerto Plata airport to Senator Puerto Plata Spa Resort (3½ hours before a flight home), next year ──
+const DEST = 'pop-senator-puerto-plata-spa-resort'
 const ride = (passengers: number) => ({
   destinationId: DEST, tripType: 'one_way' as const, passengers, fromAirport: true, arrivalAt: '2027-06-15T14:30', arrivalFlight: 'AA1234',
 })
@@ -721,7 +721,7 @@ describe('POST /api/transfers/checkout: a place not on the rate card (owner, Nov
     const [payload, mac] = token().split('.')
     // Constanza, in the mountains: far from every hotel we price from Puerto Plata.
     const moved = Buffer.from(JSON.stringify({ ...claim(), la: 18.9096, lo: -70.7447 })).toString('base64url')
-    const other = HOTEL === 'pop-ahnvee-resort-and-sports' ? 'pop-riu-bachata' : 'pop-ahnvee-resort-and-sports'
+    const other = HOTEL === 'pop-ahnvee-resort-and-sports' ? 'pop-senator-puerto-plata-spa-resort' : 'pop-ahnvee-resort-and-sports'
     const cases: Array<{ body: Record<string, unknown>; env?: string }> = [
       { body: placeOrder(2, { token: `${moved}.${mac}` }) },
       { body: placeOrder(2, { token: `${payload}.${mac.slice(0, -2)}AA` }) },

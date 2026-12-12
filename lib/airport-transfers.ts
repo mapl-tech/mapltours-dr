@@ -467,8 +467,12 @@ function areaWords(d: TransferDestination): string {
 const NAME_ALIASES: Record<string, string> = {
   // Lasanc lists The Tropical as its own place; it is one of the resorts inside the Lifestyle complex at Cofresí.
   'lifestyle-holidays-vacation-resort': 'The Tropical at Lifestyle Holidays',
+  // Renamed after Senator bought the Riu complex at Maimón in 2017 (docs/partners/dr-hotels.json `formerly`);
+  // the partner and many guests still say the old names.
+  'senator-puerto-plata-spa-resort': 'Riu Bachata',
+  'playabachata-resort': 'Riu Merengue',
 }
-const aliasOf = (d: TransferDestination) => (d.hotelId ? NAME_ALIASES[d.hotelId] : undefined)
+export const aliasOf = (d: TransferDestination) => (d.hotelId ? NAME_ALIASES[d.hotelId] : undefined)
 
 /**
  * Shown before a guest types anything: the places most people are going, by
@@ -476,7 +480,7 @@ const aliasOf = (d: TransferDestination) => (d.hotelId ? NAME_ALIASES[d.hotelId]
  * the resorts Lasanc names in its own zones, the big all-inclusives first.
  */
 export const POPULAR_HOTEL_IDS: string[] = [
-  'riu-bachata', 'riu-merengue', 'riu-mambo', 'lifestyle-holidays-vacation-resort', 'senator-puerto-plata-spa-resort',
+  'senator-puerto-plata-spa-resort', 'lifestyle-holidays-vacation-resort',
   'iberostar-waves-costa-dorada', 'viva-heavens-by-wyndham', 'cooee-at-grand-paradise-playa-dorada', 'vh-gran-ventana-beach-resort',
   'casa-marina-beach-and-reef', 'viva-tangerine-by-wyndham', 'playabachata-resort',
 ]
@@ -623,14 +627,27 @@ export function searchDestinations(query: string, limit = 40, airport?: Transfer
   // the Riu). Pass 3: typo tolerance, word by word. Later passes only run
   // when the earlier ones found nothing, so "riu" never has "rui"-shaped
   // noise mixed into an exact list.
+  // A row whose alias holds every typed word, as whole words, is the place the guest means: "riu bachata" is Senator
+  // Puerto Plata (its name until 2017), ahead of Playabachata, which "riu" and "bachata" also hit (Dec 12 2026).
+  // Place words ("Puerto Plata") say where, not which hotel, so they are left out of that test. When the name typed is
+  // wholly a hotel's former name, only that hotel is offered ("riu bachata, puerto plata" is Senator alone); "riu"
+  // alone still offers both of the complex's hotels.
+  const aliasHolds = (d: TransferDestination, tokens: string[]) => {
+    const alias = aliasOf(d)
+    if (!alias) return false
+    const words = new Set(flatten(alias).split(' '))
+    const named = tokens.filter((t) => !TOWN_WORDS.has(t) && !PLACE_NAMES.has(t))
+    return named.length > 0 && named.every((t) => words.has(t))
+  }
   const exact = (tokens: string[]) => {
     const out: { d: TransferDestination; score: number }[] = []
     for (const d of POOL) {
       const h = haystacks(d)
-      if (hits(h.strong, tokens)) out.push({ d, score: Math.max(2, prefixScore(d.name, tokens)) })
+      if (hits(h.strong, tokens)) out.push({ d, score: aliasHolds(d, tokens) ? 10 : Math.max(2, prefixScore(d.name, tokens)) })
       else if (hits(h.weak, tokens)) out.push({ d, score: 1 })
     }
-    return out
+    const formerName = out.filter((o) => o.score === 10)
+    return formerName.length ? formerName : out
   }
   const fuzzy = (tokens: string[]) => {
     const out: { d: TransferDestination; score: number }[] = []

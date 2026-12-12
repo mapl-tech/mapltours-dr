@@ -19,7 +19,7 @@ vi.mock('@/lib/supabase/service', () => ({
               },
             }
           // A Puerto Plata ride: its zone names the airport it meets (POP:maimon is Puerto Plata's).
-          : { data: [{ hotel: 'Riu Bachata', destination: 'Riu Bachata', airport: 'POP', zone: 'POP:maimon', passengers: 2, price_per_person: 126, ...db.item }] }
+          : { data: [{ hotel: 'Senator Puerto Plata Spa Resort', destination: 'Senator Puerto Plata Spa Resort', airport: 'POP', zone: 'POP:maimon', passengers: 2, price_per_person: 126, ...db.item }] }
       const chain: Record<string, unknown> = {}
       chain.select = () => chain
       chain.eq = () => chain
@@ -149,7 +149,7 @@ describe('a browser that did not book the ride', () => {
   test('learns nothing about the guest or the trip', async () => {
     const text = await page(ride, false)
     // 'Amber Cove' is the ride's area line (lib/airport-transfers zoneLine), shown only to the guest.
-    for (const secret of ['Ada', 'Riu Bachata', 'Amber Cove', 'AA1131', 'AA1651', '12:22', '8:00', '126', 'passenger', 'Zone']) {
+    for (const secret of ['Ada', 'Senator Puerto Plata Spa Resort', 'Amber Cove', 'AA1131', 'AA1651', '12:22', '8:00', '126', 'passenger', 'Zone']) {
       expect(text, secret).not.toContain(secret)
     }
   })
@@ -178,7 +178,7 @@ describe('a browser that did not book the ride', () => {
 
   test('the browser that booked it still sees everything', async () => {
     const text = await page(ride, true)
-    expect(text).toContain('Riu Bachata')
+    expect(text).toContain('Senator Puerto Plata Spa Resort')
     expect(text).toContain('Amber Cove')
     expect(text).toContain('AA1131')
     expect(text).not.toContain('Sign in to see my trip')

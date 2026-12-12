@@ -84,13 +84,13 @@ describe('scheduleFromBookings: one event per leg and per tour day', () => {
 describe('scheduleFromDriver: the same events from the driver-safe shapes', () => {
   test('legs and tour days, with nothing about money', () => {
     const ev = scheduleFromDriver(
-      [{ id: 'trip1', ref: 'MAPL-TRIP1', guestName: 'Alex Morgan', passengers: 3, hotel: 'Riu Bachata', airport: 'STI', arrivalAt: '2026-11-14T17:30:00+00:00', arrivalFlight: 'AC982', departureAt: '2026-11-21T09:00:00+00:00', departureFlight: null }],
+      [{ id: 'trip1', ref: 'MAPL-TRIP1', guestName: 'Alex Morgan', passengers: 3, hotel: 'Senator Puerto Plata Spa Resort', airport: 'STI', arrivalAt: '2026-11-14T17:30:00+00:00', arrivalFlight: 'AC982', departureAt: '2026-11-21T09:00:00+00:00', departureFlight: null }],
       [{ id: 'tour1', ref: 'MAPL-TOUR1', guestName: 'Sam Lee', items: [{ title: 'Puerto Plata City Tour + Zip Line', date: '2026-11-16', travelers: 2 }] }],
     )
     expect(ev.map((e) => [e.kind, e.day, e.guest])).toEqual([
       ['arrival', '2026-11-14', 'Alex Morgan'], ['tour', '2026-11-16', 'Sam Lee'], ['departure', '2026-11-21', 'Alex Morgan'],
     ])
-    expect(ev.filter((e) => e.kind !== 'tour').map((e) => [e.from, e.to])).toEqual([['STI', 'Riu Bachata'], ['Riu Bachata', 'STI']])
+    expect(ev.filter((e) => e.kind !== 'tour').map((e) => [e.from, e.to])).toEqual([['STI', 'Senator Puerto Plata Spa Resort'], ['Senator Puerto Plata Spa Resort', 'STI']])
     expect(JSON.stringify(ev)).not.toMatch(/payout|price|total/i)
   })
 })

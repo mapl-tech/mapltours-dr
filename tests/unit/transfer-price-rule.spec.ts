@@ -41,9 +41,9 @@ describe('ride prices: 15% after card fees', () => {
   })
 
   test('every hotel, trip and party: MAPL keeps 15% of the driver rate, and at most a dollar of rounding over it', () => {
-    // 208 rows on the card (Dec 10 2026), 14 cases each.
-    expect(DESTINATIONS.length).toBeGreaterThanOrEqual(208)
-    expect(cases.length).toBeGreaterThanOrEqual(2912)
+    // 196 rows on the card (Dec 12 2026), 14 cases each.
+    expect(DESTINATIONS.length).toBeGreaterThanOrEqual(196)
+    expect(cases.length).toBeGreaterThanOrEqual(2744)
     for (const { d, trip, pax } of cases) {
       const cost = driverCost(d.id, trip, pax)!
       const price = getTransferPrice(d.id, trip, pax)!
@@ -65,16 +65,16 @@ describe('ride prices: 15% after card fees', () => {
   })
 
   test('the fares, worked out by hand from the sample card', () => {
-    // Riu Bachata from Puerto Plata airport (POP, Maimón & Amber Cove): US$50
+    // Senator Puerto Plata Spa Resort from Puerto Plata airport (POP, Maimón & Amber Cove): US$50
     // a way, US$90 for a round trip (1.8 x 50).
     // (90 x 1.15 + 0.30) / 0.963 = 107.79, rounded up; (50 x 1.15 + 0.30) / 0.963 = 60.02.
-    expect(driverCost('pop-riu-bachata', 'round_trip', 4)).toBe(90)
-    expect(getTransferPrice('pop-riu-bachata', 'round_trip', 4)).toBe(108)
-    expect(getTransferPrice('pop-riu-bachata', 'one_way', 4)).toBe(61)
+    expect(driverCost('pop-senator-puerto-plata-spa-resort', 'round_trip', 4)).toBe(90)
+    expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip', 4)).toBe(108)
+    expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 4)).toBe(61)
     // The same resort for 7 (US$10 a head, 70 a way): (70 x 1.15 + 0.30) / 0.963 = 83.90;
     // round trip 126: (126 x 1.15 + 0.30) / 0.963 = 150.78.
-    expect(getTransferPrice('pop-riu-bachata', 'one_way', 7)).toBe(84)
-    expect(getTransferPrice('pop-riu-bachata', 'round_trip', 7)).toBe(151)
+    expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way', 7)).toBe(84)
+    expect(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'round_trip', 7)).toBe(151)
     // VH Gran Ventana Beach Resort from Santiago airport (STI, Playa Dorada): US$110 a way.
     // (110 x 1.15 + 0.30) / 0.963 = 131.67; round trip 198: (198 x 1.15 + 0.30) / 0.963 = 236.76.
     expect(getTransferPrice('sti-vh-gran-ventana-beach-resort', 'one_way', 4)).toBe(132)

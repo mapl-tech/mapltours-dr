@@ -435,7 +435,7 @@ export const RIDE_POSTS: BlogPost[] = [
           'puerto-plata': 'The city itself, from the Malecón to the old town.',
           cabarete: `Hotels such as ${hotels('POP:cabarete', ['viva-tangerine-by-wyndham', 'agualina-kite-resort'])}.`,
           cofresi: `West of the city, with ${hotels('POP:cofresi', ['lifestyle-holidays-vacation-resort', 'cofresi-palm-beach-and-spa-resort'])}.`,
-          maimon: `Around the Amber Cove cruise terminal: ${hotels('POP:maimon', ['riu-bachata', 'riu-merengue', 'riu-mambo', 'senator-puerto-plata-spa-resort', 'playabachata-resort'])}.`,
+          maimon: `Around the Amber Cove cruise terminal: ${hotels('POP:maimon', ['senator-puerto-plata-spa-resort', 'playabachata-resort'])}.`,
         }),
       },
       {

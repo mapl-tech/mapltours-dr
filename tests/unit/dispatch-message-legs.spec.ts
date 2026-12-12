@@ -28,7 +28,7 @@ const booking = (item: Record<string, unknown>): Bk => ({
   driver_phone: '+1 809 555 0142',
   driver_vehicle: 'Toyota Hiace van, white',
   driver_plate: 'A 000142',
-  booking_items: [{ hotel: 'Riu Bachata', airport: 'POP', zone: 'POP:maimon', passengers: 2, price_per_person: 126, ...item }],
+  booking_items: [{ hotel: 'Playabachata Resort', airport: 'POP', zone: 'POP:maimon', passengers: 2, price_per_person: 126, ...item }],
 })
 
 const departureOnly = booking({
@@ -52,7 +52,7 @@ describe('the driver request', () => {
   test('a hotel-to-airport one-way sends the driver to the hotel, not the airport', () => {
     const m = driverMsg(departureOnly)
     expect(m).toContain('DEPARTURE')
-    expect(m).toContain('Pick up: Riu Bachata')
+    expect(m).toContain('Pick up: Playabachata Resort')
     expect(m).toContain(`Drop-off: ${AIRPORT}`)
     expect(m).toContain('Date: Sunday, September 20, 2026')
     expect(m).toContain('Hotel pickup: 2:30 PM Dominican Republic time')
@@ -67,7 +67,7 @@ describe('the driver request', () => {
     const m = driverMsg(arrivalOnly)
     expect(m).toContain('ARRIVAL')
     expect(m).toContain(`Pick up: ${AIRPORT}`)
-    expect(m).toContain('Drop-off: Riu Bachata')
+    expect(m).toContain('Drop-off: Playabachata Resort')
     expect(m).toContain('Flight lands: 9:05 PM Dominican Republic time (flight VS0165)')
     expect(m).not.toContain('DEPARTURE')
   })
@@ -104,7 +104,7 @@ describe('the customer confirmation message', () => {
   test('a hotel-to-airport one-way promises a pickup at the hotel, not a driver in arrivals', () => {
     const m = customerMsg(departureOnly)
     expect(m).toContain('DEPARTURE')
-    expect(m).toContain('Pick up: Riu Bachata')
+    expect(m).toContain('Pick up: Playabachata Resort')
     expect(m).toContain(`Drop-off: ${AIRPORT}`)
     expect(m).toContain('Hotel pickup: 2:30 PM Dominican Republic time')
     expect(m).toContain('Your driver will pick you up at your hotel and take you to Gregorio Luperón International Airport (POP).')

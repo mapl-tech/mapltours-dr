@@ -126,13 +126,13 @@ describe('intro copy', () => {
   }
 
   test('the page hands the quote card this hotel\'s own top and details', () => {
-    const { intro, props } = render('pop-riu-bachata')
-    expect(props?.initialDestinationId).toBe('pop-riu-bachata')
+    const { intro, props } = render('pop-senator-puerto-plata-spa-resort')
+    expect(props?.initialDestinationId).toBe('pop-senator-puerto-plata-spa-resort')
     expect(props?.hotel).toEqual(intro)
   })
 
   test('one heading, and the fares read as one sentence', () => {
-    const d = getDestination('pop-riu-bachata')!
+    const d = getDestination('pop-senator-puerto-plata-spa-resort')!
     expect(d.reopens).toBeUndefined()
     const { top } = render(d.id)
     const oneWay = getTransferPrice(d.id, 'one_way')
@@ -145,14 +145,14 @@ describe('intro copy', () => {
   })
 
   test("each page names its own airport: the same resort from Santo Domingo is another page, at that airport's fare", () => {
-    const fromPop = render('pop-riu-bachata')
-    const fromSdq = render('sdq-riu-bachata')
-    expect(fromPop.top).toContain('Puerto Plata Airport (POP) to Riu Bachata')
-    expect(fromSdq.top).toContain('Santo Domingo Airport (SDQ) to Riu Bachata')
+    const fromPop = render('pop-senator-puerto-plata-spa-resort')
+    const fromSdq = render('sdq-senator-puerto-plata-spa-resort')
+    expect(fromPop.top).toContain('Puerto Plata Airport (POP) to Senator Puerto Plata Spa Resort')
+    expect(fromSdq.top).toContain('Santo Domingo Airport (SDQ) to Senator Puerto Plata Spa Resort')
     expect(fromSdq.top).toContain(
-      `Private transfer from Las Américas International Airport (SDQ): $${getTransferPrice('sdq-riu-bachata', 'one_way')} one way`,
+      `Private transfer from Las Américas International Airport (SDQ): $${getTransferPrice('sdq-senator-puerto-plata-spa-resort', 'one_way')} one way`,
     )
-    expect(getTransferPrice('sdq-riu-bachata', 'one_way')!).toBeGreaterThan(getTransferPrice('pop-riu-bachata', 'one_way')!)
+    expect(getTransferPrice('sdq-senator-puerto-plata-spa-resort', 'one_way')!).toBeGreaterThan(getTransferPrice('pop-senator-puerto-plata-spa-resort', 'one_way')!)
     for (const d of DESTINATIONS) expect(render(d.id).text, d.id).not.toMatch(/Jamaica|Sangster|\bMBJ\b|Montego Bay/)
   })
 
@@ -230,11 +230,12 @@ describe('intro copy', () => {
 })
 
 describe('titles, descriptions and indexing (Dec 12 2026)', () => {
-  test('in search results: the hotels from Puerto Plata airport, less the out-of-date Riu names; every other page noindex,follow', async () => {
+  test('in search results: the hotels from Puerto Plata airport; every other page noindex,follow', async () => {
     let indexed = 0
     for (const d of DESTINATIONS) {
       const meta = await generateMetadata({ params: { resort: d.id } })
-      const expected = d.airport === 'POP' && !d.id.endsWith('-other') && !['riu-bachata', 'riu-mambo', 'riu-merengue'].includes(d.hotelId ?? '')
+      // Every POP hotel since the three old Riu rows left the card (Dec 12 2026); their pages redirect.
+      const expected = d.airport === 'POP' && !d.id.endsWith('-other')
       expect(isIndexedRidePage(d), d.id).toBe(expected)
       if (expected) {
         indexed++

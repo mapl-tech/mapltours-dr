@@ -496,9 +496,16 @@ describe("the ride card is Lasanc's", () => {
         for (const code of AIRPORT_CODES) expect(DESTINATIONS.some((d) => d.hotelId === h.id && d.airport === code), `${name} from ${code}`).toBe(true)
       }
     }
-    // The hotels it names in Playa Dorada, Cofresí and Maimón are all hotels we list.
+    // The hotels it names in Playa Dorada, Cofresí and Maimón are all hotels we list, under today's names: RIU Bachata
+    // and RIU Merengue are Senator Puerto Plata and Playabachata since 2017. RIU Mambo is not listed: what it became is
+    // not confirmed, so its old pages lead to Maimón's area page (owner, Dec 12 2026: "Remove the three old names").
+    const NOT_LISTED = new Set(['RIU Mambo'])
     const named = site.transfers.zones.filter((z) => /Playa Dorada|Cofresí|Maimón/.test(z.zone)).flatMap((z) => z.locations)
-    for (const n of named) expect(hotels.hotels.some((h) => (h as { lasancNames?: string[] }).lasancNames?.includes(n)), n).toBe(true)
+    for (const n of named) {
+      if (NOT_LISTED.has(n)) continue
+      expect(hotels.hotels.some((h) => (h as { lasancNames?: string[] }).lasancNames?.includes(n)), n).toBe(true)
+    }
+    for (const n of Array.from(NOT_LISTED)) expect(named, `${n} is still one of Lasanc's names`).toContain(n)
   })
 
   it('both rate cards are Lasanc\'s samples until its net rates are agreed', () => {

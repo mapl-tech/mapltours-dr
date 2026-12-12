@@ -198,7 +198,7 @@ describe('no email offers it', () => {
 
   forEachPaused('the tour email never picks it, even where it would otherwise fit the stay', (exp) => {
     // Ride-card hotels across the region: Playa Dorada, Maimón, Sosúa and Cabarete.
-    for (const hotel of ['Barceló Puerto Plata', 'Riu Bachata', 'Casa Marina Beach & Reef', 'Viva Tangerine by Wyndham']) {
+    for (const hotel of ['Barceló Puerto Plata', 'Senator Puerto Plata Spa Resort', 'Casa Marina Beach & Reef', 'Viva Tangerine by Wyndham']) {
       for (const party of [1, 2, 4, 6]) {
         expect(curateForStay(hotel, party).map((p) => p.id)).not.toContain(exp.id)
       }
