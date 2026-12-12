@@ -9,7 +9,7 @@ import { filterExperiences } from '@/lib/explore-search'
 import { useI18n } from '@/lib/i18n'
 import { useCartStore } from '@/lib/cart'
 import { useStayZone } from '@/lib/use-stay-zone'
-import { orderForArea, shownPrice, AREA_TOWN } from '@/lib/stay-area'
+import { onlyZone, orderForArea, shownPrice, AREA_TOWN } from '@/lib/stay-area'
 import { TOUR_ZONES, TOUR_ZONE_LABEL, isTourZone } from '@/lib/tour-zones'
 import { trackTourArea } from '@/lib/analytics'
 import { COUNTRY } from '@/lib/region'
@@ -267,6 +267,9 @@ export default function ExploreView({ initialQuery = '' }: { initialQuery?: stri
             {/* Six areas is a menu, not a pill row: the native wheel picker
                 on iOS and Android. The first line asks; once answered it
                 is the guest's area, and the prices below are theirs. */}
+            {/* One area sells every tour (lib/stay-area onlyZone): a menu of one is not a choice, and every price
+                below is already that area's. */}
+            {!onlyZone() && <>
             <label htmlFor={areaId} className="visually-hidden">Where are you staying?</label>
             <select
               id={areaId}
@@ -278,6 +281,7 @@ export default function ExploreView({ initialQuery = '' }: { initialQuery?: stri
               <option value="" disabled>{t('Where are you staying?')}</option>
               {TOUR_ZONES.map((z) => <option key={z} value={z}>{`${t('Staying in')} ${TOUR_ZONE_LABEL[z]}`}</option>)}
             </select>
+            </>}
           </div>
 
           <div className="explore-chips" role="group" aria-label="Filter by category">

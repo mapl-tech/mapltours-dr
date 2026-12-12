@@ -10,7 +10,7 @@ import { AIRPORT_CODES, airportLabel } from '../../lib/airports'
 import { areaPickups, isAreaPickup } from '../../lib/area-pickups'
 import {
   shownPrice, orderForArea, needsAreaFirst, minutesFromArea, shownCheckoutZone,
-  notSoldFromLine, askPriceHref, useAreaAsk,
+  notSoldFromLine, askPriceHref, useAreaAsk, onlyZone, elsewhereHref,
 } from '../../lib/stay-area'
 
 /**
@@ -173,7 +173,45 @@ describe('the price a page shows, for a tour sold from several regions (with the
   })
 })
 
-describe('asking where the guest is staying', () => {
+describe('one area sells every tour (the real catalogue since Dec 10 2026): nothing to ask', () => {
+  // Owner, Dec 12 2026, a screenshot of the sheet with its one row: "I can't change my location".
+  test('there is one area, and it is Puerto Plata, Sosúa & Cabarete', () => {
+    expect(onlyZone()).toBe('puerto_plata')
+  })
+
+  test('the first add of a tour priced by area adds it at once and records the area, as the one row did', () => {
+    expect(addTourToTrip(monkeyPark, fits, { placement: 'reel', checkout: false })).toBe('added')
+    expect(useAreaAsk.getState().ask).toBeNull()
+    expect(s().stayArea).toBe('puerto_plata')
+    expect(s().items.map((i) => i.id)).toEqual([monkeyPark.id])
+    expect(useTripNotice.getState().notice?.text).toMatch(/^Added for /)
+  })
+
+  test('the same for a ready-made day', () => {
+    expect(addPackageToTrip(zonedDay, { placement: 'page', checkout: true })).toBe('added')
+    expect(useAreaAsk.getState().ask).toBeNull()
+    expect(s().items.map((i) => i.id)).toEqual([zonedDay.id])
+  })
+
+  test('a pickup typed at checkout that no area places is kept (the setter would have dropped it)', () => {
+    useCartStore.setState({ pickup: 'Villa Serena, in the hills above Cabarete', pickupZone: null })
+    addTourToTrip(monkeyPark, fits, { placement: 'page', checkout: true })
+    expect(s().pickup).toBe('Villa Serena, in the hills above Cabarete')
+    expect(s().stayArea).toBe('puerto_plata')
+  })
+
+  test('a guest staying elsewhere writes for a price, the tour and the area in the subject', () => {
+    expect(elsewhereHref(monkeyPark.title, 'puerto_plata')).toBe(`mailto:contact@mapltoursdr.com?subject=${encodeURIComponent('Price for Monkey Park & Plantation from outside Puerto Plata, Sosúa & Cabarete')}`)
+  })
+})
+
+describe('asking where the guest is staying (with the made-up regions: several areas, so a real question)', () => {
+  withMadeUpRegions()
+
+  test('there is no one area to assume', () => {
+    expect(onlyZone()).toBeNull()
+  })
+
   test('only for a tour priced by area, and only while the area is unknown', () => {
     expect(needsAreaFirst(monkeyPark, null)).toBe(true)
     expect(needsAreaFirst(monkeyPark, 'puerto_plata')).toBe(false)

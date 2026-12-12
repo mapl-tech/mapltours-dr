@@ -19,7 +19,7 @@
 import { create } from 'zustand'
 import { zonesSold, isZonePriced, tourPrice, zoneSells, ZONE_TOWN, type Experience } from './experiences'
 import { minutesBetween, placePoint, tourPoint } from './drive-times'
-import type { TourZone } from './tour-zones'
+import { TOUR_ZONES, TOUR_ZONE_LABEL, type TourZone } from './tour-zones'
 import { ZONE_POINT } from './drive-points'
 
 /** The town a guest knows each area by: "Montego Bay", "Falmouth". */
@@ -55,6 +55,23 @@ export function shownPrice(exp: Pick<Experience, 'price' | 'pricing'>, zone: Tou
 /** Whether to ask where the guest is staying before an add: only when the price depends on it and it is not known. */
 export function needsAreaFirst(exp: Pick<Experience, 'pricing'>, zone: TourZone | null | undefined): boolean {
   return isZonePriced(exp.pricing) && !zone
+}
+
+/**
+ * The one area every tour is sold from while there is only one (since Dec 10 2026, Puerto Plata, Sosúa &
+ * Cabarete), else null. Then there is nothing to ask: Add to Trip adds at once and records that area, as the
+ * sheet's one row did when tapped, and no "Change" is offered; the guest names their hotel at checkout. A question
+ * with one answer read as broken (owner, Dec 12 2026: "I can't change my location"). Read at each call, never
+ * kept: the tests switch made-up regions on beside the real one.
+ */
+export function onlyZone(): TourZone | null {
+  return TOUR_ZONES.length === 1 ? TOUR_ZONES[0] : null
+}
+
+/** A mail to ask for a tour's price from a stay outside the one area (the "Staying elsewhere?" link). */
+export function elsewhereHref(title: string, zone: TourZone): string {
+  const subject = `Price for ${title} from outside ${TOUR_ZONE_LABEL[zone]}`
+  return `mailto:contact@mapltoursdr.com?subject=${encodeURIComponent(subject)}`
 }
 
 /** Whole minutes of driving from the area's town to where the tour happens (lib/drive-times), or null. */

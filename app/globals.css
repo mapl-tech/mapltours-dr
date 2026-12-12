@@ -1247,6 +1247,12 @@ h5, h6 { letter-spacing: -0.01em; }
     box-shadow, transform, filter, opacity !important;
 }
 
+/* A heading that a dialog or a page moves focus to (tabindex -1, never a Tab stop, never pressed) carries no
+   ring: on "Where are you staying?" the red ring read as an error (owner, Dec 12 2026, a screenshot of the sheet).
+   Focus still lands there, so a screen reader reads the title first. Beats the rule above on specificity. */
+:is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus-visible { outline: none !important; }
+
+
 /* On the dark navy the light accent reads better than the red (7.6:1 against 3.05). */
 .footer :focus-visible,
 [style*="--bg-dark"] :focus-visible,
@@ -6540,7 +6546,9 @@ h2.ref-progress-label:focus { outline: none; }
    (lib/stay-area): on the reel's dark overlay and on light cards alike. */
 /* 20px above: the Change/See your price target is 44px tall (-12px margins), so it clears the 48px button above it by 8px instead of overlapping it. */
 .stay-line { margin: 20px 0 0; display: flex; align-items: center; flex-wrap: wrap; column-gap: 6px; font-family: var(--font-dm-sans); font-size: 13px; line-height: 1.4; }
+/* inline-flex: the "Staying elsewhere?" link (one area, lib/stay-area onlyZone) is an <a>, whose min-height an inline box ignores. */
 .stay-line-btn {
+  display: inline-flex; align-items: center;
   min-height: 44px; margin: -12px 0; padding: 0 2px; border: 0; background: none; cursor: pointer;
   font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px;
 }

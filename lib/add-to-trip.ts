@@ -4,7 +4,7 @@ import { tripDayLabel } from './reel-feed'
 import { isZonePriced, zoneSells, type Experience } from './experiences'
 import type { TourFit } from './day-route'
 import { isTourPaused } from './tour-pause'
-import { needsAreaFirst, notSoldFromLine, useAreaAsk } from './stay-area'
+import { needsAreaFirst, notSoldFromLine, onlyZone, useAreaAsk } from './stay-area'
 import type { TourZone } from './tour-zones'
 
 /**
@@ -36,7 +36,15 @@ function knownZone(): TourZone | null {
  * added (checkout would only refuse it). Null: go ahead.
  */
 function areaGate(exp: Experience, resume: () => AddResult, opts: AddOpts): AddResult | null {
-  const zone = knownZone()
+  let zone = knownZone()
+  // One area sells every tour (lib/stay-area onlyZone): nothing to ask. Recorded as the sheet's one row recorded
+  // it, but straight into the store: the setter drops a pickup typed at checkout whose area it has not placed (an
+  // unknown villa), and with one area there is no other area for that pickup to be in.
+  const only = onlyZone()
+  if (!zone && only && isZonePriced(exp.pricing)) {
+    useCartStore.setState({ stayArea: only })
+    zone = only
+  }
   if (needsAreaFirst(exp, zone)) {
     useAreaAsk.getState().open({
       exp,

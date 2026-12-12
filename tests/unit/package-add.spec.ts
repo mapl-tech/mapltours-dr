@@ -1,7 +1,7 @@
 import { describe, test, expect, beforeEach, vi } from 'vitest'
 import { useCartStore, type FoodStop } from '../../lib/cart'
 import { useTripNotice } from '../../lib/trip-notice'
-import { addPackageToTrip, type AddResult } from '../../lib/add-to-trip'
+import { addPackageToTrip } from '../../lib/add-to-trip'
 import { experiences, packageExperiences } from '../../lib/experiences'
 import { useAreaAsk } from '../../lib/stay-area'
 import { dayTime } from '../../lib/day-route'
@@ -137,18 +137,13 @@ describe('adding a ready-made day', () => {
     expect(s().items.map((i) => i.id)).toEqual([pkg.id])
   })
 
-  test('with no area known, the add asks where the guest is staying first, then finishes', () => {
+  test('with no area known, one area selling every tour, the add finishes at once and records the area', () => {
+    // lib/stay-area onlyZone (Dec 12 2026): the question had one answer. With several areas it asks first
+    // (tests/unit/stay-area.spec.ts, with the made-up regions).
     useCartStore.setState({ stayArea: null })
-    const later: AddResult[] = []
-    expect(addPackageToTrip(pkg, { placement: 'page', checkout: true, onLater: (r) => later.push(r) })).toBe('asking')
-    expect(s().items).toEqual([])
-    const ask = useAreaAsk.getState().ask!
-    expect(ask.exp.id).toBe(pkg.id)
-    // What the sheet does when the guest taps Puerto Plata.
-    s().setStayArea('puerto_plata')
-    useAreaAsk.getState().close()
-    ask.then!('puerto_plata')
-    expect(later).toEqual(['added'])
+    expect(addPackageToTrip(pkg, { placement: 'page', checkout: true })).toBe('added')
+    expect(useAreaAsk.getState().ask).toBeNull()
+    expect(s().stayArea).toBe('puerto_plata')
     expect(s().items.map((i) => i.id)).toEqual([pkg.id])
   })
 })
