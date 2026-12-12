@@ -433,8 +433,9 @@ describe('llms.txt asks agents to tag their links', () => {
     expect(para).toContain('https://mapltoursdr.com/transfers?utm_source=muse')
     expect(para).toContain('It changes no price, and checkout pages do not read it.')
     expect(para).not.toMatch(/[—–]/)
-    // It sits in the section written for AI agents.
-    expect(body.indexOf(para)).toBeGreaterThan(body.indexOf('## For AI agents'))
+    // It sits in the section written for AI agents, how to book.
+    expect(body.indexOf('## How to book')).toBeGreaterThan(-1)
+    expect(body.indexOf(para)).toBeGreaterThan(body.indexOf('## How to book'))
   })
 
   test('the example links land where capture runs: not a checkout page', () => {

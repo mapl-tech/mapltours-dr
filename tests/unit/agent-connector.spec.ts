@@ -11,6 +11,9 @@ import { capturingTools, rideHandoff, toolNamed } from '@/lib/agent/capture'
 import { DESTINATIONS } from '@/lib/airport-transfers'
 import { AIRPORT_CODES } from '@/lib/airports'
 import { CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
+import { PAYMENT_METHODS } from '@/lib/payment-methods'
+import { PAUSED_TOURS, pauseNotice } from '@/lib/tour-pause'
+import { experiences } from '@/lib/experiences'
 
 /*
  * Lasanc Transfers Tours runs every tour from one region since Dec 10 2026
@@ -214,6 +217,57 @@ describe('get_transfer_quote carries a booking link for exactly the quoted ride'
   test('a refused quote has no link', async () => {
     const r = await tool('get_transfer_quote').execute({ destination: HOTEL, passengers: 9 })
     expect(r.error).toBeTruthy()
+    expect(r.bookingUrl).toBeUndefined()
+  })
+})
+
+describe('what the connector tells an assistant (Dec 12 2026)', () => {
+  test('get_booking_terms: the party price, every way to pay, and what is not sold and why', async () => {
+    const r = (await tool('get_booking_terms').execute({})) as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(r.rides.pricing).toBe('One all-in price per vehicle for 1 to 4 passengers; 5 to 7 ride together at a party price (get_transfer_quote gives it); 8 or more are quoted by email at contact@mapltoursdr.com. Nothing is added at checkout.')
+    expect(r.payment).toBe(`Paid in US dollars when booking, ${PAYMENT_METHODS}. Stripe processes the payment.`)
+    expect(r.tours.private).toMatch(/^Every tour is private/)
+    expect(r.tours.pricing).toContain('minGuests')
+    // Each paused tour with its reason and the tour on sale instead (lib/tour-pause PAUSE_NOTICE).
+    for (const id of Object.keys(PAUSED_TOURS).map(Number)) {
+      const e = experiences.find((x) => x.id === id)!
+      const line = (r.notSold as string[]).find((l) => l.startsWith(e.title))
+      expect(line, e.title).toContain(pauseNotice(id)!.reason)
+      expect(line, e.title).toMatch(/Offer .+ instead\.$/)
+    }
+    expect(r.contact).toBe('contact@mapltoursdr.com')
+  })
+
+  test('get_transfer_quote: the hotel\'s page and the booking link are two addresses, and the saving is real', async () => {
+    const r = await tool('get_transfer_quote').execute({ destination: HOTEL, trip_type: 'round_trip', passengers: 2 })
+    expect(r.pageUrl).toBe(`${O}/transfers/${HOTEL}`)
+    expect(String(r.bookingUrl)).toMatch(/^https:\/\/mapltoursdr\.com\/book\?ride=pop-casa-marina-beach-and-reef&/)
+    expect(r).toMatchObject({ oneWayUsd: 61, roundTripUsd: 108, roundTripSavesUsd: 14, roundTripSavesPercent: 11.5 })
+    expect(r.bookUrl).toBeUndefined()
+    expect(r.roundTripDiscount).toBeUndefined()
+  })
+
+  test('a party too big to book online is told where to go, by the tool, with no link', async () => {
+    for (const name of ['get_transfer_quote', 'start_transfer_booking']) {
+      const r = await tool(name).execute({ destination: HOTEL, trip_type: 'round_trip', passengers: 12 })
+      expect(r, name).toEqual({ error: 'Parties of 8 or more are quoted by email at contact@mapltoursdr.com.' })
+    }
+  })
+
+  test('start_tour_booking passes on the smallest party and the pickup as our list spells it', async () => {
+    const r = await tool('start_tour_booking').execute({ tour: 'puerto-plata-city-tour', guests: 1, date: '2027-03-07', pickup_hotel: 'Viva Tangerine' })
+    expect(r.status).toBe('booking_link_ready')
+    expect(r.note).toBe('This tour runs for two or more guests.')
+    expect(r.pickupHotel).toBe('Viva Tangerine by Wyndham')
+    expect(new URL(String(r.bookingUrl)).searchParams.get('hotel')).toBe('Viva Tangerine by Wyndham')
+    // A party the tour runs for has no note.
+    expect((await tool('start_tour_booking').execute({ tour: 'puerto-plata-city-tour', guests: 2, date: '2027-03-07' })).note).toBeUndefined()
+  })
+
+  test('a paused tour, asked for by name, answers why and what to offer instead; no link', async () => {
+    const r = await tool('start_tour_booking').execute({ tour: 'cable-car-to-mount-isabel-de-torres', guests: 2, date: '2027-03-07' })
+    expect(String(r.error)).toContain(pauseNotice(109)!.reason)
+    expect(r.alternatives).toEqual([expect.objectContaining({ slug: 'puerto-plata-city-tour', url: `${O}/experience/puerto-plata-city-tour` })])
     expect(r.bookingUrl).toBeUndefined()
   })
 })

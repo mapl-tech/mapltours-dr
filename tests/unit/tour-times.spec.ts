@@ -138,12 +138,14 @@ describe('tour times', () => {
 
   test('llms.txt and get_tour say the duration runs hotel to hotel, and where the tour picks up', async () => {
     const body = await GET().text()
-    // The buggy ride, 3 hrs. (The cable car tour until Dec 12 2026: paused while the cable car is rebuilt, it is not
-    // in llms.txt, and get_tour answers that it is paused.)
+    // The buggy ride, 3 hrs. (The cable car tour until Dec 12 2026: paused while the cable car is rebuilt, llms.txt
+    // names it only under "Not sold online", and get_tour answers why it is paused.)
     const buggy = byId(105)
     const pickup = 'Pickup at hotels in Puerto Plata, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, at Gregorio Luperón airport (POP), and at the Amber Cove and Taino Bay cruise terminals.'
-    expect(body).toContain('[Countryside Buggy Ride for Two](https://mapltoursdr.com/experience/countryside-buggy-ride-for-two): Puerto Plata. Adventure. About 3 hrs, hotel to hotel.')
-    expect(body).toContain(pickup)
+    // Its line: the price for the party it names, then the hours (Dec 12 2026: where it goes is in its title).
+    expect(body).toMatch(/\[Countryside Buggy Ride for Two\]\(https:\/\/mapltoursdr\.com\/experience\/countryside-buggy-ride-for-two\): \$\d+ for up to 2 people\. About 3 hrs, hotel to hotel\./)
+    // The pickup every tour shares is said once, above the list.
+    expect(body.split(pickup).length - 1).toBe(1)
     expect(body).not.toContain('From your hotel and back')
     // A full day reads as one. No tour runs a full day today, so a made-up ready-made day (a package: the blog's
     // shore excursion guide reads every single tour's hours, and refuses "Full day") is added to the catalogue of a
@@ -157,8 +159,9 @@ describe('tour times', () => {
     })
     try {
       const fresh = await (await import('../../app/llms.txt/route')).GET().text()
-      expect(fresh).toContain('[A Full Day Out (test)]')
-      expect(fresh).toContain('Damajagua, Puerto Plata. Water. A full day, hotel to hotel.')
+      expect(fresh).toMatch(/\[A Full Day Out \(test\)\]\([^)]+\): [^\n]*\. A full day, hotel to hotel\./)
+      const freshFull = await (await import('../../app/llms-full.txt/route')).GET().text()
+      expect(freshFull).toContain('- Where and how long: Damajagua, Puerto Plata. Water. A full day, hotel to hotel.')
     } finally {
       vi.doUnmock('../../lib/catalogue')
       vi.resetModules()

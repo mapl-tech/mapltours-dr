@@ -225,6 +225,17 @@ export function faqsFor(area: Pick<TransferArea, 'slug'>): AreaFaq[] {
   return [...areaFaqs(area), ...general]
 }
 
+/**
+ * "[Sosúa](/transfers/to/sosua)": an area's own page as an inline link in a journal post's words (lib/blog-posts-*,
+ * read by app/blog/[slug]'s `[text](/path)` links). The text defaults to the area's short name; an area without a
+ * page fails the build rather than print a dead link.
+ */
+export function areaMdLink(slug: string, text?: string): string {
+  const a = areaBySlug(slug)
+  if (!a) throw new Error(`A post links ride area "${slug}", which has no page (lib/transfer-area-list)`)
+  return `[${text ?? a.linkName ?? a.mapName}](${areaPath(a)})`
+}
+
 /** An area as a link elsewhere (/transfers, a hotel page): its name, its page, its lowest one-way fare from POP, its drive. */
 export interface AreaLink { name: string; href: string; fromUsd: number; drive: string }
 

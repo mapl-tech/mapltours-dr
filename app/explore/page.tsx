@@ -1,12 +1,18 @@
-import type { Metadata } from 'next'
+import type { Metadata, ResolvingMetadata } from 'next'
 import ExploreView from '@/components/ExploreView'
-import { COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { pageMetadata, siteShareImage } from '@/lib/page-metadata'
+import { EXPLORE_TITLE, exploreDescription } from '@/lib/seo-copy'
 
-export const metadata: Metadata = {
-  title: 'Explore Puerto Plata Tours & Experiences',
-  description:
-    `Browse private tours on the ${COUNTRY}'s north coast by what you want to do: the Damajagua waterfalls, the Puerto Plata city tour, ATVs, buggies, zip lines and a monkey park. Pickup at your hotel or cruise terminal included, book online.`,
-  alternates: { canonical: `${SITE_ORIGIN}/explore` },
+// Its own title, description and canonical on every card (it used to carry the home page's og:title and
+// og:description, and no og:url), the count and the lowest price worked out from the catalogue (lib/seo-copy). The
+// share image stays the site's own, at its hashed address. A search (?q=) is the same page: the canonical is /explore.
+export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+  return pageMetadata({
+    title: EXPLORE_TITLE,
+    description: exploreDescription(),
+    path: '/explore',
+    image: await siteShareImage(parent),
+  })
 }
 
 /**

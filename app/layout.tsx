@@ -4,31 +4,11 @@ import './globals.css'
 import LayoutShell from '@/components/LayoutShell'
 import StyledJsxRegistry from '@/components/StyledJsxRegistry'
 import Trackers from '@/components/Trackers'
-import { experiences, isZonePriced, zonePrices, type Experience } from '@/lib/experiences'
-import { DESTINATIONS, getTransferPrice } from '@/lib/airport-transfers'
-import { BRAND, CONTACT_EMAIL, COUNTRY, COUNTRY_CODE, SITE_ORIGIN } from '@/lib/region'
+import { BRAND, SITE_ORIGIN } from '@/lib/region'
 import { TOUR_ZONES, TOUR_ZONE_LABEL } from '@/lib/tour-zones'
-import { isTourPaused } from '@/lib/tour-pause'
 import { HEAD_WHITESPACE_FIX } from '@/lib/head-whitespace-fix'
-
-// Prices in the site-wide structured data, worked out from the live rate
-// cards like every other price on the site (they were typed by hand, and
-// Dunn's River's went stale when it became priced by pickup area).
-const tourById = (id: number): Experience => {
-  const e = experiences.find((x) => x.id === id)
-  if (!e) throw new Error(`tour ${id} is not in the catalog`)
-  return e
-}
-/** Every price a tour's headline can show: one, or one per pickup area. */
-const headlinePrices = (e: Experience): number[] => (isZonePriced(e.pricing) ? zonePrices(e.pricing, 1).map((z) => z.price) : [e.price])
-const catalogOffer = (e: Experience) => {
-  const prices = headlinePrices(e)
-  return prices.length > 1
-    ? { '@type': 'AggregateOffer', lowPrice: String(Math.min(...prices)), highPrice: String(Math.max(...prices)), priceCurrency: 'USD' }
-    : { '@type': 'Offer', price: String(prices[0]), priceCurrency: 'USD' }
-}
-const cheapestRide = Math.min(...DESTINATIONS.map((d) => getTransferPrice(d.id, 'one_way') ?? Number.POSITIVE_INFINITY))
-const dearestTour = Math.max(...experiences.flatMap(headlinePrices))
+// The business as structured data, every price in it worked out from the live rate cards (lib/organization-ld).
+import { organizationJsonLd } from '@/lib/organization-ld'
 
 // DM Sans is the ENTIRE typographic system, display headings, body, UI, and
 // every numeral. There is deliberately no second family: hierarchy is carried
@@ -131,57 +111,10 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-// JSON-LD structured data for SEO
-// Three tours lead the catalogue entity, one of each kind people come for:
-// the Damajagua waterfalls, the Puerto Plata city tour and the ATV trail ride.
-// (The cable car tour, 109, led until Dec 12 2026: the cable car is closed for
-// a rebuild and the tour is paused.) A paused tour here fails the build.
-const FEATURED_TOURS = [104, 106, 103]
-for (const id of FEATURED_TOURS) {
-  if (isTourPaused(id)) throw new Error(`app/layout FEATURED_TOURS offers tour ${id}, which is paused (lib/tour-pause)`)
-}
-
+// JSON-LD structured data for SEO: the business, by its @id, which every page's own structured data points at
+// (lib/organization-ld, where its featured tours and its price range are worked out).
 function JsonLd() {
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'TravelAgency',
-    name: BRAND,
-    url: siteUrl,
-    // Google wants a crawlable raster logo (>=112px); the SVG favicon route
-    // is not reliable for this.
-    logo: `${siteUrl}/brand/mapl-icon-1024.png`,
-    description: DESCRIPTION,
-    email: CONTACT_EMAIL,
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: COUNTRY_CODE,
-      addressRegion: COUNTRY,
-    },
-    // Puerto Plata, where every tour starts and every ride ends (Parque Central, the city's centre).
-    geo: { '@type': 'GeoCoordinates', latitude: 19.7977, longitude: -70.6933 },
-    // Every place the business serves: the country and each province on the ride card.
-    areaServed: [
-      { '@type': 'Country', name: COUNTRY },
-      ...Array.from(new Set(DESTINATIONS.map((d) => d.parish))).sort().map((name) => ({ '@type': 'AdministrativeArea', name })),
-    ],
-    priceRange: `$${cheapestRide} - $${dearestTour}`,
-    // Note: aggregateRating intentionally omitted: there are no reviews yet, and
-    // Google rejects "self-serving" ratings on the business itself.
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: `${COUNTRY} Tours & Airport Transfers`,
-      itemListElement: FEATURED_TOURS.map(tourById).map((e) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'TouristTrip',
-          name: e.title,
-          description: e.description,
-          touristType: e.category,
-          offers: catalogOffer(e),
-        },
-      })),
-    },
-  }
+  const structuredData = organizationJsonLd(DESCRIPTION)
 
   return (
     <script

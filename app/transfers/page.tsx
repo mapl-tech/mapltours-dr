@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 import TransfersView from '@/components/transfers/TransfersView'
-import { ZONES, DESTINATIONS, getTransferPrice, zoneFromPrice, reopensAhead, cheapestFare } from '@/lib/airport-transfers'
+import { ZONES, DESTINATIONS, getTransferPrice, zoneFromPrice, reopensAhead } from '@/lib/airport-transfers'
 import { TRANSFER_FAQS } from '@/lib/airport-transfers-content'
 import { HERO, HERO_ALT, HERO_SIZE } from '@/lib/images'
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
 import { BRAND, COUNTRY, SITE_ORIGIN } from '@/lib/region'
 import { areaLinks } from '@/lib/transfer-areas'
+import { pageMetadata } from '@/lib/page-metadata'
+import { transfersDescription, transfersTitle } from '@/lib/seo-copy'
+import { ridePageName } from '@/lib/ride-pages'
+import { ORGANIZATION_ID } from '@/lib/structured-data'
 
 const SITE_URL = SITE_ORIGIN
 const PAGE_URL = `${SITE_URL}/transfers`
@@ -14,13 +18,16 @@ const listAnd = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
 const AIRPORT_TOWNS = listAnd(AIRPORT_CODES.map((c) => AIRPORTS[c].city))
 /** "Puerto Plata city, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete": each area once, read from the card. */
 const AREA_NAMES = listAnd(Array.from(new Set(Object.values(ZONES).map((z) => z.label.split(' & ')[0]))))
-const AIRPORT_COUNT_WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][AIRPORT_CODES.length] ?? String(AIRPORT_CODES.length)
-const AIRPORT_COUNT_TITLE = AIRPORT_COUNT_WORD.charAt(0).toUpperCase() + AIRPORT_COUNT_WORD.slice(1)
-
+// The searched words and the lowest one-way fare first (60 characters at most before the layout's brand suffix),
+// the airports, areas and fare in the description: every figure from the rate card (lib/seo-copy). The same title and
+// description on every card (the X card used to keep the home page's), with the page's own share photo.
 export const metadata: Metadata = {
-  title: 'Puerto Plata Airport Transfers: POP to Sosúa, Cabarete & Playa Dorada',
-  description:
-    `Private airport transfers from ${AIRPORT_TOWNS} to ${AREA_NAMES}. Flat rates from $${cheapestFare('one_way')} per vehicle, meet-and-greet, flight tracking.`,
+  ...pageMetadata({
+    title: transfersTitle(),
+    description: transfersDescription(),
+    path: '/transfers',
+    image: { url: HERO, ...HERO_SIZE, alt: HERO_ALT },
+  }),
   keywords: [
     'Puerto Plata airport transfer',
     'POP airport transfer',
@@ -39,24 +46,6 @@ export const metadata: Metadata = {
     'Puerto Plata private transfer',
     'Dominican Republic private transfer',
   ],
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `Puerto Plata Airport Transfers, Flat Rates from ${AIRPORT_COUNT_TITLE} Airports`,
-    description:
-      `Private flat-rate airport transfers from ${AIRPORT_TOWNS} to hotels, resorts and villas on the north coast: ${AREA_NAMES}. Meet-and-greet, flight tracking, flexible cancellation.`,
-    type: 'website',
-    url: PAGE_URL,
-    siteName: BRAND,
-    locale: 'en_US',
-    images: [{ url: HERO, ...HERO_SIZE, alt: HERO_ALT }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Puerto Plata Airport Transfers, Flat Rates from ${AIRPORT_COUNT_TITLE} Airports`,
-    description: `Flat-rate private transfers from ${AIRPORT_TOWNS} to ${AREA_NAMES}. Meet-and-greet, flight tracking, flexible cancellation.`,
-    images: [HERO],
-  },
-  robots: { index: true, follow: true },
 }
 
 /**
@@ -88,8 +77,10 @@ function buildStructuredData() {
     image: HERO.startsWith('http') ? HERO : `${SITE_URL}${HERO}`,
     url: PAGE_URL,
     brand: { '@type': 'Brand', name: BRAND },
+    // The layout's Organization, by @id: one business across every page's structured data.
     provider: {
       '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
       name: BRAND,
       url: SITE_URL,
       logo: `${SITE_URL}/brand/mapl-icon-1024.png`,
@@ -187,14 +178,11 @@ function buildStructuredData() {
           availability: reopensAhead(d.reopens)
             ? 'https://schema.org/PreOrder'
             : 'https://schema.org/InStock',
+          // The ride itself, with its own page, not the hotel as a place: what is sold is the transfer to it.
           itemOffered: {
-            '@type': 'Place',
-            name: d.name,
-            address: {
-              '@type': 'PostalAddress',
-              addressRegion: d.parish,
-              addressCountry: 'DO',
-            },
+            '@type': 'TaxiService',
+            name: `${AIRPORTS[d.airport].short} (${d.airport}) to ${ridePageName(d)} private transfer`,
+            url: `${SITE_URL}/transfers/${d.id}`,
           },
         }
       }),

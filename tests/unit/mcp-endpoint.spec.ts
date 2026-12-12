@@ -6,8 +6,13 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { DELETE, GET, HEAD, OPTIONS, POST } from '@/app/mcp/route'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { getTransferPrice } from '@/lib/airport-transfers'
 import { parseHandoff } from '@/lib/agent/booking-link'
+import { CONNECTOR_VERSION } from '@/lib/agent/connector'
+import { GET as WELL_KNOWN } from '@/app/.well-known/mcp.json/route'
+import serverJson from '@/mcp/server.json'
 
 const NAMES = [
   'find_transfer_destination',
@@ -287,5 +292,53 @@ describe('simple clients and directory checkers', () => {
     const res = await rpc('application/json', 'notifications/initialized', {}, null)
     expect(res.status).toBe(202)
     expect(await res.text()).toBe('')
+  })
+})
+
+describe('who the server says it is (Dec 12 2026)', () => {
+  const init = async () =>
+    (await (await POST(new Request('https://mapltoursdr.com/mcp?via=chatgpt', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'checker', version: '1' } } }),
+    }))).json()).result
+
+  test('serverInfo carries the registry entry\'s description and icon, and the connector\'s version', async () => {
+    const info = (await init()).serverInfo
+    expect(info).toMatchObject({ name: 'mapltours-dominican-republic', title: 'MAPL Tours Dominican Republic', version: CONNECTOR_VERSION, websiteUrl: 'https://mapltoursdr.com' })
+    expect(info.description).toBe(serverJson.description)
+    expect(info.icons).toEqual([{ src: 'https://mapltoursdr.com/mcp/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] }])
+    // The icon is a real 512 by 512 PNG on the site.
+    const png = readFileSync(resolve(process.cwd(), 'public/mcp/icon-512.png'))
+    expect(png.subarray(1, 4).toString()).toBe('PNG')
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([512, 512])
+    // mcp/server.json (the registry entry, /.well-known/mcp.json) names the same version as serverInfo.
+    expect(serverJson.version).toBe(CONNECTOR_VERSION)
+  })
+
+  test('the instructions name the party price and pass on the tools\' notes', async () => {
+    const text = String((await init()).instructions)
+    expect(text).toContain('one fare for 1 to 4 passengers, a party price for 5 to 7, and 8 or more by email at contact@mapltoursdr.com')
+    expect(text).toContain('pass on any note a tool returns')
+    expect(text).not.toMatch(/[–—]/)
+  })
+
+  test('a party of 12 is answered by the tool, not "must be <= 7"', async () => {
+    const client = await connect('chatgpt', 'modern')
+    const r = await client.callTool({ name: 'get_transfer_quote', arguments: { destination: HOTEL, passengers: 12 } })
+    expect(r.isError).toBe(true)
+    expect(JSON.stringify(r.content)).toContain('Parties of 8 or more are quoted by email at contact@mapltoursdr.com.')
+    expect(JSON.stringify(r.content)).not.toContain('must be <=')
+    const tour = await client.callTool({ name: 'get_tour', arguments: { tour: TOUR, guests: 20 } })
+    expect(JSON.stringify(tour.content)).toContain('For a group of 13 or more, email contact@mapltoursdr.com')
+    await client.close()
+  })
+
+  test('/.well-known/mcp.json serves the registry entry', async () => {
+    const res = WELL_KNOWN()
+    expect(res.headers.get('content-type')).toContain('application/json')
+    const body = await res.json()
+    expect(body).toEqual(serverJson)
+    expect(body.remotes).toEqual([{ type: 'streamable-http', url: 'https://mapltoursdr.com/mcp' }])
   })
 })

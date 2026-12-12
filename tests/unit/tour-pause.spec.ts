@@ -1,5 +1,5 @@
 import { describe, test, expect, beforeEach, vi } from 'vitest'
-import { PAUSED_TOURS, isTourPaused } from '@/lib/tour-pause'
+import { PAUSED_TOURS, isTourPaused, pauseNotice } from '@/lib/tour-pause'
 import { experiences, singleExperiences, packageExperiences, getExperienceBySlug, getSlug, zonesSold, TOUR_DESTINATIONS } from '@/lib/experiences'
 import { priceTourCart, PricingError } from '@/lib/checkout-pricing'
 import { useCartStore } from '@/lib/cart'
@@ -10,6 +10,7 @@ import { DESTINATIONS } from '@/lib/airport-transfers'
 import { zoneOfDestination } from '@/lib/tour-zone-of'
 import { curateForStay } from '@/lib/tour-upsell'
 import { GET as llms } from '@/app/llms.txt/route'
+import { GET as llmsFull } from '@/app/llms-full.txt/route'
 
 /**
  * Pausing a tour (lib/tour-pause). Since Dec 12 2026 the Dominican site pauses
@@ -112,13 +113,41 @@ describe('agents are told, never handed it', () => {
     expect((byName.tours as Array<{ title: string }>).map((t) => t.title)).not.toContain(exp.title)
   })
 
-  forEachPaused('get_tour and start_tour_booking answer with an error and a next step; nothing is added', async (exp) => {
+  /** What a paused tour answers: why (PAUSE_NOTICE), and the tour on sale to offer instead, with its page and price. */
+  const pausedAnswer = (exp: (typeof experiences)[number]) => {
+    const n = pauseNotice(exp.id)!
+    const alt = experiences.find((e) => e.id === n.instead)!
+    return {
+      error: `${exp.title} is not taking bookings right now. ${n.reason} Offer the traveller ${alt.title} instead (alternatives), or another tour from list_tours.`,
+      alternatives: [{ slug: getSlug(alt), title: alt.title, url: `https://mapltoursdr.com/experience/${getSlug(alt)}`, fromPriceUsd: alt.price, priceUnit: expect.stringMatching(/^per person|^up to/) }],
+    }
+  }
+
+  forEachPaused('get_tour and start_tour_booking answer why, and what to offer instead; nothing is added', async (exp) => {
     const calls: string[] = []
     for (const q of [getSlug(exp), exp.title]) {
-      expect(await run('get_tour', { tour: q })).toEqual({ error: `${exp.title} is not taking bookings right now. Offer the traveller another tour from list_tours.` })
-      expect(await run('start_tour_booking', { tour: q, guests: 2, date: '2026-12-10' }, calls)).toEqual({ error: `${exp.title} is not taking bookings right now. Offer the traveller another tour from list_tours.` })
+      expect(await run('get_tour', { tour: q })).toEqual(pausedAnswer(exp))
+      expect(await run('start_tour_booking', { tour: q, guests: 2, date: '2026-12-10' }, calls)).toEqual(pausedAnswer(exp))
     }
     expect(calls).toEqual([])
+  })
+
+  test('asked for by what it is ("cable car", "teleférico", "Isabel de Torres"), list_tours says why, and get_tour too', async () => {
+    const cableCar = experiences.filter((e) => isTourPaused(e.id) && /cable car/i.test(e.title))
+    expect(cableCar.length).toBeGreaterThan(0)
+    for (const query of ['cable car', 'teleférico', 'Teleferico', 'Isabel de Torres']) {
+      const r = await run('list_tours', { query })
+      expect(r.count, query).toBe(0)
+      expect(r.notice, query).toMatch(/is not taking bookings right now\.|are not taking bookings right now\./)
+      expect(r.notice, query).toContain(pauseNotice(cableCar[0].id)!.reason)
+      expect(r.alternatives.map((a: { slug: string }) => a.slug), query).toEqual([getSlug(experiences.find((e) => e.id === pauseNotice(cableCar[0].id)!.instead)!)])
+    }
+    // A search on sale says nothing of paused tours.
+    expect((await run('list_tours', { query: 'waterfall' })).notice).toBeUndefined()
+    // get_tour by what it is, not its name: the same reason, never "no tour matches".
+    const byWhat = await run('get_tour', { tour: 'cable car' })
+    expect(byWhat.error).toContain(pauseNotice(cableCar[0].id)!.reason)
+    expect(byWhat.alternatives).toHaveLength(1)
   })
 
   forEachPaused('a fuzzy search never resolves to it', async (exp) => {
@@ -133,17 +162,26 @@ describe('agents are told, never handed it', () => {
     expect(useCartStore.getState().items).toHaveLength(0)
   })
 
-  forEachPaused('a /book link made before the pause opens nothing and points to the others', (exp) => {
+  forEachPaused('a /book link made before the pause opens nothing, says why, and points to the tour on sale instead', (exp) => {
     const link = bookingLink('https://mapltoursdr.com', { kind: 'tour', slug: getSlug(exp), guests: 2, date: '2026-12-10' }, 'claude', 'start_tour_booking')
     const parsed = parseHandoff(new URL(link).searchParams, NOW)
     expect(parsed.ok).toBe(false)
-    expect(parsed).toMatchObject({ reason: `${exp.title} is not taking bookings right now.`, fallbackPath: '/explore', fallbackLabel: 'See our other tours' })
+    const n = pauseNotice(exp.id)!
+    const alt = experiences.find((e) => e.id === n.instead)!
+    expect(parsed).toMatchObject({ reason: `${exp.title} is not taking bookings right now. ${n.reason}`, fallbackPath: `/experience/${getSlug(alt)}`, fallbackLabel: `See the ${alt.title}` })
   })
 
-  forEachPaused('llms.txt does not list it', async (exp) => {
-    const body = await (llms() as Response).text()
-    expect(body).not.toContain(exp.title)
-    expect(body).not.toContain(`/experience/${getSlug(exp)}`)
+  forEachPaused('llms.txt and llms-full.txt never list or link it for sale, and say why it is not sold', async (exp) => {
+    for (const body of [await (llms() as Response).text(), await (llmsFull() as Response).text()]) {
+      expect(body).not.toContain(`/experience/${getSlug(exp)}`)
+      // Named once, under "Not sold online", with its reason and the tour on sale instead.
+      const notSold = body.slice(body.indexOf('## Not sold online'))
+      expect(body.indexOf('## Not sold online')).toBeGreaterThan(-1)
+      expect(body.split(exp.title).length - 1).toBe(1)
+      expect(notSold).toContain(exp.title)
+      expect(notSold).toContain(pauseNotice(exp.id)!.reason)
+      expect(body).not.toContain(`[${exp.title}]`)
+    }
   })
 })
 

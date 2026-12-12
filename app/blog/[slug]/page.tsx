@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
-import { BRAND, COUNTRY } from '@/lib/region'
+import { BRAND, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { pageMetadata } from '@/lib/page-metadata'
+import { ORGANIZATION_ID } from '@/lib/structured-data'
 import { getDestination, getTransferPrice, ZONES } from '@/lib/airport-transfers'
 import {
   BLOG_POSTS,
@@ -20,7 +22,7 @@ import Arrow from '@/components/ui/Arrow'
 import { experiences, priceUnitLabel, slugify, tourPrice } from '@/lib/experiences'
 import partnerMedia from '@/lib/partner-media.json'
 
-const SITE_URL = 'https://mapltoursdr.com'
+const SITE_URL = SITE_ORIGIN
 
 /**
  * Where a post's photo was taken, for the caption under it: the place of the tour whose page the photo
@@ -54,10 +56,12 @@ function ArticleJsonLd({ post }: { post: BlogPost }) {
     inLanguage: 'en-US',
     // The byline is the brand itself (lib/blog-author), so it is an Organization; a named writer would be a Person.
     author: post.author.name === BRAND
-      ? { '@type': 'Organization', name: BRAND, url: SITE_URL }
+      ? { '@type': 'Organization', '@id': ORGANIZATION_ID, name: BRAND, url: SITE_URL }
       : { '@type': 'Person', name: post.author.name, jobTitle: post.author.role },
+    // The layout's Organization, by @id.
     publisher: {
       '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
       name: BRAND,
       url: SITE_URL,
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/brand/mapl-icon-1024.png` },
@@ -121,33 +125,25 @@ export function generateMetadata({
   const post = getPostBySlug(params.slug)
   if (!post) return { title: 'Post not found' }
 
-  const url = `${SITE_URL}/blog/${post.slug}`
-  const title = post.seoTitle ?? post.title
   // The photo's real size (lib/partner-media.json), never a made-up 1600x900.
   const media = (partnerMedia as { files: Array<{ file: string; width?: number; height?: number }> }).files.find((f) => f.file === post.image)
   const size = media?.width && media?.height ? { width: media.width, height: media.height } : {}
+  // The same title and description on every card, with og:site_name and og:locale (lib/page-metadata).
   return {
-    title,
-    description: post.excerpt,
-    alternates: { canonical: url },
-    authors: [{ name: post.author.name }],
-    openGraph: {
-      title,
+    ...pageMetadata({
+      title: post.seoTitle ?? post.title,
       description: post.excerpt,
+      path: `/blog/${post.slug}`,
+      image: { url: post.image, ...size, alt: post.title },
       type: 'article',
-      url,
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt ?? post.publishedAt,
-      section: post.category,
-      authors: [post.author.name],
-      images: [{ url: post.image, ...size, alt: post.title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description: post.excerpt,
-      images: [post.image],
-    },
+      article: {
+        publishedTime: post.publishedAt,
+        modifiedTime: post.updatedAt ?? post.publishedAt,
+        section: post.category,
+        authors: [post.author.name],
+      },
+    }),
+    authors: [{ name: post.author.name }],
   }
 }
 

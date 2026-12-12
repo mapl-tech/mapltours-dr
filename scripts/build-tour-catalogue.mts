@@ -67,12 +67,20 @@ const FILM_MIN_SHOWN_S = 20
 interface Common { fromHotel: string; cruise: string; meetingPoint: string }
 interface CopyTour {
   id: number; url: string; title: string; destination: string; province: string
+  /** The tour page's <title> before the brand: the searched words first, 60 characters at most. */
+  seoTitle?: string
+  /** The meta description's opening sentence (lib/tour-facts tourMetaDescription), 80 characters at most. */
+  seoLead?: string
   category: string; emoji: string; duration: string; durationNote?: string
   description: string; tags: string[]; highlights: string[]; about: string
   ages?: string; fitness?: string; included?: string[]; notIncluded?: string[]; bring?: string[]
   additionalInfo?: string[]; meetingPoint?: string; fromHotel?: string
 }
 
+/** A results page shows about 60 characters of a title; the brand follows it (app/layout's title template). */
+const SEO_TITLE_MAX = 60
+/** The lead, "Private for your group, about N hours with hotel or cruise pickup." and the price fit 160 characters. */
+const SEO_LEAD_MAX = 80
 const CATEGORIES = new Set(['Adventure', 'Nature', 'Music', 'Food', 'Culture', 'Water'])
 const ZONES = new Set(['puerto_plata'])
 /** One look per region, from the design system's destination gradients (170deg, three stops). */
@@ -96,6 +104,10 @@ for (const t of plan.tours) {
   if (!CATEGORIES.has(c.category)) throw new Error(`tour ${t.id}: unknown category ${c.category}`)
   if (!/^(\d+ hrs?|Full day)$/.test(c.duration)) throw new Error(`tour ${t.id}: duration "${c.duration}" is not "N hrs" or "Full day"`)
   if (titles.has(c.title)) throw new Error(`two tours are called "${c.title}"`)
+  // The search title and lead sit before the brand and the hours and price in a results page (lib/tour-facts): long
+  // ones are cut there, and a lead that is not a sentence runs into "Private for your group".
+  if (c.seoTitle != null && !(c.seoTitle.length >= 20 && c.seoTitle.length <= SEO_TITLE_MAX)) throw new Error(`tour ${t.id}: seoTitle "${c.seoTitle}" is ${c.seoTitle.length} characters, not 20 to ${SEO_TITLE_MAX}`)
+  if (c.seoLead != null && !(c.seoLead.length <= SEO_LEAD_MAX && /[.!?]$/.test(c.seoLead))) throw new Error(`tour ${t.id}: seoLead "${c.seoLead}" must be one sentence of ${SEO_LEAD_MAX} characters at most`)
   titles.add(c.title)
   if (!(t.rateUsd > 0)) throw new Error(`tour ${t.id}: no price`)
   if (t.mode === 'group' && !(Number.isInteger(t.tierMax) && t.tierMax! >= 1 && (t.extraPerPerson ?? 0) > 0)) {
@@ -109,7 +121,7 @@ for (const t of plan.tours) {
     return copy.common[key]
   }
   const additionalInfo = (c.additionalInfo ?? []).map(shared)
-  const words = [c.title, c.description, c.about, ...c.tags, ...c.highlights, ...(c.included ?? []), ...additionalInfo, c.ages ?? '', c.fitness ?? '', ...(c.bring ?? [])].join(' ')
+  const words = [c.title, c.seoTitle ?? '', c.seoLead ?? '', c.description, c.about, ...c.tags, ...c.highlights, ...(c.included ?? []), ...additionalInfo, c.ages ?? '', c.fitness ?? '', ...(c.bring ?? [])].join(' ')
   if (/[—–]/.test(words)) throw new Error(`tour ${t.id}: a dash used as punctuation`)
   if (/\b(lasanc|runners)\b/i.test(words)) throw new Error(`tour ${t.id}: names the operator`)
   const photos = media.files.filter((f) => f.tourPlanId === t.id).map((f) => f.file)
@@ -159,6 +171,8 @@ for (const t of plan.tours) {
     destination: c.destination,
     parish: c.province,
     title: c.title,
+    ...(c.seoTitle ? { seoTitle: c.seoTitle } : {}),
+    ...(c.seoLead ? { seoLead: c.seoLead } : {}),
     pricing,
     ...(t.minGuests && t.minGuests > 1 ? { minGuests: t.minGuests } : {}),
     duration: c.duration,

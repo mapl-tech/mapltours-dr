@@ -4,23 +4,31 @@ import { BLOG_POSTS } from '@/lib/blog'
 import { DESTINATIONS } from '@/lib/airport-transfers'
 import { SITE_ORIGIN } from '@/lib/region'
 import { TRANSFER_AREAS, areaPath } from '@/lib/transfer-areas'
+import { isTourPaused } from '@/lib/tour-pause'
+import { isIndexedRidePage } from '@/lib/ride-pages'
 
 /**
- * lastmod is given only where it is a real date: a blog post's own
- * updatedAt (or publishedAt). Every other page used to say it had changed at
- * the moment of the build, so each deploy told Google that 290 pages were new,
- * and Google learns to ignore a lastmod that is always "now" (Search Console,
- * Nov 24 2026). Leaving it out is the honest answer for a page that has no
- * date of its own; Google then schedules those crawls itself.
+ * Only pages meant for search results, and lastmod only where it is a real date: a blog post's own updatedAt (or
+ * publishedAt), and the journal's index, which changes when its newest post does. Every other page used to say it
+ * had changed at the moment of the build, so each deploy told Google that 290 pages were new, and Google learns to
+ * ignore a lastmod that is always "now" (Search Console, Nov 24 2026). The tour pages and the ride pages are drawn
+ * from the catalogue and the rate card, which carry no date of their own, so they have none; Google then schedules
+ * those crawls itself.
+ *
+ * Left out (Dec 12 2026), though their pages stay up and linked: a paused tour (lib/tour-pause), whose page is
+ * noindex,follow; and every hotel ride page but the ones from Puerto Plata airport, the out-of-date hotel names and
+ * each area's "Other hotel or villa" (lib/ride-pages isIndexedRidePage), noindex,follow too.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_ORIGIN
+  const postDate = (p: (typeof BLOG_POSTS)[number]) => new Date(p.updatedAt ?? p.publishedAt)
+  const newestPost = BLOG_POSTS.length ? new Date(Math.max(...BLOG_POSTS.map((p) => postDate(p).getTime()))) : undefined
 
   const staticPages = [
     { url: baseUrl, changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: `${baseUrl}/explore`, changeFrequency: 'weekly' as const, priority: 0.9 },
     { url: `${baseUrl}/transfers`, changeFrequency: 'weekly' as const, priority: 0.85 },
-    { url: `${baseUrl}/blog`, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${baseUrl}/blog`, ...(newestPost ? { lastModified: newestPost } : {}), changeFrequency: 'weekly' as const, priority: 0.8 },
     { url: `${baseUrl}/about`, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${baseUrl}/contact`, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${baseUrl}/help`, changeFrequency: 'monthly' as const, priority: 0.6 },
@@ -35,26 +43,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/privacy`, changeFrequency: 'yearly' as const, priority: 0.3 },
   ]
 
-  const experiencePages = experiences.map((exp) => ({
-    url: `${baseUrl}/experience/${slugify(exp.title)}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  }))
+  const experiencePages = experiences
+    .filter((exp) => !isTourPaused(exp.id))
+    .map((exp) => ({
+      url: `${baseUrl}/experience/${slugify(exp.title)}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    }))
 
   const blogPages = BLOG_POSTS.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt ?? post.publishedAt),
+    lastModified: postDate(post),
     changeFrequency: 'monthly' as const,
     priority: post.featured ? 0.75 : 0.65,
   }))
 
-  // One URL per transfer destination. These are the pages the Google Ads
-  // campaigns land on, so they need to be crawlable in their own right rather
-  // than living only behind the picker on /transfers. Canonical form is the
-  // lower-case id; the ads' title-cased spelling resolves to the same page and
-  // canonicalises here. /transfers links every one of them (HotelDirectory),
-  // so the sitemap is not their only way in.
-  const transferPages = DESTINATIONS.map((d) => ({
+  // One URL per hotel from Puerto Plata airport. These are the pages the Google Ads campaigns land on, so they need
+  // to be crawlable in their own right rather than living only behind the picker on /transfers. Canonical form is
+  // the lower-case id; the ads' title-cased spelling resolves to the same page and canonicalises here. /transfers
+  // links every hotel page from every airport (HotelDirectory), so the sitemap is not their only way in.
+  const transferPages = DESTINATIONS.filter(isIndexedRidePage).map((d) => ({
     url: `${baseUrl}/transfers/${d.id}`,
     changeFrequency: 'monthly' as const,
     priority: 0.7,

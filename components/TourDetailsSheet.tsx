@@ -3,14 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useFocusTrap } from '@/lib/use-focus-trap'
-import { X, Check, Backpack, Users, Activity, Info, MapPin, Clock } from 'lucide-react'
+import { X, MapPin, Clock } from 'lucide-react'
 import type { Experience } from '@/lib/experiences'
 import { priceUnitLabel, placeLabel, isZonePriced } from '@/lib/experiences'
 import { shownPrice, AREA_TOWN } from '@/lib/stay-area'
 import { useStayZone } from '@/lib/use-stay-zone'
-import ZonePriceList from './ZonePriceList'
+import TourFacts from './TourFacts'
 import { useI18n } from '@/lib/i18n'
-import { ADMIN_CHARGE_PERCENT, CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
+import { CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
 import { lockScroll } from '@/lib/scroll-lock'
 
 /**
@@ -26,58 +26,6 @@ import { lockScroll } from '@/lib/scroll-lock'
  * Deliberately a dialog rather than a route: it opens centered over the reel
  * so the guest never loses their place in the feed.
  */
-/* Module scope, not inside the component: defined inline these would get a
-   new identity every render, and React would unmount and remount the whole
-   dialog body each time the parent reel re-renders while the dialog is open. */
-
-const Section = ({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) => (
-  <section style={{ marginTop: 22 }}>
-    <h3 style={{
-      display: 'flex', alignItems: 'center', gap: 8,
-      fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 14,
-      color: 'var(--text-primary)', marginBottom: 10,
-    }}>
-      <span aria-hidden style={{ color: 'var(--gold-text)', display: 'inline-flex' }}>{icon}</span>
-      {title}
-    </h3>
-    {children}
-  </section>
-)
-
-const Bullets = ({ items, tone = 'plain' }: { items: string[]; tone?: 'in' | 'out' | 'plain' }) => (
-  <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-    {items.map((x) => (
-      <li key={x} style={{
-        display: 'flex', gap: 9, alignItems: 'flex-start',
-        fontFamily: 'var(--font-dm-sans)', fontSize: 15, lineHeight: 1.55, color: 'var(--text-secondary)',
-      }}>
-        <span aria-hidden style={{
-          flexShrink: 0, marginTop: 3,
-          color: tone === 'in' ? 'var(--emerald)' : 'var(--text-tertiary)',
-        }}>
-          {tone === 'in' ? <Check size={14} strokeWidth={2.5} />
-            : tone === 'out' ? <X size={14} strokeWidth={2.5} />
-            : '·'}
-        </span>
-        {x}
-      </li>
-    ))}
-  </ul>
-)
-
-const Fact = ({ icon, label, children }: { icon: React.ReactNode; label?: string; children: React.ReactNode }) => (
-  <p style={{
-    display: 'flex', gap: 9, alignItems: 'flex-start',
-    fontFamily: 'var(--font-dm-sans)', fontSize: 15, lineHeight: 1.55, color: 'var(--text-secondary)',
-  }}>
-    <span aria-hidden style={{ flexShrink: 0, marginTop: 3, color: 'var(--text-tertiary)', display: 'inline-flex' }}>{icon}</span>
-    <span>
-      {label && <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{label}.</strong>}
-      {label ? ' ' : ''}{children}
-    </span>
-  </p>
-)
-
 export interface TourDetailsCta {
   inCart: boolean
   /** The tour cannot join the day in the cart: adding books it in that day's place. */
@@ -126,15 +74,11 @@ export default function TourDetailsSheet({ exp, onClose, cta }: { exp: Experienc
   // A counted lock (lib/scroll-lock): safe whatever else holds the page still.
   useEffect(() => lockScroll(), [])
 
-  // "One price for up to N" is only true of a flat group rate: not where
-  // every guest adds to it (the both-falls day).
-  const groupMax = exp.pricing.mode === 'group' && !exp.pricing.perPersonAddon ? exp.pricing.tierMax : null
   // Where the guest is staying (lib/stay-area): that area's own price, no "From".
   const zone = useStayZone()
   const shown = shownPrice(exp, zone)
   const fromWord = isZonePriced(exp.pricing) && !shown.exact ? `${t('From')} ` : ''
   const priceText = shown.notSold && zone ? `${t('Not booked online from')} ${AREA_TOWN[zone]}` : `${fromWord}${formatPrice(shown.amount)}`
-  const hasGoodToKnow = Boolean(exp.meetingPoint || exp.fromHotel || exp.ages || exp.fitness || exp.additionalInfo?.length)
 
   // PORTALED to <body>: rendered in place, the dialog lives inside the
   // reel's scroll container, whose ancestor stacking context caps it below
@@ -226,80 +170,9 @@ export default function TourDetailsSheet({ exp, onClose, cta }: { exp: Experienc
             padding: cta ? '2px 22px 24px' : '2px 22px calc(24px + env(safe-area-inset-bottom))',
           }}
         >
-          <p style={{
-            fontFamily: 'var(--font-dm-sans)', fontSize: 15, lineHeight: 1.65,
-            color: 'var(--text-primary)', marginTop: 18,
-          }}>
-            {exp.about ?? t(exp.description)}
-          </p>
-
-          {exp.included?.length ? (
-            <Section icon={<Check size={15} />} title={t('What is included')}>
-              <Bullets items={exp.included} tone="in" />
-            </Section>
-          ) : null}
-
-          {exp.notIncluded?.length ? (
-            <Section icon={<X size={15} />} title={t('Not included')}>
-              <Bullets items={exp.notIncluded} tone="out" />
-            </Section>
-          ) : null}
-
-          {exp.bring?.length ? (
-            <Section icon={<Backpack size={15} />} title={t('What to bring')}>
-              <Bullets items={exp.bring} />
-            </Section>
-          ) : null}
-
-          {isZonePriced(exp.pricing) && (
-            <Section icon={<MapPin size={15} />} title={t('Price by where you stay')}>
-              <ZonePriceList exp={exp} formatPrice={formatPrice} current={zone} />
-            </Section>
-          )}
-
-          {hasGoodToKnow && (
-            <Section icon={<Info size={15} />} title={t('Good to know')}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {exp.meetingPoint && (
-                  <Fact icon={<MapPin size={14} strokeWidth={2.5} />} label="Meeting point">{exp.meetingPoint}</Fact>
-                )}
-                {exp.fromHotel && (
-                  <Fact icon={<MapPin size={14} strokeWidth={2.5} />} label="Pickup">{exp.fromHotel}</Fact>
-                )}
-                {exp.ages && (
-                  <Fact icon={<Users size={14} strokeWidth={2.5} />} label="Who it suits">
-                    {exp.ages}{groupMax ? `. One price for up to ${groupMax} people` : ''}
-                  </Fact>
-                )}
-                {exp.fitness && (
-                  <Fact icon={<Activity size={14} strokeWidth={2.5} />} label="Effort">{exp.fitness}</Fact>
-                )}
-                {(exp.additionalInfo ?? []).map((note) => (
-                  <Fact key={note} icon={<Info size={14} strokeWidth={2.5} />}>{note}</Fact>
-                ))}
-              </div>
-            </Section>
-          )}
-
-          <p style={{
-            fontFamily: 'var(--font-dm-sans)', fontSize: 12.5, color: 'var(--text-tertiary)',
-            marginTop: 22, paddingTop: 16, borderTop: '1px solid var(--border)', lineHeight: 1.6,
-            display: 'flex', gap: 8, alignItems: 'flex-start',
-          }}>
-            <Activity size={13} style={{ flexShrink: 0, marginTop: 2 }} />
-            <span>
-              Cancel within 48 hours of booking, less a {ADMIN_CHARGE_PERCENT} administration charge.{' '}
-              <a
-                href="/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Full policy (opens in a new tab)"
-                style={{ textDecoration: 'underline' }}
-              >
-                Full policy
-              </a>
-            </span>
-          </p>
+          {/* The same facts, questions and words as the page's own "About this tour" (components/TourFacts), in
+              the guest's language for the headings and currency for the prices. */}
+          <TourFacts exp={exp} t={t} formatPrice={formatPrice} />
         </div>
 
         {/* A guest the details just convinced should not have to hunt for the

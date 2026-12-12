@@ -267,6 +267,14 @@ export interface Experience {
   destination: string
   parish: string
   title: string
+  /**
+   * The tour page's <title> before " | MAPL Tours Dominican Republic": the words people search for first, 60
+   * characters at most (scripts/build-tour-catalogue.mts checks), true to the tour's own facts. The title is used
+   * where there is none.
+   */
+  seoTitle?: string
+  /** One short sentence that opens the tour page's meta description (lib/tour-facts tourMetaDescription). */
+  seoLead?: string
   /** Operator rate card. Source of truth for every price shown or charged. */
   pricing: TourPricing
   /**

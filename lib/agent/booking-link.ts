@@ -23,22 +23,24 @@
  */
 import { MAX_TRANSFER_PASSENGERS, getDestination, type TransferTripType } from '../airport-transfers'
 import { earliestBookableExperienceDate, isExperienceDateBookable, MIN_LEAD_TIME_HOURS } from '../booking-window'
-import { getExperienceBySlug, getSlug } from '../experiences'
-import { isTourPaused, pausedLine } from '../tour-pause'
+import { experiences, getExperienceBySlug, getSlug } from '../experiences'
+import { isTourPaused, pausedLine, pauseNotice } from '../tour-pause'
 import { flightFitsPickup } from '../ride-times'
-import { flightNo, legBookable, legTime, legsFor, tripTypeOf } from '../webmcp-tools'
+import { CONTACT_EMAIL, SITE_ORIGIN } from '../region'
+import { flightNo, legBookable, legTime, legsFor, MAX_TOUR_GUESTS, tripTypeOf } from '../webmcp-tools'
 
 export const BOOK_PATH = '/book'
-export const MAX_TOUR_GUESTS = 12
+/** The tour party sizes checkout takes, the tools' own limit (lib/webmcp-tools), so a link never allows more. */
+export { MAX_TOUR_GUESTS }
 const HOTEL_MAX = 120
 
-/** Where every link the connector hands out points. */
-export const SITE = 'https://mapltoursdr.com'
+/** Where every link the connector hands out points (lib/region: the domain is never typed). */
+export const SITE = SITE_ORIGIN
 
 /**
  * The origin for the connector's links: always the public site, except a local
  * dev server, whose links tests follow. Behind the custom domain the function
- * sees Netlify's per-deploy host (<deploy id>--mapltours.netlify.app); a link
+ * sees Netlify's per-deploy host (<deploy id>--mapltours-dr.netlify.app); a link
  * to it would pin the guest to that one deploy, on a domain Apple Pay is not
  * registered for.
  */
@@ -63,14 +65,14 @@ export interface RideHandoff {
   passengers: number
   /** True when the ride starts at the airport (round trips always do). */
   fromAirport: boolean
-  /** "YYYY-MM-DDTHH:MM" Jamaica wall clock. */
+  /** "YYYY-MM-DDTHH:MM" on the Dominican Republic wall clock (UTC-4, no daylight saving). */
   arrivalAt?: string
   arrivalFlight?: string
-  /** Hotel pickup for the flight home, "YYYY-MM-DDTHH:MM" Jamaica wall clock. */
+  /** Hotel pickup for the flight home, "YYYY-MM-DDTHH:MM" on the Dominican Republic wall clock. */
   departureAt?: string
   departureFlight?: string
   /**
-   * When the flight home departs, "YYYY-MM-DDTHH:MM" Jamaica wall clock, as
+   * When the flight home departs, "YYYY-MM-DDTHH:MM" Dominican Republic wall clock, as
    * the traveller or their assistant gave it: kept with the ride for the
    * booking's record (lib/ride-times). Never priced, and never a reason to
    * refuse a link: one that does not fit the pickup is left off.
@@ -82,7 +84,7 @@ export interface TourHandoff {
   kind: 'tour'
   slug: string
   guests: number
-  /** "YYYY-MM-DD", Jamaica calendar day. */
+  /** "YYYY-MM-DD", a calendar day in the Dominican Republic. */
   date: string
   pickupHotel?: string
 }
@@ -181,7 +183,7 @@ function parseRide(params: URLSearchParams, id: string, now: Date): ParsedHandof
   }
   for (const v of [land.value, pickup.value]) {
     if (v && !legBookable(v, now)) {
-      return refuse(`Pickups need ${MIN_LEAD_TIME_HOURS} hours' notice, and this one is now too soon to book online. Email contact@mapltoursdr.com and we will try to fit you in.`, fare, 'Choose another time')
+      return refuse(`Pickups need ${MIN_LEAD_TIME_HOURS} hours' notice, and this one is now too soon to book online. Email ${CONTACT_EMAIL} and we will try to fit you in.`, fare, 'Choose another time')
     }
   }
   const arrivalFlight = flightNo(params.get('in'))
@@ -211,8 +213,14 @@ function parseRide(params: URLSearchParams, id: string, now: Date): ParsedHandof
 function parseTour(params: URLSearchParams, slug: string, now: Date): ParsedHandoff {
   const exp = getExperienceBySlug(slug.toLowerCase())
   if (!exp) return refuse('That tour is not on our list any more.', '/explore', 'See our tours')
-  // A link made before the pause (an assistant's, a reminder email's) opens nothing.
-  if (isTourPaused(exp.id)) return refuse(pausedLine(exp.title), '/explore', 'See our other tours')
+  // A link made before the pause (an assistant's, a reminder email's) opens nothing: it says why, and offers the tour
+  // on sale instead (lib/tour-pause PAUSE_NOTICE), else the others.
+  if (isTourPaused(exp.id)) {
+    const n = pauseNotice(exp.id)
+    const instead = n ? experiences.find((e) => e.id === n.instead && !isTourPaused(e.id)) : undefined
+    const why = `${pausedLine(exp.title)}${n ? ` ${n.reason}` : ''}`
+    return instead ? refuse(why, `/experience/${getSlug(instead)}`, `See the ${instead.title}`) : refuse(why, '/explore', 'See our other tours')
+  }
   const page = `/experience/${getSlug(exp)}`
   const guests = int(params.get('guests'))
   if (!Number.isInteger(guests) || guests < 1 || guests > MAX_TOUR_GUESTS) return refuse(`Tours can be booked online for 1 to ${MAX_TOUR_GUESTS} guests.`, page, 'Book this tour')

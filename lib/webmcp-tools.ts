@@ -37,7 +37,6 @@ import { LOCAL_OFFSET_MS, CONTACT_EMAIL } from './region'
 import {
   DESTINATIONS,
   MAX_TRANSFER_PASSENGERS,
-  ROUND_TRIP_DISCOUNT,
   ZONES,
   buildQuote,
   getDestination,
@@ -80,10 +79,12 @@ import {
   type Experience,
   type TourPricing,
 } from './experiences'
-import { isTourPaused, pausedAgentLine, pausedLine } from './tour-pause'
+import { isTourPaused, pausedLine, pauseNotice } from './tour-pause'
 import { CANCELLATION_SUMMARY } from './refund-pricing'
 import { TOUR_ZONE_LABEL, type TourZone } from './tour-zones'
 import { inTownOffTheCard, OUT_OF_AREA, pickupNeedsArea, zoneFromPlaceText, zoneOfPickup } from './tour-zone-of'
+import { pickupPlaceName } from './area-pickups'
+import { PAYMENT_METHODS } from './payment-methods'
 
 export interface WebMcpTool {
   name: string
@@ -177,15 +178,18 @@ export function addTourToCart(
     after.updateTravelers(i.id, guests)
     if (date) after.updateDate(i.id, date)
   }
-  if (pickupHotel) {
-    after.setPickup(pickupHotel)
-    after.setDropoff(pickupHotel)
+  // A hotel on our lists by the words a traveller used ("Viva Tangerine"), spelled as the list spells it, so checkout
+  // shows it as chosen (lib/area-pickups pickupPlaceName); anything it cannot place stays as typed.
+  const pickup = pickupHotel ? pickupPlaceName(pickupHotel) : ''
+  if (pickup) {
+    after.setPickup(pickup)
+    after.setDropoff(pickup)
     // A place no list knows ("a villa in Bávaro") opens checkout with its
     // area already chosen from the words in it, the area this tool's quote
     // used; the guest can change it there.
-    const area = pickupNeedsArea(pickupHotel) ? zoneFromPlaceText(pickupHotel) ?? '' : ''
+    const area = pickupNeedsArea(pickup) ? zoneFromPlaceText(pickup) ?? '' : ''
     after.setPickupArea?.(area)
-    after.setPickupZone?.(zoneOfPickup(pickupHotel, area))
+    after.setPickupZone?.(zoneOfPickup(pickup, area))
   }
   const sharedWith = getState().items.filter((i) => i.id !== exp.id).map((i) => i.title)
   return { added: true, replaced: evicted.map((i) => i.title), sharedWith }
@@ -201,6 +205,27 @@ const num = (v: unknown, fallback: number) => {
 }
 /** Agent text is never echoed back whole; it can be arbitrarily long. */
 const clip = (s: string, n = 60) => (s.length > n ? `${s.slice(0, n)}...` : s)
+/** "1 guest", "3 guests": a count with its noun (the tools said "total for 1 guests" until Dec 12 2026). */
+const guestsWord = (n: number) => `${n} ${n === 1 ? 'guest' : 'guests'}`
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+/**
+ * Party sizes a tour is booked online for, as the checkout server takes them (lib/checkout-pricing): a bigger group
+ * is priced by email. lib/agent/booking-link reads it from here.
+ */
+export const MAX_TOUR_GUESTS = 12
+/** A ride for more than the vehicle seats: said by the tool, never left to a schema check that only says "must be <= 7". */
+export const BIG_PARTY_RIDE = `Parties of ${MAX_TRANSFER_PASSENGERS + 1} or more are quoted by email at ${CONTACT_EMAIL}.`
+const BIG_PARTY_TOUR = `Tours are booked online for 1 to ${MAX_TOUR_GUESTS} guests. For a group of ${MAX_TOUR_GUESTS + 1} or more, email ${CONTACT_EMAIL} for a price.`
+/**
+ * Text past `max` characters stops at its last full sentence, never mid-word: get_tour cut a tour's write-up at 400
+ * characters until Dec 12 2026, and an assistant read "The park has lockers for your thin".
+ */
+export function sentencesUpTo(text: string, max: number): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '))
+  return end > 0 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}...`
+}
 const norm = (v: unknown) => str(v).toLowerCase().replace(/[\s-]+/g, '_')
 /**
  * Lower case with the accents taken off, "Higüey" as "higuey": people type
@@ -211,9 +236,14 @@ const norm = (v: unknown) => str(v).toLowerCase().replace(/[\s-]+/g, '_')
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const squash = (s: string) => fold(s).replace(/[^a-z0-9]/g, '')
 const STOP_WORDS = new Set(['tour', 'tours', 'trip', 'trips', 'package', 'packages', 'day', 'the', 'and', 'with', 'for', 'from', 'near', 'dominican', 'republic', 'dr'])
-/** Content words of a query: accents and punctuation off, stop words out. */
+/**
+ * Words travellers type for what the tours' own text says another way: the cable car by its Spanish name (the
+ * Teleférico), a zip line as one word.
+ */
+const SYNONYMS: Record<string, string[]> = { teleferico: ['cable', 'car'], zipline: ['zip', 'line'], ziplines: ['zip', 'line'], ziplining: ['zip', 'line'] }
+/** Content words of a query: accents and punctuation off, stop words out, synonyms in the tours' own words. */
 const words = (s: string) =>
-  fold(s).split(/\s+/).map((w) => w.replace(/[^a-z0-9']/g, '')).filter((w) => w.length > 2 && !STOP_WORDS.has(w))
+  fold(s).split(/\s+/).map((w) => w.replace(/[^a-z0-9']/g, '')).flatMap((w) => SYNONYMS[w] ?? [w]).filter((w) => w.length > 2 && !STOP_WORDS.has(w))
 
 /** null when absent, 'invalid' when not one of the documented values. */
 export function tripTypeOf(v: unknown): TransferTripType | null | 'invalid' {
@@ -312,11 +342,14 @@ type Fallback = { id: string; area: string; airport: AirportCode }
  * When nothing matches: the "Other hotel or villa" rows, each naming its
  * airport. Every area the airport given serves; without an airport, the area
  * nearest each one, and the tip says to give airport for the rest (every row
- * from every airport is 45, and pairs share a name).
+ * from every airport is 45, and pairs share a name). An area the traveller
+ * named comes first: "Casa Linda Sosua" is no hotel on the card, but it is in
+ * Sosúa, whose row prices it (Dec 12 2026: it came back as one of six areas).
  */
-function areaFallbacks(airport?: AirportCode): Fallback[] {
+function areaFallbacks(airport?: AirportCode, named?: string | null): Fallback[] {
   const others = DESTINATIONS.filter((d) => d.id.endsWith('-other'))
-  const rows = airport
+  const first = named ? others.filter((d) => d.area === named && (!airport || d.airport === airport)) : []
+  const rest = airport
     ? others.filter((d) => d.airport === airport)
     : AIRPORT_CODES.flatMap((code) => {
         const nearest = others
@@ -324,10 +357,35 @@ function areaFallbacks(airport?: AirportCode): Fallback[] {
           .reduce<TransferDestination | null>((best, d) => (!best || ZONES[d.zone].driveMaxMin < ZONES[best.zone].driveMaxMin ? d : best), null)
         return nearest ? [nearest] : []
       })
-  return rows.map((d) => ({ id: d.id, area: ZONES[d.zone].label, airport: d.airport }))
+  return [...first, ...rest.filter((d) => !first.includes(d))].map((d) => ({ id: d.id, area: ZONES[d.zone].label, airport: d.airport }))
 }
-const noMatchTip = (airport?: AirportCode) =>
-  `Try the town name, or use the "Other hotel or villa" id for the area; the fare is set by area.${airport ? '' : ' Give airport for all its areas.'}`
+const noMatchTip = (airport?: AirportCode, named?: string | null) =>
+  named
+    ? `It names ${AREA_LABEL[named]}: use that area's "Other hotel or villa" id (first below), priced like every hotel there; the traveller gives the address at checkout.${airport ? '' : ' Each id is from one airport; give airport for one.'}`
+    : `Try the town name, or use the "Other hotel or villa" id for the area; the fare is set by area.${airport ? '' : ' Give airport for all its areas.'}`
+
+/** Each ride area's name as guests read it ("Sosúa", "Cofresí & Costambar"), by its key. */
+const AREA_LABEL: Record<string, string> = Object.fromEntries(Object.values(ZONES).map((z) => [z.area, z.label]))
+/**
+ * Each ride area's own words, read from its label: "Cofresí & Costambar" is cofresi and costambar, "Puerto Plata city"
+ * is puerto plata. Folded, as a traveller's text is.
+ */
+const AREA_PHRASES: Array<[string, string[]]> = Object.entries(AREA_LABEL).map(([area, label]) => [
+  area,
+  label.split(' & ').map((p) => fold(p).replace(/[^a-z0-9]+/g, ' ').replace(/\bcity\b/, '').trim()),
+])
+/** The province every area is in: named beside an area, it says nothing about which. */
+const PROVINCES = new Set(Object.values(ZONES).map((z) => fold(z.province)))
+/**
+ * The one ride area a traveller's words name, or null: "Casa Linda Sosua" is Sosúa, "a villa in Playa Dorada, Puerto
+ * Plata" is Playa Dorada (Puerto Plata is also the province of every area), two areas named is neither.
+ */
+export function areaNamedIn(text: string): string | null {
+  const t = ` ${fold(text).replace(/[^a-z0-9]+/g, ' ')} `
+  const hits = AREA_PHRASES.filter(([, phrases]) => phrases.some((p) => p && t.includes(` ${p} `))).map(([area]) => area)
+  const specific = hits.length > 1 ? hits.filter((a) => !AREA_PHRASES.find(([x]) => x === a)![1].every((p) => PROVINCES.has(p))) : hits
+  return specific.length === 1 ? specific[0] : null
+}
 
 /** The airport an agent named: undefined when absent, 'invalid' for anything but our airport codes (lib/airports). */
 function airportOf(v: unknown): AirportCode | undefined | 'invalid' {
@@ -389,7 +447,10 @@ export function resolveDestination(raw: unknown, airportRaw?: unknown):
   }
   const results = searchDestinations(q, 6, airport)
   if (offTheCard(q, results)) return { error: `No hotel matches "${clip(q)}". ${outOfAreaHint}` }
-  if (results.length === 0) return { error: `No hotel matches "${clip(q)}". ${noMatchTip(airport)}`, fallbacks: areaFallbacks(airport) }
+  if (results.length === 0) {
+    const named = areaNamedIn(q)
+    return { error: `No hotel matches "${clip(q)}". ${noMatchTip(airport, named)}`, fallbacks: areaFallbacks(airport, named) }
+  }
   const qWords = fold(q).split(/\s+/).filter((w) => w.length > 2)
   const strong = results.filter((d) => qWords.every((w) => fold(d.name).includes(w)))
   if (strong.length === 1) return { dest: strong[0] }
@@ -400,6 +461,18 @@ export function resolveDestination(raw: unknown, airportRaw?: unknown):
     error: `"${clip(q)}" matches ${results.length} places; call again with one of these ids or exact names.`,
     matches: results.map(candidate),
   }
+}
+
+/**
+ * What a round trip saves for this party against two one-way rides, worked from the two prices checkout charges.
+ * The quote said "10% off two one-ways" until Dec 12 2026, the rate card's rule before rounding: from Puerto Plata a
+ * round trip is $108 against two one-ways at $61, a saving of $14, 11.5%.
+ */
+export function roundTripSaving(destinationId: string, passengers: number): { oneWayUsd: number; roundTripUsd: number; roundTripSavesUsd: number; roundTripSavesPercent: number } | null {
+  const oneWayUsd = getTransferPrice(destinationId, 'one_way', passengers)
+  const roundTripUsd = getTransferPrice(destinationId, 'round_trip', passengers)
+  if (oneWayUsd == null || roundTripUsd == null) return null
+  return { oneWayUsd, roundTripUsd, roundTripSavesUsd: 2 * oneWayUsd - roundTripUsd, roundTripSavesPercent: Math.round((1 - roundTripUsd / (2 * oneWayUsd)) * 1000) / 10 }
 }
 
 function describeQuote(q: TransferQuote, fromAirport: boolean, origin: string, now: Date) {
@@ -413,14 +486,15 @@ function describeQuote(q: TransferQuote, fromAirport: boolean, origin: string, n
     direction: q.tripType === 'round_trip' ? 'airport_to_hotel_and_back' : fromAirport ? 'airport_to_hotel' : 'hotel_to_airport',
     passengers: q.passengers,
     priceUsd: q.priceUsd,
-    priceCovers: q.passengers <= 4 ? 'the whole vehicle for up to 4 passengers, all-in, nothing added at checkout' : `all ${q.passengers} passengers, all-in`,
-    roundTripDiscount: `${Math.round(ROUND_TRIP_DISCOUNT * 100)}% off two one-ways`,
+    priceCovers: q.passengers <= 4 ? 'the whole vehicle for up to 4 passengers, all-in, nothing added at checkout' : `all ${q.passengers} passengers in one vehicle, all-in, nothing added at checkout`,
+    ...roundTripSaving(q.destinationId, q.passengers),
     includes: ['private driver', 'meet and greet at the airport arrivals with a name sign', 'flight tracking', 'driver name, vehicle and plate sent before pickup'],
     bookingNotice: `pickups need ${MIN_LEAD_TIME_HOURS} hours' notice`,
     departurePickupGuide: `${pickupRuleFor({ id: q.destinationId, name: q.destinationName })}; give start_transfer_booking departure_flight_at and it works the pickup out`,
     cancellation: CANCELLATION_SUMMARY.short,
     ...closedUntil(dest, now),
-    bookUrl: `${origin}/transfers?to=${q.destinationId}`,
+    // The hotel's own page (its fares, the drive, the quote card). Not the booking link: that is the connector's bookingUrl.
+    pageUrl: `${origin}/transfers/${q.destinationId}`,
   }
 }
 
@@ -447,22 +521,37 @@ function priceUnitOf(p: TourPricing): string {
   return isZonePriced(p) ? `${priceUnitLabel(p)}, priced by pickup area` : priceUnitLabel(p)
 }
 
+/** The smallest party a tour runs for: 1 when it names none. */
+const minGuestsOf = (exp: Pick<Experience, 'minGuests'>) => Math.max(1, exp.minGuests ?? 1)
 /**
- * A row of list_tours, small enough for twelve in one answer (the default
- * list stays under 2,600 characters). A tour sold from one region carries
- * that region in priceUnit instead of an area: where it goes is in its title,
- * and get_tour has it. Only a package says its kind.
+ * "This tour runs for two or more guests.": what an assistant tells a smaller party, as the tour's page says it ("For
+ * two or more guests."). Said, never enforced: whether a smaller party is refused, charged for two or booked as it is
+ * stays the owner's decision (lib/experiences minGuests), and checkout takes it as it always has.
  */
-export function tourRow(exp: Experience) {
+export const minGuestsNote = (exp: Pick<Experience, 'minGuests'>) => `This tour runs for ${NUMBER_WORDS[minGuestsOf(exp)] ?? minGuestsOf(exp)} or more guests.`
+
+/**
+ * A row of list_tours: enough to choose from and to cite, without a second call. A tour sold from one region carries
+ * that region in priceUnit instead of an area: where it goes is in its title, and get_tour has the rest. Only a
+ * package says its kind. Since Dec 12 2026 each row also says what the tour is (summary), that it is private, the
+ * smallest party it runs for, its ages and its page.
+ */
+export function tourRow(exp: Experience, origin: string) {
   const oneRegion = zonesSold(exp.pricing).length === 1
   return {
     slug: getSlug(exp),
     title: exp.title,
     ...(exp.kind === 'package' ? { kind: 'package' as const } : {}),
     ...(oneRegion ? {} : { area: placeLabel(exp) }),
+    summary: exp.description,
+    category: exp.category,
     duration: exp.duration,
     fromPriceUsd: exp.price,
     priceUnit: priceUnitOf(exp.pricing),
+    minGuests: minGuestsOf(exp),
+    ages: exp.ages ?? null,
+    private: true,
+    url: `${origin}/experience/${getSlug(exp)}`,
   }
 }
 
@@ -473,9 +562,12 @@ function tourSummary(exp: Experience, origin: string) {
     title: exp.title,
     kind: exp.kind === 'package' ? 'package' : 'single',
     area: placeLabel(exp),
+    category: exp.category,
     duration: exp.duration,
     fromPriceUsd: exp.price,
     priceUnit: priceUnitOf(exp.pricing),
+    minGuests: minGuestsOf(exp),
+    private: true,
     url: `${origin}/experience/${getSlug(exp)}`,
   }
 }
@@ -488,16 +580,17 @@ function tourSummary(exp: Experience, origin: string) {
  */
 /** The agent's sentence when a tour priced by area is not booked online from the traveller's area. */
 function notSoldForAgent(exp: Experience, zone: TourZone): string {
-  return `${exp.title} is not booked online for a pickup in ${TOUR_ZONE_LABEL[zone]}; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to contact@mapltoursdr.com for a price, or offer another tour from list_tours.`
+  return `${exp.title} is not booked online for a pickup in ${TOUR_ZONE_LABEL[zone]}; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to ${CONTACT_EMAIL} for a price, or offer another tour from list_tours.`
 }
 /** The agent's sentence when the pickup is in no tour region at all (Punta Cana, Santo Domingo...). */
 function notBookedThereForAgent(exp: Experience): string {
-  return `${exp.title} is not booked online for a pickup there; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to contact@mapltoursdr.com for a price.`
+  return `${exp.title} is not booked online for a pickup there; online it is booked only for pickups ${soldFromPhrase(exp.pricing)}. The traveller can write to ${CONTACT_EMAIL} for a price.`
 }
 
 function priceForParty(exp: Experience, guests: number, zone: TourZone | null = null, pickup = '') {
   const p = exp.pricing
   const pickupGiven = !!pickup.trim()
+  const party = guestsWord(guests)
   // A pickup in a town off the card (Punta Cana, Santo Domingo...) is in no tour region; a name we cannot place
   // (a villa) may well be in one, and checkout asks the traveller which area it is in.
   const pickupOffCard = pickupGiven && inTownOffTheCard(pickup)
@@ -508,7 +601,7 @@ function priceForParty(exp: Experience, guests: number, zone: TourZone | null = 
       return { guests, pickupArea: TOUR_ZONE_LABEL[zone], bookableOnline: false, covers: notSoldForAgent(exp, zone) }
     }
     if (zone && zoneSells(p, zone)) {
-      return { guests, pickupArea: TOUR_ZONE_LABEL[zone], priceUsd: tourPrice(p, guests, zone), covers: `total for ${guests} guests picked up in ${TOUR_ZONE_LABEL[zone]}; this tour is priced ${isPerPersonByArea(p) ? 'per person, ' : ''}by pickup area` }
+      return { guests, pickupArea: TOUR_ZONE_LABEL[zone], priceUsd: tourPrice(p, guests, zone), covers: `total for ${party} picked up in ${TOUR_ZONE_LABEL[zone]}; this tour is priced ${isPerPersonByArea(p) ? 'per person, ' : ''}by pickup area` }
     }
     // A pickup in a town off the card (Santiago, Santo Domingo, Punta Cana...) is in no tour region: checkout refuses
     // every tour priced by area for it, so there is no price to quote, only where the tour IS booked from.
@@ -521,7 +614,7 @@ function priceForParty(exp: Experience, guests: number, zone: TourZone | null = 
       const where = pickupGiven
         ? 'the pickup names no area we know, so checkout asks the traveller which area it is in; outside this region it is not booked online'
         : 'staying elsewhere it is not booked online (give pickup_hotel to check)'
-      return { guests, pickupArea: TOUR_ZONE_LABEL[only[0]], priceUsd: tourPrice(p, guests, only[0]), covers: `total for ${guests} guests picked up in ${TOUR_ZONE_LABEL[only[0]]}, the only region it picks up in; ${where}` }
+      return { guests, pickupArea: TOUR_ZONE_LABEL[only[0]], priceUsd: tourPrice(p, guests, only[0]), covers: `total for ${party} picked up in ${TOUR_ZONE_LABEL[only[0]]}, the only region it picks up in; ${where}` }
     }
     return {
       guests,
@@ -536,20 +629,53 @@ function priceForParty(exp: Experience, guests: number, zone: TourZone | null = 
   const covers =
     p.mode === 'group'
       ? guests > p.tierMax
-        ? `total for ${guests} guests: the flat rate covers up to ${p.tierMax}, extra guests at a per-person rate`
-        : `total for ${guests} guests, a flat rate that covers up to ${p.tierMax}`
-      : `total for ${guests} guests`
+        ? `total for ${party}: the flat rate covers up to ${p.tierMax}, extra guests at a per-person rate`
+        : `total for ${party}, a flat rate that covers up to ${p.tierMax}`
+      : `total for ${party}`
   return { guests, priceUsd: total, covers, ...(per !== null ? { perGuestUsd: per } : {}) }
 }
 
 /** The tours an agent may offer: the catalogue less any paused one (lib/tour-pause). */
 const onSale = experiences.filter((e) => !isTourPaused(e.id))
 
-function resolveTour(raw: unknown): { exp: Experience } | { error: string; matches?: { slug: string; title: string }[] } {
+/** What a tour's words are searched in: its title, description, tags and category, folded. */
+const tourText = (e: Experience) => fold(`${e.title} ${e.description} ${e.tags.join(' ')} ${e.category}`)
+
+/** A tour an assistant can offer instead: enough to name it, price it and link it. */
+interface TourLink { slug: string; title: string; url: string; fromPriceUsd: number; priceUnit: string }
+const tourLink = (e: Experience, origin: string): TourLink => ({ slug: getSlug(e), title: e.title, url: `${origin}/experience/${getSlug(e)}`, fromPriceUsd: e.price, priceUnit: priceUnitOf(e.pricing) })
+
+/**
+ * Why paused tours are off sale and what is on sale instead (lib/tour-pause PAUSE_NOTICE), in one sentence an
+ * assistant can pass on: "Cable Car to Mount Isabel de Torres is not taking bookings right now. Puerto Plata's cable
+ * car is closed for a rebuild, with reopening planned for early 2028." and the alternatives to offer.
+ */
+function pausedNotice(tours: Experience[], origin: string): { notice: string; alternatives: TourLink[] } {
+  const titles = tours.map((e) => e.title)
+  const lead = titles.length === 1 ? pausedLine(titles[0]) : `${titles.slice(0, -1).join(', ')} and ${titles[titles.length - 1]} are not taking bookings right now.`
+  const notices = tours.map((e) => pauseNotice(e.id)).filter((n): n is NonNullable<typeof n> => !!n)
+  const reasons = Array.from(new Set(notices.map((n) => n.reason)))
+  const alternatives = Array.from(new Set(notices.map((n) => n.instead)))
+    .map((id) => onSale.find((e) => e.id === id))
+    .filter((e): e is Experience => !!e)
+    .map((e) => tourLink(e, origin))
+  return { notice: [lead, ...reasons].join(' '), alternatives }
+}
+
+/** A paused tour asked for by name: an error (nothing to book) that says why, and what to offer instead. */
+function pausedAnswer(tours: Experience[], origin: string): { error: string; alternatives?: TourLink[] } {
+  const { notice, alternatives } = pausedNotice(tours, origin)
+  if (!alternatives.length) return { error: `${notice} Offer the traveller another tour from list_tours.` }
+  return { error: `${notice} Offer the traveller ${alternatives.map((a) => a.title).join(' or ')} instead (alternatives), or another tour from list_tours.`, alternatives }
+}
+
+type TourAnswer = { exp: Experience } | { error: string; matches?: { slug: string; title: string }[]; alternatives?: TourLink[] }
+
+function resolveTour(raw: unknown, origin: string): TourAnswer {
   const q = str(raw)
   if (!q) return { error: 'tour is required: a tour title or slug from list_tours.' }
-  // Named exactly, a paused tour is said to be paused; a search never finds one.
-  const named = (e: Experience) => (isTourPaused(e.id) ? { error: pausedAgentLine(e.title) } : { exp: e })
+  // Named exactly, a paused tour is said to be paused, with why and what to book instead; a search never finds one.
+  const named = (e: Experience): TourAnswer => (isTourPaused(e.id) ? pausedAnswer([e], origin) : { exp: e })
   const bySlug = getExperienceBySlug(q.toLowerCase())
   if (bySlug) return named(bySlug)
   const exact = experiences.find((e) => fold(e.title) === fold(q))
@@ -564,6 +690,11 @@ function resolveTour(raw: unknown): { exp: Experience } | { error: string; match
   const phrase = ws.join(' ')
   const starts = hits.filter((e) => fold(e.title).startsWith(phrase) || squash(e.title).startsWith(squash(phrase)))
   if (starts.length === 1) return { exp: starts[0] }
+  // Every word in a paused tour and in no tour on sale ("cable car", "teleférico"): why it is paused, not "no tour matches".
+  if (!hits.length) {
+    const paused = experiences.filter((e) => isTourPaused(e.id) && ws.every((w) => tourText(e).includes(w)))
+    if (paused.length) return pausedAnswer(paused, origin)
+  }
   const loose = hits.length ? hits : onSale.filter((e) => ws.some((w) => has(e, w)))
   if (loose.length === 0) return { error: `No tour matches "${clip(q)}". Use list_tours to see the ${onSale.length} on offer.` }
   if (loose.length === 1) return { exp: loose[0] }
@@ -579,13 +710,26 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
   const origin = actions.origin.replace(/\/$/, '')
   const busy = () => actions.paymentInFlight?.() === true
 
+  /** A rate-card row as find_transfer_destination returns it: the id to quote with, its fare for 1 to 4 and its page. */
+  const destinationRow = (d: TransferDestination, t: Date) => ({
+    id: d.id,
+    name: d.name,
+    area: ZONES[d.zone].label,
+    airport: d.airport,
+    driveTimeFromAirport: ZONES[d.zone].duration,
+    oneWayUsd: getTransferPrice(d.id, 'one_way'),
+    roundTripUsd: getTransferPrice(d.id, 'round_trip'),
+    url: `${origin}/transfers/${d.id}`,
+    ...closedUntil(d, t),
+  })
+
   const find_transfer_destination: WebMcpTool = {
     name: 'find_transfer_destination',
-    description: `Find hotels and villas on the north coast (${NORTH_COAST_AREAS}) MAPL Tours Dominican Republic drives to from the airport the traveller lands at: ${AIRPORTS_OR}. Each id is one hotel from one airport; give airport to see that airport's. Returns up to 8 matches with the id to use in get_transfer_quote; when nothing matches, the "Other hotel or villa" ids for the airport's areas.`,
+    description: `Find hotels and villas on the north coast (${NORTH_COAST_AREAS}) with a private ride from the airport the traveller lands at: ${AIRPORTS_OR}. Each id is one hotel from one airport; give airport for that airport's. Returns up to 8 matches, each with its id for get_transfer_quote, its fare for 1 to 4 and its page; when nothing matches, the "Other hotel or villa" ids, the area named first.`,
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Hotel, villa, resort or area name, e.g. "Riu Bachata" or "Sosúa"' },
+        query: { type: 'string', description: 'Hotel, villa, resort or area name, e.g. "Viva Tangerine" or "Sosúa"' },
         airport: { type: 'string', enum: [...AIRPORT_CODES], description: 'The airport the flight lands at (or leaves from). Default: every airport' },
       },
       required: ['query'],
@@ -598,22 +742,32 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       if (airport === 'invalid') return { error: AIRPORT_ERROR }
       const results = searchDestinations(q, 8, airport)
       if (offTheCard(q, results)) return { matches: [], hint: outOfAreaHint }
-      if (results.length === 0) return { matches: [], hint: `No match. ${noMatchTip(airport)}`, fallbacks: areaFallbacks(airport) }
       const t = now()
-      return { matches: results.map((d) => ({ id: d.id, name: d.name, area: ZONES[d.zone].label, airport: d.airport, driveTimeFromAirport: ZONES[d.zone].duration, ...closedUntil(d, t) })) }
+      if (results.length === 0) {
+        // No hotel by that name, but the words name an area ("Casa Linda Sosua"): its "Other hotel or villa" row is
+        // the ride, priced like every hotel there.
+        const named = areaNamedIn(q)
+        if (named) {
+          const rows = DESTINATIONS.filter((d) => d.id.endsWith('-other') && d.area === named && (!airport || d.airport === airport))
+          return { matches: rows.map((d) => destinationRow(d, t)), hint: `No hotel named "${clip(q)}" is on our list. ${noMatchTip(airport, named).replace(' (first below)', '')}` }
+        }
+        return { matches: [], hint: `No match. ${noMatchTip(airport)}`, fallbacks: areaFallbacks(airport) }
+      }
+      return { matches: results.map((d) => destinationRow(d, t)) }
     },
   }
 
   const get_transfer_quote: WebMcpTool = {
     name: 'get_transfer_quote',
-    description: 'Exact all-in price in USD for a private airport transfer between a Dominican Republic airport and a hotel or villa (the destination id names both), per vehicle for up to 4 passengers (5 to 7 priced per person; 8 or more are quoted by email at contact@mapltoursdr.com). Round trip or one way, either direction. Also says how long before the flight home the hotel pickup should be. Use before start_transfer_booking. Read-only.',
+    description: `Exact all-in price in USD for a private airport transfer between a Dominican Republic airport and a hotel or villa (the destination id names both), per vehicle for up to 4 passengers (5 to ${MAX_TRANSFER_PASSENGERS} ride together at a party price this tool gives; ${MAX_TRANSFER_PASSENGERS + 1} or more are quoted by email at ${CONTACT_EMAIL}). Round trip or one way, either direction, with what a round trip saves. Also says how long before the flight home the hotel pickup should be. Use before start_transfer_booking. Read-only.`,
     inputSchema: {
       type: 'object',
       properties: {
         destination: { type: 'string', description: 'Hotel or villa name, or an id from find_transfer_destination' },
         airport: AIRPORT_FIELD,
         trip_type: { type: 'string', enum: ['round_trip', 'one_way'], description: 'Default round_trip (airport to hotel and back)' },
-        passengers: { type: 'integer', minimum: 1, maximum: MAX_TRANSFER_PASSENGERS, description: 'Number of passengers, 1 to 7. Default 2' },
+        // No maximum: a schema check answers 8 with only "must be <= 7"; the tool says where a big party goes.
+        passengers: { type: 'integer', minimum: 1, description: `Number of passengers, 1 to ${MAX_TRANSFER_PASSENGERS} online (${MAX_TRANSFER_PASSENGERS + 1} or more are quoted by email). Default 2` },
         direction: { type: 'string', enum: ['airport_to_hotel', 'hotel_to_airport'], description: 'One-way only. Default airport_to_hotel' },
       },
       required: ['destination'],
@@ -625,11 +779,12 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       const tripType = tripTypeOf(input.trip_type) ?? 'round_trip'
       if (tripType === 'invalid') return { error: 'trip_type must be round_trip or one_way' }
       const passengers = Math.round(num(input.passengers, 2))
-      if (passengers < 1 || passengers > MAX_TRANSFER_PASSENGERS) return { error: `passengers must be between 1 and ${MAX_TRANSFER_PASSENGERS}; larger groups are quoted by email at contact@mapltoursdr.com` }
+      if (passengers > MAX_TRANSFER_PASSENGERS) return { error: BIG_PARTY_RIDE }
+      if (passengers < 1) return { error: `passengers must be between 1 and ${MAX_TRANSFER_PASSENGERS}` }
       const dir = directionOf(input.direction)
       if (dir === 'invalid') return { error: 'direction must be airport_to_hotel or hotel_to_airport' }
       const quote = buildQuote(r.dest.id, tripType, passengers)
-      if (!quote) return { error: 'This destination is quoted individually. Email contact@mapltoursdr.com with the dates.' }
+      if (!quote) return { error: `This destination is quoted individually. Email ${CONTACT_EMAIL} with the dates.` }
       return describeQuote(quote, tripType === 'round_trip' || dir !== 'hotel_to_airport', origin, now())
     },
   }
@@ -683,21 +838,21 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
         bookable: ok,
         ...legs,
         earliestBookableLocalTime: earliestLocal(t),
-        ...(ok ? {} : { alternative: 'For a pickup sooner than that, the traveller can email contact@mapltoursdr.com; it cannot be booked online.' }),
+        ...(ok ? {} : { alternative: `For a pickup sooner than that, the traveller can email ${CONTACT_EMAIL}; it cannot be booked online.` }),
       }
     },
   }
 
   const start_transfer_booking: WebMcpTool = {
     name: 'start_transfer_booking',
-    description: 'Put an airport transfer in the cart and open the checkout page with the ride and flight details filled in. Does NOT pay: the traveller reviews and pays by card or Apple Pay themselves. A one-way needs direction: airport_to_hotel takes arrival_at and arrival_flight; hotel_to_airport takes departure_at (or departure_flight_at) and departure_flight; a round trip takes both. Confirm hotel, trip type, passengers and price with the traveller first (get_transfer_quote).',
+    description: `Put an airport transfer in the cart and open the checkout page with the ride and flight details filled in. Does NOT pay: the traveller reviews and pays ${PAYMENT_METHODS}. A one-way needs direction: airport_to_hotel takes arrival_at and arrival_flight; hotel_to_airport takes departure_at (or departure_flight_at) and departure_flight. Confirm hotel, trip type, passengers and price with the traveller first (get_transfer_quote).`,
     inputSchema: {
       type: 'object',
       properties: {
         destination: { type: 'string', description: 'Hotel or villa name, or id from find_transfer_destination' },
         airport: AIRPORT_FIELD,
         trip_type: { type: 'string', enum: ['round_trip', 'one_way'] },
-        passengers: { type: 'integer', minimum: 1, maximum: MAX_TRANSFER_PASSENGERS },
+        passengers: { type: 'integer', minimum: 1, description: `1 to ${MAX_TRANSFER_PASSENGERS}; ${MAX_TRANSFER_PASSENGERS + 1} or more are quoted by email` },
         direction: { type: 'string', enum: ['airport_to_hotel', 'hotel_to_airport'], description: 'Required for a one-way' },
         arrival_at: { type: 'string', description: 'Flight arrival, "YYYY-MM-DDTHH:MM" Dominican Republic time' },
         arrival_flight: { type: 'string', description: 'Arrival flight number, e.g. AA1234' },
@@ -716,7 +871,8 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       if (tripType === null) return { error: 'trip_type is required: round_trip or one_way' }
       if (tripType === 'invalid') return { error: 'trip_type must be round_trip or one_way' }
       const passengers = Math.round(num(input.passengers, 0))
-      if (passengers < 1 || passengers > MAX_TRANSFER_PASSENGERS) return { error: `passengers must be between 1 and ${MAX_TRANSFER_PASSENGERS}` }
+      if (passengers > MAX_TRANSFER_PASSENGERS) return { error: BIG_PARTY_RIDE }
+      if (passengers < 1) return { error: `passengers must be between 1 and ${MAX_TRANSFER_PASSENGERS}` }
       const dir = directionOf(input.direction)
       if (dir === 'invalid') return { error: 'direction must be airport_to_hotel or hotel_to_airport' }
       if (tripType === 'one_way' && dir === null) return { error: 'direction is required for a one-way: airport_to_hotel (an arrival) or hotel_to_airport (a departure)' }
@@ -749,10 +905,10 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       const t = now()
       const scheduled = [a.value, departureAt].filter((v): v is string => !!v)
       if (scheduled.some((v) => !legBookable(v, t))) {
-        return { error: `That pickup is inside the ${MIN_LEAD_TIME_HOURS}-hour booking window and cannot be booked online. The earliest bookable time is ${earliestLocal(t)} Dominican Republic time; sooner than that, the traveller can email contact@mapltoursdr.com.` }
+        return { error: `That pickup is inside the ${MIN_LEAD_TIME_HOURS}-hour booking window and cannot be booked online. The earliest bookable time is ${earliestLocal(t)} Dominican Republic time; sooner than that, the traveller can email ${CONTACT_EMAIL}.` }
       }
       const quote = buildQuote(r.dest.id, tripType, passengers)
-      if (!quote) return { error: 'This destination is quoted individually. Email contact@mapltoursdr.com.' }
+      if (!quote) return { error: `This destination is quoted individually. Email ${CONTACT_EMAIL}.` }
 
       const id = actions.addTransferQuote(quote, { fromAirport })
       const patch: Parameters<WebMcpActions['updateTransferItem']>[1] = {}
@@ -781,7 +937,7 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
 
   const list_tours: WebMcpTool = {
     name: 'list_tours',
-    description: `List the ${onSale.length} private tours MAPL Tours Dominican Republic sells from Puerto Plata: Damajagua falls, city tour, ATVs, buggies, zip lines, monkey park. Pickup at the traveller's hotel, Puerto Plata airport or the Amber Cove or Taino Bay cruise terminal. fromPriceUsd is for one guest; priceUnit says per person or per party up to a size. get_tour with guests gives the exact total. duration runs hotel to hotel. Optional keyword or area filter; up to ${LIST_MAX} rows. Read-only.`,
+    description: `List the ${onSale.length} private tours MAPL Tours Dominican Republic sells from Puerto Plata: Damajagua falls, city tour, ATVs, buggies, zip lines, monkey park. Pickup at the traveller's hotel, Puerto Plata airport or the Amber Cove or Taino Bay cruise terminal. fromPriceUsd is for one guest, or the party priceUnit names; minGuests is the smallest party a tour runs for. get_tour with guests gives the exact total. Optional keyword or area filter; up to ${LIST_MAX} rows. Read-only.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -792,57 +948,67 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
     annotations: { readOnlyHint: true },
     execute: async (input: Input) => {
       const ws = words(str(input.query))
-      const areaText = str(input.area).slice(0, 120)
+      // A hotel by the words the traveller used ("Viva Tangerine") is placed like its full name (lib/area-pickups).
+      const areaText = pickupPlaceName(str(input.area).slice(0, 120))
       // A traveller can book only the tours sold where they stay, so an area
       // that names a pickup region (a town, an area or a hotel) lists those;
       // text naming no region ("Damajagua") matches where tours go.
       const zone = areaText ? zoneFromPlaceText(areaText) : null
       const place = fold(areaText)
-      const hay = (e: Experience) => fold(`${e.title} ${e.description} ${e.tags.join(' ')} ${e.category}`)
       const inArea = (e: Experience) => !areaText || (zone ? zoneSells(e.pricing, zone) : fold(`${e.destination} ${e.parish}`).includes(place))
       // Every content word first; any word only when that finds nothing.
-      let hits = onSale.filter((e) => inArea(e) && ws.every((w) => hay(e).includes(w)))
-      if (hits.length === 0 && ws.length) hits = onSale.filter((e) => inArea(e) && ws.some((w) => hay(e).includes(w)))
+      let hits = onSale.filter((e) => inArea(e) && ws.every((w) => tourText(e).includes(w)))
+      if (hits.length === 0 && ws.length) hits = onSale.filter((e) => inArea(e) && ws.some((w) => tourText(e).includes(w)))
+      // Asked for a tour that is paused ("cable car", "teleférico", "Isabel de Torres"): say why, and what to offer.
+      const paused = ws.length ? experiences.filter((e) => isTourPaused(e.id) && ws.every((w) => tourText(e).includes(w))) : []
       return {
         count: hits.length,
         ...(zone ? { pickupArea: TOUR_ZONE_LABEL[zone] } : {}),
-        urlPrefix: `${origin}/experience/`,
-        tours: hits.slice(0, LIST_MAX).map(tourRow),
+        tours: hits.slice(0, LIST_MAX).map((e) => tourRow(e, origin)),
         ...(hits.length > LIST_MAX ? { more: true, hint: `${hits.length - LIST_MAX} more; filter by query or area` } : {}),
+        ...(paused.length ? pausedNotice(paused, origin) : {}),
       }
     },
   }
 
   const get_tour: WebMcpTool = {
     name: 'get_tour',
-    description: 'Details for one tour: what it includes, ages, fitness, what to bring, which hotels it picks up from (fromHotelAndBack; duration is hotel to hotel, or Full day), the exact total for a party size, and the earliest bookable date. Read-only.',
+    description: `Details for one tour: what it is, what it includes, ages, fitness, what to bring, where it picks up (fromHotelAndBack; duration is hotel to hotel), the exact total for a party size (1 to ${MAX_TOUR_GUESTS}), the smallest party it runs for, and the earliest bookable date. A paused tour answers why, and what to offer instead. Read-only.`,
     inputSchema: {
       type: 'object',
       properties: {
         tour: { type: 'string', description: 'Tour title or slug from list_tours' },
-        guests: { type: 'integer', minimum: 1, maximum: 12, description: 'Party size to price, default 2' },
+        // No maximum: the tool itself says where a group too big to book online goes.
+        guests: { type: 'integer', minimum: 1, description: `Party size to price, 1 to ${MAX_TOUR_GUESTS}; default 2` },
         pickup_hotel: { type: 'string', description: 'Where the traveller is staying (hotel or area): the price from there, or that the tour is not booked from there' },
       },
       required: ['tour'],
     },
     annotations: { readOnlyHint: true },
     execute: async (input: Input) => {
-      const r = resolveTour(input.tour)
+      const r = resolveTour(input.tour, origin)
       if ('error' in r) return r
       const e = r.exp
-      const guests = Math.max(1, Math.min(12, Math.round(num(input.guests, 2))))
+      const guests = Math.round(num(input.guests, 2))
+      if (guests > MAX_TOUR_GUESTS) return { error: BIG_PARTY_TOUR }
+      if (guests < 1) return { error: `guests must be between 1 and ${MAX_TOUR_GUESTS}` }
+      const pickup = pickupPlaceName(str(input.pickup_hotel).slice(0, 120))
       const few = (arr?: string[]) => (arr ?? []).slice(0, 6)
       const earliest = earliestBookableExperienceDate(now())
       return {
         ...tourSummary(e, origin),
+        ...(guests < minGuestsOf(e) ? { note: minGuestsNote(e) } : {}),
         summary: e.description,
-        about: (e.about ?? '').slice(0, 400),
-        priceForParty: priceForParty(e, guests, zoneFromPlaceText(str(input.pickup_hotel).slice(0, 120)), str(input.pickup_hotel).slice(0, 120)),
+        about: sentencesUpTo(e.about ?? e.description, 1200),
+        priceForParty: priceForParty(e, guests, zoneFromPlaceText(pickup), pickup),
+        ...(pickup ? { pickupHotel: pickup } : {}),
+        highlights: few(e.highlights),
         included: few(e.included),
         notIncluded: few(e.notIncluded),
         ages: e.ages ?? null,
-        fitness: (e.fitness ?? '').slice(0, 400),
+        fitness: sentencesUpTo(e.fitness ?? '', 400),
         bring: few(e.bring),
+        goodToKnow: few(e.additionalInfo),
         pickup: e.meetingPoint ?? 'Hotel pickup',
         fromHotelAndBack: e.fromHotel ?? null,
         earliestDate: earliest,
@@ -854,12 +1020,12 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
 
   const start_tour_booking: WebMcpTool = {
     name: 'start_tour_booking',
-    description: 'Put a tour in the cart for a date and party size and open the checkout page. Does NOT pay: the traveller adds contact details, accepts the activity waiver and pays by card or Apple Pay. The date and party size apply to every tour in the cart (one day, one party); a tour the day has no room or drive time for is refused, and the result says why. Confirm tour, date, guests and price with the traveller first (get_tour).',
+    description: `Put a tour in the cart for a date and party size and open the checkout page. Does NOT pay: the traveller adds contact details, accepts the activity waiver and pays ${PAYMENT_METHODS}. The date and party size apply to every tour in the cart (one day, one party); a tour the day has no room for is refused, and the result says why. Confirm tour, date, guests and price with the traveller first (get_tour).`,
     inputSchema: {
       type: 'object',
       properties: {
         tour: { type: 'string', description: 'Tour title or slug from list_tours' },
-        guests: { type: 'integer', minimum: 1, maximum: 12 },
+        guests: { type: 'integer', minimum: 1, description: `1 to ${MAX_TOUR_GUESTS}; a bigger group is priced by email` },
         date: { type: 'string', description: `Tour date "YYYY-MM-DD" (Dominican Republic); needs ${MIN_LEAD_TIME_HOURS} hours' notice, get_tour gives the earliest date` },
         pickup_hotel: { type: 'string', description: 'Where the traveller is staying, for the hotel pickup' },
       },
@@ -868,10 +1034,11 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
     annotations: { consequentialHint: true },
     execute: async (input: Input) => {
       if (busy()) return { error: PAYMENT_BUSY }
-      const r = resolveTour(input.tour)
+      const r = resolveTour(input.tour, origin)
       if ('error' in r) return r
       const guests = Math.round(num(input.guests, 0))
-      if (guests < 1 || guests > 12) return { error: 'guests must be between 1 and 12' }
+      if (guests > MAX_TOUR_GUESTS) return { error: BIG_PARTY_TOUR }
+      if (guests < 1) return { error: `guests must be between 1 and ${MAX_TOUR_GUESTS}` }
       const date = str(input.date) || undefined
       if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: 'date must be "YYYY-MM-DD"' }
       const t = now()
@@ -882,12 +1049,13 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       // A tour not booked online from the traveller's area is refused here, not at checkout: a pickup in
       // another tour region, or one in a town off the card (Punta Cana, Santo Domingo...), which is in no
       // region (Dec 10 2026: every tour picks up in one region, so this is the usual out-of-area case). A
-      // name we cannot place (a villa) goes on: checkout asks the traveller which area it is in.
-      const pickupText = str(input.pickup_hotel).slice(0, 120)
+      // name we cannot place (a villa) goes on: checkout asks the traveller which area it is in. A hotel on our
+      // lists by the words the traveller used ("Viva Tangerine") goes in under its own name (lib/area-pickups).
+      const pickupText = pickupPlaceName(clip(str(input.pickup_hotel), 120))
       const area = zoneFromPlaceText(pickupText)
       if (area && !zoneSells(r.exp.pricing, area)) return { error: notSoldForAgent(r.exp, area) }
       if (!area && isZonePriced(r.exp.pricing) && inTownOffTheCard(pickupText)) return { error: notBookedThereForAgent(r.exp) }
-      const res = actions.addTour(r.exp, guests, date, clip(str(input.pickup_hotel), 120) || undefined)
+      const res = actions.addTour(r.exp, guests, date, pickupText || undefined)
       if (!res.added) {
         return { error: `${res.reason ?? `${r.exp.title} could not be added to the day already in the cart.`} Remove the other tour on the checkout page first, or book it separately.` }
       }
@@ -898,6 +1066,8 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
         url: `${origin}/checkout`,
         tour: tourSummary(r.exp, origin),
         priceForParty: priceForParty(r.exp, guests, area, pickupText),
+        ...(guests < minGuestsOf(r.exp) ? { note: minGuestsNote(r.exp) } : {}),
+        ...(pickupText ? { pickupHotel: pickupText } : {}),
         date: date ?? `to be chosen on the page (earliest ${earliest})`,
         ...(res.replaced?.length ? { replaced: res.replaced, replacedWhy: 'They could not share a day with this tour, so they were removed.' } : {}),
         ...(res.sharedWith?.length ? { sharedWith: res.sharedWith, sharedWhy: 'One day, one party: every tour in the cart now has this date and party size.' } : {}),

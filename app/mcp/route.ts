@@ -22,14 +22,31 @@ import { buildConnectorTools, CONNECTOR_VERSION } from '@/lib/agent/connector'
 import { agentPayDeps } from '@/lib/agent/pay-deps'
 import { getIp, rateLimit } from '@/lib/rate-limit'
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
+import { MAX_TRANSFER_PASSENGERS } from '@/lib/airport-transfers'
+import { BRAND, CONTACT_EMAIL } from '@/lib/region'
+import server from '@/mcp/server.json'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 const INSTRUCTIONS =
-  `MAPL Tours Dominican Republic runs private airport transfers from ${AIRPORT_CODES.length} airports (${AIRPORT_CODES.map((c) => `${AIRPORTS[c].city} ${c}`).join(', ')}) to hotels and villas on the Dominican Republic's north coast, from Maimón to Cabarete, plus private tours from Puerto Plata with pickup at the traveller's hotel, Puerto Plata airport or the Amber Cove or Taino Bay cruise terminal. Every price comes from the live rate card, all-in, in US dollars; never quote one these tools did not return. ` +
-  'A ride: find_transfer_destination, get_transfer_quote (its bookingUrl opens checkout with that ride filled in), check_transfer_timing, then start_transfer_booking for a checkout link with flights and times too. A tour: list_tours, get_tour, then start_tour_booking. ' +
+  `${BRAND} runs private airport transfers from ${AIRPORT_CODES.length} airports (${AIRPORT_CODES.map((c) => `${AIRPORTS[c].city} ${c}`).join(', ')}) to hotels and villas on the Dominican Republic's north coast, from Maimón to Cabarete, plus private tours from Puerto Plata with pickup at the traveller's hotel, Puerto Plata airport or the Amber Cove or Taino Bay cruise terminal. Every price comes from the live rate card, all-in, in US dollars; never quote one these tools did not return. ` +
+  `A ride is priced per vehicle: one fare for 1 to 4 passengers, a party price for 5 to ${MAX_TRANSFER_PASSENGERS}, and ${MAX_TRANSFER_PASSENGERS + 1} or more by email at ${CONTACT_EMAIL}. ` +
+  'A ride: find_transfer_destination, get_transfer_quote (its bookingUrl opens checkout with that ride filled in), check_transfer_timing, then start_transfer_booking for a checkout link with flights and times too. A tour: list_tours, get_tour, then start_tour_booking; pass on any note a tool returns (some tours run for two or more guests, and a paused tour comes with what to offer instead). ' +
   'Times are Dominican Republic local time (UTC-4, no daylight saving) written "YYYY-MM-DDTHH:MM". Tell the traveller the price and the cancellation terms (get_booking_terms) and get their yes before booking.'
+
+/**
+ * Who this server is, as a client lists it: the registry entry's own description and icon (mcp/server.json), so a
+ * directory and a client show the same. The icon is public/mcp/icon-512.png on the site.
+ */
+const SERVER_INFO = {
+  name: 'mapltours-dominican-republic',
+  title: server.title,
+  version: CONNECTOR_VERSION,
+  websiteUrl: SITE,
+  description: server.description,
+  icons: server.icons,
+}
 
 function buildServer(request?: Request): McpServer {
   const url = new URL(request?.url ?? `${SITE}/mcp`)
@@ -37,8 +54,8 @@ function buildServer(request?: Request): McpServer {
   const origin = linkOrigin(url)
   const ip = request ? getIp(request) : 'unknown'
   const arrived = Number(request?.headers.get(RECEIVED_AT) ?? '')
-  const server = new McpServer(
-    { name: 'mapltours-dominican-republic', title: 'MAPL Tours Dominican Republic', version: CONNECTOR_VERSION, websiteUrl: SITE },
+  const mcp = new McpServer(
+    SERVER_INFO,
     {
       instructions: INSTRUCTIONS,
       // The tool list never changes while a client is connected; say so, so
@@ -50,7 +67,7 @@ function buildServer(request?: Request): McpServer {
     },
   )
   for (const tool of buildConnectorTools({ origin, via, ip, pay: agentPayDeps(origin), ...(Number.isFinite(arrived) && arrived > 0 ? { startedAt: arrived } : {}) })) {
-    server.registerTool(
+    mcp.registerTool(
       tool.name,
       {
         title: tool.title,
@@ -65,7 +82,7 @@ function buildServer(request?: Request): McpServer {
           out = await tool.execute((args && typeof args === 'object' ? args : {}) as Record<string, unknown>)
         } catch (err) {
           console.error('[mcp] tool threw', tool.name, err instanceof Error ? err.message : err)
-          out = { error: 'Something went wrong on our side. Nothing was booked or charged; try again in a moment, or email contact@mapltoursdr.com.' }
+          out = { error: `Something went wrong on our side. Nothing was booked or charged; try again in a moment, or email ${CONTACT_EMAIL}.` }
         }
         const failed = typeof out.error === 'string'
         console.info('[mcp]', JSON.stringify({ tool: tool.name, via, ok: !failed, ms: Date.now() - started }))
@@ -76,7 +93,7 @@ function buildServer(request?: Request): McpServer {
       },
     )
   }
-  return server
+  return mcp
 }
 
 const handler = createMcpHandler(({ requestInfo }) => buildServer(requestInfo), {
@@ -163,7 +180,7 @@ export function OPTIONS(): Response {
   return withCors(new Response(null, { status: 204 }))
 }
 
-const ABOUT = 'This is the MAPL Tours Dominican Republic connector for AI assistants (Model Context Protocol, POST only). How to add it: https://mapltoursdr.com/connect\n'
+const ABOUT = `This is the ${BRAND} connector for AI assistants (Model Context Protocol, POST only). How to add it: ${SITE}/connect\n`
 
 const notHere = () => withCors(new Response(ABOUT, { status: 405, headers: { Allow: 'POST, OPTIONS', 'Content-Type': 'text/plain; charset=utf-8' } }))
 

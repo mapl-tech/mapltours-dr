@@ -83,3 +83,31 @@ describe('llms.txt follows the payments switch', () => {
     expect(body).toContain('Tours are always paid on the checkout page')
   })
 })
+
+describe('/connect works its example from the rate card (Dec 12 2026)', () => {
+  test('the chat prices a resort travellers know, at the fare checkout charges, with the drive from the card', async () => {
+    const { buildQuote, DESTINATIONS } = await import('../../lib/airport-transfers')
+    const page = connect(false)
+    const row = DESTINATIONS.find((d) => d.hotelId === 'iberostar-waves-costa-dorada' && d.airport === 'POP')!
+    const quote = buildQuote(row.id, 'round_trip', 4)!
+    expect(page).toContain(`How much is a private ride from POP to ${row.name} and back, for four of us?`)
+    expect(page).toContain(`The round trip is US$${quote.priceUsd} all in, for up to 4 people`)
+    // The drive as the card states it ("20–25 min from POP"), in words.
+    const [lo, hi] = quote.zoneDuration.match(/\d+/g)!
+    expect(page).toContain(`the drive takes about ${lo} to ${hi} minutes each way`)
+    expect(page).toContain(`Price a private ride from Puerto Plata airport to ${row.name} for two.`)
+    // Until Dec 12 2026 the example was the card's first hotel, an aparthotel nobody asks an assistant about.
+    expect(page).not.toContain('Aparta Hotel Lomar')
+  })
+
+  test('the party price and every way to pay, in the words the connector and llms.txt use', async () => {
+    const { PAYMENT_METHODS } = await import('../../lib/payment-methods')
+    for (const on of [false, true]) {
+      const page = connect(on)
+      expect(page).toContain('5 to 7 ride together at a party price')
+      expect(page).not.toMatch(/priced per person/)
+      expect(page).toContain(`pay there, ${PAYMENT_METHODS}`)
+      expect(page).toContain('mapltoursdr.com/llms-full.txt')
+    }
+  })
+})

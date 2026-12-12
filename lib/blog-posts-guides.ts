@@ -25,6 +25,7 @@ import { DESTINATIONS, ZONES, type TransferTripType, type TransferZone, type Zon
 import { AIRPORT_CODES, type AirportCode } from './airports'
 import { experiences, getExperienceBySlug, slugify, type Experience } from './experiences'
 import { isTourPaused } from './tour-pause'
+import { areaMdLink as areaLink } from './transfer-areas'
 
 /** A zone from the ride card. A code that is not on it fails the build here, never prints "undefined". */
 function zone(code: TransferZone): ZoneInfo {
@@ -214,7 +215,7 @@ export const GUIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `The Dominican Republic's north coast runs from Maimón, west of Puerto Plata, to Cabarete in the east, with Puerto Plata's airport (POP) between the city and Sosúa. Where to stay depends on what you came for: Cabarete for kitesurfing and nightlife, Sosúa for snorkelling in a calm bay, Playa Dorada for beach resorts and golf, Puerto Plata city for its old town, Cofresí for Ocean World and a quiet beach, and Maimón for the Amber Cove cruise port. Every area is within ${drive(FARTHEST_FROM_POP.code)} of the airport, and our private transfer to any of them is ${anyArea('POP', 'one_way')} for up to four.`,
+        text: `The Dominican Republic's north coast runs from Maimón, west of Puerto Plata, to Cabarete in the east, with Puerto Plata's airport (POP) between the city and Sosúa. Where to stay depends on what you came for: ${areaLink('cabarete', 'Cabarete')} for kitesurfing and nightlife, ${areaLink('sosua', 'Sosúa')} for snorkelling in a calm bay, ${areaLink('playa-dorada', 'Playa Dorada')} for beach resorts and golf, ${areaLink('puerto-plata', 'Puerto Plata city')} for its old town, ${areaLink('cofresi', 'Cofresí')} for Ocean World and a quiet beach, and ${areaLink('maimon', 'Maimón')} for the Amber Cove cruise port. Every area is within ${drive(FARTHEST_FROM_POP.code)} of the airport, and our private transfer to any of them is ${anyArea('POP', 'one_way')} for up to four.`,
       },
       { type: 'h2', text: 'The six areas at a glance' },
       {
@@ -368,7 +369,7 @@ export const GUIDE_POSTS: BlogPost[] = [
       },
       {
         type: 'p',
-        text: `A private transfer is the fixed-price alternative: ${anyArea('POP', 'one_way')} for up to four to any area from Maimón to Cabarete, paid when you book, with your driver waiting at arrivals holding a sign with your name. [See the fare to your hotel](/transfers).`,
+        text: `A private transfer is the fixed-price alternative: ${anyArea('POP', 'one_way')} for up to four to any area from ${areaLink('maimon', 'Maimón')} to ${areaLink('cabarete', 'Cabarete')}, paid when you book, with your driver waiting at arrivals holding a sign with your name. [See the fare to your hotel](/transfers).`,
       },
       { type: 'h2', text: 'Is there Uber in Puerto Plata?' },
       {

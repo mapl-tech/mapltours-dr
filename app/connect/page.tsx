@@ -14,6 +14,7 @@ import { buildQuote, DESTINATIONS, MAX_TRANSFER_PASSENGERS, ZONES } from '@/lib/
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
 import { MIN_LEAD_TIME_HOURS } from '@/lib/booking-window'
 import { agentPaymentsEnabled } from '@/lib/agent/payments-flag'
+import { PAYMENT_METHODS } from '@/lib/payment-methods'
 import { BRAND, CONTACT_EMAIL, COUNTRY, SITE_ORIGIN } from '@/lib/region'
 
 /**
@@ -71,18 +72,21 @@ const TOOLS = [
 const PAY_TOOL = 'book_and_pay_transfer'
 
 /**
- * The worked example in the chat: a real hotel, priced by the checkout's own
- * function. The first named hotel on the ride card from its own area's airport,
- * so the example is always one the card sells (no id is typed: the card is
- * built from the ride partner's list and can change).
+ * The worked example in the chat: a resort travellers know, priced by the checkout's own function from its own area's
+ * airport. Until Dec 12 2026 it was the card's first named hotel, a small aparthotel in the city (Aparta Hotel Lomar)
+ * that nobody asks an assistant about. Named by its hotel id, never its price or drive: should the card drop it, the
+ * first named hotel stands in, so the example is always one the card sells.
  */
-const DEMO_HOTEL_ID = DESTINATIONS.find((d) => d.hotelId !== null && ZONES[d.zone]?.home)?.id ?? null
+const DEMO_RESORT = 'iberostar-waves-costa-dorada'
+const homeRow = (d: (typeof DESTINATIONS)[number]) => d.hotelId !== null && ZONES[d.zone]?.home
+const DEMO_HOTEL_ID = (DESTINATIONS.find((d) => homeRow(d) && d.hotelId === DEMO_RESORT) ?? DESTINATIONS.find(homeRow))?.id ?? null
 const DEMO_PARTY = 4
 
 /** The airports rides start from, as "PUJ, SDQ, ... and STI". */
 const AIRPORT_LIST = `${AIRPORT_CODES.slice(0, -1).join(', ')} and ${AIRPORT_CODES[AIRPORT_CODES.length - 1]}`
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const AIRPORT_COUNT = WORDS[AIRPORT_CODES.length] ?? String(AIRPORT_CODES.length)
+const PARTY_WORD = WORDS[DEMO_PARTY] ?? String(DEMO_PARTY)
 /** Hotels on the card, each counted once however many airports it is sold from. */
 const HOTEL_COUNT = new Set(DESTINATIONS.flatMap((d) => (d.hotelId ? [d.hotelId] : []))).size
 
@@ -185,7 +189,7 @@ export default function ConnectPage() {
     },
     {
       title: 'Price your airport ride',
-      text: `An all-in price for a private ride from any of ${AIRPORT_COUNT} airports (${AIRPORT_LIST}), one way or round trip. One price per vehicle for up to 4 people; 5 to ${MAX_TRANSFER_PASSENGERS} are priced per person.`,
+      text: `An all-in price for a private ride from any of ${AIRPORT_COUNT} airports (${AIRPORT_LIST}), one way or round trip. One price per vehicle for up to 4 people; 5 to ${MAX_TRANSFER_PASSENGERS} ride together at a party price.`,
     },
     {
       title: 'Check your pickup times',
@@ -374,7 +378,7 @@ export default function ConnectPage() {
           <h3 style={{ ...H3, marginTop: 24 }}>Try asking</h3>
           <ul role="list" style={{ ...LIST, marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {[
-              `How much is a private ride from ${airportCode} to ${hotel} and back, for four of us?`,
+              `How much is a private ride from ${airportCode} to ${hotel} and back, for ${PARTY_WORD} of us?`,
               'What would the Damajagua waterfalls tour cost for three of us next Thursday?',
               'Our flight home leaves at 4\u00A0pm. When should the driver pick us up in Sosúa?',
             ].map((q) => (
@@ -404,8 +408,8 @@ export default function ConnectPage() {
                 {
                   lead: 'It never books or charges on its own.',
                   text: payOn
-                    ? 'Your assistant hands you a link, and you check every detail on mapltoursdr.com and pay there, by card, or with Apple Pay, Google Pay or Link where your device offers them. Where your assistant can pay for you, it books an airport ride only after you approve the exact price in your wallet, and never charges the same ride twice. Tours are always booked on mapltoursdr.com.'
-                    : 'Your assistant hands you a link. You check every detail on mapltoursdr.com and pay there, by card, or with Apple Pay, Google Pay or Link where your device offers them.',
+                    ? `Your assistant hands you a link, and you check every detail on mapltoursdr.com and pay there, ${PAYMENT_METHODS}. Where your assistant can pay for you, it books an airport ride only after you approve the exact price in your wallet, and never charges the same ride twice. Tours are always booked on mapltoursdr.com.`
+                    : `Your assistant hands you a link. You check every detail on mapltoursdr.com and pay there, ${PAYMENT_METHODS}.`,
                 },
                 payOn
                   ? {
@@ -564,8 +568,23 @@ export default function ConnectPage() {
               </Link>
             </Fact>
             <Fact term="For AI agents">
-              <a href="/llms.txt" className="tap-target" style={LINK}>
-                mapltoursdr.com/llms.txt
+              {/* Two links in a wrapping row, never inline in a sentence: stacked on a 320px screen they keep apart. */}
+              <span style={{ display: 'flex', flexWrap: 'wrap', columnGap: 24, rowGap: 8 }}>
+                <a href="/llms.txt" className="tap-target" style={LINK}>
+                  mapltoursdr.com/llms.txt
+                </a>
+                <a href="/llms-full.txt" className="tap-target" style={LINK}>
+                  mapltoursdr.com/llms-full.txt
+                </a>
+              </span>
+            </Fact>
+            <Fact term="Manifest">
+              <a href="/.well-known/mcp.json" className="tap-target" style={LINK_BLOCK}>
+                mapltoursdr.com/
+                <wbr />
+                .well-known/
+                <wbr />
+                <span style={{ whiteSpace: 'nowrap' }}>mcp.json</span>
               </a>
             </Fact>
             <Fact term="Contact">

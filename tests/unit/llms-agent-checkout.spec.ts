@@ -19,7 +19,9 @@ describe('llms.txt: paying in a browser for a traveller who approved it', () => 
 
   beforeAll(async () => {
     const body = await GET().text()
-    section = body.slice(body.indexOf('## For AI agents'))
+    // The section written for assistants ("## For AI agents" until Dec 12 2026, when llms.txt was rewritten).
+    expect(body).toContain('\n## How to book\n')
+    section = body.slice(body.indexOf('## How to book'))
   })
 
   test('the paragraph is there, in plain words, and names the two checkout pages', () => {

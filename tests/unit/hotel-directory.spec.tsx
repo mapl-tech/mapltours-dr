@@ -3,6 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { DESTINATIONS, groupDestinationsByZone } from '../../lib/airport-transfers'
 import { AIRPORTS, AIRPORT_CODES } from '../../lib/airports'
 import { SITE_ORIGIN } from '../../lib/region'
+import { BLOG_POSTS } from '../../lib/blog'
+import { experiences, slugify } from '../../lib/experiences'
+import { isTourPaused } from '../../lib/tour-pause'
+import { OUTDATED_HOTEL_IDS, isIndexedRidePage } from '../../lib/ride-pages'
 
 // The quote calculator is a large client component with its own stores; these
 // tests only need the props each page hands it.
@@ -44,7 +48,8 @@ describe('/transfers links every hotel page', () => {
     const pages = sitemap()
       .map((e) => e.url)
       .filter((u) => new RegExp(`^${host}/transfers/[^/]+$`).test(u))
-    expect(pages).toHaveLength(DESTINATIONS.length)
+    // Dec 12 2026: the indexed ones only (lib/ride-pages): every hotel from Puerto Plata airport but the out-of-date names.
+    expect(pages).toHaveLength(DESTINATIONS.filter(isIndexedRidePage).length)
     for (const u of pages) expect(hrefs).toContain(u.replace(SITE_ORIGIN, ''))
   })
 
@@ -106,23 +111,46 @@ describe('/transfers links every hotel page', () => {
 })
 
 describe('the sitemap dates only what has a date of its own', () => {
-  test('lastmod on blog posts only, and never the build time', () => {
+  test('lastmod on the blog only (each post its own date, the index its newest post\'s), and never the build time', () => {
     const before = Date.now()
     const entries = sitemap()
+    const newest = Math.max(...BLOG_POSTS.map((p) => new Date(p.updatedAt ?? p.publishedAt).getTime()))
     for (const e of entries) {
-      if (/\/blog\/[^/]+$/.test(e.url)) {
+      if (/\/blog(\/[^/]+)?$/.test(e.url)) {
         expect(e.lastModified, e.url).toBeInstanceOf(Date)
         expect((e.lastModified as Date).getTime(), e.url).toBeLessThan(before)
       } else {
         expect(e.lastModified, e.url).toBeUndefined()
       }
     }
+    expect((entries.find((e) => e.url === `${SITE_ORIGIN}/blog`)?.lastModified as Date).getTime()).toBe(newest)
   })
 
-  test('the same pages as before, each once, every one on this site\'s own address', () => {
+  test('each page once, every one on this site\'s own address, only the pages meant for search results', () => {
     const urls = sitemap().map((e) => e.url)
     expect(new Set(urls).size).toBe(urls.length)
-    expect(urls.filter((u) => /\/transfers\/[^/]+$/.test(u))).toHaveLength(DESTINATIONS.length)
+    expect(urls.filter((u) => /\/transfers\/[^/]+$/.test(u))).toHaveLength(DESTINATIONS.filter(isIndexedRidePage).length)
     for (const u of urls) expect(u === SITE_ORIGIN || u.startsWith(`${SITE_ORIGIN}/`), u).toBe(true)
+  })
+
+  test('every indexed hotel page is a hotel from Puerto Plata airport, and no catch-all, other airport or out-of-date name', () => {
+    const urls = new Set(sitemap().map((e) => e.url))
+    const indexed = DESTINATIONS.filter((d) => urls.has(`${SITE_ORIGIN}/transfers/${d.id}`))
+    expect(indexed.length).toBe(DESTINATIONS.filter((d) => d.airport === 'POP' && !d.id.endsWith('-other')).length - OUTDATED_HOTEL_IDS.size)
+    for (const d of indexed) {
+      expect(d.airport, d.id).toBe('POP')
+      expect(d.id.endsWith('-other'), d.id).toBe(false)
+      expect(OUTDATED_HOTEL_IDS.has(d.hotelId ?? ''), d.id).toBe(false)
+    }
+    for (const id of ['pop-riu-bachata', 'pop-riu-mambo', 'pop-riu-merengue', 'sti-casa-marina-beach-and-reef', 'pop-sosua-other']) {
+      expect(urls.has(`${SITE_ORIGIN}/transfers/${id}`), id).toBe(false)
+    }
+  })
+
+  test('a paused tour is left out; every tour on sale is in', () => {
+    const urls = new Set(sitemap().map((e) => e.url))
+    for (const e of experiences) {
+      expect(urls.has(`${SITE_ORIGIN}/experience/${slugify(e.title)}`), e.title).toBe(!isTourPaused(e.id))
+    }
   })
 })

@@ -10,6 +10,7 @@
       "id": 101,
       "url": "https://lasanc.com.do/activity/091572c22c3e",
       "title": "Puerto Plata City Tour with Lunch",
+      "seoTitle": "Private Puerto Plata City Tour with Dominican Lunch",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Food",
@@ -17,6 +18,7 @@
       "duration": "4 hrs",
       "durationNote": "Lasanc: 4 hours",
       "description": "The fortress, the Amber Museum and the old town, rum, cigar and chocolate stops, then a sit-down Dominican lunch with time to enjoy it.",
+      "seoLead": "The fortress, the Amber Museum, rum and chocolate, then a Dominican lunch.",
       "tags": ["City Tour", "Dominican Lunch", "Rum & Chocolate"],
       "highlights": [
         "The Malecón seafront and Fortaleza San Felipe",
@@ -69,13 +71,15 @@
       "id": 103,
       "url": "https://lasanc.com.do/activity/36b6d3a54610",
       "title": "ATV Trail Ride in Puerto Plata",
+      "seoTitle": "Private Puerto Plata ATV Tour on Your Own Quad",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Adventure",
       "emoji": "🏍️",
       "duration": "2 hrs",
       "durationNote": "Lasanc: 2 hours",
-      "description": "Two hours on a quad of your own on the dirt tracks, mud and river crossings in the countryside behind Puerto Plata, with a guide.",
+      "description": "A quad of your own on the dirt tracks, mud and river crossings in the countryside behind Puerto Plata, with a guide.",
+      "seoLead": "Ride a quad of your own on the dirt tracks, mud and rivers behind the city.",
       "tags": ["ATV", "Off Road", "Mud & Rivers"],
       "highlights": [
         "One ATV for each rider",
@@ -83,7 +87,7 @@
         "A guide on the trail with you",
         "A safety briefing and a helmet before you set off"
       ],
-      "about": "Each rider gets a quad of their own for two hours on the back roads outside Puerto Plata. After a safety briefing, and with a helmet on, you follow your guide along dirt tracks through the countryside, and the route runs through shallow rivers and plenty of mud, so expect to come back splashed. The price is for one ATV and its rider.",
+      "about": "Each rider gets a quad of their own on the back roads outside Puerto Plata. After a safety briefing, and with a helmet on, you follow your guide along dirt tracks through the countryside, and the route runs through shallow rivers and plenty of mud, so expect to come back splashed. The price is for one ATV and its rider.",
       "ages": "12 and up (riders up to 65)",
       "included": [
         "Hotel or cruise terminal pickup and drop-off",
@@ -99,6 +103,7 @@
       "id": 104,
       "url": "https://lasanc.com.do/activity/39a35d41bcee",
       "title": "Damajagua Falls: Climb, Jump & Slide",
+      "seoTitle": "Damajagua Waterfalls Tour from Puerto Plata (27 Charcos)",
       "destination": "Damajagua",
       "province": "Puerto Plata",
       "category": "Water",
@@ -106,6 +111,7 @@
       "duration": "4 hrs",
       "durationNote": "Lasanc: 4 hours",
       "description": "Climb the limestone canyon at Damajagua with a park guide, then come back down the falls by jumping into the pools and sliding the rock.",
+      "seoLead": "Climb the Damajagua canyon with a park guide, then jump and slide back down.",
       "tags": ["Waterfalls", "Cliff Jumps", "Natural Slides"],
       "highlights": [
         "A guided climb up the Damajagua canyon",
@@ -130,13 +136,15 @@
       "id": 105,
       "url": "https://lasanc.com.do/activity/3c6884fd67b8",
       "title": "Countryside Buggy Ride for Two",
+      "seoTitle": "Private Puerto Plata Buggy Tour for Two",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Adventure",
       "emoji": "🚙",
       "duration": "3 hrs",
       "durationNote": "Lasanc: 3 hours",
-      "description": "Three hours at the wheel of a two-seat buggy on the dirt roads and muddy tracks outside Puerto Plata, with a stop in the countryside on the way.",
+      "description": "At the wheel of a two-seat buggy on the dirt roads and muddy tracks outside Puerto Plata, with a stop in the countryside on the way.",
+      "seoLead": "Drive a two-seat buggy on the muddy tracks outside Puerto Plata.",
       "tags": ["Buggy", "Off Road", "For Two"],
       "highlights": [
         "One buggy for the two of you",
@@ -144,7 +152,7 @@
         "A local stop along the route",
         "Helmets provided"
       ],
-      "about": "You and one other share a buggy for three hours on the country roads outside Puerto Plata. One of you drives and the other rides, and the route takes you along dirt tracks and through mud and water, so you will both come back wearing some of it. A guide leads the way, with a stop along the route. The price is for the buggy, for one or two people; a four-seat buggy is available for families, so ask when you book.",
+      "about": "You and one other share a buggy on the country roads outside Puerto Plata. One of you drives and the other rides, and the route takes you along dirt tracks and through mud and water, so you will both come back wearing some of it. A guide leads the way, with a stop along the route. The price is for the buggy, for one or two people; a four-seat buggy is available for families, so ask when you book.",
       "ages": "2 and up (to 75)",
       "included": [
         "Hotel or cruise terminal pickup and drop-off",
@@ -160,6 +168,7 @@
       "id": 106,
       "url": "https://lasanc.com.do/activity/404753bc5a8e",
       "title": "Puerto Plata City Tour",
+      "seoTitle": "Private Puerto Plata City Tour: Amber, Rum, Umbrella Street",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Culture",
@@ -167,6 +176,7 @@
       "duration": "4 hrs",
       "durationNote": "Lasanc: 3 or 4 hours",
       "description": "Rum, cigars and chocolate where they are made, the Amber Museum and the old town, then the pink street and Umbrella Street for photos.",
+      "seoLead": "Rum, cigars and chocolate where they are made, amber and Umbrella Street.",
       "tags": ["City Tour", "Umbrella Street", "Rum & Cigars"],
       "highlights": [
         "Rum distillery, cigar and chocolate factory stops",
@@ -189,6 +199,7 @@
       "id": 107,
       "url": "https://lasanc.com.do/activity/4392be3dfaea",
       "title": "Puerto Plata City Tour + Zip Line",
+      "seoTitle": "Private Puerto Plata City Tour and Zip Line",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Adventure",
@@ -196,6 +207,7 @@
       "duration": "5 hrs",
       "durationNote": "Lasanc: 4 or 5 hours",
       "description": "The old town's landmarks with your own guide, then a zip line circuit over the green hills outside the city.",
+      "seoLead": "Puerto Plata's old town with your own guide, then a zip line in the hills.",
       "tags": ["Zip Line", "City Tour", "Combo"],
       "highlights": [
         "The Malecón and Fortaleza San Felipe",
@@ -218,6 +230,7 @@
       "id": 108,
       "url": "https://lasanc.com.do/activity/4dca226d7282",
       "title": "Monkey Park & Plantation",
+      "seoTitle": "Monkey Park and Plantation Tour from Puerto Plata",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Nature",
@@ -225,6 +238,7 @@
       "duration": "2 hrs",
       "durationNote": "Lasanc: 2 hours",
       "description": "Feed the monkeys and photograph them up close as they climb onto your hands, then walk the plantation and meet the other animals.",
+      "seoLead": "Feed the monkeys as they climb onto your hands, then walk the plantation.",
       "tags": ["Monkeys", "Plantation", "Family Friendly"],
       "highlights": [
         "Monkeys that climb onto your hands to eat",
@@ -274,6 +288,7 @@
       "id": 110,
       "url": "https://lasanc.com.do/activity/7aa355b4f884",
       "title": "Puerto Plata City Tour + Double ATV",
+      "seoTitle": "Private Puerto Plata City Tour and Double ATV",
       "destination": "Puerto Plata",
       "province": "Puerto Plata",
       "category": "Adventure",
@@ -281,6 +296,7 @@
       "duration": "4 hrs",
       "durationNote": "Lasanc: 4 hours",
       "description": "See the old town with your own guide, then ride the muddy trails outside the city two to a quad.",
+      "seoLead": "Puerto Plata's old town, then the muddy trails outside it, two to a quad.",
       "tags": ["ATV", "City Tour", "Combo"],
       "highlights": [
         "The Malecón and Fortaleza San Felipe",
@@ -303,6 +319,7 @@
       "id": 111,
       "url": "https://lasanc.com.do/activity/99df5d494985",
       "title": "Damajagua Falls, Zip Line & Lunch",
+      "seoTitle": "Damajagua Falls, Zip Line and Lunch from Puerto Plata",
       "destination": "Damajagua",
       "province": "Puerto Plata",
       "category": "Adventure",
@@ -310,6 +327,7 @@
       "duration": "4 hrs",
       "durationNote": "Lasanc: 4 hours (its description also says three or four)",
       "description": "Climb and slide the Damajagua waterfalls, fly a zip line circuit, then sit down to a Dominican meal, all in one half day.",
+      "seoLead": "Climb and slide the Damajagua falls, fly a zip line, then a Dominican meal.",
       "tags": ["Waterfalls", "Zip Line", "Lunch"],
       "highlights": [
         "A guided climb and descent at Damajagua",
@@ -336,6 +354,7 @@
       "id": 112,
       "url": "https://lasanc.com.do/activity/b9d7fe097ddd",
       "title": "Damajagua Falls + Double ATV",
+      "seoTitle": "Damajagua Falls and Double ATV Tour for Two",
       "destination": "Damajagua",
       "province": "Puerto Plata",
       "category": "Adventure",
@@ -343,6 +362,7 @@
       "duration": "5 hrs",
       "durationNote": "Lasanc: 5 hours (its description says four)",
       "description": "The waterfalls of Damajagua first, then two of you share a quad on the trails outside Puerto Plata, in one five-hour outing.",
+      "seoLead": "The Damajagua falls, then two of you share a quad on the trails.",
       "tags": ["Waterfalls", "ATV", "For Two"],
       "highlights": [
         "A guided climb and descent at Damajagua",
@@ -368,6 +388,7 @@
       "id": 113,
       "url": "https://lasanc.com.do/activity/cf95a3a102cd",
       "title": "Damajagua Falls + Puerto Plata City Tour",
+      "seoTitle": "Damajagua Falls and Puerto Plata City Tour for Two",
       "destination": "Damajagua",
       "province": "Puerto Plata",
       "category": "Adventure",
@@ -375,6 +396,7 @@
       "duration": "5 hrs",
       "durationNote": "Lasanc: 5 hours",
       "description": "Jump and slide the Damajagua waterfalls, then dry off on a drive through Puerto Plata's old town and its landmarks.",
+      "seoLead": "Jump and slide at Damajagua, then see Puerto Plata's old town.",
       "tags": ["Waterfalls", "City Tour", "For Two"],
       "highlights": [
         "A guided climb and descent at Damajagua",
@@ -406,6 +428,7 @@
     "Do you give agents a different cancellation term than your free 24-hour cancellation?",
     "Have the guests whose faces appear in your photos agreed to marketing use?",
     "Airport transfers: your quote tool has passenger tiers (1 to 4 in a Toyota Sienna, 5 to 8 in a Hyundai Starex) but no prices yet. Is a party of 5 to 7 the same fare as 1 to 4? Is there a round-trip price?",
-    "Cruise-port transfers (pier to hotel): what do they cost by zone?"
+    "Cruise-port transfers (pier to hotel): what do they cost by zone?",
+    "ATV Single and Buggy per Couple: your pages call them a two-hour ATV ride and a three-hour buggy run, and give 2 and 3 hours as their duration. Is that the time on the trail, or from hotel pickup to drop-off? The site shows 2 and 3 hours from hotel to hotel and, until you say, no longer says how long the ride itself lasts."
   ]
 }

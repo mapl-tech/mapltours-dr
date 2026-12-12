@@ -34,7 +34,9 @@ const EXCEPTIONS: Record<string, { count: number; why: string }> = {
   'app/login/page.tsx': { count: 1, why: '"MAPL Tours · Jamaica" eyebrow, the brand is not alone' },
   // The blog's own name. Renaming it changes page titles and structured data: owner's call.
   'components/BlogIndex.tsx': { count: 1, why: 'the blog is named "The MAPL Tours Journal" (decision pending)' },
-  'app/blog/page.tsx': { count: 4, why: 'the blog is named "The MAPL Tours Journal" (decision pending)' },
+  // Since Dec 12 2026 the journal index's name is said once, as BLOG_NAME, for its structured data and breadcrumb
+  // (app/blog/page.tsx read it from there); its <title> leads with its subject, "Puerto Plata Travel Guides".
+  'lib/seo-copy.ts': { count: 1, why: 'the blog is named "The MAPL Tours Journal" (decision pending): BLOG_NAME' },
   'app/blog/[slug]/page.tsx': { count: 2, why: 'the blog is named "The MAPL Tours Journal" (decision pending); the author line names the brand in full since Dec 5 2026' },
   // The senders (lib/email/send.ts, app/api/contact/route.ts) name the brand in full since Dec 12 2026, as
   // EMAIL_FROM does in .env.example and GO-LIVE.md: no exception left for them.

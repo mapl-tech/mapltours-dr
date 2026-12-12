@@ -27,6 +27,8 @@ import {
   fareWords,
 } from '@/lib/transfer-areas'
 import { GET as llms } from '@/app/llms.txt/route'
+import { GET as llmsFull } from '@/app/llms-full.txt/route'
+import { OUT_OF_DATE_HOTEL_IDS } from '@/lib/llms-text'
 import sitemap from '@/app/sitemap'
 
 /**
@@ -133,13 +135,21 @@ describe('the area pages are linked from everywhere a traveller or a crawler loo
     for (const a of TRANSFER_AREAS) expect(urls).toContain(`https://mapltoursdr.com${areaPath(a)}`)
   })
 
-  test('llms.txt has an area section, and links every hotel row to its own page', async () => {
+  test('llms.txt has an area section; llms-full.txt links every hotel row to its own page', async () => {
+    // Since Dec 12 2026 llms.txt names each area once (its page, hotels and drives) and the hotel rows are in
+    // llms-full.txt, each area under its own heading, every hotel with its page from each airport.
     const body = await llms().text()
-    expect(body).toContain('## Airport transfers by area')
-    for (const a of TRANSFER_AREAS) expect(body).toContain(`[${areaHeading(a)}](https://mapltoursdr.com${areaPath(a)})`)
+    const full = await llmsFull().text()
+    expect(body).toContain('## The six areas')
+    for (const a of TRANSFER_AREAS) {
+      expect(body).toContain(`- [${areaName(a)}](https://mapltoursdr.com${areaPath(a)}): `)
+      expect(full).toContain(`### [${areaName(a)}](https://mapltoursdr.com${areaPath(a)})`)
+    }
     for (const d of DESTINATIONS) {
       if (getTransferPrice(d.id, 'one_way') == null) continue
-      expect(body, d.id).toContain(`[${d.name}](https://mapltoursdr.com/transfers/${d.id})`)
+      // The three Riu names at Maimón are out of date (CLAUDE.md, "Rides") and named nowhere written for assistants.
+      if (d.hotelId && OUT_OF_DATE_HOTEL_IDS.has(d.hotelId)) continue
+      expect(full, d.id).toContain(`[from ${d.airport}](https://mapltoursdr.com/transfers/${d.id})`)
     }
   })
 

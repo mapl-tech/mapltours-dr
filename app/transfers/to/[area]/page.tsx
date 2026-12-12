@@ -11,6 +11,9 @@ import { HERO, HERO_ALT, HERO_SIZE } from '@/lib/images'
 import { PARTNER_RATING, PICKUP_QUOTE } from '@/lib/partner-reviews'
 import { ADMIN_CHARGE_RATE, CANCELLATION_WINDOW_HOURS } from '@/lib/refund-pricing'
 import { BRAND, SITE_ORIGIN } from '@/lib/region'
+import { pageMetadata } from '@/lib/page-metadata'
+import { areaPageDescription, areaPageTitle } from '@/lib/seo-copy'
+import { ORGANIZATION_ID } from '@/lib/structured-data'
 import {
   HOME_AIRPORT,
   TRANSFER_AREAS,
@@ -29,7 +32,6 @@ import {
   driveWords,
   faqsFor,
   fareWords,
-  type TransferArea,
 } from '@/lib/transfer-areas'
 
 const SITE_URL = SITE_ORIGIN
@@ -55,29 +57,17 @@ export function generateStaticParams() {
   return TRANSFER_AREAS.map((a) => ({ area: a.slug }))
 }
 
-function describe(area: TransferArea) {
-  const f = areaFares(area)
-  return `Private transfers from Puerto Plata airport (POP) to ${areaInWords(area)}: ${fareWords(f.oneWay)} one way or ${fareWords(f.roundTrip)} round trip per vehicle, 1 to 4 guests. Also from STI, SDQ and PUJ.`
-}
-
+// "Puerto Plata Airport to Sosúa Transfer, $61 per Vehicle" before the layout's brand suffix, and the drive and both
+// fares in the description, all from the rate card (lib/seo-copy); the same on every card, with /transfers' photo.
 export function generateMetadata({ params }: { params: { area: string } }): Metadata {
   const area = areaBySlug(params.area)
   if (!area) return { title: 'Transfer not found', robots: { index: false, follow: false } }
-  const url = `${SITE_URL}${areaPath(area)}`
-  const description = describe(area)
-  return {
-    title: area.title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: area.title,
-      description,
-      url,
-      type: 'website',
-      siteName: BRAND,
-      images: [{ url: HERO.startsWith('http') ? HERO : `${SITE_URL}${HERO}`, ...HERO_SIZE, alt: HERO_ALT }],
-    },
-  }
+  return pageMetadata({
+    title: areaPageTitle(area),
+    description: areaPageDescription(area),
+    path: areaPath(area),
+    image: { url: HERO, ...HERO_SIZE, alt: HERO_ALT },
+  })
 }
 
 /* Small drawn icons (the site types no icon glyphs). Decorative: the words beside them carry the meaning. */
@@ -126,7 +116,7 @@ export default function AreaTransferPage({ params }: { params: { area: string } 
         name: `Puerto Plata airport (POP) to ${place} private transfer`,
         description: `${areaFareSentence(area)} The drive is ${driveWords(home)}.`,
         url,
-        provider: { '@type': 'Organization', name: BRAND, url: SITE_URL },
+        provider: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: BRAND, url: SITE_URL },
         areaServed: { '@type': 'Place', name: `${name}, Puerto Plata, Dominican Republic` },
         offers: {
           '@type': 'AggregateOffer',

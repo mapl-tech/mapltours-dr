@@ -26,6 +26,7 @@ import { ADMIN_CHARGE_PERCENT, CANCELLATION_WINDOW_HOURS } from './refund-pricin
 import { CONTACT_EMAIL } from './region'
 import type { TourZone } from './tour-zones'
 import { isTourPaused } from './tour-pause'
+import { areaMdLink as areaLink } from './transfer-areas'
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 const inWords = (n: number) => WORDS[n] ?? String(n)
@@ -183,9 +184,17 @@ checkSays()
 /** The private line, the same on every tour (held to the catalogue above). */
 const PRIVATE = 'private: just your group, with your own guide and an air-conditioned vehicle with WiFi'
 
-/** Where the tours pick up, read from their pickup lines. */
+/** A pickup town as a link to its ride area's page, where it has one ("[Sosúa](/transfers/to/sosua)"). */
+const AREA_OF_TOWN: Record<string, string> = { 'Puerto Plata': 'puerto-plata', 'Playa Dorada': 'playa-dorada', 'Cofresí': 'cofresi', 'Maimón': 'maimon', 'Sosúa': 'sosua', 'Cabarete': 'cabarete' }
+const linkTowns = (list: string) =>
+  Object.entries(AREA_OF_TOWN).reduce(
+    (s, [town, slug]) => s.replace(new RegExp(`(^|, | or )${town}(?=, | or |$)`), (_, before: string) => `${before}${areaLink(slug, town)}`),
+    list,
+  )
+
+/** Where the tours pick up, read from their pickup lines, each town linking its area's page (where guests stay). */
 const pickup = (ids: number[]) =>
-  `We pick you up at your hotel in ${orList(towns(ids))}, at Puerto Plata's airport, or just outside the Amber Cove or Taino Bay cruise terminal, and bring you back.`
+  `We pick you up at your hotel in ${linkTowns(orList(towns(ids)))}, at Puerto Plata's airport, or just outside the Amber Cove or Taino Bay cruise terminal, and bring you back.`
 
 const CRUISE = "Coming in on a cruise ship? The day is planned around your ship's all-aboard time: put it in the note when you book."
 

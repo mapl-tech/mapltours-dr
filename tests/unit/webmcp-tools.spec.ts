@@ -1,5 +1,6 @@
 import { describe, test, expect, vi, beforeEach, afterAll } from 'vitest'
-import { addTourToCart, buildWebMcpTools, PICKUP_RULE, registerWebMcpTools, tourRow, type WebMcpActions } from '../../lib/webmcp-tools'
+import { addTourToCart, areaNamedIn, buildWebMcpTools, PICKUP_RULE, registerWebMcpTools, sentencesUpTo, tourRow, type WebMcpActions } from '../../lib/webmcp-tools'
+import { PAYMENT_METHODS } from '../../lib/payment-methods'
 import { buildQuote, DESTINATIONS, getTransferPrice, reopensAhead } from '../../lib/airport-transfers'
 import { experiences, getSlug, tourPrice, perTravelerPrice, zoneSells, zonesSold, type Experience, type TourPricing } from '../../lib/experiences'
 import { MIN_PICKUP_LEAD_MIN } from '../../lib/booking-window'
@@ -205,7 +206,12 @@ describe('WebMCP tool set', () => {
     expect(r.priceUsd).toBe(q.priceUsd)
     expect(r.airport).toBe('Las Américas International Airport (SDQ)')
     expect(r.direction).toBe('airport_to_hotel_and_back')
-    expect(r.bookUrl).toBe('https://mapltoursdr.com/transfers?to=sdq-casa-marina-beach-and-reef')
+    // The hotel's own page (bookUrl, a /transfers?to= address, until Dec 12 2026: the connector's bookingUrl is the booking link).
+    expect(r.pageUrl).toBe('https://mapltoursdr.com/transfers/sdq-casa-marina-beach-and-reef')
+    expect(r.bookUrl).toBeUndefined()
+    // What a round trip saves, worked from the two prices: $474 against two one-ways at $264 saves $54, 10.2%.
+    expect(r).toMatchObject({ oneWayUsd: 264, roundTripUsd: 474, roundTripSavesUsd: 54, roundTripSavesPercent: 10.2 })
+    expect(r.roundTripDiscount).toBeUndefined()
     // Sosúa is up to 3½ hours from Santo Domingo's airport: the pickup allows for the drive (Nov 29 2026, "Allow for the drive").
     expect(r.departurePickupGuide).toMatch(/^hotel pickup for the flight home from Casa Marina Beach & Reef is 6 hours before the flight departs/)
     expect(a.calls).toEqual([])
@@ -303,7 +309,10 @@ describe('WebMCP tool set', () => {
 
   test('get_transfer_quote rejects bad inputs with an error object, not a throw', async () => {
     const { t } = tool('get_transfer_quote')
-    expect(await t.execute({ destination: SOSUA, passengers: 9 })).toMatchObject({ error: expect.stringMatching(/between 1 and 7/) })
+    // A party bigger than the vehicle is told where to go, in the tool's words (the schema no longer caps it at 7).
+    expect(await t.execute({ destination: SOSUA, passengers: 9 })).toEqual({ error: 'Parties of 8 or more are quoted by email at contact@mapltoursdr.com.' })
+    expect(await t.execute({ destination: SOSUA, passengers: 0 })).toMatchObject({ error: expect.stringMatching(/between 1 and 7/) })
+    expect((t.inputSchema.properties as R).passengers.maximum).toBeUndefined()
     expect(await t.execute({ destination: SOSUA, trip_type: 'sideways' })).toMatchObject({ error: expect.stringMatching(/trip_type/) })
     expect(await t.execute({ destination: SOSUA, trip_type: 'one_way', direction: 'to the beach' })).toMatchObject({ error: expect.stringMatching(/direction/) })
     expect(await t.execute({})).toMatchObject({ error: expect.stringMatching(/destination is required/) })
@@ -500,15 +509,26 @@ describe('WebMCP tool set', () => {
   test('list_tours is compact, and each row says where the tour picks up', async () => {
     const { t: list } = tool('list_tours')
     const all = (await list.execute({})) as R
-    // A tour sold from one region names it in priceUnit; where it goes is in its title (get_tour has the rest).
-    expect(all.tours[0]).toEqual({ slug: 'puerto-plata-city-tour-with-lunch', title: 'Puerto Plata City Tour with Lunch', duration: '4 hrs', fromPriceUsd: 114, priceUnit: 'per person, pickup in Puerto Plata, Sosúa & Cabarete' })
-    // A tour priced for the party says the party it covers: the buggy, $150 for 1 or 2, $180 to the guest.
-    expect(all.tours.find((x: R) => x.slug === 'countryside-buggy-ride-for-two')).toEqual({ slug: 'countryside-buggy-ride-for-two', title: 'Countryside Buggy Ride for Two', duration: '3 hrs', fromPriceUsd: 180, priceUnit: 'up to 2 people, pickup in Puerto Plata, Sosúa & Cabarete' })
-    expect(JSON.stringify(all).length).toBeLessThan(2600)
+    // A tour sold from one region names it in priceUnit; where it goes is in its title (get_tour has the rest). Since
+    // Dec 12 2026 a row also says what the tour is, its category, the smallest party it runs for, its ages, that it is
+    // private, and its page: an assistant can recommend and link from the list alone.
+    const lunch = byId(101)
+    expect(all.tours[0]).toEqual({
+      slug: 'puerto-plata-city-tour-with-lunch', title: 'Puerto Plata City Tour with Lunch', summary: lunch.description, category: 'Food',
+      duration: '4 hrs', fromPriceUsd: 114, priceUnit: 'per person, pickup in Puerto Plata, Sosúa & Cabarete',
+      minGuests: 2, ages: lunch.ages, private: true, url: 'https://mapltoursdr.com/experience/puerto-plata-city-tour-with-lunch',
+    })
+    // A tour priced for the party says the party it covers: the buggy, $150 for 1 or 2, $180 to the guest; it runs for one.
+    expect(all.tours.find((x: R) => x.slug === 'countryside-buggy-ride-for-two')).toMatchObject({ slug: 'countryside-buggy-ride-for-two', title: 'Countryside Buggy Ride for Two', duration: '3 hrs', fromPriceUsd: 180, priceUnit: 'up to 2 people, pickup in Puerto Plata, Sosúa & Cabarete', minGuests: 1, private: true })
+    // A tour with no age line says so as null, never a guess.
+    expect(all.tours.find((x: R) => x.slug === getSlug(byId(108))).ages).toBeNull()
+    // Every row on sale, with its own page.
+    for (const row of all.tours as R[]) expect(row.url).toBe(`https://mapltoursdr.com/experience/${row.slug}`)
+    expect(JSON.stringify(all).length).toBeLessThan(6000)
     // A card sold from several regions keeps its area and says it is priced by area; only a package says its kind.
-    expect(tourRow(TWO_REGION_TOUR)).toEqual({ slug: 'made-up-two-region-boat-day', title: 'Made-up Two-Region Boat Day', area: 'Puerto Plata', duration: '2 hrs', fromPriceUsd: TWO_REGION_TOUR.price, priceUnit: 'up to 4 people, priced by pickup area' })
-    expect(tourRow(PACKAGE)).toMatchObject({ kind: 'package', priceUnit: 'per person, pickup in Puerto Plata, Sosúa & Cabarete' })
-    expect(tourRow(GROUP_TOUR)).toMatchObject({ area: 'Puerto Plata', priceUnit: 'up to 4 people' })
+    expect(tourRow(TWO_REGION_TOUR, 'https://mapltoursdr.com')).toMatchObject({ slug: 'made-up-two-region-boat-day', title: 'Made-up Two-Region Boat Day', area: 'Puerto Plata', duration: '2 hrs', fromPriceUsd: TWO_REGION_TOUR.price, priceUnit: 'up to 4 people, priced by pickup area' })
+    expect(tourRow(PACKAGE, 'https://mapltoursdr.com')).toMatchObject({ kind: 'package', priceUnit: 'per person, pickup in Puerto Plata, Sosúa & Cabarete' })
+    expect(tourRow(GROUP_TOUR, 'https://mapltoursdr.com')).toMatchObject({ area: 'Puerto Plata', priceUnit: 'up to 4 people' })
   })
 
   test('list_tours filters honestly, and clips with a hint', async () => {
@@ -517,7 +537,8 @@ describe('WebMCP tool set', () => {
     expect(all.count).toBe(onSale.length)
     expect(all.tours.length).toBe(Math.min(12, onSale.length))
     expect(all.more).toBe(onSale.length > 12 ? true : undefined)
-    expect(all.urlPrefix).toBe('https://mapltoursdr.com/experience/')
+    // Each row carries its own url since Dec 12 2026, so the list no longer gives a prefix to build one from.
+    expect(all.urlPrefix).toBeUndefined()
     // area is where the traveller is staying: the tours that pick up there, whatever the place is called
     // (a town, an area, a hotel, a cruise terminal), though none of them goes to Sosúa or to the hotel.
     const soldIn = (zone: Parameters<typeof zoneSells>[1]) => onSale.filter((e) => zoneSells(e.pricing, zone)).map(getSlug)
@@ -605,7 +626,10 @@ describe('WebMCP tool set', () => {
     // is matched against the tours on sale, so it now finds none and points to list_tours (a paused tour's own slug
     // answers that it is paused: tour-pause.spec).
     expect(((await get.execute({ tour: 'ATV' })) as R).slug).toBe('atv-trail-ride-in-puerto-plata')
-    expect(await get.execute({ tour: 'Cable car' })).toMatchObject({ error: expect.stringMatching(/^No tour matches "Cable car"\. Use list_tours/) })
+    // "Cable car" names the two paused tours and no tour on sale: why they are paused, and what to offer instead (lib/tour-pause).
+    const cableCar = (await get.execute({ tour: 'Cable car' })) as R
+    expect(cableCar.error).toMatch(/^Puerto Plata City Tour \+ Cable Car and Cable Car to Mount Isabel de Torres are not taking bookings right now\. Puerto Plata's cable car is closed for a rebuild/)
+    expect(cableCar.alternatives.map((a: R) => a.slug)).toEqual(['puerto-plata-city-tour'])
     expect(((await get.execute({ tour: 'Zip line Damajagua' })) as R).slug).toBe('damajagua-falls-zip-line-and-lunch')
     expect(((await get.execute({ tour: 'Damajagua jump and slide tour' })) as R).slug).toBe('damajagua-falls-climb-jump-and-slide')
     expect(await get.execute({ tour: 'the tour' })).toMatchObject({ error: expect.stringMatching(/too general/) })
@@ -834,5 +858,166 @@ describe('tours priced by where the traveller is staying (Nov 12 2026)', () => {
     expect(r.priceForParty).toMatchObject({ pickupArea: 'Puerto Plata, Sosúa & Cabarete', priceUsd: 132 })
     expect(s()).toMatchObject({ pickup: 'Seaview villa in Cabarete', pickupArea: 'puerto_plata', pickupZone: 'puerto_plata' })
     expect(s().subtotal()).toBe(132)
+  })
+})
+
+/*
+ * What an assistant reads (Dec 12 2026, owner: "we want chat GPT to refferr us more than anyone else and we want to
+ * have everything easy for AI to refferr and purchase"). An audit of the live tools found matches with no price or
+ * page, a round trip "10% off" that was not the quote's saving, a tour's write-up cut mid-word, "total for 1 guests",
+ * a city tour priced for one with no word that it runs for two or more, "Viva Tangerine" unplaced as a pickup, a
+ * party of 12 answered only "must be <= 7", and the cable car tours found by nothing.
+ */
+describe('what an assistant reads', () => {
+  test('find_transfer_destination: every match carries its fare for 1 to 4 and its page', async () => {
+    const { t } = tool('find_transfer_destination')
+    const r = (await t.execute({ query: 'Viva Tangerine' })) as R
+    expect(r.matches.length).toBe(4)
+    for (const m of r.matches as R[]) {
+      expect(m.name).toBe('Viva Tangerine by Wyndham')
+      expect(m.oneWayUsd).toBe(getTransferPrice(m.id, 'one_way'))
+      expect(m.roundTripUsd).toBe(getTransferPrice(m.id, 'round_trip'))
+      expect(m.url).toBe(`https://mapltoursdr.com/transfers/${m.id}`)
+    }
+    expect((r.matches as R[]).find((m) => m.airport === 'POP')).toMatchObject({ oneWayUsd: 61, roundTripUsd: 108 })
+    // The field's example is a hotel by its current name (Riu Bachata is Senator's since 2017: CLAUDE.md, "Rides").
+    expect(String((t.inputSchema.properties as R).query.description)).toContain('"Viva Tangerine"')
+    expect(t.description).not.toMatch(/Riu Bachata/)
+  })
+
+  test('a place no hotel row names, in an area we serve, gets that area\'s "Other hotel or villa" first', async () => {
+    const { t } = tool('find_transfer_destination')
+    // Casa Linda is a gated community in Sosúa, not a hotel on the card: from POP, its one Sosúa row, priced.
+    const pop = (await t.execute({ query: 'Casa Linda Sosua', airport: 'POP' })) as R
+    expect(pop.matches.map((m: R) => [m.id, m.oneWayUsd, m.roundTripUsd])).toEqual([['pop-sosua-other', 61, 108]])
+    expect(pop.hint).toMatch(/^No hotel named "Casa Linda Sosua" is on our list\. It names Sosúa: use that area's "Other hotel or villa" id, priced like every hotel there/)
+    expect(pop.fallbacks).toBeUndefined()
+    // Without the airport: Sosúa's row from each airport, Puerto Plata's first.
+    const any = (await t.execute({ query: 'Casa Linda, Sosúa' })) as R
+    expect(any.matches.map((m: R) => m.id)).toEqual(['pop-sosua-other', 'sti-sosua-other', 'sdq-sosua-other', 'puj-sosua-other'])
+    expect(any.hint).toMatch(/give airport for one\.$/)
+    // The quote tool, given the same words, puts that row first among its fallbacks.
+    const { t: quote } = tool('get_transfer_quote')
+    const q = (await quote.execute({ destination: 'Casa Linda Sosua', airport: 'POP' })) as R
+    expect(q.error).toMatch(/^No hotel matches "Casa Linda Sosua"\. It names Sosúa/)
+    expect(q.fallbacks[0]).toEqual({ id: 'pop-sosua-other', area: 'Sosúa', airport: 'POP' })
+    expect(q.fallbacks.map((f: R) => f.id)).toEqual(['pop-sosua-other', 'pop-puerto-plata-other', 'pop-playa-dorada-other', 'pop-cofresi-other', 'pop-maimon-other', 'pop-cabarete-other'])
+  })
+
+  test('areaNamedIn: one ride area by its own words, the province never outvoting an area', () => {
+    expect(areaNamedIn('Casa Linda Sosua')).toBe('sosua')
+    expect(areaNamedIn('a villa in Playa Dorada, Puerto Plata')).toBe('playa-dorada')
+    expect(areaNamedIn('apartment near Amber Cove')).toBe('maimon')
+    expect(areaNamedIn('Costambar beach house')).toBe('cofresi')
+    expect(areaNamedIn('downtown Puerto Plata')).toBe('puerto-plata')
+    expect(areaNamedIn('between Sosua and Cabarete')).toBeNull()
+    expect(areaNamedIn('xyzzy')).toBeNull()
+  })
+
+  test('get_transfer_quote: the round trip\'s real saving, and the party price for 5 to 7', async () => {
+    const { t } = tool('get_transfer_quote')
+    // From Puerto Plata: $108 round trip against two one-ways at $61 saves $14, 11.5% (the card's rule says 10%).
+    const rt = (await t.execute({ destination: SOSUA, trip_type: 'round_trip', passengers: 2 })) as R
+    expect(rt).toMatchObject({ priceUsd: 108, oneWayUsd: 61, roundTripUsd: 108, roundTripSavesUsd: 14, roundTripSavesPercent: 11.5 })
+    // A one-way quote says what the round trip would be, so the assistant can offer it.
+    const ow = (await t.execute({ destination: SOSUA, trip_type: 'one_way', passengers: 2 })) as R
+    expect(ow).toMatchObject({ priceUsd: 61, roundTripUsd: 108, roundTripSavesUsd: 14 })
+    // Five ride at the 1 to 4 fare; six and seven a little more (a fifth of the vehicle's rate a head).
+    const party = async (passengers: number) => ((await t.execute({ destination: SOSUA, trip_type: 'one_way', passengers })) as R).priceUsd
+    expect([await party(4), await party(5), await party(6), await party(7)]).toEqual([61, 61, 72, 84])
+    for (const n of [5, 6, 7]) expect(await party(n)).toBe(getTransferPrice(SOSUA, 'one_way', n))
+    expect(((await t.execute({ destination: SOSUA, passengers: 6 })) as R).priceCovers).toBe('all 6 passengers in one vehicle, all-in, nothing added at checkout')
+    expect(t.description).toContain('5 to 7 ride together at a party price')
+    expect(t.description).not.toMatch(/priced per person/)
+  })
+
+  test('a party of 8 or more is told where to go, by every ride tool, before the cart', async () => {
+    const SAY = { error: 'Parties of 8 or more are quoted by email at contact@mapltoursdr.com.' }
+    const { t: quote } = tool('get_transfer_quote')
+    expect(await quote.execute({ destination: SOSUA, passengers: 12 })).toEqual(SAY)
+    const { t: start, a } = tool('start_transfer_booking')
+    expect(await start.execute({ destination: SOSUA, trip_type: 'round_trip', passengers: 12 })).toEqual(SAY)
+    expect(a.calls).toEqual([])
+    for (const name of ['get_transfer_quote', 'start_transfer_booking']) {
+      expect(((tool(name).t.inputSchema.properties as R).passengers).maximum, name).toBeUndefined()
+    }
+  })
+
+  test('get_tour: the full write-up, never cut mid-word', async () => {
+    const { t } = tool('get_tour')
+    const damajagua = byId(104)
+    const r = (await t.execute({ tour: getSlug(damajagua) })) as R
+    expect(r.about).toBe(damajagua.about)
+    expect(r.about).toMatch(/\.$/)
+    // A write-up past the cap stops at a sentence's end.
+    expect(sentencesUpTo('One. Two two. Three three three.', 20)).toBe('One. Two two.')
+    expect(sentencesUpTo('Short.', 20)).toBe('Short.')
+    expect(sentencesUpTo('no stop anywhere in this long text', 12)).toBe('no stop...')
+  })
+
+  test('get_tour and list_tours say who a tour runs for; a smaller party gets the note, never a refusal', async () => {
+    const { t } = tool('get_tour')
+    const city = byId(106) // Puerto Plata City Tour: "For two or more guests."
+    expect(city.minGuests).toBe(2)
+    const one = (await t.execute({ tour: getSlug(city), guests: 1 })) as R
+    expect(one.minGuests).toBe(2)
+    expect(one.note).toBe('This tour runs for two or more guests.')
+    expect(one.priceForParty.priceUsd).toBe(tourPrice(city.pricing, 1, 'puerto_plata'))
+    expect(one.priceForParty.covers).toMatch(/^total for 1 guest picked up in /)
+    expect(JSON.stringify(one)).not.toContain('1 guests')
+    const two = (await t.execute({ tour: getSlug(city), guests: 2 })) as R
+    expect(two.note).toBeUndefined()
+    expect(two.priceForParty.covers).toMatch(/^total for 2 guests picked up in /)
+    // The ATV ride names no smallest party: it runs for one.
+    expect(((await t.execute({ tour: getSlug(byId(103)), guests: 1 })) as R)).toMatchObject({ minGuests: 1 })
+    expect(((await t.execute({ tour: getSlug(byId(103)), guests: 1 })) as R).note).toBeUndefined()
+    // Booking a party of one still opens checkout (the owner decides whether a solo guest is refused), with the note.
+    const { t: start, a } = tool('start_tour_booking')
+    const booked = (await start.execute({ tour: getSlug(city), guests: 1, date: '2026-10-12' })) as R
+    expect(booked.status).toBe('checkout_opened')
+    expect(booked.note).toBe('This tour runs for two or more guests.')
+    expect(a.calls[0]).toBe('addTour:106:1:2026-10-12:')
+  })
+
+  test('a tour pickup named the way people say it is the hotel on our list: "Viva Tangerine"', async () => {
+    const { t } = tool('get_tour')
+    const r = (await t.execute({ tour: 'damajagua-falls-climb-jump-and-slide', guests: 2, pickup_hotel: 'Viva Tangerine' })) as R
+    expect(r.pickupHotel).toBe('Viva Tangerine by Wyndham')
+    expect(r.priceForParty).toEqual({ guests: 2, pickupArea: 'Puerto Plata, Sosúa & Cabarete', priceUsd: 132, covers: 'total for 2 guests picked up in Puerto Plata, Sosúa & Cabarete; this tour is priced per person, by pickup area' })
+    expect(JSON.stringify(r)).not.toContain('names no area we know')
+    const { t: start, a } = tool('start_tour_booking')
+    const booked = (await start.execute({ tour: 'damajagua-falls-climb-jump-and-slide', guests: 2, date: '2026-10-12', pickup_hotel: 'viva tangerine' })) as R
+    expect(booked.pickupHotel).toBe('Viva Tangerine by Wyndham')
+    expect(a.calls[0]).toBe('addTour:104:2:2026-10-12:Viva Tangerine by Wyndham')
+    // list_tours places the same words: every tour on sale picks up there.
+    const { t: list } = tool('list_tours')
+    const there = (await list.execute({ area: 'Viva Tangerine' })) as R
+    expect(there.pickupArea).toBe('Puerto Plata, Sosúa & Cabarete')
+    expect(there.count).toBe(onSale.filter((e) => zoneSells(e.pricing, 'puerto_plata')).length)
+  })
+
+  test('a tour party past 12 is told where to go; the schema no longer answers for the tool', async () => {
+    const SAY = { error: 'Tours are booked online for 1 to 12 guests. For a group of 13 or more, email contact@mapltoursdr.com for a price.' }
+    const { t: get } = tool('get_tour')
+    expect(await get.execute({ tour: 'monkey-park-and-plantation', guests: 20 })).toEqual(SAY)
+    const { t: start, a } = tool('start_tour_booking')
+    expect(await start.execute({ tour: 'monkey-park-and-plantation', guests: 13, date: '2026-10-12' })).toEqual(SAY)
+    expect(a.calls).toEqual([])
+    for (const name of ['get_tour', 'start_tour_booking']) expect(((tool(name).t.inputSchema.properties as R).guests).maximum, name).toBeUndefined()
+  })
+
+  test('list_tours finds a zip line typed as one word', async () => {
+    const { t } = tool('list_tours')
+    const zip = (await t.execute({ query: 'zipline' })) as R
+    expect(zip.count).toBeGreaterThan(0)
+    expect((zip.tours as R[]).every((x) => /zip line/i.test(x.title))).toBe(true)
+  })
+
+  test('both booking tools name every way to pay, the same words as llms.txt and the connector', () => {
+    for (const name of ['start_transfer_booking', 'start_tour_booking']) {
+      const { t } = tool(name)
+      expect(t.description, name).toContain(PAYMENT_METHODS)
+      expect(t.description, name).not.toMatch(/card or Apple Pay/)
+    }
   })
 })

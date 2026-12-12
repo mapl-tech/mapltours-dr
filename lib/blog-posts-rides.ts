@@ -28,6 +28,7 @@ import { ADMIN_CHARGE_PERCENT, CANCELLATION_WINDOW_HOURS } from './refund-pricin
 import { BRAND, CONTACT_EMAIL } from './region'
 import { TOUR_ZONE_OF_AREA } from './tour-zones'
 import { isTourPaused } from './tour-pause'
+import { areaMdLink as areaLink } from './transfer-areas'
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const inWords = (n: number) => WORDS[n] ?? String(n)
@@ -340,7 +341,7 @@ export const RIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `A private transfer from Puerto Plata's airport (POP) to a hotel anywhere on the coast, from Maimón to Cabarete, costs ${faresShort('POP')}, for the whole vehicle and up to four people. From Santiago (STI) it is ${faresShort('STI')}, from Santo Domingo (SDQ) ${faresShort('SDQ')}, and from Punta Cana (PUJ) ${faresShort('PUJ')}. Every fare is all-in and paid online when you book.`,
+        text: `A private transfer from Puerto Plata's airport (POP) to a hotel anywhere on the coast, from ${areaLink('maimon', 'Maimón')} to ${areaLink('cabarete', 'Cabarete')}, costs ${faresShort('POP')}, for the whole vehicle and up to four people. From Santiago (STI) it is ${faresShort('STI')}, from Santo Domingo (SDQ) ${faresShort('SDQ')}, and from Punta Cana (PUJ) ${faresShort('PUJ')}. Every fare is all-in and paid online when you book.`,
       },
       {
         type: 'p',
@@ -418,7 +419,7 @@ export const RIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `A private transfer from Gregorio Luperón International Airport (POP) to a hotel in Sosúa takes ${drive('POP:sosua')}, to Playa Dorada ${drive('POP:playa-dorada')} and to Cabarete ${drive('POP:cabarete')}. From POP, ${faresFrom('POP')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, we follow your flight, and the fare is fixed and paid online when you book.`,
+        text: `A private transfer from Gregorio Luperón International Airport (POP) to a hotel in ${areaLink('sosua', 'Sosúa')} takes ${drive('POP:sosua')}, to ${areaLink('playa-dorada', 'Playa Dorada')} ${drive('POP:playa-dorada')} and to ${areaLink('cabarete', 'Cabarete')} ${drive('POP:cabarete')}. From POP, ${faresFrom('POP')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, we follow your flight, and the fare is fixed and paid online when you book.`,
       },
       {
         type: 'p',
@@ -444,7 +445,7 @@ export const RIDE_POSTS: BlogPost[] = [
       { type: 'h2', text: 'How much is a private transfer from Puerto Plata airport?' },
       {
         type: 'p',
-        text: `[Private rides from POP to Sosúa](/transfers) start at ${oneWay('POP:sosua')} one way or ${roundTrip('POP:sosua')} round trip, and the round trip covers both rides: to your hotel when you land, and back for your flight home. A round trip costs ${roundTripSaving('POP:sosua')}.`,
+        text: `${areaLink('sosua', 'Private rides from POP to Sosúa')} start at ${oneWay('POP:sosua')} one way or ${roundTrip('POP:sosua')} round trip, and the round trip covers both rides: to your hotel when you land, and back for your flight home. A round trip costs ${roundTripSaving('POP:sosua')}.`,
       },
       { type: 'p', text: `${VEHICLE} ${PER_VEHICLE}` },
       { type: 'p', text: `${PAY_AND_CANCEL} [See the fare to your hotel](/transfers). ${ALL_FARES}` },
@@ -499,7 +500,7 @@ export const RIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `Fly into Puerto Plata if you can. Gregorio Luperón International Airport (POP) is the nearest airport to every hotel we serve on the north coast, from Maimón in the west to Cabarete in the east: Sosúa is ${drive('POP:sosua')} away, and ${short(FARTHEST_FROM_POP)}, the farthest, ${drive(FARTHEST_FROM_POP.code)}. From POP, ${faresFrom('POP')}, for up to four people.`,
+        text: `Fly into Puerto Plata if you can. Gregorio Luperón International Airport (POP) is the nearest airport to every hotel we serve on the north coast, from ${areaLink('maimon', 'Maimón')} in the west to ${areaLink('cabarete', 'Cabarete')} in the east: Sosúa is ${drive('POP:sosua')} away, and ${short(FARTHEST_FROM_POP)}, the farthest, ${drive(FARTHEST_FROM_POP.code)}. From POP, ${faresFrom('POP')}, for up to four people.`,
       },
       {
         type: 'p',
@@ -574,7 +575,7 @@ export const RIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `A private transfer from Cibao International Airport (STI), Santiago's airport, to a hotel in Puerto Plata takes ${drive('STI:puerto-plata')}, and to Sosúa ${drive('STI:sosua')}. From STI, ${faresFrom('STI')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, and the fare is fixed and paid online when you book.`,
+        text: `A private transfer from Cibao International Airport (STI), Santiago's airport, to a hotel in ${areaLink('puerto-plata', 'Puerto Plata')} takes ${drive('STI:puerto-plata')}, and to ${areaLink('sosua', 'Sosúa')} ${drive('STI:sosua')}. From STI, ${faresFrom('STI')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, and the fare is fixed and paid online when you book.`,
       },
       {
         type: 'p',
@@ -590,7 +591,7 @@ export const RIDE_POSTS: BlogPost[] = [
       { type: 'h2', text: 'How much is a private transfer from Santiago airport?' },
       {
         type: 'p',
-        text: `[Private rides from STI to Playa Dorada](/transfers) start at ${oneWay('STI:playa-dorada')} one way or ${roundTrip('STI:playa-dorada')} round trip, and the round trip covers both rides: to your hotel when you land, and back for your flight home. A round trip costs ${roundTripSaving('STI:playa-dorada')}.`,
+        text: `${areaLink('playa-dorada', 'Private rides from STI to Playa Dorada')} start at ${oneWay('STI:playa-dorada')} one way or ${roundTrip('STI:playa-dorada')} round trip, and the round trip covers both rides: to your hotel when you land, and back for your flight home. A round trip costs ${roundTripSaving('STI:playa-dorada')}.`,
       },
       { type: 'p', text: `${VEHICLE} ${PER_VEHICLE}` },
       { type: 'p', text: `${PAY_AND_CANCEL} ${ALL_FARES}` },
@@ -640,7 +641,7 @@ export const RIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `A private transfer from Las Américas International Airport (SDQ), east of Santo Domingo, to a hotel in Puerto Plata takes ${drive('SDQ:puerto-plata')}. From SDQ, ${faresFrom('SDQ')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, and the fare is fixed and paid online when you book.`,
+        text: `A private transfer from Las Américas International Airport (SDQ), east of Santo Domingo, to a hotel in ${areaLink('puerto-plata', 'Puerto Plata')} takes ${drive('SDQ:puerto-plata')}. From SDQ, ${faresFrom('SDQ')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, and the fare is fixed and paid online when you book.`,
       },
       {
         type: 'p',
@@ -703,7 +704,7 @@ export const RIDE_POSTS: BlogPost[] = [
     body: [
       {
         type: 'p',
-        text: `Punta Cana International Airport (PUJ) is at the eastern end of the island, and a private transfer from there to a hotel in Puerto Plata takes ${drive('PUJ:puerto-plata')} of driving, with comfort stops along the way. From PUJ, ${faresFrom('PUJ')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, and the fare is fixed and paid online when you book.`,
+        text: `Punta Cana International Airport (PUJ) is at the eastern end of the island, and a private transfer from there to a hotel in ${areaLink('puerto-plata', 'Puerto Plata')} takes ${drive('PUJ:puerto-plata')} of driving, with comfort stops along the way. From PUJ, ${faresFrom('PUJ')}, for the whole vehicle and up to four people. Your driver waits at arrivals holding a sign with your name, and the fare is fixed and paid online when you book.`,
       },
       {
         type: 'p',

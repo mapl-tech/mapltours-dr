@@ -2,48 +2,96 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { preload } from 'react-dom'
-import ExperienceDetail from '@/components/ExperienceDetail'
-import { getExperienceBySlug, reelPoster, isZonePriced, isPerPersonByArea, zonePrices, type Experience } from '@/lib/experiences'
-import { TOUR_ZONE_LABEL } from '@/lib/tour-zones'
+import ExperienceDetail, { type ReelPausedInfo } from '@/components/ExperienceDetail'
+import TourAboutSection, { TOURS_PATH } from '@/components/TourAboutSection'
+import { experiences, getExperienceBySlug, reelPoster, type Experience } from '@/lib/experiences'
+import { cheapestFare } from '@/lib/airport-transfers'
+import { getPostBySlug } from '@/lib/blog'
 import { createServiceClient } from '@/lib/supabase/service'
 import { isMaplAccount } from '@/lib/creator'
-import { isTourPaused } from '@/lib/tour-pause'
+import { pauseNotice } from '@/lib/tour-pause'
+import { pageMetadata } from '@/lib/page-metadata'
+import { breadcrumbList, orgRef } from '@/lib/structured-data'
+import { SITE_ORIGIN } from '@/lib/region'
+import {
+  hoursWords,
+  minGuestsLine,
+  tourFaqs,
+  tourGuideSlug,
+  tourMetaDescription,
+  tourPageTitle,
+  tourPath,
+  tourPausedSentence,
+  tourPriceFacts,
+} from '@/lib/tour-facts'
 
-const SITE_URL = 'https://mapltoursdr.com'
-
-/** A paused tour (lib/tour-pause) is out of stock to search engines and shopping surfaces. */
-const availabilityOf = (exp: Experience) => (isTourPaused(exp.id) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock')
+const SITE_URL = SITE_ORIGIN
 
 /**
- * A tour priced by where the guest is picked up, as structured data: the
- * range across the areas it is sold from, each area's exact price in the
- * description, and the party the price covers. A single `price` would be one
- * area's figure presented as everyone's.
+ * The tour's offer as structured data, from the price rule (lib/tour-facts tourPriceFacts, zonePrices underneath):
+ * what the figure buys (per person, or one price for the group) and how many it is for, from the smallest party the
+ * tour takes. Published as a bare number, a group price reads as a price per person to a shopping surface or an
+ * answer engine, which then quotes a family four times it. A tour sold from more than one pickup area is an
+ * AggregateOffer over its areas' prices. A paused tour (lib/tour-pause) has none: nothing is on sale.
  */
-function zoneOffer(exp: Experience, url: string) {
+function tourOffer(exp: Experience, url: string) {
   const p = exp.pricing
-  // Per person by area (bamboo rafting): each area's price is for one guest.
-  const perHead = isPerPersonByArea(p)
-  const flatGroup = !perHead && !p.perPersonAddon
-  const party = flatGroup ? p.tierMax : 1
-  const areas = zonePrices(p, party)
-  const prices = areas.map((a) => a.price)
-  return {
-    '@type': 'AggregateOffer',
+  const price = tourPriceFacts(exp)
+  const flatGroup = p.mode === 'group' && !p.perPersonAddon
+  const min = exp.minGuests && exp.minGuests > 1 ? exp.minGuests : 1
+  const minLine = minGuestsLine(exp)
+  const unit = flatGroup
+    ? {
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'C62', unitText: 'group' },
+        description: `One price for the group, up to ${p.tierMax} people, with hotel or cruise terminal pickup.`,
+      }
+    : {
+        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'IE', unitText: 'person' },
+        description: `Price per person, with hotel or cruise terminal pickup.${minLine ? ` ${minLine}` : ''}`,
+      }
+  const eligibleQuantity = {
+    '@type': 'QuantitativeValue',
+    minValue: min,
+    ...(flatGroup ? { maxValue: p.tierMax } : {}),
+    unitCode: 'IE',
+    unitText: 'person',
+  }
+  const offerAt = (amount: number, areaName?: string) => ({
+    '@type': 'Offer',
     url,
+    price: amount,
     priceCurrency: 'USD',
-    availability: availabilityOf(exp),
-    lowPrice: Math.min(...prices),
-    highPrice: Math.max(...prices),
-    offerCount: areas.length,
-    description: `${perHead ? 'Price per person, hotel pickup included' : flatGroup ? `One price for up to ${p.tierMax} people, hotel pickup included` : 'Price for 1 person; each guest adds to it'}, set by the pickup area: ${areas.map((a) => `${TOUR_ZONE_LABEL[a.zone]} $${a.price}`).join(', ')}.`,
-    eligibleQuantity: {
-      '@type': 'QuantitativeValue',
-      minValue: 1,
-      maxValue: party,
-      unitCode: 'IE',
-      unitText: 'person',
-    },
+    availability: 'https://schema.org/InStock',
+    ...(areaName ? { areaServed: areaName } : {}),
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: amount, priceCurrency: 'USD', ...unit },
+    eligibleQuantity,
+  })
+  if (price.areas.length > 1) {
+    const prices = price.areas.map((a) => a.price)
+    return {
+      '@type': 'AggregateOffer',
+      url,
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      lowPrice: Math.min(...prices),
+      highPrice: Math.max(...prices),
+      offerCount: price.areas.length,
+      offers: price.areas.map((a) => offerAt(a.price, a.label)),
+    }
+  }
+  return offerAt(price.amount, price.areas[0]?.label)
+}
+
+/** A paused tour's way on, for its card and the desktop panel (components/ExperienceDetail); null for a tour on sale. */
+function pausedInfoFor(exp: Experience): ReelPausedInfo | null {
+  const n = pauseNotice(exp.id)
+  if (!n) return null
+  const instead = experiences.find((e) => e.id === n.instead)
+  const guide = getPostBySlug(tourGuideSlug(exp))
+  return {
+    reason: n.reason,
+    instead: instead ? { title: instead.title, href: tourPath(instead) } : null,
+    guide: guide ? { title: guide.title, href: `/blog/${guide.slug}` } : null,
   }
 }
 
@@ -85,37 +133,17 @@ export async function generateMetadata({ params, searchParams }: {
       // Metadata falls back to the experience defaults.
     }
   }
-  // The layout template appends " | MAPL Tours Dominican Republic" (22 chars), so the
-  // per-page part has to stay short or Google truncates the tour name itself.
-  const title = exp.title.length > 28 ? exp.title : `${exp.title}, ${exp.destination}`
-  // Search snippets cut around 160 characters; several tour blurbs run past
-  // 180, which truncates mid-sentence in the SERP.
-  const description =
-    exp.description.length > 160
-      ? exp.description.slice(0, 157).replace(/[\s,;:]+\S*$/, '') + '...'
-      : exp.description
-  const url = `${SITE_URL}/experience/${params.slug}`
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: 'website',
-      url,
-      title,
-      description,
-      siteName: 'MAPL Tours Dominican Republic',
-      images: clipImage
-        ? [{ url: clipImage, alt: clipAlt }]
-        : exp.image ? [{ url: exp.image, alt: exp.title }] : undefined,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: clipImage ? [clipImage] : exp.image ? [exp.image] : undefined,
-    },
-  }
+  // The words searched for first (Experience.seoTitle, 60 characters at most before the layout's brand suffix), then
+  // a description that says what the tour is, that it is private, its hours and its price, all from the catalogue
+  // (lib/tour-facts). A paused tour (lib/tour-pause) says why it is off sale and what to book instead, and stays out
+  // of search results while its links are still followed.
+  return pageMetadata({
+    title: tourPageTitle(exp),
+    description: tourMetaDescription(exp, experiences),
+    path: tourPath(exp),
+    image: clipImage ? { url: clipImage, alt: clipAlt } : { url: exp.image, alt: exp.title },
+    noindex: !!pauseNotice(exp.id),
+  })
 }
 
 // A tap on Add to Trip between first paint and React attaching was dropped:
@@ -146,73 +174,46 @@ export default function ExperienceRoute({ params }: { params: { slug: string } }
   // is the same request the reel's photo (or its <video poster>) makes.
   preload(reelPoster(exp), { as: 'image', fetchPriority: 'high' })
 
-  // Per-experience structured data so each landing page is eligible for rich
-  // results (price, rating). Modelled as a schema.org TouristTrip with an
-  // Offer and AggregateRating built only from fields on the Experience type.
-  const jsonLd = {
-    '@context': 'https://schema.org',
+  // One graph for the page: the tour (its offer from the price rule; none for a paused tour, whose description opens
+  // on why it is off sale), the questions its page answers, in the same words, and where it sits in the site. The
+  // business is the layout's Organization, by @id. No ratings: the catalogue holds none, and Google wants a rating's
+  // reviews on the page.
+  const url = `${SITE_URL}${tourPath(exp)}`
+  const pausedSentence = tourPausedSentence(exp, experiences)
+  const faqs = tourFaqs(exp)
+  const trip = {
     '@type': 'TouristTrip',
+    '@id': `${url}#tour`,
+    url,
     name: exp.title,
-    // The tour facts now live in a client-rendered dialog, so crawlers no
-    // longer find them in the page HTML; carry the substance here instead.
-    // The <meta> description above stays short — this one is for machines.
     description: [
+      pausedSentence,
       exp.about ?? exp.description,
       exp.included?.length ? `Included: ${exp.included.join('; ')}.` : null,
       exp.notIncluded?.length ? `Not included: ${exp.notIncluded.join('; ')}.` : null,
-      // The whole outing (the duration runs hotel to hotel here) and where it picks up.
-      `From hotel pickup to drop-off: ${exp.duration === 'Full day' ? 'a full day' : `about ${exp.duration}`}.`,
+      `Private for your group, ${hoursWords(exp)} from hotel pickup to drop-off.`,
       exp.fromHotel ?? null,
     ].filter(Boolean).join(' '),
     // Absolute: Google discards relative image URLs in structured data.
-    image: exp.image?.startsWith('http') ? exp.image : `${SITE_URL}${exp.image}`,
-    offers: isZonePriced(exp.pricing) ? zoneOffer(exp, `${SITE_URL}/experience/${params.slug}`) : {
-      '@type': 'Offer',
-      url: `${SITE_URL}/experience/${params.slug}`,
-      price: exp.price,
-      priceCurrency: 'USD',
-      availability: availabilityOf(exp),
-      // The UNIT, which a bare `price` cannot carry.
-      //
-      // Much of the catalogue is priced for a party, not a head: Rick's Cafe
-      // is $255 for up to four people. Published as a bare number, every
-      // shopping surface and every answer engine reads that as $255 per person
-      // and quotes a family of four $1,020 for a tour that costs $255. The
-      // error runs against us, so it is a booking lost to markup rather than to
-      // price. referenceQuantity says what the figure buys; eligibleQuantity
-      // says how many that covers.
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: exp.price,
-        priceCurrency: 'USD',
-        referenceQuantity: {
-          '@type': 'QuantitativeValue',
-          value: exp.pricing.mode === 'group' ? exp.pricing.tierMax : 1,
-          unitCode: 'IE', // UN/CEFACT: "person"
-          unitText: 'person',
-        },
-        ...(exp.pricing.mode === 'group'
-          ? { description: `Flat price for up to ${exp.pricing.tierMax} people` }
-          : { description: 'Price per person' }),
-      },
-      ...(exp.pricing.mode === 'group'
-        ? {
-            eligibleQuantity: {
-              '@type': 'QuantitativeValue',
-              minValue: 1,
-              maxValue: exp.pricing.tierMax,
-              unitCode: 'IE',
-              unitText: 'person',
-            },
-          }
-        : {}),
-    },
-    // aggregateRating is deliberately NOT emitted. Google requires review
-    // snippets to reflect genuine reviews that are visible on the page, and
-    // the rating/review counts in the catalog are placeholders with no review
-    // content behind them. Publishing them as structured data risks a
-    // structured-data manual action against the whole domain. Restore this
-    // block, sourced from real reviews rendered on the page, once they exist.
+    image: exp.image.startsWith('http') ? exp.image : `${SITE_URL}${exp.image}`,
+    touristType: exp.tags,
+    provider: orgRef,
+    brand: orgRef,
+    ...(pausedSentence ? {} : { offers: tourOffer(exp, url) }),
+  }
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      trip,
+      ...(faqs.length
+        ? [{
+            '@type': 'FAQPage',
+            '@id': `${url}#faq`,
+            mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          }]
+        : []),
+      breadcrumbList([['Home', '/'], ['Tours', TOURS_PATH], [exp.title, tourPath(exp)]], `${url}#breadcrumb`),
+    ],
   }
 
   return (
@@ -222,7 +223,13 @@ export default function ExperienceRoute({ params }: { params: { slug: string } }
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
-      <ExperienceDetail slug={params.slug} />
+      {/* "About this tour" is rendered here, on the server, and handed to the reel for the tour's own card: the
+          page's HTML holds every fact, the questions and the ways on (components/TourAboutSection). */}
+      <ExperienceDetail
+        slug={params.slug}
+        about={<TourAboutSection exp={exp} rideFrom={cheapestFare('one_way')} />}
+        paused={pausedInfoFor(exp)}
+      />
     </>
   )
 }

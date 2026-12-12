@@ -19,7 +19,11 @@
  */
 import { MAX_TRANSFER_PASSENGERS } from '../airport-transfers'
 import { MIN_LEAD_TIME_HOURS } from '../booking-window'
+import { experiences, getSlug } from '../experiences'
+import { PAYMENT_METHODS } from '../payment-methods'
 import { CANCELLATION_SUMMARY } from '../refund-pricing'
+import { CONTACT_EMAIL, SITE_HOST } from '../region'
+import { isTourPaused, pauseNotice, pausedLine } from '../tour-pause'
 import { PICKUP_RULE, resolveDestination } from '../webmcp-tools'
 import { bookingLink, MAX_TOUR_GUESTS, type Handoff, type Via } from './booking-link'
 import { bookAndPayTransfer, PAY_TOOL_NAME, payToolDefinition, type AgentPayDeps } from './agent-pay'
@@ -56,8 +60,13 @@ export interface ConnectorContext {
   startedAt?: number
 }
 
-/** Bumped when the tool list or a tool's contract changes; reported in serverInfo. */
-export const CONNECTOR_VERSION = '1.0.0'
+/**
+ * Bumped when the tool list or a tool's contract changes; reported in serverInfo, and the same in mcp/server.json.
+ * 1.1.0 (Dec 12 2026): get_transfer_quote's bookUrl became pageUrl (the hotel's page) and its roundTripDiscount the
+ * real saving (roundTripSavesUsd, roundTripSavesPercent); matches carry fares and pages; tour rows say who a tour
+ * runs for; a paused tour answers why and what instead; a party too big to book online is told where to go.
+ */
+export const CONNECTOR_VERSION = '1.1.0'
 
 /** Directories whose rules forbid payment tools. */
 export const NO_PAY_VIAS: ReadonlySet<Via> = new Set<Via>(['claude', 'chatgpt'])
@@ -74,6 +83,19 @@ const READ_TOOLS: ReadonlyArray<[string, string]> = [
 // admin charge. .detail says when the booking stops being refundable, which
 // Muse's policies want stated before a traveller commits to pay.
 const CANCELLATION = { summary: CANCELLATION_SUMMARY.short, detail: CANCELLATION_SUMMARY.detail }
+
+/**
+ * What is not booked online, and why, for get_booking_terms: each paused tour with its reason and the tour on sale
+ * instead (lib/tour-pause PAUSE_NOTICE), and what goes to email.
+ */
+const NOT_SOLD: string[] = [
+  ...experiences.filter((e) => isTourPaused(e.id)).map((e) => {
+    const n = pauseNotice(e.id)
+    const instead = n ? experiences.find((x) => x.id === n.instead && !isTourPaused(x.id)) : undefined
+    return `${pausedLine(e.title)}${n ? ` ${n.reason}` : ''}${instead ? ` Offer the ${instead.title} (${getSlug(instead)}) instead.` : ''}`
+  }),
+  `A hotel or villa off the north coast (in Punta Cana or Santo Domingo, for example), a ride for ${MAX_TRANSFER_PASSENGERS + 1} or more and a tour for ${MAX_TOUR_GUESTS + 1} or more are quoted by email at ${CONTACT_EMAIL}.`,
+]
 
 const readOnly = (title: string): ConnectorAnnotations => ({ title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
 
@@ -113,7 +135,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
     name: 'start_transfer_booking',
     title: 'Get a booking link for a ride',
     description:
-      'Make a mapltoursdr.com booking link for an airport transfer. The traveller opens it on checkout with the ride, flights and times set, adds name, email and phone, and pays there (card, Apple Pay, Google Pay or Link). Books and charges nothing by itself. A one-way needs direction: airport_to_hotel takes arrival_at and arrival_flight; hotel_to_airport takes departure_at (or departure_flight_at) and departure_flight. Confirm the ride and its price (get_transfer_quote) with the traveller first.',
+      `Make a booking link for an airport transfer. It opens checkout with the ride, flights and times set; the traveller adds name, email and phone and pays there, ${PAYMENT_METHODS}. Books and charges nothing by itself. A one-way needs direction: airport_to_hotel takes arrival_at and arrival_flight; hotel_to_airport takes departure_at (or departure_flight_at) and departure_flight. Confirm the ride and its price (get_transfer_quote) first.`,
     inputSchema: browserRide.inputSchema,
     annotations: readOnly('Get a booking link for a ride'),
     execute: async (input) => {
@@ -141,7 +163,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
   const start_tour_booking: ConnectorTool = {
     name: 'start_tour_booking',
     title: 'Get a booking link for a tour',
-    description: `Make a mapltoursdr.com booking link for a tour on a date for a party size. The traveller opens it and lands on checkout with the tour, date and guests filled in; they add contact details, accept the activity waiver and pay there. Books and charges nothing by itself. Needs ${MIN_LEAD_TIME_HOURS} hours' notice; get_tour gives the earliest date and the exact price. Confirm tour, date, guests and price with the traveller first.`,
+    description: `Make a ${SITE_HOST} booking link for a tour on a date for a party size. The traveller opens it and lands on checkout with the tour, date and guests filled in; they add contact details, accept the activity waiver and pay there. Books and charges nothing by itself. Needs ${MIN_LEAD_TIME_HOURS} hours' notice; get_tour gives the earliest date and the exact price. Confirm tour, date, guests and price with the traveller first.`,
     // The date is required here: without one, checkout would open on a
     // default day the traveller never chose.
     inputSchema: { ...tourSchema, required: ['tour', 'guests', 'date'] },
@@ -161,6 +183,8 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
         bookingUrl: bookingLink(origin, h, ctx.via, 'start_tour_booking'),
         tour: result.tour,
         priceForParty: result.priceForParty,
+        ...(typeof result.note === 'string' ? { note: result.note } : {}),
+        ...(t.pickupHotel ? { pickupHotel: t.pickupHotel } : {}),
         date: t.date,
         cancellation: CANCELLATION,
         nextStep: 'Give the traveller bookingUrl with the price and the cancellation terms. On that page they confirm the pickup, add contact details, accept the activity waiver and pay; nothing is charged until they do.',
@@ -177,7 +201,7 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
     annotations: readOnly('Booking terms'),
     execute: async () => ({
       rides: {
-        pricing: `One all-in price per vehicle for 1 to 4 passengers; 5 to ${MAX_TRANSFER_PASSENGERS} are priced per person; larger groups are quoted by email at contact@mapltoursdr.com. Nothing is added at checkout.`,
+        pricing: `One all-in price per vehicle for 1 to 4 passengers; 5 to ${MAX_TRANSFER_PASSENGERS} ride together at a party price (get_transfer_quote gives it); ${MAX_TRANSFER_PASSENGERS + 1} or more are quoted by email at ${CONTACT_EMAIL}. Nothing is added at checkout.`,
         includes: [
           'private driver',
           'meet and greet at the airport arrivals with a name sign',
@@ -188,15 +212,17 @@ export function buildConnectorTools(ctx: ConnectorContext): ConnectorTool[] {
         flightHome: PICKUP_RULE,
       },
       tours: {
-        pricing: 'Each tour has a set price for the party size; get_tour gives the exact total.',
-        includes: 'Hotel pickup, plus what get_tour lists as included.',
+        pricing: 'Each tour has a set price for the party size; get_tour gives the exact total. Some run for two or more guests (minGuests).',
+        private: 'Every tour is private: the traveller\'s group only, with its own guide and air-conditioned vehicle.',
+        includes: 'Pickup and drop-off at the hotel, Puerto Plata airport or the Amber Cove or Taino Bay cruise terminal, plus what get_tour lists as included.',
         notice: `${MIN_LEAD_TIME_HOURS} hours' notice, counted from midnight Dominican Republic time`,
         waiver: 'Every tour needs the activity waiver, which the traveller accepts on the checkout page.',
       },
+      notSold: NOT_SOLD,
       cancellation: CANCELLATION,
-      payment: 'Paid in US dollars when booking, by card, or by Apple Pay, Google Pay or Link where the device offers them. Stripe processes the payment.',
+      payment: `Paid in US dollars when booking, ${PAYMENT_METHODS}. Stripe processes the payment.`,
       currency: 'USD',
-      contact: 'contact@mapltoursdr.com',
+      contact: CONTACT_EMAIL,
       terms: `${origin}/terms`,
       privacy: `${origin}/privacy`,
     }),

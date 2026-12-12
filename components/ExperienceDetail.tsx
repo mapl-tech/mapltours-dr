@@ -34,6 +34,7 @@ import { isUuid, type MentionPerson } from '@/lib/mentions'
 import MaplAvatar from '@/components/MaplAvatar'
 import { isMaplCreator, displayHandle, clipCredit, clipsInReelOrder, isMaplAccount } from '@/lib/creator'
 import TourDetailsSheet from './TourDetailsSheet'
+import aboutStyles from './TourAboutSection.module.css'
 import { CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
 import { useApprovedClips, clipDateLabel, type TourVideo } from '@/lib/tour-videos'
 import { useAfterFirstPaint } from '@/lib/use-media-gate'
@@ -156,8 +157,22 @@ const NAV_KEYS = new Set(['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLef
 /** A guest's clip of a tour, played as its own reel right after the tour. */
 interface ReelClip { video: TourVideo; n: number; of: number }
 
-function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, muted, onMuted, onEnded, canAdvance, onPlayClip, onComments }: {
+/**
+ * A paused tour's way on (lib/tour-pause), worked out on the server (app/experience/[slug]): why it is off sale, the
+ * tour to book instead, and the journal's guide that says more.
+ */
+export interface ReelPausedInfo {
+  reason: string
+  instead: { title: string; href: string } | null
+  guide: { title: string; href: string } | null
+}
+
+function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, muted, onMuted, onEnded, canAdvance, onPlayClip, onComments, about, pausedInfo }: {
   exp: Experience
+  /** The requested tour's own card only: its "About this tour" from the server, in a <details> behind "What's included". */
+  about?: React.ReactNode
+  /** The requested tour's own card only, when it is paused. */
+  pausedInfo?: ReelPausedInfo | null
   clip?: ReelClip
   isActive: boolean
   near: boolean
@@ -283,6 +298,28 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
     setDetailsFor(exp)
     trackReelDetailsOpen(slug)
   }
+  // The server's "About this tour" sits in a closed <details> on this card (app/experience/[slug]). With the page's
+  // script running, its summary (the "What's included" line) opens the dialog, which shows the same facts, and the
+  // details never opens in place: it would grow the caption over the video. A browser can still open it itself (its
+  // find in page, a link to #details): it is closed again, the card put back where it was, and the dialog opened.
+  const aboutRef = useRef<HTMLDetailsElement>(null)
+  const openAboutInstead = () => {
+    const d = aboutRef.current
+    if (!d) return
+    d.open = false
+    const item = d.closest<HTMLElement>('.reel-item')
+    if (item) {
+      item.scrollTop = 0
+      item.parentElement?.scrollTo({ top: item.offsetTop, behavior: 'instant' as ScrollBehavior })
+    }
+    openDetails()
+  }
+  useEffect(() => {
+    if (!about || !isActive) return
+    if (aboutRef.current?.open || window.location.hash === '#details') openAboutInstead()
+    // Once, when the card first shows: a later #details is a toggle, handled there.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   // A tap on Add to Trip between first paint and React attaching is caught by
   // the inline script in app/experience/[slug]/page.tsx and replayed here
   // once, after the cart store has loaded (LayoutShell rehydrates it in a
@@ -326,6 +363,35 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
   // heading; off-screen reels keep <h2> so we never render multiple h1s.
   const TitleTag = isActive ? 'h1' : 'h2'
   const facts = reelFacts(exp.included)
+  // The "What's included" lines: a button on every card, the <details> summary's two spans on the tour's own.
+  const metaLineStyle: React.CSSProperties = {
+    // Each fact keeps its icon and its words together, with space rather than
+    // a "·" between them: a dot left at the end of a wrapped line on 13 of 14
+    // tours at 360px.
+    alignItems: 'center', columnGap: 12, rowGap: 0, minHeight: 44, padding: 0, marginBottom: 8,
+    fontFamily: 'var(--font-dm-sans)', fontSize: 13.5, fontWeight: 600, color: '#fff',
+  }
+  const metaLineFacts = (
+    <>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}>
+        <MapPin size={13} aria-hidden /> {exp.destination}
+      </span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}>
+        <Clock size={13} aria-hidden /> {exp.duration}
+      </span>
+      <span style={{ textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap' }}>What&apos;s included</span>
+    </>
+  )
+  // 44px tall with the old 10px bottom margin folded in, so the reel's overlay
+  // keeps the same height. Left-aligned so that when it wraps on a 360px phone
+  // the second line lines up under the title instead of centring "bring" on its own.
+  const includedStyle: React.CSSProperties = {
+    display: 'inline-flex', alignItems: 'center', gap: 6,
+    textAlign: 'left', justifyContent: 'flex-start',
+    minHeight: 44, padding: '0 2px', marginBottom: 0,
+    fontFamily: 'var(--font-dm-sans)', fontSize: 13.5, fontWeight: 600,
+    color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3,
+  }
   // The phone line under "Book this instead": how far this tour is from the
   // day, or that the day is full, and what booking it does.
   const shortReason = blocked ? swapReason(tourFit) : null
@@ -1304,12 +1370,20 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
           </p>
         )}
 
-        {/* Title */}
+        {/* Title: a link to the tour's own page (a search engine or an assistant reading the feed finds each tour's
+            address here). On the page it already is, it only does what a tap on the reel does. */}
         <TitleTag style={{
           fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 18,
           color: 'white', lineHeight: 1.2, marginBottom: 8,
         }}>
-          {t(exp.title)}
+          <Link
+            href={`/experience/${slug}`}
+            prefetch={false}
+            className={aboutStyles.titleLink}
+            onClick={(e) => { if (window.location.pathname === `/experience/${slug}`) e.preventDefault() }}
+          >
+            {t(exp.title)}
+          </Link>
         </TitleTag>
 
         {/* Description, 2 line clamp. Phones hide it (class): with it, the
@@ -1324,32 +1398,42 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
         </p>}
 
         {/* Phones: one line carries the place, the duration and the way to
-            the details, in place of the paragraph, the link and the chips. */}
-        <button
-          type="button"
-          className="reel-meta-line"
-          onClick={(e) => { e.stopPropagation(); openDetails() }}
-          aria-label={`${exp.destination}, ${exp.duration}. What's included, ages and what to bring`}
-          style={{
-            // Each fact keeps its icon and its words together, with space
-            // rather than a "·" between them: a dot left at the end of a
-            // wrapped line on 13 of 14 tours at 360px.
-            alignItems: 'center', columnGap: 12, rowGap: 0, minHeight: 44, padding: 0, marginBottom: 8,
-            // On a clip it sits with the title it belongs to, below the
-            // guest's byline group (its 44px target overlaps only the title).
-            marginTop: clip ? -8 : undefined,
-            background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
-            fontFamily: 'var(--font-dm-sans)', fontSize: 13.5, fontWeight: 600, color: '#fff',
-          }}
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}>
-            <MapPin size={13} aria-hidden /> {exp.destination}
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}>
-            <Clock size={13} aria-hidden /> {exp.duration}
-          </span>
-          <span style={{ textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap' }}>What&apos;s included</span>
-        </button>
+            the details, in place of the paragraph, the link and the chips.
+            On the tour's own card it is the summary of the server's "About
+            this tour" (a closed <details>), with the wider screens' line
+            beside it; either opens the dialog once the script runs. */}
+        {about && !clip ? (
+          <details
+            ref={aboutRef}
+            className={aboutStyles.details}
+            onToggle={(e) => { if (e.currentTarget.open) openAboutInstead() }}
+          >
+            <summary
+              className={aboutStyles.summary}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); openDetails() }}
+            >
+              <span className="reel-meta-line" style={metaLineStyle}>{metaLineFacts}</span>
+              <span className="reel-included" style={includedStyle}>What&apos;s included, ages and what to bring</span>
+            </summary>
+            {about}
+          </details>
+        ) : (
+          <button
+            type="button"
+            className="reel-meta-line"
+            onClick={(e) => { e.stopPropagation(); openDetails() }}
+            aria-label={`${exp.destination}, ${exp.duration}. What's included, ages and what to bring`}
+            style={{
+              ...metaLineStyle,
+              // On a clip it sits with the title it belongs to, below the
+              // guest's byline group (its 44px target overlaps only the title).
+              marginTop: clip ? -8 : undefined,
+              background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left',
+            }}
+          >
+            {metaLineFacts}
+          </button>
+        )}
 
         {/* Phones: the two things the price covers that decide a purchase
             (the ride and the entry), on one line under the meta line. The
@@ -1365,22 +1449,12 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
         )}
 
         {/* The reel sells the feeling; this answers the questions that decide a
-            purchase (transport, entrance fees, minimum age, what to wear). */}
-        {/* 44px tall with the old 10px bottom margin folded in, so the reel's
-            overlay keeps the same height. Left-aligned so that when it wraps
-            on a 360px phone the second line lines up under the title instead
-            of centring "bring" on its own. */}
-        {!clip && <button
+            purchase (transport, entrance fees, minimum age, what to wear). On
+            the tour's own card it is the <details> summary above. */}
+        {!clip && !about && <button
           className="reel-included"
           onClick={(e) => { e.stopPropagation(); openDetails() }}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
-            textAlign: 'left', justifyContent: 'flex-start',
-            minHeight: 44, padding: '0 2px', marginBottom: 0,
-            background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: 'var(--font-dm-sans)', fontSize: 13.5, fontWeight: 600,
-            color: '#fff', textDecoration: 'underline', textUnderlineOffset: 3,
-          }}
+          style={{ ...includedStyle, background: 'none', border: 'none', cursor: 'pointer' }}
         >
           What&apos;s included, ages and what to bring
         </button>}
@@ -1442,9 +1516,46 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
           </p>
         )}
 
-        {/* Price + CTA row. Under 360px it stacks (globals.css): beside the
+        {/* A paused tour (lib/tour-pause) on its own card: why it is off
+            sale, the guide that says more, and the tour to book instead, in
+            place of the price row (its price is what is being confirmed). */}
+        {offSale && pausedInfo ? (
+          <div style={{ fontFamily: 'var(--font-dm-sans)' }}>
+            <p style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.45, color: '#fff', textWrap: 'pretty' }}>
+              <strong style={{ fontWeight: 700 }}>Not on sale:</strong>{` ${pausedInfo.reason}`}
+              {pausedInfo.guide ? (
+                <>
+                  {' '}
+                  <Link
+                    href={pausedInfo.guide.href}
+                    prefetch={false}
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Read our guide: ${pausedInfo.guide.title}`}
+                    style={{ color: '#fff', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap' }}
+                  >
+                    Read our guide
+                  </Link>
+                </>
+              ) : null}
+            </p>
+            <Link
+              href={pausedInfo.instead?.href ?? '/explore'}
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                minHeight: 48, width: '100%', padding: '0 22px', borderRadius: 9999,
+                background: 'white', color: '#000',
+                fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-dm-sans)',
+                textDecoration: 'none', textAlign: 'center',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}
+            >
+              {pausedInfo.instead ? `See ${t(pausedInfo.instead.title)}` : t('See other tours')}
+            </Link>
+          </div>
+        ) : (
+        /* Price + CTA row. Under 360px it stacks (globals.css): beside the
             button the price had 70px and broke into three lines, and the
-            button moved 12px when it became "In your trip". */}
+            button moved 12px when it became "In your trip". */
         <div className="reel-price-row" style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         }}>
@@ -1549,6 +1660,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
             </button>
           )}
         </div>
+        )}
         {!offSale && <StayLine exp={exp} tone="dark" />}
       </div>
       {detailsFor && (
@@ -1569,7 +1681,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
  * the add, the cancellation terms, what is included) beside the video, with
  * the full details one click away.
  */
-function DesktopTourPanel({ exp }: { exp: Experience }) {
+function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPausedInfo | null }) {
   const { t, formatPrice } = useI18n()
   const hydrated = useHydrated()
   const isInCart = useCartStore((s) => s.isInCart)
@@ -1617,7 +1729,11 @@ function DesktopTourPanel({ exp }: { exp: Experience }) {
       {/* Under 420px of panel (a 768px tablet gives it about 300) the
           price and the button stack, see .reel-panel in globals.css. */}
       <div className="reel-panel-price-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, margin: '20px 0 0' }}>
-        {offSale ? (
+        {offSale && paused ? (
+          <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5 }}>
+            <strong style={{ fontWeight: 700 }}>Not on sale:</strong>{` ${paused.reason}`}
+          </p>
+        ) : offSale ? (
           <p style={{ margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 1.35 }}>{t('Not taking bookings right now.')}</p>
         ) : notSold && zone ? (
           <p style={{ margin: 0, fontSize: 16, fontWeight: 600, lineHeight: 1.35 }}>{`${t('Not booked online from')} ${AREA_TOWN[zone]}.`}</p>
@@ -1642,15 +1758,15 @@ function DesktopTourPanel({ exp }: { exp: Experience }) {
           </a>
         ) : offSale ? (
           <Link
-            href="/explore"
+            href={paused?.instead?.href ?? '/explore'}
             style={{
               minHeight: 48, minWidth: 140, padding: '0 22px', borderRadius: 9999, flexShrink: 0,
               background: 'white', color: '#000', textDecoration: 'none',
               fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-dm-sans)',
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
             }}
           >
-            {t('See other tours')}
+            {paused?.instead ? `See ${t(paused.instead.title)} instead` : t('See other tours')}
           </Link>
         ) : inCart ? (
           <Link
@@ -1688,13 +1804,20 @@ function DesktopTourPanel({ exp }: { exp: Experience }) {
         <p id={`panel-swap-${slug}`} style={{ marginTop: 8, fontSize: 13, color: '#cccccc' }}>{swapLine}</p>
       )}
       {!offSale && <StayLine exp={exp} tone="dark" />}
+      {offSale && paused?.guide ? (
+        <p style={{ marginTop: 10, fontSize: 14, lineHeight: 1.5 }}>
+          <Link href={paused.guide.href} prefetch={false} style={{ color: 'white', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+            {paused.guide.title}
+          </Link>
+        </p>
+      ) : null}
       <p style={{ marginTop: 10, fontSize: 13, lineHeight: 1.5, color: '#cccccc' }}>
         {CANCELLATION_SUMMARY.short}.{' '}
         <a href="/terms" target="_blank" rel="noopener noreferrer" aria-label={`${t('Full policy')} (opens in a new tab)`} style={{ color: 'white', textDecoration: 'underline' }}>
           {t('Full policy')}
         </a>
       </p>
-      {isZonePriced(exp.pricing) ? (
+      {isZonePriced(exp.pricing) && !offSale ? (
         <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>{t('Price by where you stay')}</h3>
           <ZonePriceList exp={exp} formatPrice={formatPrice} tone="dark" current={zone} />
@@ -2025,7 +2148,13 @@ function dropCommentParam() {
   window.history.replaceState(window.history.state, '', url.toString())
 }
 
-export default function ExperienceDetail({ slug }: { slug: string }) {
+export default function ExperienceDetail({ slug, about, paused }: {
+  slug: string
+  /** The requested tour's "About this tour", rendered on the server (components/TourAboutSection). */
+  about?: React.ReactNode
+  /** The requested tour's way on when it is paused (lib/tour-pause), from the server. */
+  paused?: ReelPausedInfo | null
+}) {
   const router = useRouter()
   const items = useCartStore((s) => s.items)
   const maxDailyHours = useCartStore((s) => s.maxDailyHours())
@@ -2741,11 +2870,17 @@ export default function ExperienceDetail({ slug }: { slug: string }) {
             overscrollBehaviorY: 'contain',
           }}
         >
-          {entries.map((entry, i) => (
+          {/* The server renders the requested tour's card alone, and the
+              rest join at hydration, off screen below it: the page's HTML
+              was all eleven cards, and two tours' pages shared 86% of
+              their words. */}
+          {(hydrated ? entries : entries.slice(0, Math.max(0, startIdx) + 1)).map((entry, i) => (
             <Reel
               key={entry.key}
               exp={entry.exp}
               clip={entry.clip}
+              about={i === startIdx && !entry.clip ? about : undefined}
+              pausedInfo={i === startIdx && !entry.clip ? paused : undefined}
               isActive={i === activeIndex}
               near={Math.abs(i - activeIndex) <= 1}
               ahead={i === activeIndex + 1}
@@ -2885,7 +3020,7 @@ export default function ExperienceDetail({ slug }: { slug: string }) {
         <div className="no-scrollbar" style={{ flex: 1, overflowY: 'auto', padding: '16px 24px' }}>
           {commentNotice && <p role="status" className="comment-notice">{commentNotice}</p>}
           {activeComments.length === 0 ? (
-            <DesktopTourPanel key={activeExp.id} exp={activeExp} />
+            <DesktopTourPanel key={activeExp.id} exp={activeExp} paused={slugify(activeExp.title) === slug ? paused : null} />
           ) : (
             activeComments.map((comment) => (
               <div key={comment.id} style={{ marginBottom: 22 }}>

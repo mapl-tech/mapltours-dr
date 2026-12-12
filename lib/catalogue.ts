@@ -14,6 +14,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "Puerto Plata City Tour with Lunch",
+    "seoTitle": "Private Puerto Plata City Tour with Dominican Lunch",
+    "seoLead": "The fortress, the Amber Museum, rum and chocolate, then a Dominican lunch.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 95,
@@ -139,6 +141,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "ATV Trail Ride in Puerto Plata",
+    "seoTitle": "Private Puerto Plata ATV Tour on Your Own Quad",
+    "seoLead": "Ride a quad of your own on the dirt tracks, mud and rivers behind the city.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 90,
@@ -161,7 +165,7 @@ export const CATALOG: CatalogEntry[] = [
     "storyImage": "/media/partners/lasanc/atv-single/06.webp",
     "storyImagePosition": "60% 45%",
     "video": "/media/partners/blue-collar-traveler/shorts/atv-ride-puerto-plata.mp4",
-    "description": "Two hours on a quad of your own on the dirt tracks, mud and river crossings in the countryside behind Puerto Plata, with a guide.",
+    "description": "A quad of your own on the dirt tracks, mud and river crossings in the countryside behind Puerto Plata, with a guide.",
     "tags": [
       "ATV",
       "Off Road",
@@ -174,7 +178,7 @@ export const CATALOG: CatalogEntry[] = [
       "A safety briefing and a helmet before you set off"
     ],
     "kind": "single",
-    "about": "Each rider gets a quad of their own for two hours on the back roads outside Puerto Plata. After a safety briefing, and with a helmet on, you follow your guide along dirt tracks through the countryside, and the route runs through shallow rivers and plenty of mud, so expect to come back splashed. The price is for one ATV and its rider.",
+    "about": "Each rider gets a quad of their own on the back roads outside Puerto Plata. After a safety briefing, and with a helmet on, you follow your guide along dirt tracks through the countryside, and the route runs through shallow rivers and plenty of mud, so expect to come back splashed. The price is for one ATV and its rider.",
     "ages": "12 and up (riders up to 65)",
     "meetingPoint": "Hotel or cruise terminal pickup",
     "fromHotel": "Pickup at hotels in Puerto Plata, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, at Gregorio Luperón airport (POP), and at the Amber Cove and Taino Bay cruise terminals.",
@@ -203,6 +207,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Damajagua",
     "parish": "Puerto Plata",
     "title": "Damajagua Falls: Climb, Jump & Slide",
+    "seoTitle": "Damajagua Waterfalls Tour from Puerto Plata (27 Charcos)",
+    "seoLead": "Climb the Damajagua canyon with a park guide, then jump and slide back down.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 55,
@@ -269,6 +275,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "Countryside Buggy Ride for Two",
+    "seoTitle": "Private Puerto Plata Buggy Tour for Two",
+    "seoLead": "Drive a two-seat buggy on the muddy tracks outside Puerto Plata.",
     "pricing": {
       "mode": "group",
       "baseRate": 150,
@@ -291,7 +299,7 @@ export const CATALOG: CatalogEntry[] = [
     "storyImage": "/media/partners/lasanc/buggy-per-couples/03.webp",
     "storyImagePosition": "45% 55%",
     "video": "/media/partners/lasanc/shorts/buggy-river-plunge.mp4",
-    "description": "Three hours at the wheel of a two-seat buggy on the dirt roads and muddy tracks outside Puerto Plata, with a stop in the countryside on the way.",
+    "description": "At the wheel of a two-seat buggy on the dirt roads and muddy tracks outside Puerto Plata, with a stop in the countryside on the way.",
     "tags": [
       "Buggy",
       "Off Road",
@@ -304,7 +312,7 @@ export const CATALOG: CatalogEntry[] = [
       "Helmets provided"
     ],
     "kind": "single",
-    "about": "You and one other share a buggy for three hours on the country roads outside Puerto Plata. One of you drives and the other rides, and the route takes you along dirt tracks and through mud and water, so you will both come back wearing some of it. A guide leads the way, with a stop along the route. The price is for the buggy, for one or two people; a four-seat buggy is available for families, so ask when you book.",
+    "about": "You and one other share a buggy on the country roads outside Puerto Plata. One of you drives and the other rides, and the route takes you along dirt tracks and through mud and water, so you will both come back wearing some of it. A guide leads the way, with a stop along the route. The price is for the buggy, for one or two people; a four-seat buggy is available for families, so ask when you book.",
     "ages": "2 and up (to 75)",
     "meetingPoint": "Hotel or cruise terminal pickup",
     "fromHotel": "Pickup at hotels in Puerto Plata, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, at Gregorio Luperón airport (POP), and at the Amber Cove and Taino Bay cruise terminals.",
@@ -334,6 +342,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "Puerto Plata City Tour",
+    "seoTitle": "Private Puerto Plata City Tour: Amber, Rum, Umbrella Street",
+    "seoLead": "Rum, cigars and chocolate where they are made, amber and Umbrella Street.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 45,
@@ -394,6 +404,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "Puerto Plata City Tour + Zip Line",
+    "seoTitle": "Private Puerto Plata City Tour and Zip Line",
+    "seoLead": "Puerto Plata's old town with your own guide, then a zip line in the hills.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 130,
@@ -459,6 +471,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "Monkey Park & Plantation",
+    "seoTitle": "Monkey Park and Plantation Tour from Puerto Plata",
+    "seoLead": "Feed the monkeys as they climb onto your hands, then walk the plantation.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 65,
@@ -574,6 +588,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Puerto Plata",
     "parish": "Puerto Plata",
     "title": "Puerto Plata City Tour + Double ATV",
+    "seoTitle": "Private Puerto Plata City Tour and Double ATV",
+    "seoLead": "Puerto Plata's old town, then the muddy trails outside it, two to a quad.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 180,
@@ -638,6 +654,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Damajagua",
     "parish": "Puerto Plata",
     "title": "Damajagua Falls, Zip Line & Lunch",
+    "seoTitle": "Damajagua Falls, Zip Line and Lunch from Puerto Plata",
+    "seoLead": "Climb and slide the Damajagua falls, fly a zip line, then a Dominican meal.",
     "pricing": {
       "mode": "per_person",
       "baseRate": 99,
@@ -706,6 +724,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Damajagua",
     "parish": "Puerto Plata",
     "title": "Damajagua Falls + Double ATV",
+    "seoTitle": "Damajagua Falls and Double ATV Tour for Two",
+    "seoLead": "The Damajagua falls, then two of you share a quad on the trails.",
     "pricing": {
       "mode": "group",
       "baseRate": 220,
@@ -776,6 +796,8 @@ export const CATALOG: CatalogEntry[] = [
     "destination": "Damajagua",
     "parish": "Puerto Plata",
     "title": "Damajagua Falls + Puerto Plata City Tour",
+    "seoTitle": "Damajagua Falls and Puerto Plata City Tour for Two",
+    "seoLead": "Jump and slide at Damajagua, then see Puerto Plata's old town.",
     "pricing": {
       "mode": "group",
       "baseRate": 170,

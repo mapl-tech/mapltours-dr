@@ -10,7 +10,10 @@ import {
   getTransferPrice,
   resortSlug,
 } from '../../lib/airport-transfers'
-import { BRAND } from '../../lib/region'
+import { BRAND, SITE_ORIGIN } from '../../lib/region'
+import { ORGANIZATION_ID } from '../../lib/structured-data'
+import { isIndexedRidePage, ridePageDescription, ridePageTitle } from '../../lib/ride-pages'
+import { areaOf, areaPath } from '../../lib/transfer-areas'
 
 // The quote calculator is a large client component with its own stores; the
 // page's own job is resolving the slug and writing the intro, so stub it.
@@ -39,6 +42,10 @@ import ResortTransferPage, {
  */
 
 const BAD_SEGMENTS = ['%E0', '%', '100%', '%zz', '%E0%A4%A']
+
+/** A node of the page's JSON-LD, read as parsed JSON. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type LdNode = Record<string, any>
 
 const matchResort = getRouteMatcher(getRouteRegex('/transfers/[resort]'))
 
@@ -194,9 +201,83 @@ describe('intro copy', () => {
     }
   })
 
-  test('structured data names the brand the way the rest of the site does', () => {
-    const { ld } = render(DESTINATIONS[0].id)
-    expect(ld.provider?.name).toBe('MAPL Tours Dominican Republic')
-    expect(ld.provider?.name).toBe(BRAND)
+  test('structured data: the ride as a TaxiService by the business, its offers per vehicle for 1 to 4, and where it sits', () => {
+    expect(BRAND).toBe('MAPL Tours Dominican Republic')
+    for (const d of DESTINATIONS) {
+      const { ld } = render(d.id)
+      const url = `${SITE_ORIGIN}/transfers/${d.id}`
+      const graph = ld['@graph'] as Array<LdNode>
+      const service = graph.find((n) => n['@type'] === 'TaxiService')!
+      expect(service['@id'], d.id).toBe(`${url}#service`)
+      expect(service.url, d.id).toBe(url)
+      // The layout's Organization, by @id (app/layout.tsx), never a second copy of the business.
+      expect(service.provider, d.id).toEqual({ '@id': ORGANIZATION_ID })
+      const area = areaOf(d)!
+      expect(service.areaServed?.url, d.id).toBe(`${SITE_ORIGIN}${areaPath(area)}`)
+      const offers = service.offers as Array<LdNode>
+      expect(offers.map((o) => o.price), d.id).toEqual([getTransferPrice(d.id, 'one_way'), getTransferPrice(d.id, 'round_trip')])
+      for (const o of offers) {
+        expect(o.url, d.id).toBe(url)
+        expect(o.priceSpecification['@type']).toBe('UnitPriceSpecification')
+        expect(o.priceSpecification.price).toBe(o.price)
+        expect(o.priceSpecification.referenceQuantity).toMatchObject({ value: 1, unitText: 'vehicle' })
+        expect(o.eligibleQuantity).toMatchObject({ minValue: 1, maxValue: 4 })
+      }
+      const crumbs = graph.find((n) => n['@type'] === 'BreadcrumbList')!.itemListElement as Array<LdNode>
+      expect(crumbs.map((c) => c.item), d.id).toEqual([SITE_ORIGIN, `${SITE_ORIGIN}/transfers`, `${SITE_ORIGIN}${areaPath(area)}`, url])
+    }
+  })
+})
+
+describe('titles, descriptions and indexing (Dec 12 2026)', () => {
+  test('in search results: the hotels from Puerto Plata airport, less the out-of-date Riu names; every other page noindex,follow', async () => {
+    let indexed = 0
+    for (const d of DESTINATIONS) {
+      const meta = await generateMetadata({ params: { resort: d.id } })
+      const expected = d.airport === 'POP' && !d.id.endsWith('-other') && !['riu-bachata', 'riu-mambo', 'riu-merengue'].includes(d.hotelId ?? '')
+      expect(isIndexedRidePage(d), d.id).toBe(expected)
+      if (expected) {
+        indexed++
+        expect(meta.robots, d.id).toBeUndefined()
+      } else {
+        expect(meta.robots, d.id).toMatchObject({ index: false, follow: true })
+      }
+      expect(meta.alternates?.canonical, d.id).toBe(`${SITE_ORIGIN}/transfers/${d.id}`)
+    }
+    expect(indexed).toBe(43)
+  })
+
+  test('a title is the place, the airport and the one-way fare, 60 characters at most before the brand', async () => {
+    for (const d of DESTINATIONS) {
+      const meta = await generateMetadata({ params: { resort: d.id } })
+      const title = meta.title as string
+      expect(title.length, title).toBeLessThanOrEqual(60)
+      expect(title, d.id).toContain(`$${getTransferPrice(d.id, 'one_way')}`)
+      expect(title, d.id).toContain(d.airport)
+      expect(title, d.id).toContain(d.id.endsWith('-other') ? 'Any Hotel or Villa in ' : d.name)
+      expect(meta.openGraph?.title, d.id).toBe(title)
+      expect((meta.twitter as { title?: string })?.title, d.id).toBe(title)
+    }
+    expect(ridePageTitle(getDestination('pop-barcelo-puerto-plata')!)).toBe(`Barceló Puerto Plata Airport Transfer from POP: $${getTransferPrice('pop-barcelo-puerto-plata', 'one_way')}`)
+    expect(ridePageTitle(getDestination('pop-sosua-other')!)).toMatch(/^Any Hotel or Villa in Sosúa: /)
+  })
+
+  test('a description names the airport, the place and both fares per vehicle, 160 characters at most, no jargon', async () => {
+    for (const d of DESTINATIONS) {
+      const meta = await generateMetadata({ params: { resort: d.id } })
+      const text = meta.description as string
+      expect(text.length, text).toBeLessThanOrEqual(160)
+      expect(text, d.id).toContain(`(${d.airport})`)
+      expect(text, d.id).toContain(`$${getTransferPrice(d.id, 'one_way')} one way, $${getTransferPrice(d.id, 'round_trip')} round trip per vehicle for 1 to 4 guests.`)
+      expect(text, d.id).not.toMatch(/Flat fare locked|meet-and-greet|[–—]/)
+      expect(meta.openGraph?.description, d.id).toBe(text)
+      expect((meta.twitter as { description?: string })?.description, d.id).toBe(text)
+      expect((meta.openGraph as { siteName?: string })?.siteName, d.id).toBe(BRAND)
+      expect((meta.openGraph as { locale?: string })?.locale, d.id).toBe('en_US')
+    }
+    // Every hotel used to be "in Puerto Plata", whatever its area: the area is the card's.
+    expect(ridePageDescription(getDestination('pop-casa-marina-beach-and-reef')!)).toBe(
+      `Private ride from Puerto Plata airport (POP) to Casa Marina Beach & Reef, Sosúa (10 to 15 min): $${getTransferPrice('pop-casa-marina-beach-and-reef', 'one_way')} one way, $${getTransferPrice('pop-casa-marina-beach-and-reef', 'round_trip')} round trip per vehicle for 1 to 4 guests.`,
+    )
   })
 })
