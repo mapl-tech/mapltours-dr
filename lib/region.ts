@@ -97,5 +97,8 @@ export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixe
   ga4: null,
   googleAds: null,
   metaPixel: null,
-  hotjar: null,
+  // MAPL Tours Dominican Republic's own Hotjar site (owner, Dec 12 2026: "This is the hotjar ... for this site, I need it
+  // added"), never Jamaica's. components/Trackers loads it with hjsv 6, on mapltoursdr.com only, and behind the cookie
+  // question where the law asks for one.
+  hotjar: 6857406,
 }
