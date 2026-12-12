@@ -1,0 +1,101 @@
+/**
+ * What makes this site MAPL Tours Dominican Republic rather than MAPL Tours Jamaica, in one place.
+ *
+ * Forked from mapltours.com (MAPL Tours Jamaica) at 7de3714 on Dec 5 2026. Anything that names the
+ * country, the brand, the domain or the local clock reads it from here, never a typed value: Jamaica's
+ * code had its UTC-5 offset typed into 36 files, and one missed copy would put a pickup, a day-of email
+ * or a partner's payment an hour out.
+ *
+ * Pure constants, safe in the browser, the server and the emails.
+ */
+
+export const BRAND = 'MAPL Tours Dominican Republic'
+export const COUNTRY = 'Dominican Republic'
+export const COUNTRY_CODE = 'DO'
+export const SITE_HOST = 'mapltours.do'
+export const SITE_ORIGIN = `https://${SITE_HOST}`
+/** The mailbox guests and partners write to. It has to exist before launch (GO-LIVE). */
+export const CONTACT_EMAIL = `contact@${SITE_HOST}`
+
+/**
+ * The Dominican Republic keeps Atlantic Standard Time, UTC-4, all year: it does not observe
+ * daylight saving (Jamaica is UTC-5, also without daylight saving). A trip's times are stored as
+ * the local wall clock ("2027-02-13T10:35"), and these turn that into a real instant and back.
+ */
+export const TIME_ZONE = 'America/Santo_Domingo'
+export const LOCAL_UTC_OFFSET_HOURS = -4
+/** Milliseconds the local wall clock is behind UTC. */
+export const LOCAL_OFFSET_MS = 4 * 3_600_000
+/** The offset as an ISO suffix, for a local wall-clock time written as an instant. */
+export const UTC_OFFSET_SUFFIX = '-04:00'
+
+/**
+ * This site's own analytics accounts. None exists yet, so every one is null and
+ * components/Trackers loads no tag at all. Never put MAPL Tours Jamaica's ids
+ * here: its GA4 property, Google Ads account, Meta dataset and Hotjar site
+ * would then count Dominican visitors and bookings as Jamaican ones, and its
+ * ad audiences would fill with them (tests/unit/region.spec.ts refuses them).
+ */
+/**
+ * The welcome discount code: the popup's code, the third cart reminder's and the prospect
+ * trip tips'. MAPL Tours Jamaica's is JAMAICA5; this one is a stand-in until the owner names
+ * it, and it works only once a coupon of that code exists in this site's own database.
+ */
+export const WELCOME_CODE = 'DOMINICAN5'
+
+/**
+ * This site's own sign-in accounts (Supabase user ids in this site's database), whose clips are the
+ * brand's. None yet: MAPL Tours Jamaica's account lives in Jamaica's database and means nothing here.
+ */
+export const OWN_ACCOUNT_IDS: readonly string[] = []
+
+/**
+ * The brand's own social accounts, null until the owner opens them. The footer and the contact page show every
+ * platform's icon all the same (owner, Dec 12 2026: "put the social media icons up even if we dont have links yet,
+ * just make them link to the social media platforms"): an account linked here replaces its platform's home page
+ * (components/Socials). Only an account here is the brand's own, so nothing else (structured data, llms.txt) may
+ * treat a platform's home page as one.
+ */
+export const SOCIAL_LINKS: { instagram: string | null; tiktok: string | null; facebook: string | null; youtube: string | null } = {
+  instagram: null,
+  tiktok: null,
+  facebook: null,
+  youtube: null,
+}
+
+/** Each platform's own home page: where its icon links until the brand's account is in SOCIAL_LINKS. */
+export const SOCIAL_PLATFORM_HOMES: Record<keyof typeof SOCIAL_LINKS, string> = {
+  instagram: 'https://www.instagram.com/',
+  tiktok: 'https://www.tiktok.com/',
+  facebook: 'https://www.facebook.com/',
+  youtube: 'https://www.youtube.com/',
+}
+
+/** The brand's social handle, shown on its own clips. A stand-in until the owner opens the accounts. */
+export const SOCIAL_HANDLE = 'mapltoursdr'
+
+/**
+ * Jamaica features that lean on something this site does not have yet. The 5% popup's email
+ * goes out through a lead function (Jamaica's lives on its bio site, bio.mapltours.com, which
+ * would put a Dominican guest on Jamaica's list and send Jamaica's code), so it stays off until
+ * this site has its own lead function (LEAD_UPSTREAM_URL) and its welcome coupon.
+ */
+export const FEATURES = {
+  couponPopup: false,
+  /**
+   * Whether the driver portal (/driver) shows tour bookings and lets a fleet manager change them
+   * (lib/driver-portal-data, lib/dispatch-change-server). On, as on MAPL Tours Jamaica, whose one operator drives
+   * its rides and runs its tours: since Dec 10 2026 one partner, Lasanc Transfers Tours, does both here too. It was
+   * off from Dec 5 while the rides and the tours were two companies' (Dominican Airport Transfers and Runners
+   * Adventures), because a tour guest's name, hotel and phone had no business in the ride partner's portal. Turn
+   * it off again if the tours and the rides are ever run by different companies.
+   */
+  toursInDriverPortal: true,
+}
+
+export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null } = {
+  ga4: null,
+  googleAds: null,
+  metaPixel: null,
+  hotjar: null,
+}

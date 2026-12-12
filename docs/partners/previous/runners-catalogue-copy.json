@@ -1,0 +1,1669 @@
+{
+ "tours": [
+  {
+   "id": 1,
+   "url": "https://www.runnersadventures.com/monkeyland/monkeyland-punta-cana/",
+   "title": "Monkeyland & Plantation from Punta Cana",
+   "destination": "Monkeyland",
+   "province": "La Altagracia",
+   "category": "Nature",
+   "emoji": "🐒",
+   "duration": "6 hrs",
+   "durationNote": "5.5 hours in the page details and on the listing card, 5 in the page header",
+   "description": "Squirrel monkeys climb down to eat from a fruit bowl in your hands, after roasted coffee and cocoa at a Dominican country house.",
+   "tags": [
+    "Squirrel Monkeys",
+    "Coffee & Cocoa",
+    "Punta Cana"
+   ],
+   "highlights": [
+    "About 45 minutes with squirrel monkeys that sit on your shoulder",
+    "Roasted coffee and cocoa at a typical Dominican country house",
+    "A guided walk through a garden of native plants and flowers",
+    "Mountain views from the five acres the monkeys call home"
+   ],
+   "about": "The day opens at a country house, where Dominicans show you how they live off the land and you taste roasted coffee and cocoa. A visit to the coffee and cocoa plantation and a botanical garden of the island's native plants and flowers come next. Then you spend about 45 minutes at Monkeyland, five acres with mountain views, where squirrel monkeys come down from the trees to sit on your shoulder, pose for the camera and eat from a fruit bowl in your hands. The Monkeyland gift shop is the last stop before the ride back.",
+   "fitness": "Pregnant women, people with a heart condition, anyone with a disability or mobility problems, and anyone with a cold or flu cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck or bus transport",
+    "Experienced guides"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Come without sunscreen or insect repellent: neither is allowed on this tour.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": [
+    "Duration: 5.5 hours in the page details and on the listing card, 5 hours in the page header. Used 5.5 (6 hrs)."
+   ]
+  },
+  {
+   "id": 2,
+   "url": "https://www.runnersadventures.com/ocean-runners/",
+   "title": "Punta Cana Catamaran, Snorkel & Natural Pool",
+   "destination": "Cabeza de Toro",
+   "province": "La Altagracia",
+   "category": "Water",
+   "emoji": "⛵",
+   "duration": "5 hrs",
+   "durationNote": "4 hours on the page; its itinerary runs from a 7:30 to 8:30 AM pickup to about 12:30 PM back at the hotels",
+   "description": "Snorkel with the fish, float in a turquoise natural pool, then cruise the coast by catamaran with music and a cold drink in hand.",
+   "tags": [
+    "Catamaran",
+    "Snorkeling",
+    "Natural Pool"
+   ],
+   "highlights": [
+    "45 minutes of snorkeling, with the gear and a lesson included",
+    "45 minutes to swim and float at La Playita natural pool",
+    "An hour's catamaran cruise along the coast, music playing",
+    "Water, soft drinks, beer and rum included"
+   ],
+   "about": "A half day built around the water. You board at the marina in Cabeza de Toro, hear the safety talk, and head out for 45 minutes of snorkeling, with the equipment and a quick lesson provided. Next is La Playita, a natural pool of turquoise water over white sand, where you have 45 minutes to swim or simply float. The last hour is the catamaran cruise itself, sailing calm water along the coast with music playing, the shoreline sliding past and a cold drink in hand, from water and soft drinks to beer and rum, before you dock.",
+   "fitness": "Pregnant guests, people with a heart condition, and anyone with a disability or mobility issues cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Experienced guides",
+    "Water, soft drinks, beer and rum"
+   ],
+   "bring": [
+    "Comfortable clothes",
+    "Swimwear",
+    "A beach towel",
+    "Sunscreen",
+    "A camera",
+    "Cash for tips and souvenirs"
+   ],
+   "additionalInfo": [
+    "There is a morning and an afternoon trip: pickup between 7:30 and 8:30 AM (back about 12:30 PM) or between 12:30 and 1:30 PM (back about 5:30 PM).",
+    "The boat leaves from the marina at Cabeza de Toro, with a safety briefing before you sail."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at your hotel, with the boat sailing from the marina at Cabeza de Toro.",
+   "sourceConflicts": [
+    "Duration: 4 hours on the page and the listing card, but the itinerary runs from a 7:30 to 8:30 AM pickup to about 12:30 PM at the hotels (up to 5 hours). Used 5 hrs.",
+    "Order: the description opens with the catamaran cruise; the itinerary puts snorkeling first, then La Playita, then an hour's cruise. Copy follows the itinerary.",
+    "Pickup areas: the listing tags only Cabeza de Toro (the marina), where the other Punta Cana tours also tag Bávaro, Uvero Alto, Macao and Punta Cana. fromHotel names no other area."
+   ]
+  },
+  {
+   "id": 3,
+   "url": "https://www.runnersadventures.com/zip-lining/zip-line-adventures-monkeyland/",
+   "title": "Ziplines + Monkeyland from Punta Cana",
+   "destination": "Anamuya",
+   "province": "La Altagracia",
+   "category": "Adventure",
+   "emoji": "🐒",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "Fly 12 lines across the Anamuya mountains, then let squirrel monkeys climb onto your shoulders at Monkeyland. Lunch is included.",
+   "tags": [
+    "Zipline",
+    "Squirrel Monkeys",
+    "Anamuya"
+   ],
+   "highlights": [
+    "12 lines on 18 platforms, the longest a full 800 m",
+    "Coconut oil, local coffee and fruit at the Coconut House",
+    "About 45 minutes with Monkeyland's squirrel monkeys",
+    "Mountain views from the ranch at the end of the day"
+   ],
+   "about": "The day starts at the welcome center in the Anamuya mountains, where canopy guides talk you through the gear and the safety rules. Then you fly: 12 lines strung between 18 platforms on double cables, the longest stretching 800 m over the forest. At the Coconut House you see coconut oil being made and taste local coffee, coconut and fruit. Monkeyland follows, five acres where squirrel monkeys come down from the trees to sit on your shoulder, eat from your hand and pose for photos for about 45 minutes. You wind down at a ranch with wide mountain views.",
+   "ages": "6 and up",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist. Pregnant women, anyone with a disability or mobility problems, and anyone with a cold or flu cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Experienced guides",
+    "Lunch",
+    "Water"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children 6 to 12 zip as far as line 8, not the full course.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 4,
+   "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-punta-cana/",
+   "title": "Ziplines from Punta Cana",
+   "destination": "Anamuya",
+   "province": "La Altagracia",
+   "category": "Adventure",
+   "emoji": "🌲",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "Twelve lines over the Anamuya jungle, the longest 800 m, and a side-by-side cable for racing whoever came with you.",
+   "tags": [
+    "Zipline",
+    "Side-by-Side",
+    "Anamuya"
+   ],
+   "highlights": [
+    "12 lines across 18 platforms, up to 800 m long",
+    "A side-by-side cable built for racing a friend",
+    "About 45 minutes to the course by safari truck",
+    "Fresh tropical fruit to refuel at the finish"
+   ],
+   "about": "A safari truck runs you about 45 minutes out to the Anamuya mountains, and the day starts at the welcome center with your gear and a safety briefing. Then you clip onto double cables and work through 12 lines strung across 18 platforms over the jungle, the longest running 800 m. One of them is a side-by-side cable, so you can race whoever came with you. When the last platform is done, you rest up with wedges of tropical fruit before the ride back to your hotel.",
+   "ages": "6 and up",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides",
+    "Water"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver and attend the safety briefing before you ride.",
+    "Children 6 to 12 zip as far as line 8, not the full course."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": [
+    "The header lists Meals, but the included list has no meal. Copy follows the included list.",
+    "Line-8 limit: the page says both 'under 12' and '6 to 12'. Copy uses 6 to 12."
+   ]
+  },
+  {
+   "id": 5,
+   "url": "https://www.runnersadventures.com/city-tours/santo-domingo-full-day-tour/",
+   "title": "Santo Domingo Day Trip from Punta Cana",
+   "destination": "Santo Domingo",
+   "province": "Distrito Nacional",
+   "category": "Culture",
+   "emoji": "🏛️",
+   "duration": "Full day",
+   "durationNote": "About 12 hours, leaving early in the morning",
+   "description": "The first city of the Americas in one long day: the cathedral, Calle Las Damas, the Malecón, the Columbus Lighthouse and a Dominican lunch.",
+   "tags": [
+    "Zona Colonial",
+    "Cathedral",
+    "Santo Domingo"
+   ],
+   "highlights": [
+    "The First Cathedral of the Americas and Calle Las Damas",
+    "The National Pantheon, Calle Atarazanas and the Fortaleza Ozama",
+    "A photo stop at the National Palace, then the sea along the Malecón",
+    "Lunch to a merengue welcome, then the Columbus Lighthouse"
+   ],
+   "about": "Leave at first light in an air-conditioned coach, with an official guide and an audio guide for Santo Domingo, the oldest colonial city in the Americas. In the Zona Colonial you see the First Cathedral of the Americas, walk Calle Las Damas past the Museo de las Casas Reales and the National Pantheon, take in the Fortaleza Ozama and stroll pedestrian Calle Atarazanas. Lunch is la bandera dominicana at a farmhouse-style restaurant where merengue greets you at the door. The day also takes in a photo stop at the National Palace, the Caribbean along the Malecón and the Columbus Lighthouse.",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Official guide",
+    "Audio guide",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "The Alcázar de Colón is closed for maintenance, so the tour visits the Fortaleza Ozama instead.",
+    "On Mondays the museums are seen from outside only, with extra free time in the Zona Colonial instead.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": [
+    "Lunch is in the header and the description but not in the included list. Copy describes the lunch stop and leaves it out of included.",
+    "The Alcázar de Colón is 'temporarily' closed here and 'permanently' closed on the La Romana and Juan Dolio pages. Copy says closed for maintenance."
+   ]
+  },
+  {
+   "id": 6,
+   "url": "https://www.runnersadventures.com/bacardi-island-cayo-levantado/",
+   "title": "Bacardi Island Catamaran from Punta Cana",
+   "destination": "Cayo Levantado",
+   "province": "Samaná",
+   "category": "Water",
+   "emoji": "🏝️",
+   "duration": "Full day",
+   "durationNote": "About 11 hours",
+   "description": "Sail Samaná Bay by catamaran, swim a natural pool full of fish, then laze on Cayo Levantado's white sand with a drink in hand.",
+   "tags": [
+    "Catamaran",
+    "Island Beach",
+    "Samaná Bay"
+   ],
+   "highlights": [
+    "Sail Samaná Bay on a catamaran",
+    "A swim stop at a natural pool with tropical fish and coral",
+    "Beach time on Cayo Levantado with the Samaná mountains in view",
+    "A shrimp lunch, with water, rum and soft drinks"
+   ],
+   "about": "An air-conditioned coach takes you from Punta Cana to the boat, and a catamaran carries you out into Samaná Bay. On the way you stop at a natural pool to swim in clear water among tropical fish and bright coral. Then comes Cayo Levantado, also known as Bacardi Island: a small island about a kilometer wide, with tropical forest, white sand, turquoise water and the Samaná mountains across the bay. Swim, sunbathe or watch for birds, with a shrimp lunch and water, rum or soft drinks to keep you going.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Experienced guides",
+    "Buffet lunch with two drinks",
+    "Water, rum and soft drinks"
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro and Punta Cana.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 7,
+   "url": "https://www.runnersadventures.com/guided-adventures/bavaro-runners/",
+   "title": "Countryside Safari from Bávaro",
+   "destination": "Higüey",
+   "province": "La Altagracia",
+   "category": "Culture",
+   "emoji": "🌾",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "By safari truck into the real countryside: cane juice, hand-rolled cigars, a family's coffee and cacao, a horse ride and a swim at Macao.",
+   "tags": [
+    "Countryside",
+    "Horseback",
+    "Macao Beach"
+   ],
+   "highlights": [
+    "A stop in Higüey at the Basílica de La Altagracia",
+    "Fresh cane juice and an ox-driven trapiche at work",
+    "A horseback ride and cigars rolled by master hands",
+    "A buffet lunch, then a swim at Macao beach to finish"
+   ],
+   "about": "Climb into a safari truck and head inland, past villages with their schools and colmados and through fields of sugar cane and rice. In Higüey you tour the streets and visit the Basílica de La Altagracia. Out in the cane you watch oxen turn a trapiche, taste fresh cane juice and learn how it becomes rum, then see master craftsmen roll cigars by hand. A family welcomes you home for coffee, cacao and tropical fruit, you ride a horse through the countryside and the truck rolls through the Anamuya mountains. After a buffet lunch, the day ends in the water at Macao beach.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Official guide",
+    "Lunch: white rice, rice with beans, chicken creole and a salad bar",
+    "Water",
+    "Fresh fruit",
+    "A visit to the Basílica de La Altagracia"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": [
+    "One highlight calls the Basílica de La Altagracia a panoramic view; the included list and the description say you visit it. Copy says you visit."
+   ]
+  },
+  {
+   "id": 8,
+   "url": "https://www.runnersadventures.com/guided-adventures/el-limon-waterfall-bacardi-island-from-punta-cana/",
+   "title": "El Limón Falls + Bacardi Island from Punta Cana",
+   "destination": "El Limón",
+   "province": "Samaná",
+   "category": "Nature",
+   "emoji": "💧",
+   "duration": "Full day",
+   "durationNote": "About 12 hours",
+   "description": "Catamaran across Samaná Bay, ride a horse through cacao and coffee to El Limón waterfall, then swim off Cayo Levantado before heading home.",
+   "tags": [
+    "Waterfall",
+    "Horseback",
+    "Cayo Levantado"
+   ],
+   "highlights": [
+    "The coast road via Miches to the catamaran at Las Cañitas",
+    "30 minutes on horseback through coffee, cocoa and fruit trees",
+    "El Limón waterfall and lunch at a countryside ranch",
+    "Free time to swim on Cayo Levantado, also called Bacardi Island"
+   ],
+   "about": "The coach takes the new road to Miches, about an hour of countryside with the Anamuya range alongside, and drops you at Las Cañitas to board a catamaran with drinks on board. Across Samaná Bay a safari truck climbs the mountain, and a horse carries you for 30 minutes through coffee, cocoa and tropical fruit trees to a ranch near El Limón. You see the waterfall and sit down to lunch at the ranch. Then the catamaran crosses the bay to Cayo Levantado for a swim and free time on the island before the trip home.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Experienced guides",
+    "Buffet lunch with two drinks",
+    "Water and soft drinks"
+   ],
+   "additionalInfo": [
+    "From January 18 to March 20, in whale season, the Cayo Levantado stop is swapped for whale watching in Samaná Bay.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": [
+    "Waterfall height: 165 feet in the highlights, 120 feet in the description. Copy gives no height."
+   ]
+  },
+  {
+   "id": 9,
+   "url": "https://www.runnersadventures.com/city-tours/higuey-city-tour/",
+   "title": "Higüey Basílica, Market & Cigars",
+   "destination": "Higüey",
+   "province": "La Altagracia",
+   "category": "Culture",
+   "emoji": "⛪",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "See the Basílica de La Altagracia, walk Higüey's busy main street and market, and watch cigars rolled by hand before you shop.",
+   "tags": [
+    "Basílica",
+    "City Tour",
+    "Cigars"
+   ],
+   "highlights": [
+    "The Altagracia museum and the Basílica de La Altagracia",
+    "San Dionisio church, built more than 500 years ago",
+    "Main street life, the Cross of Forgiveness and the market",
+    "Cigars made by hand, plus rum and crafts to take home"
+   ],
+   "about": "Higüey is the biggest city near Punta Cana, and this is its everyday side. You start at the Altagracia museum, then step into the Basílica de La Altagracia, the shrine pilgrims travel to from all over the country, with its gold-plated bronze doors and tall bell tower. Walk the main street past cafés, shoe shiners and fruit stalls to the Cross of Forgiveness and the San Dionisio church. Near the market, master craftsmen show how cigars are made by hand, and there is time to shop for cigars, rum and local crafts.",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Official guide",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "additionalInfo": [
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Bávaro, Uvero Alto, Macao, Punta Cana and Cabeza de Toro.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 10,
+   "url": "https://www.runnersadventures.com/monkeyland/monkeyland-la-romana/",
+   "title": "Monkeyland & Plantation from La Romana",
+   "destination": "Monkeyland",
+   "province": "La Altagracia",
+   "category": "Nature",
+   "emoji": "🐒",
+   "duration": "7 hrs",
+   "durationNote": "5 hours on the page, 6.5 on the listing card",
+   "description": "Fresh coffee and hot chocolate at a country house, a garden of native plants, then squirrel monkeys eating from a bowl in your hands.",
+   "tags": [
+    "Squirrel Monkeys",
+    "Coffee & Cocoa",
+    "La Romana"
+   ],
+   "highlights": [
+    "Coffee and hot chocolate made fresh at the plantation",
+    "A garden of medicinal plants, flowers and native fruit trees",
+    "About 45 minutes with squirrel monkeys that climb on and eat from your hands",
+    "Mountain views and the Monkeyland gift shop"
+   ],
+   "about": "A safari truck picks you up in La Romana or Bayahibe and heads for the countryside. At a typical country house you see how Dominicans live off the land, then taste coffee and hot chocolate made fresh from the plantation. A stroll through the botanical garden introduces the island's medicinal plants, flowers and fruit trees. Then comes Monkeyland, five acres with mountain views, where for about 45 minutes squirrel monkeys jump onto you, play and eat from the bowl in your hands. The gift shop is your last stop.",
+   "fitness": "Pregnant women, anyone with a disability or mobility problems, and anyone with a cold or flu cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Bottled water"
+   ],
+   "additionalInfo": [
+    "Come without sunscreen or insect repellent: neither is allowed on this tour.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": [
+    "Duration: 5 hours in the page header and details, 6.5 hours on the listing card. Used 6.5 (7 hrs)."
+   ]
+  },
+  {
+   "id": 11,
+   "url": "https://www.runnersadventures.com/locations/bayahibe-la-romana/la-romana-explore/",
+   "title": "Taíno Cave, Altos de Chavón, Cigars & Chocolate",
+   "destination": "La Romana",
+   "province": "La Romana",
+   "category": "Culture",
+   "emoji": "🏺",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "See Taíno paintings in the Cueva de las Maravillas, wander Altos de Chavón, learn to roll a cigar and watch chocolate being made.",
+   "tags": [
+    "Cave Art",
+    "Altos de Chavón",
+    "Cigars"
+   ],
+   "highlights": [
+    "Cave paintings the Taíno left 500 to 800 years ago",
+    "Altos de Chavón, a replica 16th-century Mediterranean village",
+    "A cigar museum and factory, with a lesson in rolling",
+    "A chocolate factory to finish the day"
+   ],
+   "about": "Four stops, from cave art to chocolate. First the Cueva de las Maravillas, where the Taíno who lived in these caves between 800 and 500 years ago painted the walls. Then Altos de Chavón, a replica of a 16th-century Mediterranean village, with narrow cobblestone lanes and fine work in wrought iron and carved stone. At a handmade cigar factory and its small museum, master craftsmen show you how a cigar is properly rolled, with the scent of aged tobacco all around. The last stop is a chocolate factory, where you watch chocolate being made.",
+   "fitness": "Pregnant guests, people with back problems or a heart condition, and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Transportation",
+    "Professional guide",
+    "Bottled water",
+    "Cueva de las Maravillas entry",
+    "Altos de Chavón entry"
+   ],
+   "bring": [
+    "Comfortable shoes and clothes",
+    "Sunscreen",
+    "A hat",
+    "Sunglasses",
+    "A bathing suit"
+   ],
+   "additionalInfo": [],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup at hotels in La Romana, with transport there and back.",
+   "sourceConflicts": [
+    "The included list says only 'Transportation'; the missed-pickup rule (the bus leaving your hotel) shows a hotel pickup, so meetingPoint says Hotel pickup.",
+    "The operator's own cancellation, missed-pickup, weather and illness terms were left out (Dec 5 2026): the guest's terms are MAPL's."
+   ]
+  },
+  {
+   "id": 12,
+   "url": "https://www.runnersadventures.com/locations/bayahibe-la-romana/el-limon-waterfall-bacardi-island-from-la-romana/",
+   "title": "El Limón Falls + Bacardi Island from La Romana",
+   "destination": "El Limón",
+   "province": "Samaná",
+   "category": "Nature",
+   "emoji": "💧",
+   "duration": "Full day",
+   "durationNote": "About 12 hours",
+   "description": "A catamaran across Samaná Bay, a horse ride to El Limón waterfall, lunch at the ranch and a swim off Cayo Levantado, with breakfast included.",
+   "tags": [
+    "Waterfall",
+    "Horseback",
+    "Cayo Levantado"
+   ],
+   "highlights": [
+    "Breakfast included, and water, rum and soft drinks on the boat",
+    "30 minutes on horseback through coffee, cocoa and fruit trees",
+    "El Limón waterfall and a buffet lunch at the ranch nearby",
+    "Free time to swim and explore Cayo Levantado"
+   ],
+   "about": "Breakfast is included on this long day. A coach takes you from La Romana or Bayahibe to Las Cañitas, where you board a catamaran with water, rum and soft drinks flowing. Across Samaná Bay a safari truck takes you up the mountain, and a 30-minute horseback ride through coffee, cocoa and tropical fruit brings you to a ranch near El Limón. See the waterfall, sit down to a buffet lunch, then sail out across the bay to Cayo Levantado, also known as Bacardi Island, for a swim and some time to explore.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Experienced guides",
+    "Breakfast",
+    "Buffet lunch with two drinks",
+    "Unlimited water, rum and soft drinks on the boat"
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": [
+    "The Punta Cana version of this day swaps Cayo Levantado for whale watching from January 18 to March 20; this page says nothing about it, so the copy does not either.",
+    "Waterfall height: this page says 165 feet; the Punta Cana version also says 120. Copy gives no height.",
+    "The page calls it an excursion 'from Punta Cana' (text carried over); pickups are from Bayahibe and La Romana."
+   ]
+  },
+  {
+   "id": 13,
+   "url": "https://www.runnersadventures.com/zip-lining/zip-line-adventures-monkeyland-la-romana/",
+   "title": "Ziplines + Monkeyland from La Romana",
+   "destination": "Anamuya",
+   "province": "La Altagracia",
+   "category": "Adventure",
+   "emoji": "🐒",
+   "duration": "Full day",
+   "durationNote": "About 9 hours",
+   "description": "A full day in the Anamuya mountains: 12 ziplines, coconut and coffee at the Coconut House, and 45 minutes feeding squirrel monkeys.",
+   "tags": [
+    "Zipline",
+    "Squirrel Monkeys",
+    "La Romana"
+   ],
+   "highlights": [
+    "12 lines on 18 platforms, the longest 800 m",
+    "Coconut oil, local coffee and fruit at the Coconut House",
+    "About 45 minutes feeding Monkeyland's squirrel monkeys",
+    "Lunch, water and soft drinks included"
+   ],
+   "about": "Pickup is in La Romana or Bayahibe, and the first stop is the welcome center in the Anamuya mountains, where canopy guides run the safety briefing. Clipped to double cables, you fly 12 lines between 18 platforms, the longest stretching 800 m. At the Coconut House you see coconut oil being made and taste locally grown coffee, coconut and fruit. Then comes Monkeyland, five acres where two groups of squirrel monkeys come down to sit on your shoulder, eat from your hand and even jump on your head, for about 45 minutes.",
+   "ages": "6 and up",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist. Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides",
+    "Lunch",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": [
+    "The child ticket covers ages 3 to 12, but the minimum age is 6. Copy says 6 and up.",
+    "The other pages for the same Anamuya course require a liability waiver and stop ages 6 to 12 at line 8; this page mentions neither, so the copy does not."
+   ]
+  },
+  {
+   "id": 14,
+   "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-la-romana/",
+   "title": "Ziplines from La Romana",
+   "destination": "Anamuya",
+   "province": "La Altagracia",
+   "category": "Adventure",
+   "emoji": "🌲",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "A safari truck from La Romana to 12 lines in the Anamuya mountains, including a side-by-side cable for racing a friend.",
+   "tags": [
+    "Zipline",
+    "Side-by-Side",
+    "La Romana"
+   ],
+   "highlights": [
+    "12 lines across 18 platforms, up to 800 m",
+    "A side-by-side cable to race whoever came with you",
+    "A safety briefing at the welcome center before the first platform",
+    "Fresh tropical fruit when the last line is done"
+   ],
+   "about": "A safari truck picks you up in La Romana or Bayahibe and heads for the Anamuya mountains. At the welcome center, canopy guides walk you through the equipment and the safety rules, then it is up to the first platform. Clipped to double cables, you fly 12 lines between 18 platforms over the jungle, the longest 800 m, with a side-by-side cable for racing a friend. When the circuit is done, you rest up with wedges of fresh tropical fruit before the drive back.",
+   "ages": "6 and up",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist. Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides",
+    "Water and soft drinks (non-alcoholic)",
+    "Fresh fruit"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver and attend the safety briefing before you ride.",
+    "Children 6 to 12 zip as far as line 8, not the full course.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": [
+    "The child ticket covers ages 3 to 12, but the minimum age is 6. Copy says 6 and up.",
+    "The header lists Meals, but the included list has no meal. Copy follows the included list.",
+    "The page gives the same 45-minute drive to the course as the Punta Cana page; left out as likely carried over."
+   ]
+  },
+  {
+   "id": 15,
+   "url": "https://www.runnersadventures.com/city-tours/la-romana-shopping-tour/",
+   "title": "La Romana Shopping & Altos de Chavón",
+   "destination": "La Romana",
+   "province": "La Romana",
+   "category": "Culture",
+   "emoji": "🛍️",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "Altos de Chavón, a riverboat on the Chavón, a cigar factory and the local market: a half day for finding the good souvenirs.",
+   "tags": [
+    "Shopping",
+    "Altos de Chavón",
+    "Riverboat"
+   ],
+   "highlights": [
+    "Altos de Chavón's artisan village, galleries and gardens",
+    "Taíno pieces at the Regional Archaeological Museum",
+    "A riverboat ride on the Chavón River",
+    "A cigar museum and factory, the town market and a mall"
+   ],
+   "about": "A guide and an experienced driver take you around La Romana with shopping in mind. Altos de Chavón comes first: a replica 16th-century Mediterranean village by the Chavón River, with tropical gardens, craft workshops, galleries and gift shops, Taíno pieces in the Regional Archaeological Museum and a Roman-style amphitheater. A riverboat ride on the Chavón follows, then a cigar museum and small factory where master craftsmen roll by hand. You see how locals shop at the public market beside St. Rose of Lima church, and the tour ends at the Columbus Plaza mall.",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Official guide",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 16,
+   "url": "https://www.runnersadventures.com/guided-adventures/bayahibe-runners/",
+   "title": "Countryside Safari from Bayahibe",
+   "destination": "Bayahibe",
+   "province": "La Altagracia",
+   "category": "Culture",
+   "emoji": "🐎",
+   "duration": "Full day",
+   "durationNote": "About 9 hours",
+   "description": "Horses through Bayahibe's countryside, cane juice from an ox-driven mill, cigars, coffee and cacao, lunch on Anamuya and the Basílica.",
+   "tags": [
+    "Countryside",
+    "Horseback",
+    "Basílica"
+   ],
+   "highlights": [
+    "A horseback ride through the Bayahibe countryside",
+    "Oxen turning a trapiche, and a taste of the cane juice",
+    "Coffee, cacao and fruit at a typical Dominican home",
+    "Lunch on Anamuya mountain, then the Basílica de La Altagracia"
+   ],
+   "about": "Board a safari truck at dawn and head into the green countryside around Bayahibe. In a sugar cane field you watch oxen pull a trapiche, taste the juice it presses and follow the cane all the way to rum, then learn from master craftsmen how cigars are rolled by hand. There is a horseback ride along country paths, and a family welcomes you into their home for fresh coffee, cacao and tropical fruit. Lunch is a Dominican buffet at the top of Anamuya mountain. You also visit a school the tour supports, and the day ends at the Basílica de La Altagracia.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Official guide",
+    "Lunch: white rice, rice with beans, chicken and beef creole, spaghetti pomodoro, salad bar and fruit",
+    "Water, soft drinks, beer and rum"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": [
+    "The page asks guests to bring swimwear and a towel but describes no swim stop. The bring list follows the page."
+   ]
+  },
+  {
+   "id": 17,
+   "url": "https://www.runnersadventures.com/city-tours/santo-domingo-full-day-tour-la-romana/",
+   "title": "Santo Domingo Day Trip from La Romana",
+   "destination": "Santo Domingo",
+   "province": "Distrito Nacional",
+   "category": "Culture",
+   "emoji": "🏛️",
+   "duration": "Full day",
+   "durationNote": "About 11 hours, leaving early in the morning",
+   "description": "A long day in the first city of the Americas: the Zona Colonial on foot, a 4D film to beat the heat, the Malecón and a Dominican lunch.",
+   "tags": [
+    "Zona Colonial",
+    "4D Cinema",
+    "Santo Domingo"
+   ],
+   "highlights": [
+    "The First Cathedral of the Americas and Calle Las Damas",
+    "The National Pantheon, Calle Atarazanas and the Fortaleza Ozama",
+    "A 4D cinema film for a break from the heat",
+    "Lunch, the Malecón and the Columbus Lighthouse"
+   ],
+   "about": "Leave La Romana or Bayahibe at first light on an air-conditioned bus, with an official guide and an audio guide for the day. In the Zona Colonial you walk Calle Las Damas, visit the First Cathedral of the Americas, pass the Museo de las Casas Reales and the National Pantheon, and stroll pedestrian Calle Atarazanas. The Fortaleza Ozama stands in for the closed Alcázar de Colón, and a 4D cinema film gives you a break from the heat. Lunch is rice, beans and creole chicken and beef at a farmhouse-style restaurant, and the day also takes in the National Palace, the Malecón and the Columbus Lighthouse.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Official guide",
+    "Audio guide",
+    "Water and soft drinks (non-alcoholic)",
+    "Lunch: white rice, moro (rice with beans), chicken and beef creole, salad bar and fresh fruit"
+   ],
+   "additionalInfo": [
+    "The Alcázar de Colón is closed for maintenance, so the tour visits the Fortaleza Ozama instead.",
+    "On Mondays the museums are seen from outside only, with extra free time in the Zona Colonial instead."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in La Romana and Bayahibe.",
+   "sourceConflicts": [
+    "This page calls the Alcázar de Colón closure permanent; the Punta Cana page says temporary. Copy says closed for maintenance.",
+    "The Columbus Lighthouse is tied to the 400th anniversary of Columbus's landing here and the 500th on the Punta Cana page. Copy gives no anniversary."
+   ]
+  },
+  {
+   "id": 18,
+   "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-full-day/",
+   "title": "Ziplines + Higüey Basílica from Juan Dolio",
+   "destination": "Anamuya",
+   "province": "La Altagracia",
+   "category": "Adventure",
+   "emoji": "🌲",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "Ride through La Romana and Higüey to the Anamuya mountains, fly 12 ziplines, lunch at the ranch, and stop at the Basílica on the way home.",
+   "tags": [
+    "Zipline",
+    "Basílica",
+    "Juan Dolio"
+   ],
+   "highlights": [
+    "A practice line first, then 12 lines on 18 platforms",
+    "Up to 55 km/h on line 6, and line 9 is the highest",
+    "An 800 m side-by-side cable on line 11",
+    "A Dominican buffet lunch, then the Basílica de La Altagracia"
+   ],
+   "about": "An air-conditioned bus picks you up in Juan Dolio or Boca Chica and rolls through La Romana and Higüey to the Anamuya mountains. After the safety briefing and a turn on the practice line, the course starts with shorter, gentler runs and builds from there: 12 lines between 18 platforms, about an hour to an hour and a half in all. Line 6 reaches 55 km/h, line 9 is the highest and line 11 is an 800 m side-by-side cable. A Dominican buffet lunch waits at the ranch next door, and on the way back you stop at the Basílica de La Altagracia in Higüey.",
+   "ages": "6 and up",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist. Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides",
+    "Buffet lunch",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver and attend the safety briefing before you ride.",
+    "Children 6 to 12 zip as far as line 8, not the full course.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 19,
+   "url": "https://www.runnersadventures.com/monkeyland/ziplines-monkeyland-juan-dolio/",
+   "title": "Ziplines + Monkeyland from Juan Dolio",
+   "destination": "Anamuya",
+   "province": "La Altagracia",
+   "category": "Adventure",
+   "emoji": "🐒",
+   "duration": "Full day",
+   "durationNote": "About 10 hours",
+   "description": "A full day out from Juan Dolio: 12 ziplines in the Anamuya mountains, squirrel monkeys at Monkeyland and a Dominican lunch.",
+   "tags": [
+    "Zipline",
+    "Squirrel Monkeys",
+    "Juan Dolio"
+   ],
+   "highlights": [
+    "12 ziplines over the forest, the longest 800 m",
+    "The Coconut House and a typical Dominican home",
+    "About 45 minutes feeding squirrel monkeys at Monkeyland",
+    "A Dominican lunch in the countryside"
+   ],
+   "about": "Pickup is in Juan Dolio or Boca Chica for a long day in the Anamuya mountains. You ride all 12 lines of the zipline course, clipped in and flying over the forest on runs of up to 800 m. Then comes the Coconut House and a look at how country families live, followed by a full 45 minutes at Monkeyland, meeting and feeding the squirrel monkeys. A Dominican lunch in the countryside rounds out the day before the drive back.",
+   "ages": "6 and up",
+   "included": [
+    "Hotel pickup and drop-off",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides",
+    "Lunch",
+    "Water"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Come without sunscreen or insect repellent: neither is allowed on this tour.",
+    "Children 6 to 12 zip as far as line 8, not the full course."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": [
+    "No minimum age is stated; the child ticket covers 6 to 12 and the line-8 rule starts at 6, so ages says 6 and up.",
+    "The page speaks of Punta Cana throughout (text carried over); pickups are from Juan Dolio and Boca Chica.",
+    "This page states no weight, waist, shoe or health limits; the other pages for the same Anamuya course set 20 to 127 kg, a 112 cm waist and closed shoes. Left out here, so fitness and bring are empty.",
+    "Its page states no weight, waist or shoe rule; carried over from the same course's other pages (#4, #13, #18)."
+   ],
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist.",
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ]
+  },
+  {
+   "id": 20,
+   "url": "https://www.runnersadventures.com/monkeyland/monkeyland-juan-dolio-full-day/",
+   "title": "Monkeyland & Plantation from Juan Dolio",
+   "destination": "Monkeyland",
+   "province": "La Altagracia",
+   "category": "Nature",
+   "emoji": "🐒",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "Coffee and hot chocolate at a country house, a garden walk and 45 minutes with squirrel monkeys, with a buffet lunch to round it out.",
+   "tags": [
+    "Squirrel Monkeys",
+    "Buffet Lunch",
+    "Juan Dolio"
+   ],
+   "highlights": [
+    "Coffee and hot chocolate made fresh at the plantation",
+    "Medicinal plants, flowers and fruit trees in the botanical garden",
+    "About 45 minutes with squirrel monkeys eating from your hands",
+    "A buffet lunch and the Monkeyland gift shop"
+   ],
+   "about": "Pickup is in Juan Dolio or Boca Chica for a full day with the monkeys at its heart. First stop is a typical country house, where Dominicans show you how they live off the land and you taste coffee and hot chocolate made fresh from the plantation. A guided walk through the botanical garden follows, past medicinal plants, flowers and native fruit trees. Then you spend about 45 minutes at Monkeyland, five acres with mountain views, as squirrel monkeys come down to sit on your shoulder and eat from the bowl in your hands. A buffet lunch and the gift shop round out the day.",
+   "fitness": "Pregnant women, anyone with a disability or mobility problems, and anyone with a cold or flu cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Experienced guides",
+    "Buffet lunch",
+    "Bottled water"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Come without sunscreen or insect repellent: neither is allowed on this tour.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 21,
+   "url": "https://www.runnersadventures.com/from-juan-dolio-boca-chica/",
+   "title": "La Romana Shopping Day from Juan Dolio",
+   "destination": "La Romana",
+   "province": "La Romana",
+   "category": "Culture",
+   "emoji": "🛍️",
+   "duration": "5 hrs",
+   "durationNote": "The page gives no duration; the listing card says 5 hours",
+   "description": "From Juan Dolio to Altos de Chavón, a cigar factory, a riverboat on the Chavón and a local market, with time to shop for rum and amber.",
+   "tags": [
+    "Shopping",
+    "Altos de Chavón",
+    "Juan Dolio"
+   ],
+   "highlights": [
+    "The artisan village and gardens of Altos de Chavón",
+    "Taíno art at the Regional Archaeological Museum",
+    "A riverboat ride on the Chavón River",
+    "Cigars, coffee, rum, cocoa, larimar and amber to take home"
+   ],
+   "about": "A guide and an experienced driver bring you from Juan Dolio or Boca Chica to La Romana for a day of good finds. At Altos de Chavón you wander an artisan village with tropical gardens, see Taíno art and archaeology at the Regional Archaeological Museum and stand in a replica Roman amphitheater. A riverboat carries you along the Chavón River, a cigar museum and small factory shows how Dominican cigars are made, and a local market shows how Dominicans buy their groceries. Along the way there is time to shop for coffee, rum, cocoa, cigars, larimar and amber.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Official guide",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": [
+    "The page states no duration. The listing card's 5 hours is the only figure and matches the La Romana departure, so it may not allow for the longer drive from Juan Dolio."
+   ]
+  },
+  {
+   "id": 22,
+   "url": "https://www.runnersadventures.com/guided-adventures/bayaguana-runners/",
+   "title": "Bayaguana Countryside & Salto Alto Falls",
+   "destination": "Bayaguana",
+   "province": "Monte Plata",
+   "category": "Culture",
+   "emoji": "⚾",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "Cane fields, the baseball camps of San Pedro de Macorís, a family's coffee and cacao, old Bayaguana and a cold swim at Salto Alto falls.",
+   "tags": [
+    "Countryside",
+    "Baseball Camps",
+    "Waterfall"
+   ],
+   "highlights": [
+    "Fresh-cut sugar cane on the old road toward Santo Domingo",
+    "Dodgers and Red Sox training camps in San Pedro de Macorís",
+    "Bayaguana's market and the shrine of Santo Cristo",
+    "Lunch at Salto Alto ranch and a swim in the falls"
+   ],
+   "about": "A safari truck leaves at dawn along the old road toward Santo Domingo, through cane fields where you taste the sugar cane freshly cut. In San Pedro de Macorís you tour the training camps of the Los Angeles Dodgers and Boston Red Sox and learn how players are recruited. A rural family welcomes you with roasted coffee, cacao and fruit. In Bayaguana you browse the public market, visit a school the tour supports and see the shrine of Santo Cristo, revered since the 17th century. The day ends at Salto Alto, with lunch at the ranch and a swim in the cold water of the falls.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Official guide",
+    "Fresh fruit",
+    "Beer, rum, soft drinks and water"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": [
+    "Lunch is in the header and described at Salto Alto ranch, but not in the included list. Copy describes the lunch and leaves it out of included.",
+    "Order: one passage swims at the falls before lunch, another has lunch first. Copy names both without an order.",
+    "The church is called both Santo Cristo de Bayaguana and Santo Cristo de los Milagros. Copy says the shrine of Santo Cristo."
+   ]
+  },
+  {
+   "id": 23,
+   "url": "https://www.runnersadventures.com/city-tours/santo-domingo-full-day-tour-juan-dolio-boca-chica/",
+   "title": "Santo Domingo Day Trip from Juan Dolio",
+   "destination": "Santo Domingo",
+   "province": "Distrito Nacional",
+   "category": "Culture",
+   "emoji": "🏛️",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "The capital is close to Juan Dolio: walk the Zona Colonial, catch a 4D pirate film, see the Malecón and sit down to a Dominican lunch.",
+   "tags": [
+    "Zona Colonial",
+    "Pirate Film",
+    "Santo Domingo"
+   ],
+   "highlights": [
+    "The First Cathedral of the Americas and Calle Las Damas",
+    "The Fortaleza Ozama and the Museo de las Casas Reales",
+    "A 4D film about a famous pirate, out of the heat",
+    "The Malecón's sea views and a Dominican lunch"
+   ],
+   "about": "An air-conditioned coach brings you from Juan Dolio or Boca Chica into Santo Domingo, the first city of the Americas, with experienced guides and an audio guide. You walk the Zona Colonial: the First Cathedral of the Americas, Calle Las Damas and its monuments, the Museo de las Casas Reales from outside, and the Fortaleza Ozama while the Alcázar de Colón is closed. A 4D cinema film about a famous pirate gives you a break from the heat. Along the Malecón you look out over the Caribbean Sea and pass the Palacio de Bellas Artes, the Teatro Nacional and the National Palace, and lunch is at a traditional restaurant.",
+   "fitness": "Anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Experienced guides",
+    "Audio guide",
+    "Water and soft drinks (non-alcoholic)",
+    "Lunch: white rice, moro (rice with beans), chicken and beef creole, salad bar and fresh fruit"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required",
+    "Long pants, recommended",
+    "Sunscreen, recommended"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "The Alcázar de Colón is closed for maintenance, so the tour visits the Fortaleza Ozama instead.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": [
+    "This page calls the Alcázar de Colón closure permanent; the Punta Cana page says temporary. Copy says closed for maintenance."
+   ]
+  },
+  {
+   "id": 24,
+   "url": "https://www.runnersadventures.com/city-tours/san-pedro-culture-cigars-rum/",
+   "title": "Cigars & Rum in San Pedro de Macorís",
+   "destination": "San Pedro de Macorís",
+   "province": "San Pedro de Macorís",
+   "category": "Culture",
+   "emoji": "🥃",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "A half day for grown-ups: the cathedral, a cigar factory, the old town and Malecón, then the cellars of the Ron Barceló rum center.",
+   "tags": [
+    "Cigars",
+    "Rum",
+    "Adults Only"
+   ],
+   "highlights": [
+    "The neoclassical Catedral San Pedro Apóstol and its stained glass",
+    "Inside the Macorix cigar factory",
+    "Central Park, a craft shop, the old town and the Malecón",
+    "Aging cellars, barrel workshop and museum at Ron Barceló"
+   ],
+   "about": "San Pedro de Macorís made its name on sugar, cigars and rum, and this half day shows you all three. Start at the Catedral San Pedro Apóstol, a neoclassical church with stained glass and a tower you can see from all over the city. Next is the Macorix cigar factory, then Central Park, a handicraft shop, the old town and the seafront Malecón. Out of town you pass a sugar mill and a baseball field, and the day ends at the Ron Barceló Historical Center, with its aging cellars, barrel workshop, museum and shop, and a taste of the rum.",
+   "ages": "18 and up",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Official guide",
+    "Water, soft drinks and rum"
+   ],
+   "additionalInfo": [
+    "Adults only: every guest must be 18 or older.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Juan Dolio and Boca Chica.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 25,
+   "url": "https://www.runnersadventures.com/ziplines-monkeyland-samana/",
+   "title": "Ziplines + Monkeyland in Samaná",
+   "destination": "Samaná",
+   "province": "Samaná",
+   "category": "Adventure",
+   "emoji": "🐒",
+   "duration": "6 hrs",
+   "durationNote": "About 5.5 hours",
+   "description": "Ten ziplines over the palms with Samaná Bay, Los Haitises and the Atlantic in view, then squirrel monkeys taking fruit from your hands.",
+   "tags": [
+    "Zipline",
+    "Squirrel Monkeys",
+    "Samaná Bay"
+   ],
+   "highlights": [
+    "10 cables strung between 20 platforms",
+    "Views over Samaná Bay and Los Haitises National Park",
+    "The peninsula and the Atlantic from above the palms",
+    "Squirrel monkeys eating fresh fruit from your hands"
+   ],
+   "about": "Clip on with friendly, safety-first staff and set off across 10 cables strung between 20 platforms. The course sits among tropical mountains, so each run opens onto something new: Samaná Bay, Los Haitises National Park, the Samaná peninsula and the Atlantic beyond the palms below your feet. Back on the ground, Monkeyland waits: squirrel monkeys bound around you and pluck fresh fruit straight from your palms.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 26,
+   "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-samana/",
+   "title": "Ziplines in Samaná",
+   "destination": "Samaná",
+   "province": "Samaná",
+   "category": "Adventure",
+   "emoji": "🌲",
+   "duration": "3 hrs",
+   "durationNote": "About 3 hours",
+   "description": "Ten lines and 1,750 m of cable near Juana Vicente, with Cayo Levantado and Los Haitises spread out below you all the way down.",
+   "tags": [
+    "Zipline",
+    "Bay Views",
+    "Samaná"
+   ],
+   "highlights": [
+    "10 lines across 20 platforms, 1,750 m of cable in all",
+    "Runs from 85 m to 450 m long",
+    "Bird's-eye views of Cayo Levantado and Los Haitises",
+    "Minutes from the Samaná pier by safari truck"
+   ],
+   "about": "The course sits minutes from the Samaná pier on the way to Juana Vicente, and a short safari truck ride gets you there. After a brief safety talk, guides clip you in and you work your way down 10 lines between 20 platforms, 1,750 m of cable in all, with runs from 85 m up to 450 m. Around and below you are the tropical forest of the Juana Vicente hills, the island of Cayo Levantado, Los Haitises National Park and, not far off, the Atlantic.",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist. Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver and attend the safety briefing before you ride.",
+    "Children must be with an adult."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off by safari truck at hotels in the Samaná area.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 27,
+   "url": "https://www.runnersadventures.com/guided-adventures/samana-runners-with-el-limon-waterfall/",
+   "title": "Samaná Countryside & El Limón Falls",
+   "destination": "El Limón",
+   "province": "Samaná",
+   "category": "Culture",
+   "emoji": "🌿",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "Rubber, cigars and a family home on Samaná's back roads, then a horse ride and hike to El Limón waterfall and a swim in its pool.",
+   "tags": [
+    "Countryside",
+    "Waterfall",
+    "Horseback"
+   ],
+   "highlights": [
+    "A rubber plantation and how rubber is made",
+    "A typical home, a local school and a tropical garden",
+    "Cigars at a traditional factory, and a buffet lunch at the ranch",
+    "On horseback and on foot to El Limón waterfall, then a swim"
+   ],
+   "about": "A safari truck takes you along the rural roads of the Samaná peninsula, where the day is about how people here really live. You see how rubber is made at a plantation, visit a typical home, a local school and a tropical garden, and learn what makes Dominican cigars special at a traditional factory. El Limón Adventure Ranch is the base for a buffet lunch and for the ride and hike through the forest to El Limón waterfall. Swim in the natural pool at its foot and take some free time in the forest before heading back.",
+   "included": [
+    "Hotel pickup",
+    "Safari truck transport",
+    "Official guide",
+    "All equipment and training",
+    "National park admission",
+    "Beer, rum, soft drinks and water"
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Hotel pickup for guests staying in Samaná and Las Terrenas.",
+   "sourceConflicts": [
+    "Lunch is described at El Limón Adventure Ranch but is not in the included list. Copy describes the lunch and leaves it out of included."
+   ]
+  },
+  {
+   "id": 28,
+   "url": "https://www.runnersadventures.com/guided-adventures/rincon-beach-lunch/",
+   "title": "Playa Rincón Beach Day from Las Terrenas",
+   "destination": "Playa Rincón",
+   "province": "Samaná",
+   "category": "Water",
+   "emoji": "🏖️",
+   "duration": "7 hrs",
+   "durationNote": "About 7 hours",
+   "description": "Cross the peninsula from Las Terrenas to Las Galeras, then take a speedboat into Rincón Bay for clear water and lunch on the beach.",
+   "tags": [
+    "Beach Day",
+    "Speedboat",
+    "Las Galeras"
+   ],
+   "highlights": [
+    "The Golfo de las Flechas, where native people first fought the Spanish",
+    "Fishing boats landing the catch at Los Cacaos",
+    "A speedboat ride straight into Rincón Bay",
+    "Lunch, a swim and a clear river at the far end of the bay"
+   ],
+   "about": "Leave Las Terrenas by safari truck, cross through Juana Vicente to Samaná town and hear how it grew, then stop at the Golfo de las Flechas, where the island's native people first clashed with the Spanish. In the fishing village of Los Cacaos you watch the boats bring the day's catch ashore. At Las Galeras a speedboat takes you straight into Rincón Bay, and the rest is beach: warm Caribbean water, time to swim, lunch in the sun and a visit to the clear river on the far side of the bay.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Official guide"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Las Terrenas, where the day starts.",
+   "sourceConflicts": [
+    "Lunch is in the tour's name and description but not in the included list. Copy describes the lunch and leaves it out of included."
+   ]
+  },
+  {
+   "id": 29,
+   "url": "https://www.runnersadventures.com/guided-adventures/el-limon-waterfall/",
+   "title": "El Limón Waterfall on Horseback",
+   "destination": "El Limón",
+   "province": "Samaná",
+   "category": "Nature",
+   "emoji": "🐴",
+   "duration": "4 hrs",
+   "durationNote": "About 4 hours",
+   "description": "Coffee to wake up, then a horse ride through the Samaná forest to El Limón waterfall and a dip in the cool pool at its foot.",
+   "tags": [
+    "Waterfall",
+    "Horseback",
+    "Samaná"
+   ],
+   "highlights": [
+    "Fresh coffee or tea before you saddle up",
+    "A ride through forest and tropical crops",
+    "A view down onto the falls from the ranch",
+    "A swim in the natural pool at the foot of the falls"
+   ],
+   "about": "A safari truck picks you up in Las Terrenas, Las Galeras or Samaná, and the day starts with freshly brewed coffee or tea. Then you mount up and ride through thick forest and tropical crops toward Salto El Limón. Where the horses stop, the ranch looks down on the falls, and the water spills through walls of ferns into a natural pool. Take a dip in the clear, cool water and enjoy some free time in the forest before heading back to Rancho Limón Adventure.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Helmet",
+    "Water and soft drinks (non-alcoholic)",
+    "Fresh fruit"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off by safari truck in Las Terrenas, Las Galeras and Samaná town.",
+   "sourceConflicts": [
+    "Waterfall height: 165 feet in one place and 55 meters in another. Copy gives no height."
+   ]
+  },
+  {
+   "id": 30,
+   "url": "https://www.runnersadventures.com/guided-adventures/monkeyland-samana/",
+   "title": "Monkeyland in Samaná",
+   "destination": "Monkeyland",
+   "province": "Samaná",
+   "category": "Nature",
+   "emoji": "🐒",
+   "duration": "4 hrs",
+   "durationNote": "About 4 hours",
+   "description": "A guided visit to Monkeyland, where squirrel monkeys come close and eat from a fruit bowl in your hands, plus a typical Dominican home.",
+   "tags": [
+    "Squirrel Monkeys",
+    "Wildlife",
+    "Samaná"
+   ],
+   "highlights": [
+    "Squirrel monkeys eating from a fruit bowl in your hands",
+    "Five acres of trees with mountain views",
+    "A visit to a typical Dominican house",
+    "The Monkeyland gift shop to finish"
+   ],
+   "about": "Hotel pickup in the Samaná area starts a guided outing in two parts. First you visit a typical Dominican house. Then comes the main event: Monkeyland, five acres with mountain views that a family of squirrel monkeys calls home. Your guide brings you in close, the monkeys come right up, and they eat from a fruit bowl you hold in your hands. The visit ends at the Monkeyland gift shop, and then it is back to your hotel.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Transportation",
+    "Experienced guides",
+    "Water"
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in the Samaná area.",
+   "sourceConflicts": [
+    "Duration: 4 hours on the page; the listing card shows '1 Hour, 4 Hours'. Used 4."
+   ]
+  },
+  {
+   "id": 31,
+   "url": "https://www.runnersadventures.com/el-limon-waterfall-zipline-adventure/",
+   "title": "El Limón Waterfall + Ziplines",
+   "destination": "El Limón",
+   "province": "Samaná",
+   "category": "Adventure",
+   "emoji": "💧",
+   "duration": "6 hrs",
+   "durationNote": "About 6 hours",
+   "description": "Zip 10 lines with Cayo Levantado below, eat a Dominican buffet at the ranch, then ride and hike to El Limón waterfall for a swim.",
+   "tags": [
+    "Zipline",
+    "Waterfall",
+    "Horseback"
+   ],
+   "highlights": [
+    "10 ziplines across 20 platforms, runs of 85 to 450 m",
+    "Bird's-eye views of Cayo Levantado and Los Haitises",
+    "A Dominican buffet lunch at El Limón Adventure Ranch",
+    "On horseback and on foot to El Limón waterfall, then a swim"
+   ],
+   "about": "The day pairs a zipline course with a waterfall deep in the forest. First you zip from platform to platform, 10 lines between 20 platforms with runs from 85 m to 450 m, looking down on Cayo Levantado, Los Haitises National Park and the lush forest around Juana Vicente. Then it is on to El Limón Adventure Ranch for a typical Dominican buffet lunch. From there you ride on horseback and hike to El Limón waterfall, where a natural pool waits at the bottom for a swim you have earned.",
+   "fitness": "Guests must weigh 20 to 127 kg (44 to 280 lb) and measure no more than 112 cm (44 in) at the waist.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "All equipment and training",
+    "Helmet",
+    "Experienced guides",
+    "Typical Dominican buffet lunch",
+    "Horseback ride"
+   ],
+   "bring": [
+    "Closed-toe shoes, which are required"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver and attend the safety briefing before you ride."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off by safari truck at hotels in the Samaná area.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 32,
+   "url": "https://www.runnersadventures.com/city-tours/puerto-plata-city-tour/",
+   "title": "Puerto Plata Old Town & Mount Isabel",
+   "destination": "Puerto Plata",
+   "province": "Puerto Plata",
+   "category": "Culture",
+   "emoji": "🏰",
+   "duration": "6 hrs",
+   "durationNote": "About 6 hours",
+   "description": "Walk into Fortaleza San Felipe, see amber in a Victorian mansion, taste local chocolate and look over the coast from Mount Isabel de Torres.",
+   "tags": [
+    "City Tour",
+    "Amber Museum",
+    "Mountain Views"
+   ],
+   "highlights": [
+    "Inside Fortaleza San Felipe at the end of the Malecón",
+    "Central Park, gingerbread houses and the San Felipe cathedral",
+    "The Amber Museum and the Del Oro chocolate factory",
+    "The botanical garden and Christ statue on Mount Isabel de Torres"
+   ],
+   "about": "Start on the Malecón, Puerto Plata's seafront boulevard of open-air restaurants and shops, and walk into Fortaleza San Felipe at its far end, all massive stone walls and old cannons. In the heart of town, Central Park is ringed by Victorian gingerbread houses and the San Felipe cathedral around a Victorian bandstand, with the Amber Museum upstairs in a mansion nearby. Taste handmade chocolate at the Del Oro factory and try Dominican rum, then head up Mount Isabel de Torres for its botanical garden, the statue of Christ and big views over the city and the ocean.",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Official guide",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "additionalInfo": [
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": [
+    "Mount Isabel de Torres is given as 2,555 feet and as 855 meters, which do not match. Copy gives no height.",
+    "Amber pieces are dated to 15 or 50 million years in one place and thousands of years in another. Copy gives no age."
+   ]
+  },
+  {
+   "id": 33,
+   "url": "https://www.runnersadventures.com/guided-adventures/triple-adventure-in-puerto-plata/",
+   "title": "Damajagua Falls, Horseback & Ziplines",
+   "destination": "Damajagua",
+   "province": "Puerto Plata",
+   "category": "Adventure",
+   "emoji": "💦",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "Jump and slide down 12 waterfalls at Damajagua, trot a horse through the forest, then fly an 8-line zipline over farmland and jungle.",
+   "tags": [
+    "Waterfalls",
+    "Horseback",
+    "Zipline"
+   ],
+   "highlights": [
+    "12 of Damajagua's 27 waterfalls: jump, swim and slide",
+    "A 40-minute walk in through deep forest",
+    "A horseback ride across streams after a short lesson",
+    "8 ziplines, with a guide waiting at every platform"
+   ],
+   "about": "Three adventures, one day. At Damajagua you get a life jacket and helmet, walk about 40 minutes into the forest, then make your way down through 12 of its 27 limestone waterfalls, jumping, swimming and sliding into the pools below. Next comes a short riding lesson and a horseback ride through the woods and across streams at an easy trot. You finish in the air on an 8-line zipline course over farmland and treetops, with a guide at every platform to steady you for the next line. A buffet lunch is part of the day.",
+   "ages": "8 and up",
+   "fitness": "The falls start with a brisk walk of about 40 minutes through the forest. Guests must weigh 20 to 113 kg (44 to 249 lb) and measure no more than 112 cm (44 in) at the waist.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "All equipment and training",
+    "Experienced guides",
+    "National park admission",
+    "Horseback ride",
+    "Buffet lunch"
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": [
+    "The page calls it fun for all ages, but sets a minimum age of 8 and sells a child ticket from 3. Copy says 8 and up."
+   ]
+  },
+  {
+   "id": 34,
+   "url": "https://www.runnersadventures.com/zip-lining/ziplines-with-monkeyland-puerto-plata/",
+   "title": "Ziplines + Monkeyland in Puerto Plata",
+   "destination": "Puerto Plata",
+   "province": "Puerto Plata",
+   "category": "Adventure",
+   "emoji": "🐒",
+   "duration": "5 hrs",
+   "durationNote": "About 5 hours",
+   "description": "Close to 2 km of zipline over jungle and a river, then a plate of fruit to share with the cheeky squirrel monkeys of Monkeyland.",
+   "tags": [
+    "Zipline",
+    "Squirrel Monkeys",
+    "Puerto Plata"
+   ],
+   "highlights": [
+    "Just under 2 km of zipline over jungle and a river",
+    "One line runs just over 850 m",
+    "A plate of fruit to hand-feed the squirrel monkeys",
+    "Time at the souvenir shop at the end"
+   ],
+   "about": "Training comes first, at the center with your zipline guides, and then you are off: just under 2 km of cable over jungle, rain forest and a river, with a guide on every platform to steady you. One line alone runs a little over 850 m. At Monkeyland, staff hand you a plate of fruit and the squirrel monkeys come to take it. They have a weakness for anything shiny, so keep loose things put away. There is time at the end to pick up a souvenir.",
+   "fitness": "Guests must weigh 27 to 118 kg (60 to 260 lb) and measure no more than 127 cm (50 in) at the waist. Pregnant women, anyone with a disability or mobility problems, and anyone with a cold or flu cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "All equipment and training",
+    "Experienced guides",
+    "Water and soft drinks (non-alcoholic)",
+    "Fruit to feed the monkeys"
+   ],
+   "bring": [
+    "Comfortable clothes",
+    "Hiking shoes",
+    "A camera",
+    "Money for souvenirs"
+   ],
+   "additionalInfo": [
+    "Come without sunscreen or insect repellent: neither is allowed on this tour.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": [
+    "The requirements forbid sunscreen and insect repellent, while the description suggests bringing both. Copy follows the requirement and leaves both off the bring list.",
+    "Fruit for the monkeys is named as included in the description, not in the included list."
+   ]
+  },
+  {
+   "id": 35,
+   "url": "https://www.runnersadventures.com/guided-adventures/cayo-arena/",
+   "title": "Cayo Arena Snorkel by Speedboat",
+   "destination": "Cayo Arena",
+   "province": "Puerto Plata",
+   "category": "Water",
+   "emoji": "🤿",
+   "duration": "Full day",
+   "durationNote": "About 10 hours",
+   "description": "Drive to Punta Rusia, speed through mangroves where you may spot a manatee, then snorkel and laze on Cayo Arena, a coral island.",
+   "tags": [
+    "Snorkeling",
+    "Speedboat",
+    "Island"
+   ],
+   "highlights": [
+    "Green mountain views on the drive to Punta Rusia",
+    "About 45 minutes by speedboat through national park mangroves",
+    "Snorkeling and free time on Cayo Arena",
+    "A hot Dominican buffet lunch at a restaurant"
+   ],
+   "about": "An air-conditioned bus carries you through green mountains to Punta Rusia, a fishing village on La Isabela Bay. From there a speedboat runs about 45 minutes through the mangroves of a national park, where manatees sometimes show themselves, out to Cayo Arena, a tiny coral island ringed by water so clear you see the bottom. Snorkel among bright fish, swim, chat with the fishermen who come by or just lie in the fine sand. Then the boat loops back around the mangroves to a restaurant for a hot Dominican buffet.",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup",
+    "Official guide",
+    "National park admission",
+    "Snorkeling equipment",
+    "Buffet lunch",
+    "Soft drinks and water"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Hotel pickup in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 36,
+   "url": "https://www.runnersadventures.com/guided-adventures/damajagua-waterfalls/",
+   "title": "Jump & Slide the Damajagua Waterfalls",
+   "destination": "Damajagua",
+   "province": "Puerto Plata",
+   "category": "Water",
+   "emoji": "💧",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "Twelve limestone waterfalls in the northern mountains: jump, swim and slide down natural chutes, then lunch and a market stop in Imbert.",
+   "tags": [
+    "Waterfalls",
+    "Natural Slides",
+    "Damajagua"
+   ],
+   "highlights": [
+    "12 limestone waterfalls with jumps, slides and pools",
+    "Falls up to 13 feet high, with caves and chutes to swim through",
+    "An interpretive trail through the tropical forest",
+    "A buffet lunch, then crafts at the market in Imbert"
+   ],
+   "about": "A safari truck takes you into the Cordillera Septentrional, where 12 waterfalls are carved into the limestone at Damajagua. After a short safety briefing your guides lead you through them, jumping, swimming and sliding down natural chutes into clear pools, past caves and falls up to 13 feet high, including La Tinajita and La Virgen, the fall steeped in Taíno legend. Past the twelfth pool, an interpretive trail leads on through the tropical forest. After a buffet lunch you stop in the small town of Imbert to browse its market for Dominican crafts.",
+   "ages": "8 and up",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Experienced guides",
+    "Buffet lunch",
+    "Water and soft drinks (non-alcoholic)"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": [
+    "The child ticket covers ages 3 to 12, but the minimum age is 8. Copy says 8 and up."
+   ]
+  },
+  {
+   "id": 37,
+   "url": "https://www.runnersadventures.com/monkeyland/monkeyland-puerto-plata/",
+   "title": "Monkeyland in Puerto Plata",
+   "destination": "Monkeyland",
+   "province": "Puerto Plata",
+   "category": "Nature",
+   "emoji": "🐒",
+   "duration": "5 hrs",
+   "durationNote": "About 4.5 hours",
+   "description": "Ride an open safari truck to Monkeyland, share a plate of fruit with squirrel monkeys, then taste organic coffee and cacao.",
+   "tags": [
+    "Squirrel Monkeys",
+    "Coffee & Cacao",
+    "All Ages"
+   ],
+   "highlights": [
+    "A plate of fruit to share with the squirrel monkeys",
+    "A garden of medicinal plants, flowers and fruit trees",
+    "Organic coffee and cacao to taste",
+    "A country home that runs without power or piped water"
+   ],
+   "about": "Climb onto an open-air safari truck and head into the countryside, starting at Monkeyland. In the jungle, staff hand you a plate of fruit and the squirrel monkeys come to take it, climbing on you and posing for the camera. Anything shiny tempts them, so keep loose things put away. Then stroll through a botanical garden of medicinal plants, flowers and fruit trees, taste organic coffee and cacao, and visit a typical countryside home where life goes on without running water or electricity, with stories of the island's history and old customs.",
+   "ages": "All ages",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Safari truck transport",
+    "Experienced guides",
+    "Water"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Come without sunscreen or insect repellent: neither is allowed on this tour.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 38,
+   "url": "https://www.runnersadventures.com/guided-adventures/cayo-arena-vip/",
+   "title": "Cayo Arena VIP Catamaran & Lobster Lunch",
+   "destination": "Cayo Arena",
+   "province": "Puerto Plata",
+   "category": "Water",
+   "emoji": "🥂",
+   "duration": "Full day",
+   "durationNote": "About 12 hours",
+   "description": "Champagne in a natural pool out at sea, a lobster lunch with wine, snorkeling off Cayo Arena and a slow cruise past the mangroves.",
+   "tags": [
+    "Catamaran",
+    "Lobster Lunch",
+    "Snorkeling"
+   ],
+   "highlights": [
+    "Champagne and a floating bar at a natural pool in the sea",
+    "Canapés on board between stops",
+    "Grilled fish and lobster lunch with wine, beer or rum",
+    "Snorkeling off Cayo Arena, then the mangroves by catamaran"
+   ],
+   "about": "An air-conditioned coach takes you through green mountains to Punta Rusia on La Isabela Bay, where you board a catamaran with a bar and a panorama deck. First stop is a natural pool out in the sea: jump in or step down, and a floating bar pours you a glass of champagne. Canapés come round as you sail on to lunch, with grilled fish, lobster, salads and sides and red or white wine, beer or rum. Then comes Cayo Arena, for snorkeling among tropical fish or sunbathing on fine white sand, and a cruise past the mangroves of a national park where manatees breed.",
+   "fitness": "Pregnant women and anyone with a disability or mobility problems cannot join. Not recommended for anyone with back problems.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Air-conditioned coach or van",
+    "Official guide",
+    "A glass of champagne",
+    "Snorkel mask, fins and snorkel",
+    "Buffet lunch with lobster and wine",
+    "Unlimited beer, rum, soft drinks and water"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen",
+    "Soft-soled shoes: no high heels or flimsy sandals"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Cruise passengers must book this tour through their cruise line."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": []
+  },
+  {
+   "id": 39,
+   "url": "https://www.runnersadventures.com/guided-adventures/puerto-plata-runners/",
+   "title": "Countryside Safari in Puerto Plata",
+   "destination": "Puerto Plata",
+   "province": "Puerto Plata",
+   "category": "Culture",
+   "emoji": "🌴",
+   "duration": "8 hrs",
+   "durationNote": "About 8 hours",
+   "description": "An open safari truck through villages and cane fields, a horse ride, cigars and cacao, a ranch lunch and a boogie board at Guzmancito.",
+   "tags": [
+    "Countryside",
+    "Horseback",
+    "Beach"
+   ],
+   "highlights": [
+    "Villages, colmados and cane fields from an open safari truck",
+    "Maimón Bay and a mountain road with views 110 m up",
+    "A horseback ride, cigar rolling and a family's cacao and fruit",
+    "A buffet lunch at a ranch, then boogie boarding at Guzmancito"
+   ],
+   "about": "Climb aboard an open-air safari truck and roll past villages, schools and colmados into the sugar cane, where you taste the juice fresh. Visit Maimón Bay and hear its history, then bump up a mountain road to a viewpoint 110 m above the sea with Puerto Plata spread out below. There is a horseback ride, a master craftsman showing how cigars are rolled, and a family home with its own trail of plants, cacao and tropical fruit. After a Dominican buffet lunch at a ranch, finish on the private beach at Guzmancito with a boogie board or a Cuba libre.",
+   "fitness": "Pregnant women, people with a heart condition, and anyone with a disability or mobility problems cannot join.",
+   "included": [
+    "Hotel pickup and drop-off",
+    "Open-air safari truck",
+    "Official guide",
+    "Buffet lunch",
+    "Fruit, coffee and chocolate",
+    "Beer, rum, soft drinks and water"
+   ],
+   "bring": [
+    "Swimwear",
+    "A towel",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "additionalInfo": [
+    "You sign a liability waiver before the tour.",
+    "Children must be with an adult."
+   ],
+   "meetingPoint": "Hotel pickup",
+   "fromHotel": "Pickup and drop-off at hotels in Puerto Plata, Playa Dorada, Cofresí, Sosúa and Cabarete.",
+   "sourceConflicts": []
+  }
+ ]
+}

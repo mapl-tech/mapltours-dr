@@ -1,0 +1,1914 @@
+{
+ "source": "https://lasanc.com.do/ (its pages and the content files they load: data/tour-catalog.json and data/transfer-rates.json on sm-content.atlantictech.solutions/client_data/b420854c4fed/)",
+ "readAt": "2026-12-10",
+ "note": "Lasanc Transfers Tours as its own site states it, read Dec 10 2026: the facts our catalogue and ride card are built from. Never copied into the site as written: our words are in lasanc-catalogue-copy.json. Prices are its public US-dollar prices (offerUsd is the sale price shown when there is one); they stand in for the net rates asked for (lib/partner-status.json).",
+ "company": {
+  "name": "Lasanc Transfers Tours",
+  "site": "https://lasanc.com.do/",
+  "phone": "+1 829 964 2322",
+  "whatsapp": "+1 829 964 2322",
+  "areaServed": [
+   "Puerto Plata",
+   "Sosúa",
+   "Cabarete"
+  ],
+  "pickupPoints": [
+   "Hotels in Puerto Plata, Sosúa and Cabarete",
+   "Gregorio Luperón International Airport (POP)",
+   "Amber Cove Cruise Port (Maimón)",
+   "Taino Bay Cruise Port (Puerto Plata)"
+  ],
+  "languages": "Guides in English and Spanish (several tours also French or Italian)",
+  "payment": "PayPal, card, or cash on arrival",
+  "cancellation": "Free cancellation up to 24 hours before the start time, full refund",
+  "private": "Tours and transfers are private: \"Your group only, never shared\"; air-conditioned private vehicle",
+  "onBoard": "WiFi on board; bottled water, soft drinks and Dominican mamajuana",
+  "cruise": "Meets cruise guests just outside the terminal gate at Amber Cove and Taino Bay and plans the day around the ship's all-aboard time",
+  "listings": {
+   "tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g147290-d25129885-Reviews-Lasanc_Transfers_Tours_Puerto_Plata-Puerto_Plata_Puerto_Plata_Province_Dominican.html",
+   "viator": "https://www.viator.com/tours/Puerto-Plata/Puerto-Plata-City-Tour/d795-366043P2",
+   "getyourguide": "https://www.getyourguide.com/lasanc-transfers-tours-s395306/",
+   "facebook": "https://www.facebook.com/alfred.transfer.tours",
+   "instagram": "https://www.instagram.com/lasanc_transfer_tours"
+  }
+ },
+ "products": [
+  {
+   "productId": "091572c22c3e",
+   "url": "https://lasanc.com.do/activity/091572c22c3e",
+   "sku": "city-tour-with-food",
+   "name": "City Tour with Food",
+   "nameEs": "City Tour con Comida",
+   "category": "city-tours",
+   "location": "Puerto Plata",
+   "priceUsd": 115.0,
+   "offerUsd": 95.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "4 hours",
+   "capacity": "Groups of two or more",
+   "capacityEs": "Hasta 2 personas",
+   "description": "A complete city tour that includes a delicious Dominican lunch. A four-hour experience covering iconic landmarks, visits to rum factories, and the city's highlights, with time for a leisurely meal at a wonderful location.",
+   "descriptionEs": "El city tour completo con un almuerzo dominicano en mesa. Cuatro horas por los mismos lugares emblemáticos, fábricas y talleres, con tiempo para comer con calma y no de paso.",
+   "highlights": [
+    "Puerto Plata Boardwalk",
+    "San Felipe Fortress",
+    "Dominican Amber Museum",
+    "Independencia Central Park",
+    "Cathedral of Saint Philip the Apostle",
+    "Paseo de Doña Blanca (the pink street) and Umbrella Street",
+    "Rum, cigar and chocolate factory stops",
+    "Amber and larimar workshops",
+    "Dominican lunch included"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French / Italian speaking guide",
+    "Hotel Pickup /Amber Cove /Taino Bay"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals Amber Cove and Taino Bay!",
+    "Minimum age 1, maximum age 100",
+    "Transport: Mini Bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Comfortable clothing"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e364f15f281b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8e1c4f99a3cc.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b72283e588e6.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/570d2c85c7d5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/city-tour-with-food.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d5cfaa3715fe.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c2189f74f13d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/98d97e565f4f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/31633fa222cd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2481ab430c74.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0280384d06c4.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1c948b94abdb.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2ab17c435112.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/68e317271789.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/200b8cadd253.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/867142a70e8a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3c5f365d0e16.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/39ecfb1e9179.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/efe44713193e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d3a096e5fcc7.webp"
+   ],
+   "updatedAt": "15/10/2026 19:10:54"
+  },
+  {
+   "productId": "104b5187d7cf",
+   "url": "https://lasanc.com.do/activity/104b5187d7cf",
+   "sku": "city-tour-cable-car",
+   "name": "City Tour & Cable Car",
+   "nameEs": "City Tour y Teleférico",
+   "category": "combos",
+   "location": "Puerto Plata",
+   "priceUsd": 150.0,
+   "offerUsd": 100.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "4 or 5 hours",
+   "capacity": "Groups of two or more",
+   "capacityEs": "Hasta 2 personas",
+   "description": "Visit the city's iconic landmarks and take the cable car to the summit of Mount Isabel de Torres—all in 4 to 5 hours—and enjoy the beautiful scenery and famous sites!",
+   "descriptionEs": "Los lugares emblemáticos de la ciudad más el teleférico a la cima de la Loma Isabel de Torres, en tres horas.",
+   "highlights": [
+    "Puerto Plata Boardwalk",
+    "San Felipe Fortress",
+    "Dominican Amber Museum",
+    "Independencia Central Park",
+    "Cathedral of Saint Philip the Apostle",
+    "Cable car to Mount Isabel de Torres"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French",
+    "Cable Car"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Transport: Mini bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "comfortable clothing"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/70efce9fbb60.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/556d14f6a558.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/897de10c332b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/25f19affc31d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8acee3c87190.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c2a148eb0414.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/city-tour-cable-car.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a65996964af5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/da50f403d093.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9e027d5d0602.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/05fb9d1802f7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fcee50150d1b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e5f9645c691c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fef8a5298d03.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/45125ba66134.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d8e47cc71acf.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/63618f78071a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6dc4ee00b6bc.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b566967681aa.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a1700b4501d0.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "36b6d3a54610",
+   "url": "https://lasanc.com.do/activity/36b6d3a54610",
+   "sku": "atv-single",
+   "name": "ATV Single",
+   "nameEs": "Cuatriciclo Individual",
+   "category": "adventure",
+   "location": "Puerto Plata",
+   "priceUsd": 90.0,
+   "offerUsd": null,
+   "priceUnit": "vehicle",
+   "unitLabel": "Per ATV",
+   "duration": "2 hours",
+   "capacity": "1 rider",
+   "capacityEs": "1 conductor",
+   "description": "A two-hour ATV ride on the trails behind Puerto Plata, one rider per quad. Briefing and helmet included before you set off.",
+   "descriptionEs": "Dos horas en cuatriciclo por los senderos detrás de Puerto Plata, un conductor por quad. Charla de seguridad y casco antes de salir.",
+   "highlights": [
+    "One ATV per rider",
+    "Trail riding with a guide",
+    "Safety briefing and helmet included"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "English / Spanish / French / Italian speaking guide"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Minimum age 12, maximum age 65",
+    "Transport: Mini Bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Closed shoes",
+    "Clothes you do not mind getting muddy",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/07292560a639.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/add0493af56c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c4ffeff13e37.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e548855fbd11.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b911c16ece0a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a401f746c23d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9eb2b3c6f682.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/78895b21ff3e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c40aa9aaa8fc.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2693cc17270a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/10d1a3b6c16b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4f66e8b63dfb.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6a979a38a63c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/aebd56c9ea75.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/663715d01c89.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1f39d50455fb.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b1601c95bb8a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2c1bb948cf9e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1ba096116501.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "39a35d41bcee",
+   "url": "https://lasanc.com.do/activity/39a35d41bcee",
+   "sku": "waterfall-damajagua",
+   "name": "Waterfalls of Damajagua",
+   "nameEs": "27 Charcos de Damajagua",
+   "category": "adventure",
+   "location": "Puerto Plata",
+   "priceUsd": 60.0,
+   "offerUsd": 55.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "4 hours",
+   "capacity": "Per person",
+   "capacityEs": "Por persona",
+   "description": "Climb and then jump, slide and swim your way back down the limestone canyon at Damajagua. Guides, helmet and life jacket are provided at the park. Adrenaline from start to finish.",
+   "descriptionEs": "Sube y luego baja saltando, deslizándote y nadando por el cañón de piedra caliza de Damajagua. El parque provee guías, casco y chaleco salvavidas. Adrenalina de principio a fin.",
+   "highlights": [
+    "Guided climb through the canyon",
+    "Natural jumps and rock slides",
+    "Swimming in the pools",
+    "Helmet and life jacket provided",
+    "Best season: spring, summer and autumn",
+    "Locker for storing belongings",
+    "Dominican-style buffet food"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Minimum age 7, maximum age 50    (7 Waterfalls Damajagua)",
+    "Transport: Bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time",
+    "Minimum age 2 Years 6 Years          (1 Waterfalls with one adults)",
+    "Not suitable for pregnant women"
+   ],
+   "whatToBring": [
+    "Swimwear and a change of clothes",
+    "Towel",
+    "Water shoes or trainers you can get wet",
+    "Waterproof phone case"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1efe65cedbe8.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/99de39a36df7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c429c3b1c5cd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/70163e90efc6.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/waterfall-damajagua.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c546405c58f3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5dd2a8e1a73c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b3eec52b2d3d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0b0132d68201.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/74311e6a00d3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/39944b41ae55.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ac8110561335.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/59155b426e38.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4a741884b02d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/766359e3c5ed.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ce8f1e0798bb.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/cac47c2ad9cd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e1f277beac1f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1864a59432d5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9fc096bca4b5.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "3c6884fd67b8",
+   "url": "https://lasanc.com.do/activity/3c6884fd67b8",
+   "sku": "buggy-per-couples",
+   "name": "Buggy per Couple",
+   "nameEs": "Buggy por Pareja",
+   "category": "adventure",
+   "location": "Puerto Plata",
+   "priceUsd": 180.0,
+   "offerUsd": 150.0,
+   "priceUnit": "vehicle",
+   "unitLabel": "Per buggy",
+   "duration": "3 hours",
+   "capacity": "2 people",
+   "capacityEs": "2 personas",
+   "description": "A three-hour buggy run through the countryside outside Puerto Plata - dirt tracks, a local stop and plenty of mud. One buggy per couple; the price is for the vehicle.",
+   "descriptionEs": "Tres horas en buggy por el campo en los alrededores de Puerto Plata - caminos de tierra, una parada local y mucho lodo. Un buggy por pareja; el precio es por vehículo.",
+   "highlights": [
+    "One buggy for the two of you",
+    "Countryside and dirt tracks",
+    "Local stop along the route",
+    "Helmet provided",
+    "We also have a 4-person buggy."
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Minimum age 2, maximum age 75",
+    "Transport: Mini Bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Closed shoes",
+    "Clothes you do not mind getting muddy",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/63eb2c79ed9a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/buggy-per-couples.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/64d2ae2e5829.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/06449529a69e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/22bac0871a87.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/224cce4798aa.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9286ddcc58b0.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7c58f7ec550f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e18abadc683f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5b98104f686e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f03bbba05bfe.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/70215df43c94.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6b9412d5506d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2b348fba29d5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/cab5e638e1de.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e7a603cc32a0.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/edc52e90e5d1.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/871043fbb45b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6c94796947a7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f15e1a7228f5.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "404753bc5a8e",
+   "url": "https://lasanc.com.do/activity/404753bc5a8e",
+   "sku": "city-tour",
+   "name": "Puerto Plata City Tour",
+   "nameEs": "City Tour",
+   "category": "city-tours",
+   "location": "Puerto Plata",
+   "priceUsd": 60.0,
+   "offerUsd": 45.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "3 or 4 hours",
+   "capacity": "Group of 2 or more people",
+   "capacityEs": "Hasta 2 personas",
+   "description": "A three-hour tour of Puerto Plata's landmarks - the Malecón, Fortaleza San Felipe, the Amber Museum, the cathedral and Parque Central - with stops at a rum distillery, a cigar factory, a chocolate factory and the amber and larimar workshops. Ends on the pink street and Umbrella Street.",
+   "descriptionEs": "Un recorrido de tres horas por los lugares emblemáticos de Puerto Plata - el Malecón, la Fortaleza San Felipe, el Museo del Ámbar, la catedral y el Parque Central - con paradas en una destilería de ron, una fábrica de tabaco, una fábrica de chocolate y los talleres de ámbar y larimar. Termina en la calle rosada y la Calle de los Paraguas.",
+   "highlights": [
+    "Rum, cigar and chocolate factory stops",
+    "Dominican Amber Museum",
+    "Paseo de Doña Blanca (the pink street) and Umbrella Street",
+    "Independence Central Park",
+    "Saint Philip the Apostle Cathedral",
+    "Amber and larimar workshops",
+    "Puerto Plata boardwalk",
+    "Panoramic View"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Entrance included to the rum factory, chocolate factory and the Puerto Plata boardwalk",
+    "Guided in English, Spanish, French",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Minimum age 1, maximum age 100",
+    "Transport: Mini Bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ab27fcd7339b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9b48cf1bae84.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2ec6c570253c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5d5f0a8c2b17.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/city-tour.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a34d7bdfc529.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/88f4b9f6978d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a3bf0bc670e5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a21239287507.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8eedcc7cb89c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d9f3fa7fdd0c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7612652b82e6.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b45d7d3425ab.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/20d9bb0b9309.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/48c8e62bb347.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7b6d722fed76.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b12caabe6f9c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3699f6ad4e83.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/47ac51c84c71.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "4392be3dfaea",
+   "url": "https://lasanc.com.do/activity/4392be3dfaea",
+   "sku": "city-tour-zip-line",
+   "name": "City Tour & Zip Line",
+   "nameEs": "City Tour y Canopy",
+   "category": "combos",
+   "location": "Puerto Plata",
+   "priceUsd": 160.0,
+   "offerUsd": 130.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "4 or 5  hours",
+   "capacity": "Group 2 people or More",
+   "capacityEs": "Hasta 2 personas",
+   "description": "Four hours pairing the city tour with a zip line circuit over the hills outside town.",
+   "descriptionEs": "Cuatro horas que combinan el city tour con un circuito de canopy sobre las colinas fuera de la ciudad.",
+   "highlights": [
+    "Malecón de Puerto Plata",
+    "San Felipe Fortress",
+    "Dominican Amber Museum",
+    "Independencia Central Park",
+    "Cathedral of Saint Philip the Apostle",
+    "Zip line circuit over the hills"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Transport: Mini bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Closed shoes",
+    "Clothes you do not mind getting muddy",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7a3008c5faa9.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0974e568114f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e5a9a7ce7fb1.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6d9525c00d87.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6dae12e75fda.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8050d5fae482.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/city-tour-zip-line.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/dde39860c49a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ca350418048b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5a169447bfe0.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/43ebbbd97289.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c9cf88007ebe.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/066bc919fa21.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f5dd6c0ff16f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/af86e165bc4d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/56b24c96ab55.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/346b4f9a24e3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1e49cc51f625.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1fabdbe2dda7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b56e883926b9.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "4dca226d7282",
+   "url": "https://lasanc.com.do/activity/4dca226d7282",
+   "sku": null,
+   "name": "Monkeys Home",
+   "nameEs": null,
+   "category": null,
+   "location": "Puerto Plata",
+   "priceUsd": 80.0,
+   "offerUsd": 65.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "2 hours",
+   "capacity": null,
+   "capacityEs": null,
+   "description": "Enjoy an unforgettable experience with charming capuchin monkeys. During this tour, you can feed them, observe them up close, and take photos with them, creating unique memories in a natural setting.",
+   "descriptionEs": null,
+   "highlights": [
+    "interacting with the monkeys",
+    "Plantation tour",
+    "Photos with different animals",
+    "souvenir shop"
+   ],
+   "includes": [
+    "Pick-up at the port, Hotels, or Airbnbs in Puerto Plata.",
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French",
+    "Tickets"
+   ],
+   "importantInfo": [
+    "You can write to us once you've booked, so we can organize everything."
+   ],
+   "whatToBring": [
+    "Comfortable clothing"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ec90e3e5a0c8.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/179e5054ef17.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4f51a020392d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/cd7d56e9d17b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/660a7f3b8bcd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e32c6113ffb4.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/855d104d1915.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/227c5532a097.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/44a38de938e3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1077654f4cf5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/39e0bbcca364.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5ca531e24c87.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c5b49481b461.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5c4bee3f0f3b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c6ae3054312d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6234b6a16565.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/dc74213f97e8.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "64fc16a0ca33",
+   "url": "https://lasanc.com.do/activity/64fc16a0ca33",
+   "sku": "cable-car",
+   "name": "Cable Car (Teleférico)",
+   "nameEs": "Teleférico",
+   "category": "adventure",
+   "location": "Puerto Plata",
+   "priceUsd": 50.0,
+   "offerUsd": null,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "3 hours",
+   "capacity": "Per person",
+   "capacityEs": "Por persona",
+   "description": "Ride the only cable car in the Caribbean to the top of Mount Isabel de Torres, 800 metres above the city, for the botanical gardens, the Christ the Redeemer statue and the view over the whole bay.",
+   "descriptionEs": "Sube en el único teleférico del Caribe hasta la cima de la Loma Isabel de Torres, a 800 metros sobre la ciudad, para ver los jardines botánicos, la estatua del Cristo Redentor y la vista de toda la bahía.",
+   "highlights": [
+    "Cable car to 800 m",
+    "Christ the Redeemer statue",
+    "Botanical gardens",
+    "Panoramic view over Puerto Plata bay"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Transport: Mini bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5dd59b45bdc7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/08527514ef8c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b260745faab9.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/44b320b9a391.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f81d3c59567e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/cable-car.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/94dc5e167716.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6c717d308dbb.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/315aa5726b30.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/71438c092511.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0130601b277e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f9165121c2ce.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/bd2cda4340b6.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/506a72b45766.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/342c7ac05b7c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/307e5b7d8a45.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/61b91af727fd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5b00a9c90be3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8f9d9cd7dc6f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3fa852e796e7.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "7aa355b4f884",
+   "url": "https://lasanc.com.do/activity/7aa355b4f884",
+   "sku": "city-tour-atv",
+   "name": "City Tour & ATV Double",
+   "nameEs": "City Tour y Cuatriciclo Doble",
+   "category": "combos",
+   "location": "Puerto Plata",
+   "priceUsd": 200.0,
+   "offerUsd": 180.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "4 hours",
+   "capacity": "Group of 2 people or more",
+   "capacityEs": "Hasta 2 personas",
+   "description": "A city tour and an ATV ride combined into a single four-hour excursion. The ATVs are two-seaters, so two people ride together; however, if you prefer one person per ATV, you can pay the difference in cash upon arrival!",
+   "descriptionEs": "El city tour y una ruta en cuatriciclo en una sola salida de cuatro horas. El quad es doble, así que van dos personas juntas.",
+   "highlights": [
+    "Puerto Plata Boardwalk",
+    "San Felipe Fortress",
+    "Dominican Amber Museum",
+    "Independencia Central Park",
+    "Cathedral of Saint Philip the Apostle",
+    "Double ATV ride on the trails"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Transport: Mini bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Closed shoes",
+    "Clothes you do not mind getting muddy",
+    "Sunglasses",
+    "Sunscreen"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/180bf8252a2f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c9fbfb3c2104.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/city-tour-atv.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/dac49291e4af.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/79b20fe3250a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/19cfc784b703.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/80d4b3e1b94a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1b3b149ba1ef.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b45d8f1675d5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/813111de0f0b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f076ee5b9c1f.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d8359c67475a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9aa7e78b863e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fd6138ae8db3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d9f97f2b09ec.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/79f2b825db74.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4864f33a3fc3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1ac18c7d60ec.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/78134a4baffb.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "7b084f13c319",
+   "url": "https://lasanc.com.do/activity/7b084f13c319",
+   "sku": "transfer-sdq",
+   "name": "Transfer - Las Américas Airport, Santo Domingo (SDQ)",
+   "nameEs": "Traslado - Aeropuerto Las Américas, Santo Domingo (SDQ)",
+   "category": "transfers",
+   "location": "Puerto Plata",
+   "priceUsd": 260.0,
+   "offerUsd": 220.0,
+   "priceUnit": "vehicle",
+   "unitLabel": "Per vehicle",
+   "duration": "3 hours",
+   "capacity": "Per vehicle",
+   "capacityEs": "Por vehículo",
+   "description": "Private long-distance transfer between Las Américas International Airport in Santo Domingo and the Puerto Plata area. Priced per vehicle.",
+   "descriptionEs": "Traslado privado de larga distancia entre el Aeropuerto Internacional Las Américas en Santo Domingo y la zona de Puerto Plata. Precio por vehículo.",
+   "highlights": [
+    "Private vehicle, not shared",
+    "Driver waiting on arrival",
+    "Door to door"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish,",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Transport: Mini bus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d39f002e46fd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/transfer-sdq.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/33afc2fc7fe6.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b1cb0098861c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/1705a3352f27.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fbf3e024d6f7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c66397f82608.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8fc60d5d96af.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9e73fd484373.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/52a3115cba64.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/54e8509015f9.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/657183129ff5.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f936b496a732.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/cb655d43768e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c18c762d921c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/60e7f37e7835.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "99df5d494985",
+   "url": "https://lasanc.com.do/activity/99df5d494985",
+   "sku": "damajagua-food-zip-line",
+   "name": "Waterfalls Damajagua, Food & Zip Line",
+   "nameEs": "27 Charcos, Comida y Canopy",
+   "category": "combos",
+   "location": "Puerto Plata",
+   "priceUsd": 115.0,
+   "offerUsd": 99.0,
+   "priceUnit": "person",
+   "unitLabel": "Per person",
+   "duration": "4 hours",
+   "capacity": "Per person",
+   "capacityEs": "Por persona",
+   "description": "Damajagua, a Dominican meal and a zip line circuit - three or Four hours, the best value combination on the list.",
+   "descriptionEs": "Damajagua, una comida dominicana y un circuito de canopy - tres horas, la combinación con mejor relación calidad-precio de la lista.",
+   "highlights": [
+    "Guided climb and descent at Damajagua",
+    "Dominican meal included",
+    "Zip line circuit",
+    "Best season: spring, summer and autumn"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French",
+    "Food"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Minimum age 7, maximum age 65",
+    "Transport: MiniBus, Van",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Swimwear and a change of clothes",
+    "Towel",
+    "Water shoes or trainers you can get wet",
+    "Sunscreen",
+    "Waterproof phone case"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a833d99e3b96.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8f464f716b33.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d4c72874c4e8.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d8a13fc133de.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6d3885d9b6fe.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/978730dde675.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8843fec3f186.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/741092d5d919.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fe0b253355a8.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ef6693ca0d02.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/8f8d27f78a36.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/2b9357b01175.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/87a532d09070.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0450db22b038.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/bc9ff57de92a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/eb14c60693de.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ba35cf445879.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3d51c568ff18.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fa93a8e34adf.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "a83f51af657e",
+   "url": "https://lasanc.com.do/activity/a83f51af657e",
+   "sku": "transfer-sti",
+   "name": "Transfer - Santiago Cibao Airport (STI)",
+   "nameEs": "Traslado - Aeropuerto Cibao Santiago (STI)",
+   "category": "transfers",
+   "location": "Puerto Plata",
+   "priceUsd": 110.0,
+   "offerUsd": null,
+   "priceUnit": "vehicle",
+   "unitLabel": "Per vehicle",
+   "duration": "2 hours",
+   "capacity": "Per vehicle",
+   "capacityEs": "Por vehículo",
+   "description": "Private transfer between Cibao International Airport in Santiago and the Puerto Plata area, about two hours each way. Priced per vehicle.",
+   "descriptionEs": "Traslado privado entre el Aeropuerto Internacional del Cibao en Santiago y la zona de Puerto Plata, unas dos horas por trayecto. Precio por vehículo.",
+   "highlights": [
+    "Private vehicle, not shared",
+    "Driver waiting on arrival",
+    "Door to door"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Minimum age 1, maximum age 120",
+    "Transport: Mini Bus",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/transfer-sti.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/cf76238a15ca.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4d3d7a87b806.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/83271d84ea5b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/20506c0a749e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5d2681b18e05.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/54fa0d68a720.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ca0ecc049fb8.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/17942de9f70e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3f96a7e7003a.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6ba399682376.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d322c5880b39.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e7c1a3f442ec.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/813191debea3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/161b80e88a6c.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "ab915bad7aa8",
+   "url": "https://lasanc.com.do/activity/ab915bad7aa8",
+   "sku": "transfer-pop",
+   "name": "Transfer - Gregorio Luperón Airport (POP)",
+   "nameEs": "Traslado - Aeropuerto Gregorio Luperón (POP)",
+   "category": "transfers",
+   "location": "Puerto Plata",
+   "priceUsd": 60.0,
+   "offerUsd": 50.0,
+   "priceUnit": "vehicle",
+   "unitLabel": "Per vehicle",
+   "duration": "45 minutes",
+   "capacity": "Per vehicle",
+   "capacityEs": "Por vehículo",
+   "description": "Private transfer between Gregorio Luperón International Airport and your hotel in the Puerto Plata area. Priced per vehicle, so the fare does not change with the number of passengers in it.",
+   "descriptionEs": "Traslado privado entre el Aeropuerto Internacional Gregorio Luperón y tu hotel en la zona de Puerto Plata. El precio es por vehículo, así que la tarifa no cambia según el número de pasajeros.",
+   "highlights": [
+    "Private vehicle, not shared",
+    "Driver waiting on arrival",
+    "Door to door"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Transport: Mini Bus",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/transfer-pop.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/818a63133190.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/56c21fd45458.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/77a9df18e7fb.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7f2647aa3201.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4b0ec576bd60.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d5aa69fcbd32.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "b9d7fe097ddd",
+   "url": "https://lasanc.com.do/activity/b9d7fe097ddd",
+   "sku": "damajagua-atv",
+   "name": "Waterfalls Damajagua & ATV Double",
+   "nameEs": "27 Charcos y Cuatriciclo Doble",
+   "category": "combos",
+   "location": "Puerto Plata",
+   "priceUsd": 250.0,
+   "offerUsd": 220.0,
+   "priceUnit": "group",
+   "unitLabel": "Per Couple",
+   "duration": "5 hours",
+   "capacity": "Group to 2 people or more",
+   "capacityEs": "Hasta 2 personas",
+   "description": "Damajagua in the morning and a double ATV ride after - four hours combining the canyon jumps with the trails.",
+   "descriptionEs": "Damajagua por la mañana y después una ruta en cuatriciclo doble - cuatro horas combinando los saltos del cañón con los senderos.",
+   "highlights": [
+    "Guided climb and descent at Damajagua",
+    "Double ATV ride",
+    "Helmet and life jacket provided"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Minimum age 7, maximum age 75",
+    "Transport: Mini bus",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Swimwear and a change of clothes",
+    "Towel",
+    "Water shoes or trainers you can get wet",
+    "Sunscreen",
+    "Waterproof phone case",
+    "Closed shoes",
+    "Clothes you do not mind getting muddy"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b75796535f23.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/468a8dcc0ab1.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/f3296f11f7b8.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/damajagua-atv.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ae81da45d7fa.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/ddadf52d951e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7176ed654534.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5757b69f3fca.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/5de8fa209689.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3e2c5a9a9734.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/b1e320c53067.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d9784a947ca7.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/819a22ca7da1.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/76add1b8071b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/4bc7dd64f6c4.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/054a9bc0e9c4.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/a94d2e098956.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fef6200be94c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9b6fdc15f5bd.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/052c5420356c.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "cf95a3a102cd",
+   "url": "https://lasanc.com.do/activity/cf95a3a102cd",
+   "sku": "damajagua-city-tour",
+   "name": "Waterfalls Damajagua & City Tour",
+   "nameEs": "27 Charcos y City Tour",
+   "category": "combos",
+   "location": "Puerto Plata",
+   "priceUsd": 170.0,
+   "offerUsd": null,
+   "priceUnit": "group",
+   "unitLabel": "Per Couple",
+   "duration": "5 hours",
+   "capacity": "Group of 2 people or more",
+   "capacityEs": "Hasta 2 personas",
+   "description": "Experience the magnificent Damajagua Waterfalls, where you can slide and dive into beautiful waters, and explore Puerto Plata's most iconic landmarks and stunning spots!",
+   "descriptionEs": "El cañón de Damajagua y los lugares emblemáticos de la ciudad en un solo viaje de cuatro horas.",
+   "highlights": [
+    "Guided climb and descent at Damajagua",
+    "Puerto Plata Boardwalk",
+    "San Felipe Fortress",
+    "Dominican Amber Museum",
+    "Independencia Central Park",
+    "Cathedral of Saint Philip the Apostle"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French and Italian",
+    "Pickup offered at both cruise terminals; other pickup points on request",
+    "Minimum age 9, maximum age 50",
+    "Transport: Mini bus",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [
+    "Swimwear and a change of clothes",
+    "Towel",
+    "Water shoes or trainers you can get wet",
+    "Sunscreen",
+    "Waterproof phone case"
+   ],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7a15433feb2d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/damajagua-city-tour.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7daeea1de487.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/64378c8a4b92.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/746125d6de20.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/6acda7a10cba.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/806ae43518e3.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/3acc06c5156d.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fcf41373f450.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0e8b21517462.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/0e6f1a59e5de.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/bc3d98830c61.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/fedfcd90a479.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e666717e64a1.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c0d9e3d4f87b.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/c9f2b471f28e.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d0daabe9fd51.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/e3f90467f15a.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  },
+  {
+   "productId": "ed5796352285",
+   "url": "https://lasanc.com.do/activity/ed5796352285",
+   "sku": "transfer-puj",
+   "name": "Transfer - Punta Cana Airport (PUJ)",
+   "nameEs": "Traslado - Aeropuerto Punta Cana (PUJ)",
+   "category": "transfers",
+   "location": "Puerto Plata",
+   "priceUsd": 500.0,
+   "offerUsd": 460.0,
+   "priceUnit": "vehicle",
+   "unitLabel": "Per vehicle",
+   "duration": "6 hours",
+   "capacity": "Per vehicle",
+   "capacityEs": "Por vehículo",
+   "description": "Private cross-island transfer between Punta Cana International Airport and the Puerto Plata area, roughly six hours each way. Priced per vehicle.",
+   "descriptionEs": "Traslado privado de costa a costa entre el Aeropuerto Internacional de Punta Cana y la zona de Puerto Plata, unas seis horas por trayecto. Precio por vehículo.",
+   "highlights": [
+    "Private vehicle, not shared",
+    "Driver waiting on arrival",
+    "Door to door",
+    "Comfort stops along the route"
+   ],
+   "includes": [
+    "Air-conditioned private vehicle",
+    "WiFi on board",
+    "Bottled water",
+    "Soft drinks",
+    "Dominican Mamajuana",
+    "English / Spanish / French / Italian speaking guide"
+   ],
+   "importantInfo": [
+    "Guided in English, Spanish, French",
+    "Pickup offered at hotels, Gregorio Luperón airport (POP) and both cruise terminals",
+    "Transport: Mini bus",
+    "Free cancellation: full refund when cancelled at least 24 hours before the start time"
+   ],
+   "whatToBring": [],
+   "images": [
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d5e56a44305c.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/transfer-puj.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/756a710bfea2.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/7b6930e7de47.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/9256bdce7eab.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/564314ea9f29.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/d679d04e0daa.webp",
+    "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/product_images/03d3997a5bd3.webp"
+   ],
+   "updatedAt": "12/10/2026 18:27:11"
+  }
+ ],
+ "transfers": {
+  "note": "The quote tool on /transfers reads these zones, passenger tiers and vehicles; its rate table (rates) was empty on Dec 10 2026, so the only transfer prices published are the four airport runs among the products, each one fare per vehicle between that airport and a hotel in the Puerto Plata area.",
+  "currency": "USD",
+  "zones": [
+   {
+    "zone_id": "4d9b3d37db99",
+    "zone": "Puerto Plata Airport (POP)",
+    "note": "Gregorio Luperón International Airport",
+    "locations": [
+     "Gregorio Luperón International Airport (POP)"
+    ]
+   },
+   {
+    "zone_id": "31391a7496fb",
+    "zone": "Santiago Airport (STI)",
+    "note": "Cibao International Airport, ~2 h from Puerto Plata",
+    "locations": [
+     "Cibao International Airport (STI)"
+    ]
+   },
+   {
+    "zone_id": "ebde06c9da68",
+    "zone": "Santo Domingo Airport (SDQ)",
+    "note": "Las Américas International Airport, ~3 h",
+    "locations": [
+     "Las Américas International Airport (SDQ)"
+    ]
+   },
+   {
+    "zone_id": "b35d152d42dd",
+    "zone": "Punta Cana Airport (PUJ)",
+    "note": "Cross-island, ~6 h",
+    "locations": [
+     "Punta Cana International Airport (PUJ)"
+    ]
+   },
+   {
+    "zone_id": "31f0b7da54b8",
+    "zone": "Cruise Ports in Puerto Plata",
+    "note": "Both cruise terminals",
+    "locations": [
+     "Amber Cove Cruise Port",
+     "Taino Bay Cruise Port"
+    ]
+   },
+   {
+    "zone_id": "13fd2ad429b6",
+    "zone": "Puerto Plata City",
+    "note": "City centre, Malecón and the old town",
+    "locations": [
+     "Puerto Plata city centre",
+     "Malecón de Puerto Plata",
+     "Parque Central Independencia",
+     "Fortaleza San Felipe",
+     "Teleférico base station"
+    ]
+   },
+   {
+    "zone_id": "81a865e25eb0",
+    "zone": "Playa Dorada",
+    "note": "Resort complex east of the city",
+    "locations": [
+     "Iberostar Costa Dorada",
+     "BlueBay Villas Doradas",
+     "VH Gran Ventana Beach Resort",
+     "Viva Wyndham V Heavens",
+     "Grand Paradise Playa Dorada",
+     "Emotions Playa Dorada by Hodelpa",
+     "Casa Colonial Beach & Spa",
+     "Blue JackTar"
+    ]
+   },
+   {
+    "zone_id": "e15010f28f57",
+    "zone": "Cofresí",
+    "note": "Large complex with several areas inside the same resort",
+    "locations": [
+     "Lifestyle Holidays Vacation Resort",
+     "Cofresi Palm Beach & Spa Resort",
+     "The Tropical at Lifestyle Holidays"
+    ]
+   },
+   {
+    "zone_id": "95702954fbed",
+    "zone": "Maimón (near Amber Cove)",
+    "note": "Resorts around the Amber Cove cruise terminal",
+    "locations": [
+     "Senator Puerto Plata Spa Resort",
+     "Playabachata Resort",
+     "RIU Bachata",
+     "RIU Merengue",
+     "RIU Mambo"
+    ]
+   },
+   {
+    "zone_id": "ea1b5a1fea6d",
+    "zone": "Sosúa",
+    "note": "~25 min east of Puerto Plata",
+    "locations": [
+     "Sosúa hotels",
+     "Playa Alicia",
+     "Sosúa Bay"
+    ]
+   },
+   {
+    "zone_id": "f027368c9c52",
+    "zone": "Cabarete",
+    "note": "~35 min east of Puerto Plata",
+    "locations": [
+     "Cabarete hotels",
+     "Cabarete Beach",
+     "Encuentro Beach"
+    ]
+   }
+  ],
+  "tiers": [
+   {
+    "label_es": "1-4 pasajeros",
+    "min_pax": "1",
+    "max_pax": "6",
+    "tier_id": "t60b8bd4d",
+    "label_en": "1-4 passengers",
+    "sort_order": "0",
+    "vehicle_id": "v38b1ced2",
+    "vehicle_count": "6",
+    "vehicle": "6 × Toyota Sienna"
+   },
+   {
+    "label_es": "5-8 pasajeros",
+    "min_pax": "7",
+    "max_pax": "9",
+    "tier_id": "td74ebde1",
+    "label_en": "5-8 passengers",
+    "sort_order": "1",
+    "vehicle_id": "v77624490",
+    "vehicle_count": "10",
+    "vehicle": "10 × Hyundai Starex Minivan"
+   },
+   {
+    "max_pax": "11",
+    "tier_id": "t1d1c8db6",
+    "min_pax": "10",
+    "sort_order": "2",
+    "vehicle_id": "vec0b07db",
+    "vehicle_count": "10",
+    "vehicle": "10 × Hyundai Starex Minivan"
+   }
+  ],
+  "vehicles": [
+   {
+    "max_luggage": "7",
+    "is_active": true,
+    "image_url": "product_images/8d3ac6465fa4.webp",
+    "description_en": "Air-conditioned, directly from the airport.",
+    "name": "Hyundai Starex Minivan",
+    "max_pax": "9",
+    "description_es": "Aire acondicionado, directo desde el aeropuerto",
+    "vehicle_id": "v77624490",
+    "sort_order": "0"
+   },
+   {
+    "max_luggage": "7",
+    "is_active": true,
+    "image_url": "product_images/5f18a812fdc6.webp",
+    "description_en": "Air-conditioned, directly from the airport.",
+    "name": "Hyundai Starex Minivan",
+    "max_pax": "9",
+    "description_es": "Aire acondicionado, directo desde el aeropuerto",
+    "vehicle_id": "vec0b07db",
+    "sort_order": "1"
+   },
+   {
+    "max_luggage": "5",
+    "is_active": true,
+    "image_url": "product_images/cb3de8767e7d.webp",
+    "description_en": "Air-conditioned, directly from the airport.",
+    "name": "Toyota Sienna",
+    "max_pax": "7",
+    "description_es": "Aire acondicionado, directo desde el aeropuerto",
+    "vehicle_id": "v38b1ced2",
+    "sort_order": "2"
+   }
+  ],
+  "ratesPublished": {}
+ },
+ "gallery": [
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/a7eab98417e1.webp",
+   "caption": "Ours Van",
+   "takenAt": "2026-02-09"
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/3f3a92dfdb51.webp",
+   "caption": "Van",
+   "takenAt": "2026-02-09"
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/a594369be671.webp",
+   "caption": "Waterfalls Damajagua",
+   "takenAt": "2026-08-09"
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/67ba616f7ae8.webp",
+   "caption": "ATV",
+   "takenAt": "2026-10-01"
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2dfc5bb7cb99.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2dfdf91204b8.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/c2c0e6d118c5.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/966b5dad9f79.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/da616bd573ce.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d6d199431dff.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/6698f5fc31cb.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d52f85ee0db2.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/06a4b12a9c06.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/bac99d39628d.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/986a91ced53b.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/c7f963eb6a0a.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/28c9b676196b.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ebba3b1f482a.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/c236c6002225.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2265482ceafc.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f6282fe9d8fc.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/9e6ff7b3cf88.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d324ac3dd852.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d8ed025c1c92.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/08948ff80f6d.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2e5b3992e832.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f7dae3cc538d.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ac62b0ab003f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/35a30f71981c.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d4e9bcbc01c7.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/cd6e517a419b.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/26f0df0e91c1.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/abe028b2efb7.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f358995b5759.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/a2a351a77bd7.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/b1554af74bc9.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/fb4f87517593.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/4be576f08bfa.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d757155b73ef.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/95410a5f965f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2eaca66b6075.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/41a0b6ed48b3.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/360428c1a757.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f15e92f15c4a.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/c3c3a5a718ee.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/413aef10d23f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f517a1d396f7.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2526972dc69c.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/04ea86759904.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/0a809ea0612e.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/02fdbf3255b2.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/0fa8cd083be3.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ad08148f2345.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/8b34b96b3bee.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/501ede432afd.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/9950539dc0ec.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ee7bdf026c18.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/486793498787.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/22ba086b758b.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f9808e4f15b8.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/786fd780a32d.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/bd663b264d04.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ac17246d3517.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/caad5e962697.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d84934d79957.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/68a51f998441.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/9aa3d0236308.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/fb1ec558073d.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/bccd068fa51e.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/149ce4ed8988.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/92f99da8e94f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/a5b1800ebdcf.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/b66c25dfea06.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2030b6d4e623.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/10f89556152f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/9ba8cab88af7.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/18459046173f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/8910d564f38c.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2599deffbad0.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/5946560e5352.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/9e9a0167ec5b.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f6f93afc29d1.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/2b288b7a232e.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/44c228573e25.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ce337368f6c6.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/f370bc4a38e1.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d7e484cd2c2f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/fb4481d354a9.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/8c14d780a359.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/3615c4c680e5.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/789baa078f74.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/82fcda4cbbd6.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/35506286d109.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/417d817a5dd5.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/362c02b52e45.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/403c6b0a74f0.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/336b66e175a3.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/13c1969b1e2f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/275f15e26d80.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/1aae22595de5.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d6b954ea5332.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/6f1e536e05dd.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/3679911622a9.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ce22477bfd6d.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/31502a52dbd1.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/5407bf8f1233.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/06b548935d18.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/35daf9b569dd.webp",
+   "caption": "Monkey Home",
+   "takenAt": "2026-09-02"
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d693a1f63e09.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/d7c28795af72.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/47b973661b2f.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/25afb6e126ea.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/46892e4a11ed.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/19cfd8482c55.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/1647111916b0.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/43c2fbb40244.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/b12eb98d1a2a.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/7de3dbc1351b.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/73abdfac5660.webp",
+   "caption": null,
+   "takenAt": null
+  },
+  {
+   "src": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/eb349a3e0b77.webp",
+   "caption": null,
+   "takenAt": null
+  }
+ ]
+}

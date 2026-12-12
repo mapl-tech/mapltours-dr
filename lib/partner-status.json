@@ -1,0 +1,15 @@
+{
+  "note": "Whether each partner's rate card carries the partner's agreed rates. 'sample' prices let the site be built and walked on this machine; scripts/check-partner-media.mjs refuses a deploy while any card is not 'agreed', and the site says the prices are samples while it runs locally.",
+  "rates": {
+    "rides": {
+      "state": "sample",
+      "partner": "Lasanc Transfers Tours",
+      "note": "Lasanc's public airport fares per vehicle (POP US$50, STI US$110, SDQ US$220, PUJ US$460, Dec 10 2026) standing in for its net rates, which are still to be asked for"
+    },
+    "tours": {
+      "state": "sample",
+      "partner": "Lasanc Transfers Tours",
+      "note": "Lasanc's public tour prices (Dec 10 2026) standing in for its net rates, which are still to be asked for"
+    }
+  }
+}

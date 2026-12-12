@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import ExploreView from '@/components/ExploreView'
+import { COUNTRY, SITE_ORIGIN } from '@/lib/region'
+
+export const metadata: Metadata = {
+  title: 'Explore Puerto Plata Tours & Experiences',
+  description:
+    `Browse private tours on the ${COUNTRY}'s north coast by what you want to do: the Damajagua waterfalls, the Puerto Plata city tour, ATVs, buggies, zip lines and a monkey park. Pickup at your hotel or cruise terminal included, book online.`,
+  alternates: { canonical: `${SITE_ORIGIN}/explore` },
+}
+
+/**
+ * The catalogue hub, and until now the emptiest page on the site.
+ *
+ * ExploreView is a client component, which is fine: 'use client' means it
+ * hydrates, not that it skips server rendering. What actually emptied the page
+ * was useSearchParams() inside it. That hook forces the nearest Suspense
+ * boundary to bail out of prerendering, and the boundary here had no fallback,
+ * so Next emitted nothing at all: 28KB of shell, zero headings, zero links to
+ * any tour. Every footer Destinations link, every blog catalogue link and a
+ * priority 0.9 sitemap entry all landed on a blank document.
+ *
+ * Reading the query on the server and handing it down as a prop removes the
+ * bail-out, so the grid, the headings and every tour link are in the
+ * HTML. searchParams makes this route dynamic, which is the correct trade: a
+ * rendered dynamic page beats an empty static one.
+ */
+export default function ExplorePage({
+  searchParams,
+}: {
+  searchParams?: { q?: string | string[] }
+}) {
+  const q = Array.isArray(searchParams?.q) ? searchParams?.q[0] : searchParams?.q
+  return <ExploreView initialQuery={q ?? ''} />
+}

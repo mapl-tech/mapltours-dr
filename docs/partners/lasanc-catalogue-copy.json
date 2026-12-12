@@ -1,0 +1,411 @@
+{
+  "note": "Our own words for each Lasanc tour (lasanc-catalogue-plan.json), written Dec 10 2026 from the facts on its pages (docs/partners/lasanc-site.json), never its sentences. Every tour is private (Lasanc: your group only, in its own air-conditioned vehicle) and picks up at hotels in the Puerto Plata area, at Gregorio Luperón airport or at the two cruise terminals. `duration` is the whole outing as Lasanc states it, rounded up to the hour (\"4 or 5 hours\" is 5 hrs). Where Lasanc's pages disagree with themselves or with their photos, the copy says neither version and the gap is listed in `questions` for Lasanc.",
+  "common": {
+    "fromHotel": "Pickup at hotels in Puerto Plata, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete, at Gregorio Luperón airport (POP), and at the Amber Cove and Taino Bay cruise terminals.",
+    "cruise": "Coming in on a cruise ship? Your guide meets you just outside the Amber Cove or Taino Bay terminal, and the day is planned around your ship's all-aboard time: put it in the note when you book.",
+    "meetingPoint": "Hotel or cruise terminal pickup"
+  },
+  "tours": [
+    {
+      "id": 101,
+      "url": "https://lasanc.com.do/activity/091572c22c3e",
+      "title": "Puerto Plata City Tour with Lunch",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Food",
+      "emoji": "🍽️",
+      "duration": "4 hrs",
+      "durationNote": "Lasanc: 4 hours",
+      "description": "The fortress, the Amber Museum and the old town, rum, cigar and chocolate stops, then a sit-down Dominican lunch with time to enjoy it.",
+      "tags": ["City Tour", "Dominican Lunch", "Rum & Chocolate"],
+      "highlights": [
+        "The Malecón seafront and Fortaleza San Felipe",
+        "The Amber Museum, Central Park and the cathedral",
+        "Rum, cigar and chocolate stops, and amber and larimar workshops",
+        "A Dominican lunch at the table, then the pink street and Umbrella Street"
+      ],
+      "about": "This is the full Puerto Plata city tour with time to eat properly. Your guide starts on the Malecón, the seafront promenade, and takes you to Fortaleza San Felipe, the Spanish fort on the point at the mouth of the harbour. In the old town you see Independencia Central Park with its Victorian gazebo, the Cathedral of Saint Philip the Apostle and the Dominican Amber Museum, then stop where rum is made, cigars are rolled and chocolate is ground, and at workshops cutting amber and larimar, the blue stone found only in the Dominican Republic. Lunch is a Dominican meal at a table, with no hurry, and the day ends among the colours of Paseo de Doña Blanca, the pink street, and Umbrella Street.",
+      "ages": "1 and up",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French or Italian on request)",
+        "Dominican lunch",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Comfortable clothes"],
+      "additionalInfo": ["@cruise", "For two or more guests."]
+    },
+    {
+      "id": 102,
+      "url": "https://lasanc.com.do/activity/104b5187d7cf",
+      "title": "Puerto Plata City Tour + Cable Car",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Culture",
+      "emoji": "🚡",
+      "duration": "5 hrs",
+      "durationNote": "Lasanc: 4 or 5 hours",
+      "description": "The old town's fortress, amber and cathedral, then the cable car up Mount Isabel de Torres to the Christ statue and the whole bay below.",
+      "tags": ["City Tour", "Cable Car", "Mountain Views"],
+      "highlights": [
+        "The Malecón and Fortaleza San Felipe",
+        "The Amber Museum, Central Park and the cathedral",
+        "The cable car to the top of Mount Isabel de Torres",
+        "The Christ statue and the view over Puerto Plata bay"
+      ],
+      "about": "Two sides of Puerto Plata in one outing. Down in the city your guide shows you the Malecón, Fortaleza San Felipe on its point, Independencia Central Park, the Cathedral of Saint Philip the Apostle and the Dominican Amber Museum. Then the cable car lifts you to the summit of Mount Isabel de Torres, nearly 800 metres up, where a statue of Christ stands over gardens and paths, and the city, the harbour and the coast lie below you. The cable car ride is included.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "The cable car ride",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Comfortable clothes"],
+      "additionalInfo": ["@cruise", "For two or more guests."]
+    },
+    {
+      "id": 103,
+      "url": "https://lasanc.com.do/activity/36b6d3a54610",
+      "title": "ATV Trail Ride in Puerto Plata",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🏍️",
+      "duration": "2 hrs",
+      "durationNote": "Lasanc: 2 hours",
+      "description": "Two hours on a quad of your own on the dirt tracks, mud and river crossings in the countryside behind Puerto Plata, with a guide.",
+      "tags": ["ATV", "Off Road", "Mud & Rivers"],
+      "highlights": [
+        "One ATV for each rider",
+        "Dirt tracks, mud and river crossings outside the city",
+        "A guide on the trail with you",
+        "A safety briefing and a helmet before you set off"
+      ],
+      "about": "Each rider gets a quad of their own for two hours on the back roads outside Puerto Plata. After a safety briefing, and with a helmet on, you follow your guide along dirt tracks through the countryside, and the route runs through shallow rivers and plenty of mud, so expect to come back splashed. The price is for one ATV and its rider.",
+      "ages": "12 and up (riders up to 65)",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French or Italian on request)",
+        "Your own ATV and a helmet",
+        "Bottled water and soft drinks"
+      ],
+      "bring": ["Closed shoes", "Clothes you do not mind getting muddy", "Sunglasses", "Sunscreen"],
+      "additionalInfo": ["@cruise"]
+    },
+    {
+      "id": 104,
+      "url": "https://lasanc.com.do/activity/39a35d41bcee",
+      "title": "Damajagua Falls: Climb, Jump & Slide",
+      "destination": "Damajagua",
+      "province": "Puerto Plata",
+      "category": "Water",
+      "emoji": "💦",
+      "duration": "4 hrs",
+      "durationNote": "Lasanc: 4 hours",
+      "description": "Climb the limestone canyon at Damajagua with a park guide, then come back down the falls by jumping into the pools and sliding the rock.",
+      "tags": ["Waterfalls", "Cliff Jumps", "Natural Slides"],
+      "highlights": [
+        "A guided climb up the Damajagua canyon",
+        "Natural jumps and rock slides on the way down",
+        "Swimming in the turquoise pools",
+        "Helmet, life jacket and a locker at the park"
+      ],
+      "about": "The river at Damajagua has cut a chain of waterfalls and pools through the limestone, the 27 Charcos. With a park guide, a helmet and a life jacket you climb up the canyon past seven of the falls on paths, wooden stairs and ladders, then come back the fun way: jumping from the ledges into the pools, sliding down the smooth rock and swimming the stretches between. The park has lockers for your things and a Dominican buffet.",
+      "ages": "7 and up for the seven falls (to 50); 2 to 6 for the first fall only, with an adult",
+      "fitness": "Not suitable during pregnancy. The climb is on wet rock, stairs and ladders.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "Park guides, a helmet and a life jacket",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Swimwear and a change of clothes", "A towel", "Water shoes or trainers that can get wet", "A waterproof phone case"],
+      "additionalInfo": ["@cruise", "Best in spring, summer and autumn."]
+    },
+    {
+      "id": 105,
+      "url": "https://lasanc.com.do/activity/3c6884fd67b8",
+      "title": "Countryside Buggy Ride for Two",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🚙",
+      "duration": "3 hrs",
+      "durationNote": "Lasanc: 3 hours",
+      "description": "Three hours at the wheel of a two-seat buggy on the dirt roads and muddy tracks outside Puerto Plata, with a stop in the countryside on the way.",
+      "tags": ["Buggy", "Off Road", "For Two"],
+      "highlights": [
+        "One buggy for the two of you",
+        "Country roads, dirt tracks and plenty of mud",
+        "A local stop along the route",
+        "Helmets provided"
+      ],
+      "about": "You and one other share a buggy for three hours on the country roads outside Puerto Plata. One of you drives and the other rides, and the route takes you along dirt tracks and through mud and water, so you will both come back wearing some of it. A guide leads the way, with a stop along the route. The price is for the buggy, for one or two people; a four-seat buggy is available for families, so ask when you book.",
+      "ages": "2 and up (to 75)",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "A two-seat buggy and helmets",
+        "Bottled water and soft drinks"
+      ],
+      "bring": ["Closed shoes", "Clothes you do not mind getting muddy", "Sunglasses", "Sunscreen"],
+      "additionalInfo": ["@cruise", "The price is for one buggy, which seats two. Each guest after the first two adds half of it."]
+    },
+    {
+      "id": 106,
+      "url": "https://lasanc.com.do/activity/404753bc5a8e",
+      "title": "Puerto Plata City Tour",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Culture",
+      "emoji": "☂️",
+      "duration": "4 hrs",
+      "durationNote": "Lasanc: 3 or 4 hours",
+      "description": "Rum, cigars and chocolate where they are made, the Amber Museum and the old town, then the pink street and Umbrella Street for photos.",
+      "tags": ["City Tour", "Umbrella Street", "Rum & Cigars"],
+      "highlights": [
+        "Rum distillery, cigar and chocolate factory stops",
+        "The Dominican Amber Museum and amber and larimar workshops",
+        "Central Park, the cathedral, the Malecón and a view over the city",
+        "Paseo de Doña Blanca, the pink street, and Umbrella Street"
+      ],
+      "about": "A half day in Puerto Plata with your own guide and vehicle. You ride the Malecón past Fortaleza San Felipe and stop where the city makes its rum, rolls its cigars and grinds its chocolate. In the old town there is the Dominican Amber Museum, workshops where amber and larimar are cut and polished, Independencia Central Park and the Cathedral of Saint Philip the Apostle, and a lookout over the city. You finish on Paseo de Doña Blanca, the pink street, and under the open umbrellas strung across Umbrella Street. Entry to the rum and chocolate factories is included.",
+      "ages": "1 and up",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "Entry to the rum and chocolate factories",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "additionalInfo": ["@cruise", "For two or more guests."]
+    },
+    {
+      "id": 107,
+      "url": "https://lasanc.com.do/activity/4392be3dfaea",
+      "title": "Puerto Plata City Tour + Zip Line",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🌳",
+      "duration": "5 hrs",
+      "durationNote": "Lasanc: 4 or 5 hours",
+      "description": "The old town's landmarks with your own guide, then a zip line circuit over the green hills outside the city.",
+      "tags": ["Zip Line", "City Tour", "Combo"],
+      "highlights": [
+        "The Malecón and Fortaleza San Felipe",
+        "The Amber Museum, Central Park and the cathedral",
+        "A zip line circuit over the hills outside town",
+        "Your own guide and vehicle the whole time"
+      ],
+      "about": "Half culture, half adrenaline. Your guide shows you Puerto Plata's old town first: the Malecón, Fortaleza San Felipe, Independencia Central Park, the Cathedral of Saint Philip the Apostle and the Dominican Amber Museum. Then you head into the hills outside the city, put on a harness and helmet, and fly a zip line circuit over the treetops and the valley.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "The zip line circuit and its safety gear",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Closed shoes", "Clothes you do not mind getting dirty", "Sunglasses", "Sunscreen"],
+      "additionalInfo": ["@cruise", "For two or more guests."]
+    },
+    {
+      "id": 108,
+      "url": "https://lasanc.com.do/activity/4dca226d7282",
+      "title": "Monkey Park & Plantation",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Nature",
+      "emoji": "🐒",
+      "duration": "2 hrs",
+      "durationNote": "Lasanc: 2 hours",
+      "description": "Feed the monkeys and photograph them up close as they climb onto your hands, then walk the plantation and meet the other animals.",
+      "tags": ["Monkeys", "Plantation", "Family Friendly"],
+      "highlights": [
+        "Monkeys that climb onto your hands to eat",
+        "Photos with the monkeys and other animals",
+        "A walk through the plantation",
+        "A souvenir shop on the way out"
+      ],
+      "about": "A short, easy outing from Puerto Plata. At the park the monkeys are used to visitors: you feed them, they climb onto your hands and shoulders, and you get close enough for some of the best photos of your trip. There are other animals to meet and photograph, a walk through the plantation, and a souvenir shop before the ride back. Entry is included.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off, Airbnbs included",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "Park entry",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Comfortable clothes"],
+      "additionalInfo": ["@cruise"]
+    },
+    {
+      "id": 109,
+      "url": "https://lasanc.com.do/activity/64fc16a0ca33",
+      "title": "Cable Car to Mount Isabel de Torres",
+      "destination": "Mount Isabel de Torres",
+      "province": "Puerto Plata",
+      "category": "Nature",
+      "emoji": "⛰️",
+      "duration": "3 hrs",
+      "durationNote": "Lasanc: 3 hours",
+      "description": "Ride the cable car nearly 800 metres up Mount Isabel de Torres to the Christ statue, the botanical gardens and the view over Puerto Plata bay.",
+      "tags": ["Cable Car", "Mountain Views", "Gardens"],
+      "highlights": [
+        "The cable car from the city to the summit",
+        "The Christ the Redeemer statue at the top",
+        "Botanical gardens, ponds and small caves",
+        "The view over the city, the bay and the coast"
+      ],
+      "about": "Puerto Plata sits at the foot of Mount Isabel de Torres, and a cable car climbs from the edge of the city to its summit, nearly 800 metres up. At the top a statue of Christ with open arms looks out over the bay, and paths lead through botanical gardens of tropical plants, ponds and small caves. On a clear day you see the whole city, the harbour and the coastline. Your guide and driver take you to the cable car and back.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French on request)",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "additionalInfo": ["@cruise"]
+    },
+    {
+      "id": 110,
+      "url": "https://lasanc.com.do/activity/7aa355b4f884",
+      "title": "Puerto Plata City Tour + Double ATV",
+      "destination": "Puerto Plata",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🏁",
+      "duration": "4 hrs",
+      "durationNote": "Lasanc: 4 hours",
+      "description": "See the old town with your own guide, then ride the muddy trails outside the city two to a quad.",
+      "tags": ["ATV", "City Tour", "Combo"],
+      "highlights": [
+        "The Malecón and Fortaleza San Felipe",
+        "The Amber Museum, Central Park and the cathedral",
+        "A double ATV ride on the trails",
+        "An ATV of your own for a cash supplement on the day"
+      ],
+      "about": "Four hours of sightseeing and mud. The city half covers the Malecón, Fortaleza San Felipe, Independencia Central Park, the Cathedral of Saint Philip the Apostle and the Dominican Amber Museum. Then you swap the van for a quad: the ATVs seat two, so two of you ride each one along the trails outside town. If you would rather have an ATV each, the difference is paid in cash on the day.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French or Italian on request)",
+        "A two-seat ATV for every two guests",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Closed shoes", "Clothes you do not mind getting muddy", "Sunglasses", "Sunscreen"],
+      "additionalInfo": ["@cruise", "For two or more guests."]
+    },
+    {
+      "id": 111,
+      "url": "https://lasanc.com.do/activity/99df5d494985",
+      "title": "Damajagua Falls, Zip Line & Lunch",
+      "destination": "Damajagua",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🧗",
+      "duration": "4 hrs",
+      "durationNote": "Lasanc: 4 hours (its description also says three or four)",
+      "description": "Climb and slide the Damajagua waterfalls, fly a zip line circuit, then sit down to a Dominican meal, all in one half day.",
+      "tags": ["Waterfalls", "Zip Line", "Lunch"],
+      "highlights": [
+        "A guided climb and descent at Damajagua",
+        "Jumps, slides and swims in the pools",
+        "A zip line circuit through the trees",
+        "A Dominican meal before the ride back"
+      ],
+      "about": "The fullest half day on the list. At Damajagua you climb the limestone canyon with a park guide, a helmet and a life jacket, then come back down by jumping into the pools and sliding the rock. Next comes a zip line circuit through the trees, and then a Dominican meal before the drive back.",
+      "ages": "7 and up (to 65)",
+      "fitness": "Not suitable during pregnancy. The climb is on wet rock, stairs and ladders.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French or Italian on request)",
+        "Park guides, a helmet and a life jacket at Damajagua",
+        "The zip line circuit",
+        "A Dominican meal",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Swimwear and a change of clothes", "A towel", "Water shoes or trainers that can get wet", "Sunscreen", "A waterproof phone case"],
+      "additionalInfo": ["@cruise", "Best in spring, summer and autumn."]
+    },
+    {
+      "id": 112,
+      "url": "https://lasanc.com.do/activity/b9d7fe097ddd",
+      "title": "Damajagua Falls + Double ATV",
+      "destination": "Damajagua",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🌊",
+      "duration": "5 hrs",
+      "durationNote": "Lasanc: 5 hours (its description says four)",
+      "description": "The waterfalls of Damajagua first, then two of you share a quad on the trails outside Puerto Plata, in one five-hour outing.",
+      "tags": ["Waterfalls", "ATV", "For Two"],
+      "highlights": [
+        "A guided climb and descent at Damajagua",
+        "Jumps, slides and swims in the pools",
+        "A two-seat ATV ride on the trails",
+        "Helmet and life jacket provided"
+      ],
+      "about": "Two adventures back to back. The outing starts at Damajagua, where you climb the canyon with a park guide and come down by jumping and sliding into the pools. After drying off you climb onto a two-seat ATV and ride the trails outside Puerto Plata, one driving and one behind. The price covers two people sharing one ATV.",
+      "ages": "7 and up (to 75)",
+      "fitness": "Not suitable during pregnancy. The climb is on wet rock, stairs and ladders.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French or Italian on request)",
+        "Park guides, a helmet and a life jacket at Damajagua",
+        "A two-seat ATV",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Swimwear and a change of clothes", "A towel", "Water shoes or trainers that can get wet", "Closed shoes for the ATV", "Sunscreen", "A waterproof phone case"],
+      "additionalInfo": ["@cruise", "The price is for two people. Each guest after the first two adds half of it."]
+    },
+    {
+      "id": 113,
+      "url": "https://lasanc.com.do/activity/cf95a3a102cd",
+      "title": "Damajagua Falls + Puerto Plata City Tour",
+      "destination": "Damajagua",
+      "province": "Puerto Plata",
+      "category": "Adventure",
+      "emoji": "🏞️",
+      "duration": "5 hrs",
+      "durationNote": "Lasanc: 5 hours",
+      "description": "Jump and slide the Damajagua waterfalls, then dry off on a drive through Puerto Plata's old town and its landmarks.",
+      "tags": ["Waterfalls", "City Tour", "For Two"],
+      "highlights": [
+        "A guided climb and descent at Damajagua",
+        "The Malecón and Fortaleza San Felipe",
+        "The Amber Museum, Central Park and the cathedral",
+        "Your own guide and vehicle the whole time"
+      ],
+      "about": "Nature and town in five hours. First Damajagua: a climb up the canyon with a park guide, then the jumps, slides and swims back down. Then Puerto Plata itself, with the Malecón, Fortaleza San Felipe, Independencia Central Park, the Cathedral of Saint Philip the Apostle and the Dominican Amber Museum. The price is for two people.",
+      "ages": "9 and up (to 50)",
+      "fitness": "Not suitable during pregnancy. The climb is on wet rock, stairs and ladders.",
+      "included": [
+        "Hotel or cruise terminal pickup and drop-off",
+        "Private air-conditioned vehicle with WiFi",
+        "A guide in English or Spanish (French or Italian on request)",
+        "Park guides, a helmet and a life jacket at Damajagua",
+        "Bottled water, soft drinks and a taste of mamajuana"
+      ],
+      "bring": ["Swimwear and a change of clothes", "A towel", "Water shoes or trainers that can get wet", "Sunscreen", "A waterproof phone case"],
+      "additionalInfo": ["@cruise", "The price is for two people. Each guest after the first two adds half of it."]
+    }
+  ],
+  "questions": [
+    "Net rates for every tour and transfer (the public prices stand in until then).",
+    "City Tour & ATV Double is labelled US$180 per person; the Damajagua & ATV Double is US$220 per couple. Is the city combo per person or per couple?",
+    "Buggy: what does a third or fourth rider pay (the four-seat buggy)? We charge half the couple price per extra rider for now. Is there a minimum age to drive?",
+    "Damajagua: is the park entry included in the price, and is the buffet included? How many falls does the climb reach (your age note says seven)?",
+    "Cable Car (US$50): is the cable car ticket included? The City Tour & Cable Car lists it; the cable car tour does not.",
+    "Monkeys Home: your text says capuchin monkeys; the photos show squirrel monkeys. Which is right? Where is the park?",
+    "Do you give agents a different cancellation term than your free 24-hour cancellation?",
+    "Have the guests whose faces appear in your photos agreed to marketing use?",
+    "Airport transfers: your quote tool has passenger tiers (1 to 4 in a Toyota Sienna, 5 to 8 in a Hyundai Starex) but no prices yet. Is a party of 5 to 7 the same fare as 1 to 4? Is there a round-trip price?",
+    "Cruise-port transfers (pier to hotel): what do they cost by zone?"
+  ]
+}

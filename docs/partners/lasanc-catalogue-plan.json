@@ -1,0 +1,565 @@
+{
+ "note": "The tours we sell online from Lasanc Transfers Tours (all 13 of its tours, Dec 10 2026), each with our id (101 to 113, so nothing stored against Runners Adventures' old ids 1 to 39 can attach to them), its Lasanc page, its pickup zone (lib/tour-zones), how Lasanc prices it, and its picture. Prices are Lasanc's public US-dollar prices (the sale price where one is shown), standing in for the net rates asked for (lib/partner-status.json). `mode` per_person: every guest pays `rateUsd`. `mode` group: `rateUsd` covers a party of 1 to `tierMax` (Lasanc's per-buggy and per-couple prices), and each guest past it adds `extraPerPerson` (half the couple price: a sample rule until Lasanc says what a third rider pays). `photo` is the tour's picture, chosen by eye among the files listed for it in lib/partner-media.json (the activity in frame, no banner or collage, no other site's watermark, recognisable faces only where the tour's point is the people at a table); `photoPosition` is the point a cropping frame keeps (CSS object-position). Lasanc's four airport transfers are on the ride card instead (scripts/build-ride-card.mts).",
+ "tours": [
+  {
+   "id": 101,
+   "productId": "091572c22c3e",
+   "url": "https://lasanc.com.do/activity/091572c22c3e",
+   "name": "City Tour with Food",
+   "folder": "city-tour-with-food",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 95,
+   "minGuests": 2,
+   "priceText": "US$95 per person (US$115 before the sale); groups of two or more",
+   "photo": "12.webp",
+   "photoPosition": "30% 50%",
+   "video": "/media/partners/lasanc/shorts/merengue-dance.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the tour's merengue dancer and a guest dancing on a sunny square: a twirl, then both face the camera hand in hand as he kicks a leg out, from Lasanc's own Instagram reel (docs/partners/lasanc-instagram.json `reels`; lib/partner-media.json `shortOf` 101, pending Lasanc's permission like its photos).",
+   "storyPhoto": "05.webp",
+   "storyPosition": "50% 60%"
+  },
+  {
+   "id": 102,
+   "productId": "104b5187d7cf",
+   "url": "https://lasanc.com.do/activity/104b5187d7cf",
+   "name": "City Tour & Cable Car",
+   "folder": "city-tour-cable-car",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 100,
+   "minGuests": 2,
+   "priceText": "US$100 per person (US$150 before the sale); groups of two or more",
+   "photo": "14.webp",
+   "photoPosition": "28% 50%",
+   "video": "/media/partners/lasanc/shorts/fortress-cannon-bay.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): Fortaleza San Felipe: a cannon aimed out of its embrasure at the sea, then over it to the bay and the domed sentry box, from Lasanc's own YouTube film Xv65ouC9tCg, 510 to 519 s (the plan's `films`; lib/partner-media.json `shortOf` 102, pending Lasanc's permission like its photos).",
+   "storyPhoto": "10.webp",
+   "storyPosition": "50% 40%"
+  },
+  {
+   "id": 103,
+   "productId": "36b6d3a54610",
+   "url": "https://lasanc.com.do/activity/36b6d3a54610",
+   "name": "ATV Single",
+   "folder": "atv-single",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 90,
+   "priceText": "US$90 per ATV, one rider",
+   "photo": "09-card.webp",
+   "photoPosition": "55% 50%",
+   "video": "/media/partners/blue-collar-traveler/shorts/atv-ride-puerto-plata.mp4",
+   "videoWhy": "One continuous take of real footage, as MAPL Tours Jamaica's reels are: from the seat of an ATV in Puerto Plata, its rack and handlebars in front, following a red buggy down a long straight street (Blue Collar Traveler's own YouTube Short MKpMgj1VpLQ, 23.2 to 29.2 s, used with the permission the owner reports, Dec 12 2026: \"Use this video, we have permission\"). lib/partner-media.json `shortOf` 103, pending their written permission. Lasanc's own ATV footage would replace it.",
+   "storyPhoto": "06.webp",
+   "storyPosition": "60% 45%"
+  },
+  {
+   "id": 104,
+   "productId": "39a35d41bcee",
+   "url": "https://lasanc.com.do/activity/39a35d41bcee",
+   "name": "Waterfalls of Damajagua",
+   "folder": "waterfall-damajagua",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 55,
+   "priceText": "US$55 per person (US$60 before the sale)",
+   "photo": "10-card.webp",
+   "photoPosition": "50% 67%",
+   "video": "/media/partners/lasanc/shorts/damajagua-slide.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): guests waiting at the top of a fall, one slides head first down it into the pool, the splash, from Lasanc's own Instagram reel (docs/partners/lasanc-instagram.json `reels`; lib/partner-media.json `shortOf` 104, pending Lasanc's permission like its photos).",
+   "storyPhoto": "18.webp",
+   "storyPosition": "50% 62%"
+  },
+  {
+   "id": 105,
+   "productId": "3c6884fd67b8",
+   "url": "https://lasanc.com.do/activity/3c6884fd67b8",
+   "name": "Buggy per Couple",
+   "folder": "buggy-per-couples",
+   "zone": "puerto_plata",
+   "mode": "group",
+   "rateUsd": 150,
+   "tierMax": 2,
+   "extraPerPerson": 75,
+   "priceText": "US$150 per buggy for two (US$180 before the sale); a four-seat buggy exists, price not shown",
+   "photo": "01-card.webp",
+   "photoPosition": "60% 50%",
+   "video": "/media/partners/lasanc/shorts/buggy-river-plunge.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the driver's view from a buggy: a muddy track, the river ahead under royal palms, then in, brown water over the hood, from Lasanc's own YouTube film 5MU4_v1AtfM, 1374 to 1381.6 s (the plan's `films`; lib/partner-media.json `shortOf` 105, pending Lasanc's permission like its photos).",
+   "storyPhoto": "03.webp",
+   "storyPosition": "45% 55%"
+  },
+  {
+   "id": 106,
+   "productId": "404753bc5a8e",
+   "url": "https://lasanc.com.do/activity/404753bc5a8e",
+   "name": "Puerto Plata City Tour",
+   "folder": "city-tour",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 45,
+   "minGuests": 2,
+   "priceText": "US$45 per person (US$60 before the sale); groups of two or more",
+   "photo": "ig-Cj61ANfrQuH-4-umbrella.webp",
+   "photoPosition": "60% 20%",
+   "video": "/media/video/malecon-coast.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the Malecón and its coast from high above, a stretch of Pixabay film 147197 on the route of every city tour that no other file uses (lib/stock-media.json), with no one in frame.",
+   "storyPhoto": "02.webp",
+   "storyPosition": "50% 65%"
+  },
+  {
+   "id": 107,
+   "productId": "4392be3dfaea",
+   "url": "https://lasanc.com.do/activity/4392be3dfaea",
+   "name": "City Tour & Zip Line",
+   "folder": "city-tour-zip-line",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 130,
+   "minGuests": 2,
+   "priceText": "US$130 per person (US$160 before the sale); groups of two or more",
+   "photo": "zip-line-kid-green-forest.webp",
+   "photoPosition": "50% 40%",
+   "photoStock": {
+    "adobeStock": 247435675,
+    "why": "The owner asked twice for different zip line pictures (Dec 11 2026) and turned down Lasanc's own; no photo of the tour's own park is left. A licensed stock photo of a zip line. Its orange light leak is taken out (the owner: \"I like the image but there is a strange gradient\", then on the evening of Dec 12 2026 \"There is a odd gradient over the child\" of the first repair): since then subtracted as the added light it is."
+   },
+   "video": "/media/partners/lasanc/shorts/cathedral-tower.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): across the square to the Cathedral of San Felipe, its tower against the clouds with the sun behind it, from Lasanc's own YouTube film ASr--u_e8S8, 1033 to 1041 s (the plan's `films`; lib/partner-media.json `shortOf` 107, pending Lasanc's permission like its photos).",
+   "storyPhoto": "05.webp",
+   "storyPosition": "20% 20%"
+  },
+  {
+   "id": 108,
+   "productId": "4dca226d7282",
+   "url": "https://lasanc.com.do/activity/4dca226d7282",
+   "name": "Monkeys Home",
+   "folder": "monkeys-home",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 65,
+   "priceText": "US$65 per person (US$80 before the sale)",
+   "photo": "04-card.webp",
+   "photoPosition": "50% 50%",
+   "video": "/media/partners/wander-world-journeys/shorts/monkey-branch.mp4",
+   "videoWhy": "Two takes of common squirrel monkeys, the kind Lasanc's own Instagram shows at Monkeys Home (owner, Dec 11 2026: \"can you combine the monkey clips?\"): an Adobe Stock take of a monkey eating on a branch (521354056, 30.8 to 39.0 s, licensed), then Wander World Journeys' own footage of two monkeys walking a branch (YouTube Snyx57Wv2fk, 99.95 to 101.45 s, their approval reported by the owner), 9.3 s with a 0.4 s crossfade. Neither is filmed at Monkeys Home; Lasanc's own footage of the park would replace it. lib/partner-media.json `shortOf` 108, pending the couple's written permission.",
+   "storyPhoto": "03.webp",
+   "storyPosition": "50% 45%"
+  },
+  {
+   "id": 109,
+   "productId": "64fc16a0ca33",
+   "url": "https://lasanc.com.do/activity/64fc16a0ca33",
+   "name": "Cable Car (Teleférico)",
+   "folder": "cable-car",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 50,
+   "priceText": "US$50 per person",
+   "photo": "cable-car-over-puerto-plata.webp",
+   "photoPosition": "30% 60%",
+   "photoStock": {
+    "adobeStock": 539044576,
+    "why": "The Puerto Plata cable car itself (Adobe Stock, licensed); the owner turned down Lasanc's photos of guests in the cabin and at the summit (Dec 11 2026)."
+   },
+   "video": "/media/partners/lasanc/shorts/summit-bay-statue.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): from the top of Mount Isabel de Torres: the city and the bay far below, then the turn to the Christ statue on its dome, from Lasanc's own YouTube film i0ysudmhmOI, 19 to 26 s (the plan's `films`; lib/partner-media.json `shortOf` 109, pending Lasanc's permission like its photos).",
+   "storyPhoto": "13.webp",
+   "storyPosition": "50% 60%"
+  },
+  {
+   "id": 110,
+   "productId": "7aa355b4f884",
+   "url": "https://lasanc.com.do/activity/7aa355b4f884",
+   "name": "City Tour & ATV Double",
+   "folder": "city-tour-atv",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 180,
+   "minGuests": 2,
+   "priceText": "US$180 per person as labelled (US$200 before the sale); groups of two or more, two riders to an ATV",
+   "photo": "independencia-central-park.webp",
+   "photoPosition": "50% 50%",
+   "photoStock": {
+    "adobeStock": 504418102,
+    "why": "Independencia Central Park, a stop the tour names (Adobe Stock, licensed); every unmasked ATV photo of Lasanc's shows the guest of the picture the owner asked to change, or 112's pair."
+   },
+   "video": "/media/video/san-felipe-park.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the seafront park at San Felipe from the air, a stretch of Pixabay film 146792 on the route of every city tour that no other file uses (lib/stock-media.json), with no one in frame.",
+   "storyPhoto": "06.webp",
+   "storyPosition": "52% 35%"
+  },
+  {
+   "id": 111,
+   "productId": "99df5d494985",
+   "url": "https://lasanc.com.do/activity/99df5d494985",
+   "name": "Waterfalls Damajagua, Food & Zip Line",
+   "folder": "damajagua-food-zip-line",
+   "zone": "puerto_plata",
+   "mode": "per_person",
+   "rateUsd": 99,
+   "priceText": "US$99 per person (US$115 before the sale)",
+   "photo": "ig-DcKMUUyjvcJ.webp",
+   "photoPosition": "50% 50%",
+   "video": "/media/partners/lasanc/shorts/damajagua-rock-slide.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the rock slide at Damajagua, camera still beside it: two guests slide down the cascade into the turquoise pool, from Lasanc's own YouTube film 8pCgbqaWvzM, 792 to 804 s (the plan's `films`; lib/partner-media.json `shortOf` 111, pending Lasanc's permission like its photos).",
+   "storyPhoto": "05.webp",
+   "storyPosition": "50% 75%"
+  },
+  {
+   "id": 112,
+   "productId": "b9d7fe097ddd",
+   "url": "https://lasanc.com.do/activity/b9d7fe097ddd",
+   "name": "Waterfalls Damajagua & ATV Double",
+   "folder": "damajagua-atv",
+   "zone": "puerto_plata",
+   "mode": "group",
+   "rateUsd": 220,
+   "tierMax": 2,
+   "extraPerPerson": 110,
+   "minGuests": 2,
+   "priceText": "US$220 per couple (US$250 before the sale); groups of two or more",
+   "photo": "atv-single-11-card.webp",
+   "photoPosition": "12% 10%",
+   "photoFromPage": {
+    "productId": "36b6d3a54610",
+    "name": "ATV Single",
+    "why": "The tour's ATV ride is Lasanc's ATV trail; every ATV photo on the tour's own page shows riders with their faces covered (Dec 11 2026)."
+   },
+   "video": "/media/partners/lasanc/shorts/damajagua-big-jump.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the big fall at Damajagua from the pool, camera still: two guests jump from the platform, arms wide, and hit the water, from Lasanc's own YouTube film -CVUyyUbGDk, 452 to 463.8 s (the plan's `films`; lib/partner-media.json `shortOf` 112, pending Lasanc's permission like its photos).",
+   "storyPhoto": "02.webp",
+   "storyPosition": "45% 35%"
+  },
+  {
+   "id": 113,
+   "productId": "cf95a3a102cd",
+   "url": "https://lasanc.com.do/activity/cf95a3a102cd",
+   "name": "Waterfalls Damajagua & City Tour",
+   "folder": "damajagua-city-tour",
+   "zone": "puerto_plata",
+   "mode": "group",
+   "rateUsd": 170,
+   "tierMax": 2,
+   "extraPerPerson": 85,
+   "minGuests": 2,
+   "priceText": "US$170 per couple; groups of two or more",
+   "photo": "11-card.webp",
+   "photoPosition": "50% 45%",
+   "video": "/media/partners/lasanc/shorts/damajagua-last-fall.mp4",
+   "videoWhy": "One continuous clip of real footage, as MAPL Tours Jamaica's reels are (owner, Dec 11 2026: \"I do not like the moving images on the reels, make them like the jamaica site\"): the last fall at Damajagua: guests on the platform, one slides down the fall, the splash, then a jump into the pool, from Lasanc's own YouTube film zJJ8SpzgMlI, 189 to 199.5 s (the plan's `films`; lib/partner-media.json `shortOf` 113, pending Lasanc's permission like its photos).",
+   "storyPhoto": "13.webp",
+   "storyPosition": "40% 45%"
+  }
+ ],
+ "photos": {
+  "note": "Every Lasanc photo we keep, by tour id: the tour's picture first, then the ones the site uses elsewhere (the home hero, the page banners, the city tile). Lasanc's own file numbers (01 is the first photo on its page). A photo Lasanc shows on two pages is kept once, under the first tour that uses it (Dec 10 2026: the cave pool, the zip-line rider and the view from Mount Isabel were each on two or three pages). On Dec 10 2026 every one was graded from Lasanc's original (scripts/media/grade_photo.py; lib/partner-media.json `edit`), 104's picture became a photo from Lasanc's own Instagram (docs/partners/lasanc-instagram.json; the ig- prefix names the post), and the culture section's cigar roller (108's 13) gave way to the City Tour's dancer (106's 05). Evening of Dec 10 2026 (the owner: \"I do not like the images chosen for the tours\", keeping the dancer and the buggy): eleven pictures chosen again to that standard, guests in the action with faces clear of the card's buttons, each showing a stop or an activity its description names; 106's from Lasanc's Instagram (Umbrella Street), 104's Instagram photo given up. Dec 11 2026 (the owner: \"Use a different image for the zipline tours\"): 107 opens on a girl grinning on the zip line platform over the valley (02) and 111 on a guest smiling beside a fall at Damajagua (15); the earlier pictures (07, 06-close) stay as the sources of the upsell email's cuts. Later on Dec 11 2026 (the owner: \"Change the image for\" 112, 106 and 109): 112 opens on two guests sharing an ATV through the mud, from Lasanc's ATV Single page (the tour's `photoFromPage`: its own page's ATV riders all cover their faces); 106 on a boy with a macaw on Umbrella Street (the third photo of Lasanc's Instagram 'City Tour' post); 109 on a guest 'holding' the Christ statue at the summit (08). Dec 12 2026 (owner: \"There should be no cut off faces\", and new pictures for 104, 106, 107, 109, 110 and 111): every crop the site makes of a tour's picture was checked for cut faces (OpenCV's YuNet, at the 4:3 card, the 3:4 poster and the Trending widths) and each crop point chosen to cut none; 104 opens on two guests cheering in the gorge (10), 106 on a guest laughing under a rainbow umbrella (the fourth photo of the Instagram post); 107, 109, 110 and 111 open on licensed Adobe Stock photos (`photoStock`), the files in public/media/partners/adobe-stock: two zip lines, the Puerto Plata cable car, Independencia Central Park. The pictures given to 106, 107, 109 and 111 on Dec 11 (ig-Cj61ANfrQuH-3, 02, 08, 15) went back to the snapshots. Later on Dec 12 2026: 107's stock photo had its orange light leak taken out (the owner liked the picture, not \"a strange gradient\"), and 111 opens on Lasanc's own Instagram photo of a guest flying into the pool at Damajagua while the group cheers (owner: \"Use a better image\"). Evening of Dec 12 2026: 107's light leak was taken out again, subtracted as added light (zip-line-kid-green-forest.webp), where the first repair had divided it out and left a haze and a reddish patch by the child (\"There is a odd gradient over the child\"); and the culture band took the Puerto Plata tile's Umbrella Street (106's 03; owner: \"This image should be the one for the city with the umbrella\", then \"Use the image with no people inside\"), the tile taking the painted house front (Adobe Stock 617908747) the band had shown.",
+  "101": [
+   "12.webp",
+   "10.webp",
+   "17.webp"
+  ],
+  "102": [
+   "14.webp",
+   "10.webp"
+  ],
+  "103": [
+   "09-card.webp",
+   "06.webp",
+   "02.webp"
+  ],
+  "104": [
+   "10-card.webp",
+   "06.webp",
+   "18.webp",
+   "01.webp"
+  ],
+  "105": [
+   "01-card.webp",
+   "05.webp",
+   "13.webp"
+  ],
+  "106": [
+   "ig-Cj61ANfrQuH-4-umbrella.webp",
+   "ig-Cj61ANfrQuH-5.webp",
+   "12.webp",
+   "03.webp",
+   "10.webp",
+   "05.webp"
+  ],
+  "107": [
+   "07.webp",
+   "03.webp"
+  ],
+  "108": [
+   "04-card.webp",
+   "17.webp"
+  ],
+  "109": [
+   "06.webp",
+   "01.webp",
+   "04.webp",
+   "20.webp"
+  ],
+  "110": [
+   "11.webp",
+   "07.webp"
+  ],
+  "111": [
+   "ig-DcKMUUyjvcJ.webp",
+   "06-close.webp",
+   "06.webp"
+  ],
+  "112": [
+   "atv-single-11-card.webp",
+   "08.webp",
+   "14.webp"
+  ],
+  "113": [
+   "11-card.webp",
+   "15.webp",
+   "14.webp"
+  ]
+ },
+ "films": {
+  "note": "Lasanc's own films on YouTube that the tour reels play (Dec 10 2026), each read from its public watch page. The channel is named Lasanc Tranfers Tours (Alfredo Sanchez): Alfredo Sanchez is the name on Lasanc's Instagram posts and in its Facebook address (alfred.transfer.tours), and the films carry Lasanc's logo and its guides' shirts. lasanc.com.do itself links only Instagram and Facebook, so Lasanc is asked to confirm the channel is theirs when it grants permission for its media (GO-LIVE.md). A film is used only if YouTube serves it at 1080p or more (a reel crops the middle third of a landscape film to fill a phone, so 720p shows soft; the zip line film 4RMNaSTQrro, 720p at most, is left out for that reason), and only the stretch chosen frame by frame from its storyboard: each tour's youtubeStart and youtubeEnd, clear of title and closing cards, posed group photos and a guide talking to the camera. The reel shows the film from youtubeStart + 4 s (lib/reel-film FILM_SETTLE_S) to youtubeEnd, then goes back to youtubeStart under the tour's photo. Since Dec 10 2026 a tour's reel can instead play a self-hosted clip (`video`, its files in public/media/video and its source in lib/stock-media.json), which starts at once: tours 101 and 106 played Pixabay films of the Malecón and San Felipe (on their route) in place of Lasanc's city-tour film Xv65ouC9tCg, which YouTube's own title and buttons covered for its first 4 s (106 still does; since Dec 11 2026 101 plays Lasanc's own film of its merengue dancer). With a film, the tour's clip is the film's cover until the film shows (lib/experiences reelMedia). Since Dec 11 2026 no tour plays a film: the owner answered \"Yes\" to taking them off (they show Lasanc's guests and carry its logo, and YouTube's player takes 5 to 6 s to show them). Each film's stretch is kept under its `playedBy` as a record; the reel's film code (lib/reel-film) stays for a film Lasanc licenses later. Since the evening of Dec 11 2026 seven tours' reels play a self-hosted clip cut from one of these films (`cutFor`; the owner: \"yes download them\", then \"do these yourselves\"): each film was read frame by frame at 360p, only the stretch used was downloaded at 2160p, and it was cut to one continuous take with no logo or caption in frame (the buggy hire firm's stickers, a cruise line's name, the print on the backs of the park's life jackets and the films' own captions all stay out). One film serves one tour; zJJ8SpzgMlI, whose stretch 104's reel embedded until Dec 11 (`playedBy`), now serves 113 alone. Since Dec 12 2026 two films also give the home hero a stretch each (`heroCut`, lib/partner-media.json `hero`), never a second the tour's own clip plays.",
+  "channel": {
+   "name": "Lasanc Tranfers Tours (Alfredo Sanchez)",
+   "channelId": "UCGea6gYAy3KaLZT-m8Xyi1g",
+   "url": "https://www.youtube.com/channel/UCGea6gYAy3KaLZT-m8Xyi1g"
+  },
+  "list": {
+   "zJJ8SpzgMlI": {
+    "title": "Waterfalls Damajagua!!",
+    "published": "2024-10-12",
+    "lengthS": 205,
+    "maxHeight": 2160,
+    "width": 3240,
+    "height": 2160,
+    "contents": "0-4 s a posed group photo with Lasanc's logo; 6-46 s the walk in (faces, caption \"7 Waterfalls Damajagua\"); 48-104 s the slides down the canyon (close-ups, caption \"Slide\"); 106-200 s the last waterfall and its pool, guests jumping and sliding in, seen wide (caption \"Slide or Jump\", under the reel's title plate); 202-205 s a posed group photo.",
+    "playedBy": {
+     "tour": 104,
+     "from": 106,
+     "to": 199,
+     "why": "The last waterfall and its pool, seen wide, guests jumping and sliding in: from the first frame after the canyon slides to the last before the closing group photo at 202 s.",
+     "until": "2026-12-11"
+    },
+    "cutFor": {
+     "tour": 113,
+     "from": 189.0,
+     "to": 199.5,
+     "files": [
+      "/media/partners/lasanc/shorts/m/damajagua-last-fall.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-last-fall.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-last-fall.webp",
+      "/media/partners/lasanc/shorts/c/damajagua-last-fall.mp4"
+     ],
+     "shows": "The last fall at Damajagua: guests on the platform, one slides down the fall, the splash, then a jump into the pool.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: the film's black bars and its caption (y 1991 on) stay out; the guests face the camera, so the print on the backs of the park's life jackets does not show."
+    }
+   },
+   "hLWZe0vC3Eo": {
+    "title": "Dunne Buggy Excursion in Puerto Plata enjoy it!",
+    "published": "2024-09-02",
+    "lengthS": 177,
+    "maxHeight": 1080,
+    "width": 1920,
+    "height": 1080,
+    "contents": "0 s black; 2-166 s buggies through mud, water and fields, shot from the trailside (Lasanc's logo in the bottom-left corner, outside a portrait crop); 168-176 s guests posing to camera; 178 s black.",
+    "playedBy": {
+     "tour": 105,
+     "from": 2,
+     "to": 165,
+     "why": "Buggies through mud and water, shot from the trailside: from the first frame after the black opening to the last before guests pose to camera at 168 s.",
+     "until": "2026-12-11"
+    }
+   },
+   "Xv65ouC9tCg": {
+    "title": "City Tour Omar Family!!",
+    "published": "2024-10-24",
+    "lengthS": 867,
+    "maxHeight": 2160,
+    "width": 3840,
+    "height": 2160,
+    "contents": "A walking city tour with place captions at the bottom left: Pink Street, Parasol Street, a coffee and chocolate shop, Central Park, Fortaleza San Felipe (its museum, then the ramparts and cannons over the bay, 470-552 s, with a Celebrity cruise ship at the Taino Bay pier), the guide talking to camera in Lasanc's shirt, a chocolate factory, the van.",
+    "cutFor": {
+     "tour": 102,
+     "from": 510.0,
+     "to": 519.0,
+     "files": [
+      "/media/partners/lasanc/shorts/m/fortress-cannon-bay.mp4",
+      "/media/partners/lasanc/shorts/m/fortress-cannon-bay.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/fortress-cannon-bay.webp",
+      "/media/partners/lasanc/shorts/c/fortress-cannon-bay.mp4"
+     ],
+     "shows": "Fortaleza San Felipe: a cannon aimed out of its embrasure at the sea, then over it to the bay and the domed sentry box.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: the cruise ship at the Taino Bay pier (its line's name on the hull) never enters the phone's window, and the wider card stops at 515.5 s, before it nears; the film's place captions (bottom left) come only before and after the stretch."
+    }
+   },
+   "5MU4_v1AtfM": {
+    "title": "Dune Buggy Puerto Plata!!!",
+    "published": "2024-11-01",
+    "lengthS": 1453,
+    "maxHeight": 2160,
+    "width": 3840,
+    "height": 2160,
+    "contents": "A buggy outing: posed group photos, a caption (20 s); the drive seen from the seat (the roll bar, the hood with a light switch screwed to it); mud and river crossings seen from the bank (1388-1453 s), the buggies with their hire firm's stickers on their sides; a beach stop; villages.",
+    "cutFor": {
+     "tour": 105,
+     "from": 1374.0,
+     "to": 1381.6,
+     "files": [
+      "/media/partners/lasanc/shorts/m/buggy-river-plunge.mp4",
+      "/media/partners/lasanc/shorts/m/buggy-river-plunge.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/buggy-river-plunge.webp",
+      "/media/partners/lasanc/shorts/c/buggy-river-plunge.mp4"
+     ],
+     "shows": "The driver's view from a buggy: a muddy track, the river ahead under royal palms, then in, brown water over the hood.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: seen from the bank the buggies carry their hire firm's stickers (Larimar Caribbean Adventures) on their sides, so the clip is the view from the seat, where none shows; the light switch screwed to the hood (a maker's name on it) stays out of both windows."
+    }
+   },
+   "ASr--u_e8S8": {
+    "title": "City Tour Fun!!",
+    "published": "2024-10-29",
+    "lengthS": 1989,
+    "maxHeight": 2160,
+    "width": 3840,
+    "height": 2160,
+    "contents": "A city tour: Puerto Plata from the van (dashboard views), Pink Street, Umbrella Street, a crowded shop, the cathedral and Central Park (1021-1077 s, one take), then a chocolate factory and shops full of branded goods.",
+    "cutFor": {
+     "tour": 107,
+     "from": 1033.0,
+     "to": 1041.0,
+     "files": [
+      "/media/partners/lasanc/shorts/m/cathedral-tower.mp4",
+      "/media/partners/lasanc/shorts/m/cathedral-tower.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/cathedral-tower.webp",
+      "/media/partners/lasanc/shorts/c/cathedral-tower.mp4"
+     ],
+     "shows": "Across the square to the Cathedral of San Felipe, its tower against the clouds with the sun behind it.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: no sign or brand is in frame; the people by the cathedral are passers-by, small."
+    },
+    "heroCut": {
+     "from": 825.22,
+     "to": 826.62,
+     "files": [
+      "/media/partners/hero/north-coast-1080.mp4",
+      "/media/partners/hero/north-coast-720.mp4",
+      "/media/partners/hero/north-coast-540.mp4",
+      "/media/partners/hero/north-coast-phone.mp4",
+      "/media/partners/hero/north-coast-phone.hevc.mp4",
+      "/media/partners/hero/north-coast.webp",
+      "/media/partners/hero/north-coast-phone.webp"
+     ],
+     "shows": "Umbrella Street: looking up at its rainbow umbrellas against the sky, pink bougainvillea at the side; the hero's fifth shot, in 2x slow motion, the window clear of a sign with the street's Instagram name and of a lettered mural. No one is in frame.",
+     "downloaded": "Dec 12 2026 at 2160p, 816 to 829 s only, video only (yt-dlp 2026.12.06).",
+     "why": "The home hero (owner, Dec 12 2026: \"I do not like this clip int he hero, use a different one\", of the coast shot before it). Seconds the tour's reel (1033 to 1041) never plays."
+    }
+   },
+   "i0ysudmhmOI": {
+    "title": "What's on the Puerto Plata cable car mountain?",
+    "published": "2025-06-06",
+    "lengthS": 345,
+    "maxHeight": 2160,
+    "width": 3840,
+    "height": 2160,
+    "contents": "0-4 s a title card; 4-90 s the top of Mount Isabel de Torres under a red caption at the bottom left (\"Part of the the cable car\"): the view over the city and the bay, the Christ statue on its dome, the path along the edge, the guide talking to camera in Lasanc's shirt (55-80 s); 95-280 s the botanical gardens and a cave; 320-345 s the car park. No shot of the cable car's cabins.",
+    "cutFor": {
+     "tour": 109,
+     "from": 19.0,
+     "to": 26.0,
+     "files": [
+      "/media/partners/lasanc/shorts/m/summit-bay-statue.mp4",
+      "/media/partners/lasanc/shorts/m/summit-bay-statue.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/summit-bay-statue.webp",
+      "/media/partners/lasanc/shorts/c/summit-bay-statue.mp4"
+     ],
+     "shows": "From the top of Mount Isabel de Torres: the city and the bay far below, then the turn to the Christ statue on its dome.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: the film's red caption (y 1975 to 2112) stays under both windows."
+    }
+   },
+   "8pCgbqaWvzM": {
+    "title": "Fun day with these 16 girls Waterfalls Damajagua!!",
+    "published": "2025-06-17",
+    "lengthS": 849,
+    "maxHeight": 2160,
+    "width": 3840,
+    "height": 2160,
+    "contents": "The walk in and selfies; a green-lit cave pool (126-233 s); canyon pools close up, the park's printed life jackets; the big fall from the pool (573-735 s, drops on the lens at times); the rock slide from beside it, camera still (735-843 s), guests sliding down one by one; a closing group photo.",
+    "cutFor": {
+     "tour": 111,
+     "from": 792.0,
+     "to": 804.0,
+     "files": [
+      "/media/partners/lasanc/shorts/m/damajagua-rock-slide.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-rock-slide.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-rock-slide.webp",
+      "/media/partners/lasanc/shorts/c/damajagua-rock-slide.mp4"
+     ],
+     "shows": "The rock slide at Damajagua, camera still beside it: two guests slide down the cascade into the turquoise pool.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: the guide at the top left stays out; the guests in the pool face the camera, so the print on the backs of the park's life jackets does not show."
+    },
+    "heroCut": {
+     "from": 830.583,
+     "to": 831.983,
+     "files": [
+      "/media/partners/hero/north-coast-1080.mp4",
+      "/media/partners/hero/north-coast-720.mp4",
+      "/media/partners/hero/north-coast-540.mp4",
+      "/media/partners/hero/north-coast-phone.mp4",
+      "/media/partners/hero/north-coast-phone.hevc.mp4",
+      "/media/partners/hero/north-coast.webp",
+      "/media/partners/hero/north-coast-phone.webp"
+     ],
+     "shows": "A guest slides on her back down the rock slide into the pool (the jackets' print is underneath); the hero's fourth shot, in 2x slow motion, after a guide at the top has walked out of frame and before a plank in the pool comes in.",
+     "why": "The home hero (owner, Dec 11 2026). Seconds the tour's reel (792 to 804) never plays."
+    }
+   },
+   "-CVUyyUbGDk": {
+    "title": "Family 19 people Waterfalls Damajagua!",
+    "published": "2024-10-17",
+    "lengthS": 777,
+    "maxHeight": 2160,
+    "width": 3840,
+    "height": 2160,
+    "contents": "A posed group photo under a caption (0-5 s); the slides down the canyon, close up, guests in the park's printed life jackets; the big fall from the pool, camera still (414-535 s), guests jumping from the platform one by one, drops on the lens at 510 and 530 s; the lower falls; a closing group photo.",
+    "cutFor": {
+     "tour": 112,
+     "from": 452.0,
+     "to": 463.8,
+     "files": [
+      "/media/partners/lasanc/shorts/m/damajagua-big-jump.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-big-jump.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-big-jump.webp",
+      "/media/partners/lasanc/shorts/c/damajagua-big-jump.mp4"
+     ],
+     "shows": "The big fall at Damajagua from the pool, camera still: two guests jump from the platform, arms wide, and hit the water.",
+     "downloaded": "Dec 11 2026 at 2160p, only the minutes used, video only (yt-dlp 2026.12.06; the owner: \"yes download them\" (Lasanc's YouTube films), then \"do these yourselves\").",
+     "why": "One take with no logo or caption in frame: the guests jump face on, so the print on the backs of the park's life jackets does not show; a swimmer shows only a helmet."
+    },
+    "heroCut": {
+     "from": 470.35,
+     "to": 472.45,
+     "files": [
+      "/media/partners/hero/north-coast-1080.mp4",
+      "/media/partners/hero/north-coast-720.mp4",
+      "/media/partners/hero/north-coast-540.mp4",
+      "/media/partners/hero/north-coast-phone.mp4",
+      "/media/partners/hero/north-coast-phone.hevc.mp4",
+      "/media/partners/hero/north-coast.webp",
+      "/media/partners/hero/north-coast-phone.webp"
+     ],
+     "shows": "A guest jumps from the platform into the big pool, face on (the jackets' print is on the back), and the splash; the hero's second shot, in 2x slow motion.",
+     "why": "The home hero (owner, Dec 11 2026: \"can you use these and some clips from the youtube video? I need everything to be award winning\"). Seconds the tour's reel (452 to 463.8) never plays."
+    }
+   }
+  }
+ }
+}

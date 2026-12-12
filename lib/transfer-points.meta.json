@@ -1,0 +1,397 @@
+{
+ "about": "Where each ride-card hotel row stands, for pricing a place that is not on the rate card as the nearest hotel that is (lib/unlisted-place-server). Built by scripts/build-ride-card.mts from docs/partners/dr-hotels.json; the site loads lib/transfer-points.json only, never this file.",
+ "credit": "© OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright).",
+ "sources": "Hotel points: OpenStreetMap features found by name through Nominatim and read by hand (docs/partners/dr-hotels.json, Dec 5 2026). Each row of a hotel (one per airport it is sold from) stands on the same point.",
+ "points": {
+  "pop-aparta-hotel-lomar": {
+   "src": "osm:node/3685285263",
+   "name": "Aparta Hotel Lomar"
+  },
+  "sti-aparta-hotel-lomar": {
+   "src": "osm:node/3685285263",
+   "name": "Aparta Hotel Lomar"
+  },
+  "sdq-aparta-hotel-lomar": {
+   "src": "osm:node/3685285263",
+   "name": "Aparta Hotel Lomar"
+  },
+  "puj-aparta-hotel-lomar": {
+   "src": "osm:node/3685285263",
+   "name": "Aparta Hotel Lomar"
+  },
+  "pop-barcelo-puerto-plata": {
+   "src": "osm:node/2998191668",
+   "name": "Barceló Puerto Plata"
+  },
+  "pop-be-live-collection-marien": {
+   "src": "osm:node/1207422127",
+   "name": "Be Live Collection Marien"
+  },
+  "pop-blue-jacktar": {
+   "src": "osm:way/320381815",
+   "name": "Blue JackTar"
+  },
+  "pop-bluebay-villas-doradas": {
+   "src": "osm:way/1359831808",
+   "name": "BlueBay Villas Doradas"
+  },
+  "pop-cooee-at-grand-paradise-playa-dorada": {
+   "src": "osm:node/5181801658",
+   "name": "Cooee at Grand Paradise Playa Dorada"
+  },
+  "pop-iberostar-waves-costa-dorada": {
+   "src": "osm:way/136390467",
+   "name": "Iberostar Waves Costa Dorada"
+  },
+  "pop-occidental-allegro-playa-dorada": {
+   "src": "osm:way/33120922",
+   "name": "Occidental Allegro Playa Dorada"
+  },
+  "pop-vh-gran-ventana-beach-resort": {
+   "src": "osm:node/2998191669",
+   "name": "VH Gran Ventana Beach Resort"
+  },
+  "sti-barcelo-puerto-plata": {
+   "src": "osm:node/2998191668",
+   "name": "Barceló Puerto Plata"
+  },
+  "sti-be-live-collection-marien": {
+   "src": "osm:node/1207422127",
+   "name": "Be Live Collection Marien"
+  },
+  "sti-blue-jacktar": {
+   "src": "osm:way/320381815",
+   "name": "Blue JackTar"
+  },
+  "sti-bluebay-villas-doradas": {
+   "src": "osm:way/1359831808",
+   "name": "BlueBay Villas Doradas"
+  },
+  "sti-cooee-at-grand-paradise-playa-dorada": {
+   "src": "osm:node/5181801658",
+   "name": "Cooee at Grand Paradise Playa Dorada"
+  },
+  "sti-iberostar-waves-costa-dorada": {
+   "src": "osm:way/136390467",
+   "name": "Iberostar Waves Costa Dorada"
+  },
+  "sti-occidental-allegro-playa-dorada": {
+   "src": "osm:way/33120922",
+   "name": "Occidental Allegro Playa Dorada"
+  },
+  "sti-vh-gran-ventana-beach-resort": {
+   "src": "osm:node/2998191669",
+   "name": "VH Gran Ventana Beach Resort"
+  },
+  "sdq-barcelo-puerto-plata": {
+   "src": "osm:node/2998191668",
+   "name": "Barceló Puerto Plata"
+  },
+  "sdq-be-live-collection-marien": {
+   "src": "osm:node/1207422127",
+   "name": "Be Live Collection Marien"
+  },
+  "sdq-blue-jacktar": {
+   "src": "osm:way/320381815",
+   "name": "Blue JackTar"
+  },
+  "sdq-bluebay-villas-doradas": {
+   "src": "osm:way/1359831808",
+   "name": "BlueBay Villas Doradas"
+  },
+  "sdq-cooee-at-grand-paradise-playa-dorada": {
+   "src": "osm:node/5181801658",
+   "name": "Cooee at Grand Paradise Playa Dorada"
+  },
+  "sdq-iberostar-waves-costa-dorada": {
+   "src": "osm:way/136390467",
+   "name": "Iberostar Waves Costa Dorada"
+  },
+  "sdq-occidental-allegro-playa-dorada": {
+   "src": "osm:way/33120922",
+   "name": "Occidental Allegro Playa Dorada"
+  },
+  "sdq-vh-gran-ventana-beach-resort": {
+   "src": "osm:node/2998191669",
+   "name": "VH Gran Ventana Beach Resort"
+  },
+  "puj-barcelo-puerto-plata": {
+   "src": "osm:node/2998191668",
+   "name": "Barceló Puerto Plata"
+  },
+  "puj-be-live-collection-marien": {
+   "src": "osm:node/1207422127",
+   "name": "Be Live Collection Marien"
+  },
+  "puj-blue-jacktar": {
+   "src": "osm:way/320381815",
+   "name": "Blue JackTar"
+  },
+  "puj-bluebay-villas-doradas": {
+   "src": "osm:way/1359831808",
+   "name": "BlueBay Villas Doradas"
+  },
+  "puj-cooee-at-grand-paradise-playa-dorada": {
+   "src": "osm:node/5181801658",
+   "name": "Cooee at Grand Paradise Playa Dorada"
+  },
+  "puj-iberostar-waves-costa-dorada": {
+   "src": "osm:way/136390467",
+   "name": "Iberostar Waves Costa Dorada"
+  },
+  "puj-occidental-allegro-playa-dorada": {
+   "src": "osm:way/33120922",
+   "name": "Occidental Allegro Playa Dorada"
+  },
+  "puj-vh-gran-ventana-beach-resort": {
+   "src": "osm:node/2998191669",
+   "name": "VH Gran Ventana Beach Resort"
+  },
+  "pop-lifestyle-holidays-vacation-resort": {
+   "src": "osm:node/1405141122",
+   "name": "Lifestyle Holidays Vacation Resort"
+  },
+  "sti-lifestyle-holidays-vacation-resort": {
+   "src": "osm:node/1405141122",
+   "name": "Lifestyle Holidays Vacation Resort"
+  },
+  "sdq-lifestyle-holidays-vacation-resort": {
+   "src": "osm:node/1405141122",
+   "name": "Lifestyle Holidays Vacation Resort"
+  },
+  "puj-lifestyle-holidays-vacation-resort": {
+   "src": "osm:node/1405141122",
+   "name": "Lifestyle Holidays Vacation Resort"
+  },
+  "pop-riu-bachata": {
+   "src": "osm:node/354627549",
+   "name": "Riu Bachata"
+  },
+  "pop-riu-mambo": {
+   "src": "osm:node/349129742",
+   "name": "Riu Mambo"
+  },
+  "pop-riu-merengue": {
+   "src": "osm:node/354627440",
+   "name": "Riu Merengue"
+  },
+  "sti-riu-bachata": {
+   "src": "osm:node/354627549",
+   "name": "Riu Bachata"
+  },
+  "sti-riu-mambo": {
+   "src": "osm:node/349129742",
+   "name": "Riu Mambo"
+  },
+  "sti-riu-merengue": {
+   "src": "osm:node/354627440",
+   "name": "Riu Merengue"
+  },
+  "sdq-riu-bachata": {
+   "src": "osm:node/354627549",
+   "name": "Riu Bachata"
+  },
+  "sdq-riu-mambo": {
+   "src": "osm:node/349129742",
+   "name": "Riu Mambo"
+  },
+  "sdq-riu-merengue": {
+   "src": "osm:node/354627440",
+   "name": "Riu Merengue"
+  },
+  "puj-riu-bachata": {
+   "src": "osm:node/354627549",
+   "name": "Riu Bachata"
+  },
+  "puj-riu-mambo": {
+   "src": "osm:node/349129742",
+   "name": "Riu Mambo"
+  },
+  "puj-riu-merengue": {
+   "src": "osm:node/354627440",
+   "name": "Riu Merengue"
+  },
+  "pop-ahnvee-resort-and-sports": {
+   "src": "osm:node/5343543031",
+   "name": "Ahnvee Resort & Sports"
+  },
+  "pop-casa-marina-beach-and-reef": {
+   "src": "osm:way/204089278",
+   "name": "Casa Marina Beach & Reef"
+  },
+  "sti-ahnvee-resort-and-sports": {
+   "src": "osm:node/5343543031",
+   "name": "Ahnvee Resort & Sports"
+  },
+  "sti-casa-marina-beach-and-reef": {
+   "src": "osm:way/204089278",
+   "name": "Casa Marina Beach & Reef"
+  },
+  "sdq-ahnvee-resort-and-sports": {
+   "src": "osm:node/5343543031",
+   "name": "Ahnvee Resort & Sports"
+  },
+  "sdq-casa-marina-beach-and-reef": {
+   "src": "osm:way/204089278",
+   "name": "Casa Marina Beach & Reef"
+  },
+  "puj-ahnvee-resort-and-sports": {
+   "src": "osm:node/5343543031",
+   "name": "Ahnvee Resort & Sports"
+  },
+  "puj-casa-marina-beach-and-reef": {
+   "src": "osm:way/204089278",
+   "name": "Casa Marina Beach & Reef"
+  },
+  "pop-albatros-cabarete-apartahotel": {
+   "src": "osm:way/279441521",
+   "name": "Albatros Cabarete Apartahotel"
+  },
+  "pop-viva-tangerine-by-wyndham": {
+   "src": "osm:way/659053800",
+   "name": "Viva Tangerine by Wyndham"
+  },
+  "sti-albatros-cabarete-apartahotel": {
+   "src": "osm:way/279441521",
+   "name": "Albatros Cabarete Apartahotel"
+  },
+  "sti-viva-tangerine-by-wyndham": {
+   "src": "osm:way/659053800",
+   "name": "Viva Tangerine by Wyndham"
+  },
+  "sdq-albatros-cabarete-apartahotel": {
+   "src": "osm:way/279441521",
+   "name": "Albatros Cabarete Apartahotel"
+  },
+  "sdq-viva-tangerine-by-wyndham": {
+   "src": "osm:way/659053800",
+   "name": "Viva Tangerine by Wyndham"
+  },
+  "puj-albatros-cabarete-apartahotel": {
+   "src": "osm:way/279441521",
+   "name": "Albatros Cabarete Apartahotel"
+  },
+  "puj-viva-tangerine-by-wyndham": {
+   "src": "osm:way/659053800",
+   "name": "Viva Tangerine by Wyndham"
+  }
+ },
+ "unplaced": {
+  "pop-beach-house-resort-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-casa-colonial-beach-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-celuisma-tropical-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-dr-nights-exotic-resort-and-private-villas": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-emotions-by-hodelpa-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-residencial-coral": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-sunscape-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-three-sisters-condos": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-viva-heavens-by-wyndham": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-beach-house-resort-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-casa-colonial-beach-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-celuisma-tropical-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-dr-nights-exotic-resort-and-private-villas": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-emotions-by-hodelpa-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-residencial-coral": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-sunscape-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-three-sisters-condos": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-viva-heavens-by-wyndham": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-beach-house-resort-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-casa-colonial-beach-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-celuisma-tropical-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-dr-nights-exotic-resort-and-private-villas": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-emotions-by-hodelpa-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-residencial-coral": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-sunscape-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-three-sisters-condos": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-viva-heavens-by-wyndham": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-beach-house-resort-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-casa-colonial-beach-and-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-celuisma-tropical-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-dr-nights-exotic-resort-and-private-villas": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-emotions-by-hodelpa-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-residencial-coral": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-sunscape-puerto-plata": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-three-sisters-condos": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-viva-heavens-by-wyndham": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-aqua-village-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-cofresi-eagle-village": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-cofresi-palm-beach-and-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-dominican-dream-villas-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-edificio-coral-cofresi": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-tucan-apartments-costambar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-aqua-village-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-cofresi-eagle-village": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-cofresi-palm-beach-and-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-dominican-dream-villas-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-edificio-coral-cofresi": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-tucan-apartments-costambar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-aqua-village-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-cofresi-eagle-village": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-cofresi-palm-beach-and-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-dominican-dream-villas-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-edificio-coral-cofresi": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-tucan-apartments-costambar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-aqua-village-spa": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-cofresi-eagle-village": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-cofresi-palm-beach-and-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-dominican-dream-villas-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-edificio-coral-cofresi": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-tucan-apartments-costambar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-playabachata-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-senator-puerto-plata-spa-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-alicia-beach-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-anton-reef": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-apartamentos-esmeralda": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-apartamentos-yulimar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-aparthotel-michaela": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-coral-blanco-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-alicia-beach-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-anton-reef": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-apartamentos-esmeralda": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-apartamentos-yulimar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-aparthotel-michaela": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-coral-blanco-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-alicia-beach-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-anton-reef": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-apartamentos-esmeralda": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-apartamentos-yulimar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-aparthotel-michaela": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-coral-blanco-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-alicia-beach-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-anton-reef": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-apartamentos-esmeralda": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-apartamentos-yulimar": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-aparthotel-michaela": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-coral-blanco-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-agualina-kite-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-aqua-bella-hostel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-areca-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-bahia-residence": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-bali-hai-cabarete-townhouses": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "pop-presidential-suites-cabarete": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-agualina-kite-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-aqua-bella-hostel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-areca-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-bahia-residence": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-bali-hai-cabarete-townhouses": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sti-presidential-suites-cabarete": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-agualina-kite-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-aqua-bella-hostel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-areca-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-bahia-residence": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-bali-hai-cabarete-townhouses": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "sdq-presidential-suites-cabarete": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-agualina-kite-resort": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-aqua-bella-hostel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-areca-hotel": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-bahia-residence": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-bali-hai-cabarete-townhouses": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json).",
+  "puj-presidential-suites-cabarete": "No point: not found on OpenStreetMap under this or a former name (docs/partners/dr-hotels.json)."
+ }
+}

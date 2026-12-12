@@ -1,0 +1,1 @@
+- [Media source access](reference_media_source_access.md) — which partner-media sites block our browsers (GYG, Viator, TripAdvisor, Expedia) and which load (Instagram posts, YouTube, Maps)

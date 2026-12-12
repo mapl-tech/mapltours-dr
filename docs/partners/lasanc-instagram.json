@@ -1,0 +1,85 @@
+{
+ "note": "Photos the site uses from Lasanc Transfers Tours' own Instagram account, which lasanc.com.do links to. Owner, Dec 10 2026: \"use even his social media for images and video\". Each post was read on Dec 10 2026 at the largest size its public page shows (1440 px). Instagram labels some of the account's posts 'AI content': none of those is used. Like Lasanc's site photos, these are pending Lasanc's written permission (lib/partner-media.json), and guests in them can be recognised. Until the evening of Dec 10 2026 tour 104 used a post of Aug 4 2024 (four guests under a fall); its picture is now from its own Lasanc page. Since Dec 11 2026 it also records the account's reels the owner saved from Instagram (`reels`): the owner, Dec 11 2026, \"I downloads some videos on my desktop that we can use, also feel free to use videos from anywhere just cut them and optimize them so they do not show any logo or people\". Each was matched to its post by its length and size on the reel's public page; only stretches with no logo in frame are used, each by one tour's short (`uses`, in seconds), and since the owner's \"Yes\" the same day to guests appearing in Lasanc's own videos, guests may be in them.",
+ "account": "https://www.instagram.com/lasanc_transfer_tours/",
+ "posts": [
+  {
+   "url": "https://www.instagram.com/lasanc_transfer_tours/p/Cj61ANfrQuH/?img_index=5",
+   "postedAt": "2022-10-19",
+   "caption": "City Tour",
+   "tour": 106,
+   "file": "/media/partners/lasanc/city-tour/ig-Cj61ANfrQuH-5.webp",
+   "shows": "A couple kissing under a rainbow umbrella on Umbrella Street (Paseo de Doña Blanca), the hanging umbrellas and bougainvillea above them, visitors behind.",
+   "why": "Lasanc's own 'City Tour' post (ten photos, all at Umbrella Street, which tour 106's description names). Chosen on Dec 10 2026 when the owner kept only the dancer and the buggy of the tours' pictures: candid, vivid and at a stop the tour names, where Lasanc's page has only posed groups and an empty street."
+  },
+  {
+   "url": "https://www.instagram.com/lasanc_transfer_tours/p/Cj61ANfrQuH/?img_index=4",
+   "postedAt": "2022-10-19",
+   "caption": "City Tour",
+   "tour": 106,
+   "file": "/media/partners/lasanc/city-tour/ig-Cj61ANfrQuH-4-umbrella.webp",
+   "shows": "A guest laughing as she lifts a rainbow umbrella under the hanging umbrellas of Umbrella Street (Paseo de Doña Blanca), bougainvillea beside her, visitors behind.",
+   "why": "Tour 106's picture since Dec 12 2026: candid, joyful and at a stop the tour names, and no crop of it cuts a face. The boy with a macaw (the third photo, for a day) lost a guest's head in every wide crop; the post's other candid photos are the kissing couple (its picture before) and a guest whose shirt shows a brand's logo."
+  },
+  {
+   "url": "https://www.instagram.com/lasanc_transfer_tours/p/DcKMUUyjvcJ/",
+   "postedAt": "2026-08-17",
+   "caption": "Thanks be to God, we always enjoy what we do!",
+   "tour": 111,
+   "file": "/media/partners/lasanc/damajagua-food-zip-line/ig-DcKMUUyjvcJ.webp",
+   "shows": "A guest flying sideways into the clear pool in the gorge at Damajagua while a dozen guests in helmets and life jackets cheer behind him, arms up.",
+   "why": "Tour 111's picture since Dec 12 2026 (owner: \"Use a better image for Damajagua Falls, Zip Line & Lunch\"): joyful, in the action at a stop the tour names, every face whole in the site's crops."
+  }
+ ],
+ "reels": [
+  {
+   "url": "https://www.instagram.com/lasanc_transfer_tours/reel/C-RW7NYsVNr/",
+   "postedAt": "2024-08-04",
+   "caption": "Waterfalls Damajagua so 🤩 Fun Amber Cove and Taíno Bay! #msccruises #carnivalcruise",
+   "seconds": 81.36,
+   "width": 720,
+   "height": 1280,
+   "saved": "By the owner on Dec 11 2026, from instagram.com in Chrome (the file's download record), as ~/Desktop/MAPL Tours DO/Damajagua Falls Climb, Jump & Slide/Video.mp4 (81.36 s, 720x1280, 30 fps): the length and size of this reel on its public page.",
+   "shows": "A phone video from the pool below a fall at Damajagua: guests in helmets and life jackets swimming, jumping and sliding into the pool, more waiting at the top, a guide in a life jacket printed with a logo, guests' faces close to the lens, and the path up at the end.",
+   "uses": [
+    {
+     "tour": 104,
+     "from": 32.4,
+     "to": 38.6,
+     "files": [
+      "/media/partners/lasanc/shorts/m/damajagua-slide.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-slide.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/damajagua-slide.webp",
+      "/media/partners/lasanc/shorts/c/damajagua-slide.mp4"
+     ],
+     "shows": "Guests waiting at the top of a fall, one slides head first down it into the pool, the splash."
+    }
+   ],
+   "why": "One moment, tour 104's reel clip: a guest sliding head first down a fall at Damajagua (32.4 to 38.6 s). Each reel serves one tour only (owner, Dec 11 2026: \"never reuse video\"); for a few hours the same day other moments of it played in 112 and 113, which show their photos until footage of their own exists. No logo is in frame: the park's printed life jackets (a guide's from 7 to 10 s, a swimmer's at 66 s) are kept out."
+  },
+  {
+   "url": "https://www.instagram.com/lasanc_transfer_tours/reel/DRLpybRjaYY/",
+   "postedAt": "2025-11-17",
+   "caption": "Are you on vacation and don’t know what to do because you didn’t plan ahead? Here are some options for the Dominican Republic: City tour, buggy, ATV, monkeys, zipline, Damajagua waterfalls, beach, and more!",
+   "seconds": 33.03,
+   "width": 720,
+   "height": 1280,
+   "saved": "By the owner on Dec 11 2026, from instagram.com in Chrome, as ~/Desktop/MAPL Tours DO/Puerto Plata City Tour with Lunch/video.mp4 (33.03 s, 720x1280, 30 fps): the length and size of this reel on its public page.",
+   "shows": "A guest dancing merengue with the dancer in green (the dancer of tour 101's picture) on a sunny square, then two posed group photos, at Umbrella Street and outside a restaurant.",
+   "uses": [
+    {
+     "tour": 101,
+     "from": 12.0,
+     "to": 24.0,
+     "files": [
+      "/media/partners/lasanc/shorts/m/merengue-dance.mp4",
+      "/media/partners/lasanc/shorts/m/merengue-dance.hevc.mp4",
+      "/media/partners/lasanc/shorts/m/merengue-dance.webp",
+      "/media/partners/lasanc/shorts/c/merengue-dance.mp4"
+     ],
+     "shows": "The tour's merengue dancer and a guest dancing on a sunny square: a twirl, then both face the camera hand in hand as he kicks a leg out."
+    }
+   ],
+   "why": "The dance, 12.0 to 24.0 s, one take, is tour 101's reel clip (the owner allowed guests in Lasanc's own videos on Dec 11 2026); no logo is in frame (the tour bus at the edge comes in at 24.2 s). The posed group photos after the dance are not used."
+  }
+ ]
+}

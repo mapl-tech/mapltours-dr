@@ -1,0 +1,723 @@
+{
+ "builtAt": "2026-12-10",
+ "source": "Hotels in our transport partner Lasanc Transfers Tours' zones (docs/partners/lasanc-site.json): the north-coast hotels of the list compiled on Dec 5 2026 from Dominican Airport Transfers' place list (`datNames`, where each name was first read), regrouped into Lasanc's zones, with Lasanc's own names for the hotels it lists (`lasancNames`). Points: OpenStreetMap via Nominatim (ODbL).",
+ "airports": [
+  {
+   "code": "POP",
+   "lat": 19.7575463,
+   "lon": -70.5689249,
+   "osm": "way/279767440",
+   "name": "Aeropuerto Internacional General Gregorio Luperón"
+  },
+  {
+   "code": "STI",
+   "lat": 19.405476,
+   "lon": -70.6037219,
+   "osm": "way/49364851",
+   "name": "Aeropuerto Internacional del Cibao"
+  },
+  {
+   "code": "SDQ",
+   "lat": 18.4292962,
+   "lon": -69.6715124,
+   "osm": "way/227276207",
+   "name": "Aeropuerto Internacional Las Américas"
+  },
+  {
+   "code": "PUJ",
+   "lat": 18.5697918,
+   "lon": -68.3666262,
+   "osm": "way/256151866",
+   "name": "Aeropuerto Internacional de Punta Cana"
+  }
+ ],
+ "areaPoints": [
+  {
+   "key": "puerto-plata",
+   "lat": 19.7976663,
+   "lon": -70.6932727,
+   "osm": "way/31667245",
+   "name": "Parque Central (Puerto Plata city centre)"
+  },
+  {
+   "key": "playa-dorada",
+   "lat": 19.7670209,
+   "lon": -70.6449042,
+   "osm": "node/3733425729",
+   "name": "Playa Dorada"
+  },
+  {
+   "key": "cofresi",
+   "lat": 19.8194616,
+   "lon": -70.7306552,
+   "osm": "node/4018543897",
+   "name": "Cofresí"
+  },
+  {
+   "key": "maimon",
+   "lat": 19.8230681,
+   "lon": -70.7760621,
+   "osm": "node/3695549517",
+   "name": "Maimón"
+  },
+  {
+   "key": "sosua",
+   "lat": 19.7650434,
+   "lon": -70.5160548,
+   "osm": "relation/7367027",
+   "name": "Sosúa"
+  },
+  {
+   "key": "cabarete",
+   "lat": 19.7496208,
+   "lon": -70.4139298,
+   "osm": "node/1924426800",
+   "name": "Cabarete"
+  }
+ ],
+ "hotels": [
+  {
+   "id": "aparta-hotel-lomar",
+   "name": "Aparta Hotel Lomar",
+   "area": "puerto-plata",
+   "datNames": [
+    "Aparta Hotel Lomar, Puerto Plata"
+   ],
+   "lat": 19.7927548,
+   "lon": -70.6783684,
+   "osm": "node/3685285263"
+  },
+  {
+   "id": "barcelo-puerto-plata",
+   "name": "Barceló Puerto Plata",
+   "area": "playa-dorada",
+   "datNames": [
+    "Barcelo Resort, Puerto Plata Playa Dorada"
+   ],
+   "lat": 19.7715218,
+   "lon": -70.6412773,
+   "osm": "node/2998191668"
+  },
+  {
+   "id": "be-live-collection-marien",
+   "name": "Be Live Collection Marien",
+   "area": "playa-dorada",
+   "datNames": [
+    "Be live Collection Marien, Puerto Plata Costa Dorada",
+    "Be Live  Marien, Puerto Plata Costa Dorada"
+   ],
+   "lat": 19.778444,
+   "lon": -70.658505,
+   "osm": "node/1207422127"
+  },
+  {
+   "id": "beach-house-resort-and-spa",
+   "name": "Beach House Resort & Spa",
+   "area": "playa-dorada",
+   "datNames": [
+    "Beach House Resort & Spa, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "blue-jacktar",
+   "name": "Blue JackTar",
+   "area": "playa-dorada",
+   "datNames": [
+    "Blue Jack Tar Hotel, Puerto Plata Playa Dorada"
+   ],
+   "lat": 19.7721563,
+   "lon": -70.6507117,
+   "osm": "way/320381815",
+   "lasancNames": [
+    "Blue JackTar"
+   ]
+  },
+  {
+   "id": "bluebay-villas-doradas",
+   "name": "BlueBay Villas Doradas",
+   "area": "playa-dorada",
+   "datNames": [
+    "BlueBay Villas Doradas, Puerto Plata Playa Dorada"
+   ],
+   "lat": 19.7679087,
+   "lon": -70.640558,
+   "osm": "way/1359831808",
+   "lasancNames": [
+    "BlueBay Villas Doradas"
+   ]
+  },
+  {
+   "id": "casa-colonial-beach-and-spa",
+   "name": "Casa Colonial Beach & Spa",
+   "area": "playa-dorada",
+   "datNames": [
+    "Casa Colonial Beach Spa, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null,
+   "lasancNames": [
+    "Casa Colonial Beach & Spa"
+   ]
+  },
+  {
+   "id": "celuisma-tropical-hotel",
+   "name": "Celuisma Tropical Hotel",
+   "area": "playa-dorada",
+   "datNames": [
+    "Celuisma Tropical Hotel, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "cooee-at-grand-paradise-playa-dorada",
+   "name": "Cooee at Grand Paradise Playa Dorada",
+   "area": "playa-dorada",
+   "datNames": [
+    "Cooee at Grand Paradise, Puerto Plata Playa Dorada"
+   ],
+   "lat": 19.7716769,
+   "lon": -70.6417964,
+   "osm": "node/5181801658",
+   "lasancNames": [
+    "Grand Paradise Playa Dorada"
+   ]
+  },
+  {
+   "id": "dr-nights-exotic-resort-and-private-villas",
+   "name": "Dr Nights Exotic Resort & Private Villas",
+   "area": "playa-dorada",
+   "datNames": [
+    "Dr Nights Exotic Resort & Private Villas, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "emotions-by-hodelpa-puerto-plata",
+   "name": "Emotions by Hodelpa Puerto Plata",
+   "area": "playa-dorada",
+   "datNames": [
+    "Emotions by Hodelpa Puerto Plata, Puerto Plata Playa Dorada",
+    "Hodelpa Emotions Puerto Plata, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null,
+   "lasancNames": [
+    "Emotions Playa Dorada by Hodelpa"
+   ]
+  },
+  {
+   "id": "iberostar-waves-costa-dorada",
+   "name": "Iberostar Waves Costa Dorada",
+   "area": "playa-dorada",
+   "datNames": [
+    "Iberostar Waves Costa Dorada, Puerto Plata Costa Dorada",
+    "Iberostar, Puerto Plata Costa Dorada"
+   ],
+   "lat": 19.7759771,
+   "lon": -70.6579858,
+   "osm": "way/136390467",
+   "lasancNames": [
+    "Iberostar Costa Dorada"
+   ]
+  },
+  {
+   "id": "occidental-allegro-playa-dorada",
+   "name": "Occidental Allegro Playa Dorada",
+   "area": "playa-dorada",
+   "datNames": [
+    "Occidental Allegro Resort, Puerto Plata Playa Dorada",
+    "Allegro Puerto Plata Resort, Puerto Plata Playa Dorada"
+   ],
+   "lat": 19.7660102,
+   "lon": -70.639041,
+   "osm": "way/33120922"
+  },
+  {
+   "id": "residencial-coral",
+   "name": "Residencial Coral",
+   "area": "playa-dorada",
+   "datNames": [
+    "Residencial CORAL, Puerto Plata Costa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "sunscape-puerto-plata",
+   "name": "Sunscape Puerto Plata",
+   "area": "playa-dorada",
+   "datNames": [
+    "Sunscape Resort, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "three-sisters-condos",
+   "name": "Three Sisters Condos",
+   "area": "playa-dorada",
+   "datNames": [
+    "Three Sisters Condo, Puerto Plata Costa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "vh-gran-ventana-beach-resort",
+   "name": "VH Gran Ventana Beach Resort",
+   "area": "playa-dorada",
+   "datNames": [
+    "VH Gran Ventana Beach Resort, Puerto Plata Playa Dorada",
+    "Gran Ventana Beach Resort, Puerto Plata Playa Dorada"
+   ],
+   "lat": 19.7723664,
+   "lon": -70.6402715,
+   "osm": "node/2998191669",
+   "lasancNames": [
+    "VH Gran Ventana Beach Resort"
+   ]
+  },
+  {
+   "id": "viva-heavens-by-wyndham",
+   "name": "Viva Heavens by Wyndham",
+   "area": "playa-dorada",
+   "datNames": [
+    "Viva Heavens by Wyndham, Puerto Plata Playa Dorada",
+    "Viva Wyndham V Heavens, Puerto Plata Playa Dorada",
+    "Viva Wyndham Resort, Puerto Plata Playa Dorada"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null,
+   "lasancNames": [
+    "Viva Wyndham V Heavens"
+   ]
+  },
+  {
+   "id": "aqua-village-spa",
+   "name": "Aqua Village Spa",
+   "area": "cofresi",
+   "datNames": [
+    "Aqua Village Spa, Puerto Plata Cofresi"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "cofresi-eagle-village",
+   "name": "Cofresí Eagle Village",
+   "area": "cofresi",
+   "datNames": [
+    "Cofresi Eagle Village, Puerto Plata Cofresi"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "cofresi-palm-beach-and-spa-resort",
+   "name": "Cofresí Palm Beach & Spa Resort",
+   "area": "cofresi",
+   "datNames": [
+    "Cofresi Palm Beach & Spa Resort, Puerto Plata Cofresi"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null,
+   "lasancNames": [
+    "Cofresi Palm Beach & Spa Resort"
+   ]
+  },
+  {
+   "id": "dominican-dream-villas-resort",
+   "name": "Dominican Dream Villas Resort",
+   "area": "cofresi",
+   "datNames": [
+    "Dominican Dream Villas Resort, Puerto Plata Cofresi"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "edificio-coral-cofresi",
+   "name": "Edificio Coral Cofresí",
+   "area": "cofresi",
+   "datNames": [
+    "Edificio Coral Cofresi, Puerto Plata Cofresi"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "lifestyle-holidays-vacation-resort",
+   "name": "Lifestyle Holidays Vacation Resort",
+   "area": "cofresi",
+   "datNames": [
+    "Lifestyle Holidays Vacation Resort",
+    "Lifestyle Tropical Beach Resort & Spa, Puerto Plata Cofresi",
+    "Crown Suites at Lifestyle Holidays, Puerto Plata Cofresi",
+    "Lifestyle Crown & Royal Villas, Puerto Plata Cofresi",
+    "Lifestyle Crown Residence Suites, Puerto Plata Cofresi",
+    "Lifestyle Residential Royal Suites, Puerto Plata Cofresi",
+    "Residence Suites at Lifestyle Holidays, Puerto Plata Cofresi",
+    "Royal Suites at lifestyle holidays, Puerto Plata Cofresi",
+    "Dream Suite by Life style, Puerto Plata Cofresi",
+    "Presidential Suites - All Inclusive, Puerto Plata Cofresi"
+   ],
+   "lat": 19.8170831,
+   "lon": -70.7281402,
+   "osm": "node/1405141122",
+   "lasancNames": [
+    "Lifestyle Holidays Vacation Resort",
+    "The Tropical at Lifestyle Holidays"
+   ]
+  },
+  {
+   "id": "playabachata-resort",
+   "name": "Playabachata Resort",
+   "area": "maimon",
+   "datNames": [
+    "Playabachata Spa Resort, Puerto Plata Maimón"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null,
+   "lasancNames": [
+    "Playabachata Resort"
+   ]
+  },
+  {
+   "id": "riu-bachata",
+   "name": "Riu Bachata",
+   "area": "maimon",
+   "datNames": [
+    "Club Hotel Riu Bachata, Puerto Plata Maimón"
+   ],
+   "lat": 19.834013,
+   "lon": -70.7704647,
+   "osm": "node/354627549",
+   "lasancNames": [
+    "RIU Bachata"
+   ]
+  },
+  {
+   "id": "riu-mambo",
+   "name": "Riu Mambo",
+   "area": "maimon",
+   "datNames": [
+    "Riu Mambo, Puerto Plata Maimón"
+   ],
+   "lat": 19.8332371,
+   "lon": -70.7649585,
+   "osm": "node/349129742",
+   "lasancNames": [
+    "RIU Mambo"
+   ]
+  },
+  {
+   "id": "riu-merengue",
+   "name": "Riu Merengue",
+   "area": "maimon",
+   "datNames": [
+    "Riu Merengue, Puerto Plata Maimón",
+    "Club Hotel Riu Mrengue, Puerto Plata Maimón"
+   ],
+   "lat": 19.8333542,
+   "lon": -70.7674704,
+   "osm": "node/354627440",
+   "lasancNames": [
+    "RIU Merengue"
+   ]
+  },
+  {
+   "id": "senator-puerto-plata-spa-resort",
+   "name": "Senator Puerto Plata Spa Resort",
+   "area": "maimon",
+   "datNames": [
+    "Senator Puerto Plata Spa Resort, Puerto Plata Maimón"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null,
+   "lasancNames": [
+    "Senator Puerto Plata Spa Resort"
+   ]
+  },
+  {
+   "id": "tucan-apartments-costambar",
+   "name": "Tucan Apartments, Costambar",
+   "area": "cofresi",
+   "datNames": [
+    "Aparments Tucan Uno, Puerto Plata",
+    "Aparments Tucan Two, Puerto Plata",
+    "Apartments Tucan 2 Calle Castilla 4, Puerto Plata Costambar"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "ahnvee-resort-and-sports",
+   "name": "Ahnvee Resort & Sports",
+   "area": "sosua",
+   "datNames": [
+    "Ahnvee Resort & Sports, Sosua",
+    "Ahnvee Resort & Sport, Sosua"
+   ],
+   "lat": 19.7707061,
+   "lon": -70.5071945,
+   "osm": "node/5343543031"
+  },
+  {
+   "id": "alicia-beach-hotel",
+   "name": "Alicia Beach Hotel",
+   "area": "sosua",
+   "datNames": [
+    "Alicia Beach Hotel, Sosua",
+    "Alicia Beach, Sosua"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "anton-reef",
+   "name": "Anton Reef",
+   "area": "sosua",
+   "datNames": [
+    "Anton Reef, Sosua"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "apartamentos-esmeralda",
+   "name": "Apartamentos Esmeralda",
+   "area": "sosua",
+   "datNames": [
+    "Apartamentos Esmeralda, Sosua"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "apartamentos-yulimar",
+   "name": "Apartamentos Yulimar",
+   "area": "sosua",
+   "datNames": [
+    "Apartamentos YULIMAR, Sosua"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "aparthotel-michaela",
+   "name": "Aparthotel Michaela",
+   "area": "sosua",
+   "datNames": [
+    "Aparthotel Michaela, Sosua"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "casa-marina-beach-and-reef",
+   "name": "Casa Marina Beach & Reef",
+   "area": "sosua",
+   "datNames": [
+    "Casa Marina Beach Resort, Sosua",
+    "CASA Marina, Sosua"
+   ],
+   "lat": 19.7667977,
+   "lon": -70.5173125,
+   "osm": "way/204089278"
+  },
+  {
+   "id": "coral-blanco-hotel",
+   "name": "Coral Blanco Hotel",
+   "area": "sosua",
+   "datNames": [
+    "Coral Blanco Hotel, Sosua"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "agualina-kite-resort",
+   "name": "Agualina Kite Resort",
+   "area": "cabarete",
+   "datNames": [
+    "Agualina Kite Resort, Cabarete"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "albatros-cabarete-apartahotel",
+   "name": "Albatros Cabarete Apartahotel",
+   "area": "cabarete",
+   "datNames": [
+    "Albatros Condo, Cabarete"
+   ],
+   "lat": 19.7487147,
+   "lon": -70.4105298,
+   "osm": "way/279441521"
+  },
+  {
+   "id": "aqua-bella-hostel",
+   "name": "Aqua Bella Hostel",
+   "area": "cabarete",
+   "datNames": [
+    "Aqua Bella Hostel, Cabarete"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "areca-hotel",
+   "name": "Areca Hotel",
+   "area": "cabarete",
+   "datNames": [
+    "Areca Hotel, Cabarete",
+    "Areca Apart Hotel Cabarete, Cabarete"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "bahia-residence",
+   "name": "Bahia Residence",
+   "area": "cabarete",
+   "datNames": [
+    "Bahia Residence, Cabarete"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "bali-hai-cabarete-townhouses",
+   "name": "Bali Hai Cabarete Townhouses",
+   "area": "cabarete",
+   "datNames": [
+    "Bali Hai Cabarete Townhouses, Cabarete"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "presidential-suites-cabarete",
+   "name": "Presidential Suites Cabarete",
+   "area": "cabarete",
+   "datNames": [
+    "Presidential Suites, Cabarete",
+    "Lifestyle Imperial Suites, Cabarete"
+   ],
+   "lat": null,
+   "lon": null,
+   "osm": null
+  },
+  {
+   "id": "viva-tangerine-by-wyndham",
+   "name": "Viva Tangerine by Wyndham",
+   "area": "cabarete",
+   "datNames": [
+    "Viva Wyndham Tangerine Resort, Cabarete"
+   ],
+   "lat": 19.7536946,
+   "lon": -70.4157706,
+   "osm": "way/659053800"
+  }
+ ],
+ "unplaced": [],
+ "dropped": [
+  {
+   "datName": "Luxury Cabarete East Caelux, Cabrera",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Occidental Caribbean Village, Puerto Plata Playa Dorada",
+   "why": "not identifiable (no open hotel of this name found; not on OpenStreetMap)"
+  },
+  {
+   "datName": "Aqua, Puerto Plata Costa Dorada",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Caribe del Sol, Puerto Plata Cofresi",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Cofresi Hills Next to Ocean World, Puerto Plata Cofresi",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Dream View Estate, Puerto Plata Maimón",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Agua del Caribe, Sosua",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Aldiana Club Cabarete, Cabarete",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Azzurro Club, Cabarete",
+   "why": "not identifiable (no lodging word in the name and no OpenStreetMap match, so it cannot be confirmed as a place to stay)"
+  },
+  {
+   "datName": "Bienda House, Puerto Plata Cofresi",
+   "why": "private unit (a single house)"
+  },
+  {
+   "datName": "Atlantic One Apts  Calle Anacaona 7, Puerto Plata Costambar",
+   "why": "street address (Calle Anacaona 7)"
+  },
+  {
+   "datName": "Costambar Margaritaville Calle Las Gargocas 19, Puerto Plata Costambar",
+   "why": "street address (Calle Las Gargocas 19)"
+  },
+  {
+   "datName": "SANCTUARY - EL SANCTUARIO Calle Guarocuya casa 4, Puerto Plata Costambar",
+   "why": "street address (Calle Guarocuya, casa 4)"
+  },
+  {
+   "datName": "Apartamento las Caobas, Puerto Plata",
+   "why": "private unit (a single apartment)"
+  },
+  {
+   "datName": "APARTAMENTO RESIDENCIAL CONDO EL BATEY, Sosua",
+   "why": "private unit (a single apartment in El Batey)"
+  },
+  {
+   "datName": "Barefoot Beach Pad, Cabarete",
+   "why": "private unit (a holiday-rental apartment)"
+  }
+ ]
+}

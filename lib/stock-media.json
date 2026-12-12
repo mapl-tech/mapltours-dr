@@ -1,0 +1,156 @@
+{
+ "note": "Stock footage on the site (Dec 10 2026, owner: \"use pixabay but make them related to what we offer, there can be no mistakes\"). Every file here is cut from a Pixabay film shot on the north coast and named for the place it shows. Pixabay's search was read through its API (the key is PIXABAY_API_KEY in .env.local), every clip tagged with a Dominican place was looked at frame by frame, and only footage that is truly Puerto Plata and on what we sell was used: the Malecón and the seafront at San Felipe, both on every city tour's route. They made the home hero until Dec 12 2026 (it is now a montage with Lasanc's footage, under public/media/partners/hero and in lib/partner-media.json), and since Dec 11 2026 two tours' reels each play one continuous clip of them, as the sister site's reels play stock clips (public/media/video, listed here with `tourPlanId`): 106 the Malecón and its coast, 110 the seafront park at San Felipe, stretches no other file uses. Each film serves one tour only (owner, Dec 11 2026: \"never reuse video\"), so 102, which played the Malecón's promenade for a few hours, shows its photo until footage of its own exists. They hold no Lasanc media, so the deploy guard does not hold them. Each stretch is cut clear of the people the films hold: two swimmers stand in the Malecón's surf (x 890 to 955 and 1345 to 1360 of 2560) and a few people sit by the Luperón statue at San Felipe's far left. Until Dec 11 2026 106 played San Felipe from 0.5 to 4.2 s, the hero's own footage, and 101 the Malecón, which now plays Lasanc's own film of its merengue dancer. Playa Dorada's beach (Pixabay 148915) was cut first and dropped: rows of resort umbrellas under the hero's \"beyond the resort\". Rejected: Pixabay's ATV, buggy, zip-line, cable-car, waterfall and monkey footage (other countries: the Caspian Sea, the Alps, beaches; nothing of Damajagua exists there), a cruise ship in an unnamed port showing a cruise line's name, and clips of Santo Domingo, Santiago and the south-west. Unlike partner media, these are licensed now: the Pixabay Content License allows commercial use with no attribution and no permission to ask for. Every file carries the same light grade (eq contrast 1.06, saturation 1.14, gamma 0.97), stills included, so a still and its film match. tests/unit/stock-media.spec.ts checks every file under public/media/hero and public/media/video is listed here with its source.",
+ "licence": {
+  "name": "Pixabay Content License",
+  "url": "https://pixabay.com/service/license-summary/",
+  "summary": "Free for commercial and non-commercial use, no attribution required. Not to be sold or redistributed unaltered as stock, and not to imply that anyone shown endorses us."
+ },
+ "sources": [
+  {
+   "pixabayId": 147197,
+   "page": "https://pixabay.com/videos/id-147197/",
+   "uploader": "visionpictures",
+   "uploaderPage": "https://pixabay.com/users/32802150/",
+   "shows": "the Malecón, Puerto Plata's seafront promenade (aerial)",
+   "pixabayTitle": "Tropical coastal promenade aerial video",
+   "pixabayDescription": "Aerial view of a tropical seaside promenade along the Atlantic coast in Puerto Plata, Dominican Republic.",
+   "pixabayTags": "beach, caribbean, atlantic sea, puerto plata, view, dominican republic, holiday, punta cana, santo domingo sosua",
+   "width": 2560,
+   "height": 1440,
+   "seconds": 22,
+   "sha256": "c1d08290df7d26b85316adceb0891a9e644c73435797d3fdbfed87487435daf6",
+   "aiGenerated": false,
+   "downloaded": "2026-12-10"
+  },
+  {
+   "pixabayId": 146792,
+   "page": "https://pixabay.com/videos/id-146792/",
+   "uploader": "visionpictures",
+   "uploaderPage": "https://pixabay.com/users/32802150/",
+   "shows": "the seafront park at San Felipe, Puerto Plata (aerial)",
+   "pixabayTitle": "Aerial video of the Puerto Plata coastline",
+   "pixabayDescription": "Drone view of ocean waves and a coastal park in Puerto Plata, Dominican Republic.",
+   "pixabayTags": "ocean, Atlantic Ocean, coast, shoreline, aerial view, drone, Puerto Plata, Dominican Republic, San Felipe, coastal park, park, bench, walkway, wave, sea, tropical, turquoise water, sunny, landscape, seafront",
+   "width": 2560,
+   "height": 1440,
+   "seconds": 20,
+   "sha256": "714d1615112c46293fa269c3ec88e5b1a281f117e62efca041e2104b46f94f41",
+   "aiGenerated": false,
+   "downloaded": "2026-12-10"
+  }
+ ],
+ "files": [
+  {
+   "file": "/media/video/m/malecon-coast.mp4",
+   "tourPlanId": 106,
+   "bytes": 3241786,
+   "sha256": "8a3a1e9a6416ffa083dbb3b84209527f10c71abe559697ede8551931b4a378eb",
+   "shots": [
+    {
+     "pixabayId": 147197,
+     "from": 12.0,
+     "to": 22.0
+    }
+   ],
+   "use": "Tour 106's reel clip (lib/catalogue `video`): the Malecón and its coast from high above, 10 s, no sound, one take of Pixabay film 147197 (upright 810x1440 at x 1420, card 1120x840 at x 1420 y 300, clear of the two swimmers in the surf). This file: the phone clip, 720x1280 H.264."
+  },
+  {
+   "file": "/media/video/m/malecon-coast.hevc.mp4",
+   "tourPlanId": 106,
+   "bytes": 1760997,
+   "sha256": "7be0af18bb4ada3540e818cd03064cef7cd26ec1b1b5f32a2510751c8c8ffa37",
+   "shots": [
+    {
+     "pixabayId": 147197,
+     "from": 12.0,
+     "to": 22.0
+    }
+   ],
+   "use": "Tour 106's reel clip (lib/catalogue `video`): the Malecón and its coast from high above, 10 s, no sound, one take of Pixabay film 147197 (upright 810x1440 at x 1420, card 1120x840 at x 1420 y 300, clear of the two swimmers in the surf). This file: the same in HEVC (hvc1), played first where the browser can."
+  },
+  {
+   "file": "/media/video/m/malecon-coast.webp",
+   "tourPlanId": 106,
+   "bytes": 169456,
+   "sha256": "b707458bd0d8b7ae9f9dd25d8e9f002adfc8cae8b7b396f36dbef351c57861e4",
+   "shots": [
+    {
+     "pixabayId": 147197,
+     "from": 12.0,
+     "to": 12.0
+    }
+   ],
+   "use": "Tour 106's reel clip (lib/catalogue `video`): the Malecón and its coast from high above, 10 s, no sound, one take of Pixabay film 147197 (upright 810x1440 at x 1420, card 1120x840 at x 1420 y 300, clear of the two swimmers in the surf). This file: its first frame, the still before it plays."
+  },
+  {
+   "file": "/media/video/c/malecon-coast.mp4",
+   "tourPlanId": 106,
+   "bytes": 3254970,
+   "sha256": "c4707d38846d77430b28b061a0ebba878b765fb089ceff3a77e1a2b7a598c15c",
+   "shots": [
+    {
+     "pixabayId": 147197,
+     "from": 12.0,
+     "to": 22.0
+    }
+   ],
+   "use": "Tour 106's reel clip (lib/catalogue `video`): the Malecón and its coast from high above, 10 s, no sound, one take of Pixabay film 147197 (upright 810x1440 at x 1420, card 1120x840 at x 1420 y 300, clear of the two swimmers in the surf). This file: the desktop card's 4:3, 960x720, at most 10 s."
+  },
+  {
+   "file": "/media/video/m/san-felipe-park.mp4",
+   "tourPlanId": 110,
+   "bytes": 2467391,
+   "sha256": "0fc7a2101aa10a37b043ffa86859dae0a355d1aea4c6ba6044b6d4cf7487ee6d",
+   "shots": [
+    {
+     "pixabayId": 146792,
+     "from": 5.3,
+     "to": 13.0
+    }
+   ],
+   "use": "Tour 110's reel clip (lib/catalogue `video`): the seafront park at San Felipe from the air, 7.7 s, no sound, one take of Pixabay film 146792 (upright 810x1440 at x 1150, card 1920x1440 at x 640, clear of the people by the Luperón statue). This file: the phone clip, 720x1280 H.264."
+  },
+  {
+   "file": "/media/video/m/san-felipe-park.hevc.mp4",
+   "tourPlanId": 110,
+   "bytes": 1378609,
+   "sha256": "5513417cf8715ab4ee4bdb5de7260f56219b8d104975fb90e7b11a8e59ea5f9c",
+   "shots": [
+    {
+     "pixabayId": 146792,
+     "from": 5.3,
+     "to": 13.0
+    }
+   ],
+   "use": "Tour 110's reel clip (lib/catalogue `video`): the seafront park at San Felipe from the air, 7.7 s, no sound, one take of Pixabay film 146792 (upright 810x1440 at x 1150, card 1920x1440 at x 640, clear of the people by the Luperón statue). This file: the same in HEVC (hvc1), played first where the browser can."
+  },
+  {
+   "file": "/media/video/m/san-felipe-park.webp",
+   "tourPlanId": 110,
+   "bytes": 165030,
+   "sha256": "3a8ac7f3bf7afeaf4db85cb1c621f22ab8ea5b44a96f0db015f93f9b8b3d7621",
+   "shots": [
+    {
+     "pixabayId": 146792,
+     "from": 5.3,
+     "to": 5.3
+    }
+   ],
+   "use": "Tour 110's reel clip (lib/catalogue `video`): the seafront park at San Felipe from the air, 7.7 s, no sound, one take of Pixabay film 146792 (upright 810x1440 at x 1150, card 1920x1440 at x 640, clear of the people by the Luperón statue). This file: its first frame, the still before it plays."
+  },
+  {
+   "file": "/media/video/c/san-felipe-park.mp4",
+   "tourPlanId": 110,
+   "bytes": 2450594,
+   "sha256": "4325cf9d6bb54dd4df4a9f5d9c0101b960d0f7f46c0f9ae28417d0351bcf3943",
+   "shots": [
+    {
+     "pixabayId": 146792,
+     "from": 5.3,
+     "to": 13.0
+    }
+   ],
+   "use": "Tour 110's reel clip (lib/catalogue `video`): the seafront park at San Felipe from the air, 7.7 s, no sound, one take of Pixabay film 146792 (upright 810x1440 at x 1150, card 1920x1440 at x 640, clear of the people by the Luperón statue). This file: the desktop card's 4:3, 960x720, at most 10 s."
+  }
+ ]
+}

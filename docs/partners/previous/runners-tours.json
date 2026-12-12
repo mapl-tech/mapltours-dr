@@ -1,0 +1,2014 @@
+{
+  "source": "runnersadventures.com",
+  "readAt": "2026-12-05",
+  "company": {
+    "owner": "Target Tours SRL (site footer: Runners Adventures is a brand owned by Target Tours SRL)",
+    "founded": "1996, by Carlos Medrano, under the name Bavaro Runners (About Us page)",
+    "headquarters": "Bavaro KM 2 1/2, Carretera, Punta Cana 23000, Dominican Republic",
+    "operatesIn": [
+      "Punta Cana",
+      "Puerto Plata",
+      "Samaná",
+      "Juan Dolio",
+      "Boca Chica",
+      "La Romana",
+      "Bayahibe"
+    ],
+    "offices": [
+      {
+        "region": "All destinations (customer service)",
+        "phone": "+1 829 599 7444 (WhatsApp); toll-free +1 888 280 5842",
+        "email": "contact@runnersadventures.com",
+        "hours": "9:00-18:00 AST"
+      },
+      {
+        "region": "Bávaro - Punta Cana",
+        "contact": "Abel Aguilar",
+        "phone": "+1 829 599 0621",
+        "email": "salesmanager@runnersadventures.com",
+        "hours": "9:00-18:00 AST"
+      },
+      {
+        "region": "Puerto Plata",
+        "contact": "Arquely Torres",
+        "phone": "+1 809 320 1061",
+        "email": "gerenciapop@runnersadventures.com",
+        "hours": "9:00-18:00 AST"
+      },
+      {
+        "region": "La Romana - Bayahibe",
+        "contact": "Elaine Rijo",
+        "phone": "+1 809 633 2531",
+        "email": "ventasbayahibe@runnersadventures.com",
+        "hours": "9:00-19:00 AST"
+      },
+      {
+        "region": "Samaná",
+        "contact": "Maria Clarel",
+        "phone": "+1 829 599 0622",
+        "email": "mariaclarel@bavarorunners.com",
+        "hours": "9:00-19:00 AST"
+      },
+      {
+        "region": "Juan Dolio - Boca Chica",
+        "contact": "Dahyana Troncoso",
+        "phone": "+1 809 633 2531",
+        "email": "ventasbayahibe@runnersadventures.com",
+        "hours": "9:00-19:00 AST"
+      }
+    ],
+    "otherContacts": {
+      "photos": "photopass@runnersadventures.com"
+    },
+    "claims": [
+      "Can move 600 guests at once in the Bávaro-Punta Cana area; 100-hectare park (Group Bookings page)",
+      "Groups over 15 people: quote by email (Group Bookings page)",
+      "ACCT safety certificate 2015-2017 for its ziplines in Punta Cana, La Romana, Puerto Plata and Samaná",
+      "Says Luxury Travel Guide magazine named it Best Adventure Travel Company in the DR in 2017, the second year running, and that it is in the TripAdvisor Hall of Fame"
+    ],
+    "bookingSystem": "FareHarbor, company shortname 'runnersadventures'"
+  },
+  "tours": [
+    {
+      "name": "Sky Runners Helicopter Tours",
+      "url": "https://www.runnersadventures.com/sky-runners-helicopter-tours/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Cana Tour (30 min): Cap Cana marina, Cabeza de Toro fishing village, dolphin parks, Punta Cana, Bávaro beaches",
+        "Coral Tour (20 min): east coast where the Atlantic meets the Caribbean, Bávaro lagoon wildlife refuge",
+        "Arrecife Tour (15 min): reef and hotel coast over Bávaro, Punta Cana and Macao beach",
+        "Arena Tour (10 min): white-sand coastline and empty beaches"
+      ],
+      "duration": "Flights of 10, 15, 20 or 30 minutes, plus the hotel shuttle",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and return by HeliShuttle. Site area tags: Punta Cana",
+      "includes": [
+        "Hotel pickup and return (HeliShuttle)",
+        "Briefing at the heliport lounge",
+        "Narrated flight"
+      ],
+      "restrictions": [
+        "Maximum weight 250 lb",
+        "Under 18 may fly with an adult; if no adult flies, one must wait at the heliport",
+        "Shared flights; the pilot assigns seats by weight",
+        "Bring the voucher",
+        "Missed pickup means the flight is lost, no refund",
+        "Free cancellation up to 24 hours before"
+      ],
+      "priceAdult": "By flight route (USD): Cana Tour 30 min $359; Coral Tour 20 min $249; Arrecife Tour 15 min $190; Arena Tour 10 min $139",
+      "priceChild": "No separate child price shown",
+      "fareharborItem": "575190",
+      "pageLastModified": "2026-10-08",
+      "notes": [
+        "Whether route prices are per person or per seat is not stated",
+        "Listing card on /all-adventures/: From $139"
+      ]
+    },
+    {
+      "name": "Monkeyland Tour from La Romana",
+      "url": "https://www.runnersadventures.com/monkeyland/monkeyland-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Typical Dominican country house",
+        "Coffee and cocoa plantation (tasting)",
+        "Botanical garden",
+        "Monkeyland: squirrel monkeys, about 45 minutes",
+        "Monkeyland gift shop"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Safari truck transport",
+        "Bottled water"
+      ],
+      "restrictions": [
+        "No sunscreen or insect repellent",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with disabilities or mobility problems",
+        "Not for anyone with a cold or flu",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$95 USD (Adult 13+)",
+      "priceChild": "$60 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89881",
+      "pageLastModified": "2026-07-10",
+      "notes": [
+        "Listing card on /all-adventures/: From $95, 6.5 Hours"
+      ]
+    },
+    {
+      "name": "Puerto Plata City Tour",
+      "url": "https://www.runnersadventures.com/city-tours/puerto-plata-city-tour/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Malecón seafront",
+        "Fortaleza San Felipe",
+        "Central Park, Victorian houses and San Felipe cathedral",
+        "Amber Museum",
+        "Del Oro chocolate factory",
+        "Mount Isabel de Torres summit: botanical garden and Christ statue",
+        "Dominican rum experience"
+      ],
+      "duration": "6 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Water and soft drinks (non-alcoholic)"
+      ],
+      "restrictions": [
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$73 USD (Adult 13+)",
+      "priceChild": "$53 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89965",
+      "pageLastModified": "2026-06-12",
+      "notes": [
+        "Listing card on /all-adventures/: From $73, 6 Hours"
+      ]
+    },
+    {
+      "name": "Monkeyland and Plantation tour Punta Cana",
+      "url": "https://www.runnersadventures.com/monkeyland/monkeyland-punta-cana/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Typical country house (coffee and cocoa tasting)",
+        "Coffee and cocoa plantation",
+        "Botanical garden",
+        "Monkeyland: squirrel monkeys, about 45 minutes",
+        "Monkeyland gift shop"
+      ],
+      "duration": "5.5 hours (Quick Details; the page header says 5 hours)",
+      "schedule": "Days and times not stated; the page says the tour has a set start time, also for guests who drive themselves",
+      "pickup": "Optional: sold with hotel transportation (safari truck or bus) or without (guests arrive on their own). Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Experienced guides",
+        "Hotel pickup and drop-off (with-transport option only)",
+        "Safari truck or bus transport"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "No sunscreen or insect repellent",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Not for anyone with a cold or flu",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "Adult 13+ (USD): $95 with transportation; $80 without transportation",
+      "priceChild": "Child 3-12 (USD): $60 with transportation; $50 without; Infant: Free",
+      "fareharborItem": null,
+      "pageLastModified": "2026-04-23",
+      "notes": [
+        "Book Now opens FareHarbor flow 530851, not a single item",
+        "Listing card on /all-adventures/: From $80, 5.5 Hours"
+      ]
+    },
+    {
+      "name": "Ocean Runners",
+      "url": "https://www.runnersadventures.com/ocean-runners/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Club Náutico marina at Cabeza de Toro (boarding)",
+        "Snorkeling stop (45 min)",
+        "Natural pool / La Playita (45 min)",
+        "Catamaran cruise (1 hour)"
+      ],
+      "duration": "4 hours",
+      "schedule": "Itinerary shows a morning and an afternoon departure: pickup 7:30-8:30 AM (at port 9:00, back at hotels about 12:30 PM) or 12:30-1:30 PM (at port 2:00, back about 5:30 PM); operating days not stated",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Cabeza de Toro",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Local drinks: water, soft drinks, beer and rum"
+      ],
+      "restrictions": [
+        "Not for pregnant guests",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility issues"
+      ],
+      "priceAdult": "$75 USD (Adult 13+)",
+      "priceChild": "$50 USD (Child 3-12)",
+      "fareharborItem": "685940",
+      "pageLastModified": "2026-04-20",
+      "notes": [
+        "The same FareHarbor item carries two combos listed only on /all-adventures/: Ocean Runners + Jungle Buggies (package 30134) and Ocean Runners + Monkeyland (package 30133), both 'From $75'",
+        "Listing card on /all-adventures/: From $75, 4 Hours"
+      ]
+    },
+    {
+      "name": "Jungle Buggies + Zipline Adventure Punta Cana",
+      "url": "https://www.runnersadventures.com/jungle-buggies-ziplines/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Anamuya mountains: buggy drive (Honda Pioneer 700)",
+        "Swim in the Anamuya River",
+        "Coconut House (Casa del Coco)",
+        "Lunch",
+        "Zipline ranch: 12 lines on 18 platforms, longest 800 m (side-by-side)"
+      ],
+      "duration": "8 hours",
+      "schedule": "Itinerary (subject to change): pickup 7:00-8:00, last 8:05; buggies 9:00; river 10:30; Coconut House 11:00; lunch 11:30; zipline ranch 12:30; leave 15:00; hotel zone about 16:00. Operating days not stated",
+      "pickup": "Included: transportation. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Zipline entrance",
+        "Equipment and instructor",
+        "Lunch",
+        "Water",
+        "Transportation"
+      ],
+      "restrictions": [
+        "Ages: children 6-12, adults 13-90",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Buggy driver must be 18+ with a valid licence held at least 1 year",
+        "Closed shoes or ankle-strap sandals (no flip-flops)",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnancy, heart disease, disabilities or mobility problems",
+        "Kids 6-8 do the first 8 cables only"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 person $179; 2 people $249; 3 people $329; 4 people $409",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "147834",
+      "pageLastModified": "2026-01-21",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "Listing card on /all-adventures/: From $179 ($218 struck through), 6 Hours"
+      ]
+    },
+    {
+      "name": "Jungle Buggies Adventures",
+      "url": "https://www.runnersadventures.com/jungle-buggies-adventures/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Anamuya mountains: buggy course (Honda Pioneer 700)",
+        "Swim in the Anamuya River",
+        "Local family home: coffee, cacao and tropical fruit"
+      ],
+      "duration": "5 hours",
+      "schedule": "Itinerary (subject to change): pickup 7:00-8:00, last 8:05; ranch 9:00; briefing 9:10; course 9:20; river 9:45; Dominican house 10:30; leave ranch 11:30; hotel zone about 12:30. Operating days not stated",
+      "pickup": "Included: A/C transportation. Site area tags: Punta Cana",
+      "includes": [
+        "Water",
+        "A/C transportation"
+      ],
+      "restrictions": [
+        "Ages: children 6-12, adults 13-90",
+        "Buggy driver must be 18+ with a valid licence and 1+ year of driving",
+        "Not for pregnancy, heart disease, disabilities or mobility problems"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 person $139; 2 people $179; 3 people $249; 4 people $289",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "147818",
+      "pageLastModified": "2026-01-21",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "Listing card on /all-adventures/: From $139, 5 Hours"
+      ]
+    },
+    {
+      "name": "Zipline & Monkeyland Adventure Punta Cana",
+      "url": "https://www.runnersadventures.com/zip-lining/zip-line-adventures-monkeyland/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Anamuya mountain zipline: 12 lines on 18 platforms, longest 800 m",
+        "Coconut House: coconut oil, coffee, fruit",
+        "Monkeyland: about 45 minutes with squirrel monkeys",
+        "Runners ranch with mountain views"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Lunch",
+        "Water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Closed shoes required",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Not for anyone with a cold or flu",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$130 USD (Adult), shown with $158 struck through",
+      "priceChild": "$85 USD (Child 6-12), shown with $90 struck through; $85 USD (Observer), shown with $90 struck through",
+      "fareharborItem": "89795",
+      "pageLastModified": "2026-01-21",
+      "notes": [
+        "Listing card on /all-adventures/: From $130 ($158 struck through), 8 Hours"
+      ]
+    },
+    {
+      "name": "La Romana Explore",
+      "url": "https://www.runnersadventures.com/locations/bayahibe-la-romana/la-romana-explore/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Cueva de las Maravillas (Taíno cave paintings)",
+        "Altos de Chavón",
+        "Handmade cigar factory and museum",
+        "Chocolate factory"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: transportation (the page does not say hotel pickup in so many words). Site area tags: La Romana",
+      "includes": [
+        "Professional guide",
+        "Bottled water",
+        "Transportation",
+        "Cave entrance",
+        "Altos de Chavón entrance"
+      ],
+      "restrictions": [
+        "Not for pregnant guests, back problems, heart conditions, disabilities or mobility problems"
+      ],
+      "priceAdult": "$69 USD (Adult 13+)",
+      "priceChild": "$59 USD (Child 3-12)",
+      "fareharborItem": "661324",
+      "pageLastModified": "2025-11-25",
+      "notes": [
+        "Only tour page with cancellation terms: 4-7 days before, full refund; 48-72 hours, 50%; 24-47 hours, none; a no-show gets one free reschedule; runs rain or shine (hurricane: reschedule or refund); illness with a medical certificate: reschedule or refund",
+        "Listing card on /all-adventures/: From $69, 5 Hours"
+      ]
+    },
+    {
+      "name": "El Limon Waterfall & Bacardi Island from La Romana",
+      "url": "https://www.runnersadventures.com/locations/bayahibe-la-romana/el-limon-waterfall-bacardi-island-from-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Drive to Las Cañitas (boarding)",
+        "Catamaran across Samaná Bay",
+        "Safari truck up the mountain at Samaná",
+        "Horseback ride (30 min) to El Limón waterfall",
+        "Lunch at the ranch near El Limón",
+        "Cayo Levantado (Bacardi Island): beach time"
+      ],
+      "duration": "12 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off by A/C coach or van; pickups from Bayahibe and La Romana. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "A/C coach or van",
+        "Breakfast",
+        "Buffet lunch with two drinks",
+        "Unlimited water, rum and soft drinks on the boat"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$149 USD (Adult 13+)",
+      "priceChild": "$89 USD (Child 3-12); Infant 2 and under: no price shown",
+      "fareharborItem": "679018",
+      "pageLastModified": "2025-11-06",
+      "notes": [
+        "Page copy calls it an excursion 'from Punta Cana' (carried over from the Punta Cana version)",
+        "Listing card on /all-adventures/: From $149, 12 Hours"
+      ]
+    },
+    {
+      "name": "Triple Adventure in Puerto Plata",
+      "url": "https://www.runnersadventures.com/guided-adventures/triple-adventure-in-puerto-plata/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Damajagua (27 Charcos) national park: 12 waterfalls, about 40 min walk in",
+        "Horseback ride through tropical forest",
+        "Zipline course with 8 lines"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Equipment and training (life jacket and helmet at the falls)",
+        "Buffet lunch",
+        "Experienced guides",
+        "Horseback ride",
+        "Hotel pickup and drop-off",
+        "National park admission",
+        "Safari truck transport"
+      ],
+      "restrictions": [
+        "Minimum age 8",
+        "Weight 20-113 kg (44-249 lb); waist up to 112 cm (44 in)"
+      ],
+      "priceAdult": "$120 USD (Adult 13+)",
+      "priceChild": "$60 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89953",
+      "pageLastModified": "2025-10-31",
+      "notes": [
+        "Listing card on /all-adventures/: From $120, 8 Hours"
+      ]
+    },
+    {
+      "name": "Triple Jungle Adventure Park Punta Cana",
+      "url": "https://www.runnersadventures.com/triple-jungle-adventure-park/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Zipline ranch: full 12-cable circuit",
+        "Typical Dominican lunch",
+        "Monkeyland: about 45 minutes",
+        "Stop at Canuco",
+        "Buggy drive (Honda Pioneer 700) in the Anamuya mountains",
+        "Swim in the Anamuya River",
+        "Casa del Coco: coconut, coffee and cacao tasting"
+      ],
+      "duration": "10 hours",
+      "schedule": "Itinerary (subject to change): pickup 7:00-8:00, last 8:05; ziplines 9:00-11:00; lunch 11:10; monkeys 12:30; Canuco 13:55; buggies 14:30; river 15:00; Casa de Coco 15:25; hotel zone about 17:00. Operating days not stated",
+      "pickup": "Included: transportation. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Zipline equipment and instructor, full 12-cable circuit",
+        "Monkeyland entrance",
+        "Water",
+        "Fruit, coffee and chocolate tasting",
+        "Transportation",
+        "Lunch"
+      ],
+      "restrictions": [
+        "Ages: children 6-12, adults 13-90",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Buggy driver must be 18+ with a valid licence held at least 1 year",
+        "Closed shoes or ankle-strap sandals (no flip-flops)",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnancy, heart disease, disabilities or mobility problems"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 person $209; 2 people $351; 3 people $467; 4 people $553",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "147840",
+      "pageLastModified": "2025-10-30",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "Listing card on /all-adventures/: From $209, 8 Hours"
+      ]
+    },
+    {
+      "name": "Monkeyland + Jungle Buggies Punta Cana",
+      "url": "https://www.runnersadventures.com/jungle-buggies-monkeyland/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Monkeyland: about 45 minutes",
+        "Buggy drive (Honda Pioneer 700)",
+        "Swim in the Anamuya River",
+        "Casa del Coco: coconut oil and local products"
+      ],
+      "duration": "8 hours",
+      "schedule": "Itinerary (subject to change): pickup 10:00-11:00, last 11:15; Monkeyland 12:30-13:45; buggies 13:50; river 14:00; Casa de Coco 14:25; hotel zone about 16:00. Operating days not stated",
+      "pickup": "Included: A/C transportation. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Monkeyland entrance",
+        "Lunch",
+        "Water",
+        "A/C transportation"
+      ],
+      "restrictions": [
+        "Ages: children 6-12, adults 13-90",
+        "Buggy driver must be 18+ with a valid licence and 1+ year of driving",
+        "Not for pregnancy, heart disease, disabilities or mobility problems"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 Person $179; 2 People $261; 3 People $347; 4 People $433",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "147680",
+      "pageLastModified": "2025-10-30",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "Listing card on /all-adventures/: From $179 ($218 struck through), 8 Hours"
+      ]
+    },
+    {
+      "name": "Zipline Adventures Monkeyland La Romana",
+      "url": "https://www.runnersadventures.com/zip-lining/zip-line-adventures-monkeyland-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Anamuya mountain zipline: 12 lines on 18 platforms, longest 800 m",
+        "Coconut House: coconut oil, coffee, fruit",
+        "Monkeyland: about 45 minutes"
+      ],
+      "duration": "9 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off; pickups from Bayahibe and La Romana. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Lunch",
+        "Water and soft drinks (non-alcoholic)"
+      ],
+      "restrictions": [
+        "Closed shoes required",
+        "Minimum age 6",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnant women",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$125 USD (Adult 13+)",
+      "priceChild": "$85 USD (Child 3-12)",
+      "fareharborItem": "89891",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "Child price is labelled 3-12 although the minimum age is 6",
+        "Listing card on /all-adventures/: From $125, 9 Hours"
+      ]
+    },
+    {
+      "name": "Ziplines with Monkeyland Puerto Plata",
+      "url": "https://www.runnersadventures.com/zip-lining/ziplines-with-monkeyland-puerto-plata/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Zipline course: just under 2 km of cable, longest just over 850 m, over jungle and a river",
+        "Monkeyland: feeding squirrel monkeys",
+        "Souvenir shop"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Water and soft drinks (non-alcoholic)",
+        "Safari truck transport",
+        "Fruit for the monkeys"
+      ],
+      "restrictions": [
+        "No sunscreen or insect repellent",
+        "Weight 27-118 kg (60-260 lb); waist up to 127 cm (50 in)",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Not for anyone with a cold or flu",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$90 USD (Adult 12+)",
+      "priceChild": "$65 USD (Child 3-11); Infant: Free",
+      "fareharborItem": "89951",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "No minimum age stated",
+        "The requirements say no sunscreen or repellent, while the long description suggests bringing both",
+        "Listing card on /all-adventures/: From $90, 5 Hours"
+      ]
+    },
+    {
+      "name": "Ziplines + Monkeyland Samaná",
+      "url": "https://www.runnersadventures.com/ziplines-monkeyland-samana/",
+      "region": "Samaná",
+      "visits": [
+        "Zipline: 10 cables on 20 platforms, views of Samaná Bay, Los Haitises and the Atlantic",
+        "Monkeyland"
+      ],
+      "duration": "5.5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Not stated on the page. Site area tags: Samaná",
+      "includes": [
+        "Not listed on the page"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$90 USD (Adult 12+)",
+      "priceChild": "$65 USD (Child 3-11)",
+      "fareharborItem": "544343",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "Page has no inclusions, restrictions or transport details",
+        "Listing card on /all-adventures/: From $90, 5.5 Hours"
+      ]
+    },
+    {
+      "name": "Zipline Tour – Samana",
+      "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-samana/",
+      "region": "Samaná",
+      "visits": [
+        "Ziplines Adventures El Limón park near Juana Vicente: 10 lines on 20 platforms, 1,750 m in total, longest 450 m",
+        "Views of Cayo Levantado and Los Haitises"
+      ],
+      "duration": "3 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Samaná",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Safari truck transport"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Must attend the safety briefing",
+        "Closed shoes required",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems"
+      ],
+      "priceAdult": "$75 USD (Adult 13+)",
+      "priceChild": "$55 USD (Child 3-12)",
+      "fareharborItem": "89943",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "No minimum age stated",
+        "Listing card on /all-adventures/: From $75, 3 Hours"
+      ]
+    },
+    {
+      "name": "Ziplines Adventures Full Day from Juan Dolio",
+      "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-full-day/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Scenic drive via La Romana and Higüey",
+        "Anamuya mountain zipline: 12 lines on 18 platforms, longest 800 m side-by-side",
+        "Lunch at the Runners Ranch",
+        "Basílica de Nuestra Señora de la Altagracia, Higüey"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, A/C bus. Site area tags: Boca Chica, Juan Dolio",
+      "includes": [
+        "Equipment and training",
+        "Buffet lunch",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Water and soft drinks (non-alcoholic)"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Must attend the safety briefing",
+        "Closed shoes required",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$90 USD (Adult 13+)",
+      "priceChild": "$60 USD (Child 6-12)",
+      "fareharborItem": "89723",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "Listing card on /all-adventures/: From $90, 8 Hours"
+      ]
+    },
+    {
+      "name": "Ziplines Adventure in Punta Cana",
+      "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-punta-cana/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Anamuya mountain zipline: 12 lines on 18 platforms, longest 800 m, side-by-side cable",
+        "Fruit break at the end"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Must attend the safety briefing",
+        "Closed shoes required",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)"
+      ],
+      "priceAdult": "$90 USD (Adult 13+)",
+      "priceChild": "$45 USD (Child 6-12); $45 USD (Observer)",
+      "fareharborItem": "89719",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "Header lists 'Meals' but the inclusions list has no meal",
+        "Listing card on /all-adventures/: From $90, 5 Hours"
+      ]
+    },
+    {
+      "name": "Zipline Tour from La Romana",
+      "url": "https://www.runnersadventures.com/zip-lining/zip-lines-adventures-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Anamuya mountain zipline: 12 lines on 18 platforms, longest 800 m, side-by-side cable",
+        "Fruit break at the end"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck; from La Romana or Bayahibe. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Water and soft drinks (non-alcoholic)",
+        "Fresh fruit"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Must attend the safety briefing",
+        "Closed shoes required",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$90 USD (Adult 13+)",
+      "priceChild": "$45 USD (Child 3-12); $45 USD (Observer)",
+      "fareharborItem": "89878",
+      "pageLastModified": "2025-10-29",
+      "notes": [
+        "Child price is labelled 3-12 although the minimum age is 6",
+        "Listing card on /all-adventures/: From $90, 5 Hours"
+      ]
+    },
+    {
+      "name": "La Romana Shopping Tour",
+      "url": "https://www.runnersadventures.com/city-tours/la-romana-shopping-tour/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Altos de Chavón: artisan village, Regional Archaeological Museum, amphitheater",
+        "Riverboat ride on the Chavón River",
+        "Cigar museum and small factory",
+        "Local public market by St. Rose of Lima church",
+        "Columbus Plaza mall"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Water and soft drinks (non-alcoholic)"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$55 USD (Adult 13+)",
+      "priceChild": "$30 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89823",
+      "pageLastModified": "2025-10-23",
+      "notes": [
+        "Listing card on /all-adventures/: From $55, 5 Hours"
+      ]
+    },
+    {
+      "name": "Triple Jungle Adventure Park From La Romana",
+      "url": "https://www.runnersadventures.com/locations/bayahibe-la-romana/triple-jungle-adventure-park-from-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Buggy drive (Honda Pioneer 700) in the Anamuya mountains",
+        "Swim in the Anamuya River",
+        "Zipline: full 12-cable circuit",
+        "Casa del Coco: fruit, coffee and cacao",
+        "Monkeyland: about 45 minutes",
+        "Lunch"
+      ],
+      "duration": "9 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: transportation. Site area tags: La Romana",
+      "includes": [
+        "Zipline equipment and instructor, full 12-cable circuit",
+        "Monkeyland entrance",
+        "Water and soft drinks",
+        "Fruit, coffee and chocolate tasting",
+        "Transportation",
+        "Lunch"
+      ],
+      "restrictions": [
+        "Ages: children 6-12, adults 13-90",
+        "Buggy driver must be 18+ with a valid licence held at least 1 year",
+        "Not for pregnancy, heart disease, disabilities or mobility problems"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 Person $209; 2 people $351; 3 people $467; 4 people $553",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "666547",
+      "pageLastModified": "2025-09-22",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "No zipline weight or age limits on this page, unlike the Punta Cana version",
+        "Listing card on /all-adventures/: From $209, 9 Hours"
+      ]
+    },
+    {
+      "name": "Full Day Santo Domingo City Tour from Punta Cana",
+      "url": "https://www.runnersadventures.com/city-tours/santo-domingo-full-day-tour/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Colonial Zone of Santo Domingo",
+        "First Cathedral of the Americas (Catedral Primada)",
+        "Calle Las Damas",
+        "Museo de las Casas Reales (outside)",
+        "National Pantheon",
+        "Alcázar de Colón (closed for maintenance; Fortaleza Ozama instead)",
+        "Calle Atarazanas",
+        "National Palace (photo stop)",
+        "Malecón: Fine Arts Palace, National Theatre",
+        "Columbus Lighthouse",
+        "Lunch at a typical restaurant"
+      ],
+      "duration": "12 hours",
+      "schedule": "Leaves early morning; on Mondays the museums are seen from outside only, with extra free time. Operating days not stated",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "A/C coach or van",
+        "Water and soft drinks (non-alcoholic)",
+        "Audio guide",
+        "Lunch (in the header and description, not the inclusions list)"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$95 USD (Adult 13+)",
+      "priceChild": "$60 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89813",
+      "pageLastModified": "2025-09-16",
+      "notes": [
+        "Listing card on /all-adventures/: From $95 ($95 struck through), 12 Hours"
+      ]
+    },
+    {
+      "name": "Samana Runners Tour",
+      "url": "https://www.runnersadventures.com/guided-adventures/samana-runners-with-el-limon-waterfall/",
+      "region": "Samaná",
+      "visits": [
+        "Rubber plantation",
+        "Typical Dominican house",
+        "Local school",
+        "Tropical garden",
+        "Cigar factory",
+        "El Limón Adventure Ranch: buffet lunch",
+        "Horseback ride and hike to El Limón waterfall, swim in its pool"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup (drop-off not listed), safari truck; aimed at guests in Samaná and Las Terrenas. Site area tags: Samaná",
+      "includes": [
+        "Equipment and training",
+        "Hotel pickup",
+        "National park admission",
+        "Official guide",
+        "Beer, rum, soft drinks and water",
+        "Safari truck transport",
+        "Buffet lunch (in the description, not the inclusions list)"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$75 USD (Adult 13+)",
+      "priceChild": "$39 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89915",
+      "pageLastModified": "2025-07-08",
+      "notes": [
+        "Listing card on /all-adventures/: From $75, 5 Hours"
+      ]
+    },
+    {
+      "name": "Rincon Beach & Lunch Adventure",
+      "url": "https://www.runnersadventures.com/guided-adventures/rincon-beach-lunch/",
+      "region": "Samaná",
+      "visits": [
+        "From Las Terrenas via Juana Vicente and Samaná town",
+        "Gulf of Arrows (Golfo de las Flechas)",
+        "Los Cacaos fishing village",
+        "Las Galeras",
+        "Speedboat into Rincón Bay",
+        "Playa Rincón: beach time and lunch",
+        "River at the far side of the bay"
+      ],
+      "duration": "7 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck; starts from Las Terrenas. Site area tags: Samaná",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Safari truck transport",
+        "Lunch (in the name and description, not the inclusions list)"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems"
+      ],
+      "priceAdult": "$90 USD (Adult 13+)",
+      "priceChild": "$45 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89907",
+      "pageLastModified": "2025-07-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $90, 7 Hours"
+      ]
+    },
+    {
+      "name": "Bacardi Island (Cayo Levantado)",
+      "url": "https://www.runnersadventures.com/bacardi-island-cayo-levantado/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Catamaran across Samaná Bay",
+        "Natural pool stop: fish and coral",
+        "Cayo Levantado (Bacardi Island): beach time",
+        "Shrimp lunch"
+      ],
+      "duration": "11 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van (boarding port not named). Site area tags: Bávaro, Punta Cana",
+      "includes": [
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "A/C coach or van",
+        "Buffet lunch with two drinks",
+        "Water, rum and soft drinks"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$115 USD (Adult 13+)",
+      "priceChild": "$80 USD (Child 3-12); Infant 2 and under: no price shown",
+      "fareharborItem": "643808",
+      "pageLastModified": "2025-06-12",
+      "notes": [
+        "Listing card on /all-adventures/: From $115, 11 Hours"
+      ]
+    },
+    {
+      "name": "Bavaro Runners Culture Tour",
+      "url": "https://www.runnersadventures.com/guided-adventures/bavaro-runners/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Higüey and the Basílica de La Altagracia",
+        "Villages, schools and colmados",
+        "Sugar cane and rice fields",
+        "Ox-driven trapiche (cane mill) demo",
+        "Cigar rolling",
+        "Local family home: coffee, cacao, fruit",
+        "Horseback ride",
+        "Anamuya mountain by truck",
+        "Buffet lunch",
+        "Swim at Macao beach"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Lunch: rice, beans, Creole chicken, salad bar",
+        "Water",
+        "Fresh fruit",
+        "Safari truck transport",
+        "Basílica de La Altagracia visit"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$90 USD (Adult 13+)",
+      "priceChild": "$45 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89793",
+      "pageLastModified": "2025-06-11",
+      "notes": [
+        "Listing card on /all-adventures/: From $90, 8 Hours"
+      ]
+    },
+    {
+      "name": "Whale Watching & Bacardi Island Beach",
+      "url": "https://www.runnersadventures.com/whale-watching-bacardi-island/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Road via the Anamuya range to Las Cañitas",
+        "Double-deck catamaran whale watching in Samaná Bay",
+        "Cayo Levantado (Bacardi Island): lunch and beach time"
+      ],
+      "duration": "10 hours",
+      "schedule": "Seasonal: the page says humpbacks are in Samaná Bay from mid-January to mid-April; exact operating dates not stated",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Buffet lunch",
+        "Hotel pickup and drop-off",
+        "National park admission",
+        "Official guide",
+        "A/C coach or van",
+        "Water, rum and soft drinks on the boat"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems"
+      ],
+      "priceAdult": "$169 USD (Adult 13+)",
+      "priceChild": "$99 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89966",
+      "pageLastModified": "2025-02-03",
+      "notes": [
+        "Page shows a special promotion of 10% off for adults (the amount above is the price as shown)",
+        "Listing card on /all-adventures/: From $169, 10 Hours"
+      ]
+    },
+    {
+      "name": "Jungle Buggies + Monkeyland La Romana",
+      "url": "https://www.runnersadventures.com/jungle-buggies-monkeyland-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Monkeyland: about 45 minutes",
+        "Buggy drive (Honda Pioneer 700)",
+        "Swim in the Anamuya River",
+        "Casa del Coco"
+      ],
+      "duration": "8 hours",
+      "schedule": "Itinerary (subject to change): pickup 10:00-11:00, last 11:15; Monkeyland 12:30-13:45; buggies 13:50; river 14:00; Casa de Coco 14:25; hotel zone about 16:00 (same times as the Punta Cana version). Operating days not stated",
+      "pickup": "Included: A/C transportation. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Monkeyland entrance",
+        "Water",
+        "Lunch",
+        "A/C transportation"
+      ],
+      "restrictions": [
+        "Ages 6+ (children 6-12, adults 13-90)",
+        "Buggy driver must be 18+ with a valid licence and 1+ year of driving",
+        "Not for pregnancy, heart disease, disabilities or mobility problems"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 Person $179; 2 Person $261; 3 Person $347; 4 Person $433",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "316966",
+      "pageLastModified": "2024-12-17",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "Listing card on /all-adventures/: From $179, 8 Hours"
+      ]
+    },
+    {
+      "name": "Ziplines + Monkeyland from Juan Dolio",
+      "url": "https://www.runnersadventures.com/monkeyland/ziplines-monkeyland-juan-dolio/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Anamuya mountain zipline: 12 lines, longest 800 m",
+        "Coconut House",
+        "Monkeyland: about 45 minutes",
+        "Dominican lunch"
+      ],
+      "duration": "10 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Boca Chica, Juan Dolio",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Lunch",
+        "Water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "No sunscreen or insect repellent",
+        "Ages 6-12 zip only up to line 8"
+      ],
+      "priceAdult": "$125 USD (Adult 13+)",
+      "priceChild": "$85 USD (Child 6-12)",
+      "fareharborItem": "468147",
+      "pageLastModified": "2024-12-17",
+      "notes": [
+        "Page copy speaks of Punta Cana (carried over)",
+        "Listing card on /all-adventures/: From $125, 10 Hours"
+      ]
+    },
+    {
+      "name": "El Limon Waterfall & Bacardi Island from Punta Cana",
+      "url": "https://www.runnersadventures.com/guided-adventures/el-limon-waterfall-bacardi-island-from-punta-cana/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Road via Miches to Las Cañitas",
+        "Catamaran across Samaná Bay",
+        "Safari truck up the mountain at Samaná",
+        "Horseback ride (30 min) to El Limón waterfall",
+        "Lunch at a countryside ranch",
+        "Cayo Levantado (Bacardi Island)"
+      ],
+      "duration": "12 hours",
+      "schedule": "From January 18 to March 20 the Cayo Levantado stop is swapped for whale watching in Samaná Bay. Operating days not stated",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "A/C coach or van",
+        "Buffet lunch with two drinks",
+        "Water and soft drinks",
+        "Unlimited drinks on the catamaran (description)"
+      ],
+      "restrictions": [
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$149 USD (Adult 13+)",
+      "priceChild": "$89 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89747",
+      "pageLastModified": "2024-11-26",
+      "notes": [
+        "Listing card on /all-adventures/: From $149, 12 Hours"
+      ]
+    },
+    {
+      "name": "Bayahibe Runners Tour",
+      "url": "https://www.runnersadventures.com/guided-adventures/bayahibe-runners/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Horseback ride in the Bayahibe countryside",
+        "Sugar cane field and ox-driven trapiche",
+        "Cigar rolling",
+        "Typical home: coffee, cacao and fruit",
+        "Buffet lunch on Anamuya mountain",
+        "Sponsored local school",
+        "Basílica de La Altagracia, Higüey"
+      ],
+      "duration": "9 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Lunch: rice, beans, Creole chicken and beef, spaghetti, salad bar, fruit",
+        "Water, soft drinks, beer and rum",
+        "Safari truck transport"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems"
+      ],
+      "priceAdult": "$85 USD (Adult 13+)",
+      "priceChild": "$43 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89825",
+      "pageLastModified": "2024-11-18",
+      "notes": [
+        "Listing card on /all-adventures/: From $85, 9 Hours"
+      ]
+    },
+    {
+      "name": "Jungle Buggies + Ziplines from Romana",
+      "url": "https://www.runnersadventures.com/jungle-buggies-zipline-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Anamuya mountain zipline: 12 lines on 18 platforms, longest 800 m",
+        "Fruit and coconut break",
+        "Buggy drive (Honda Pioneer 700)",
+        "Swim in the Anamuya River",
+        "Casa de Coco",
+        "Dominican buffet at the mountain ranch"
+      ],
+      "duration": "9 hours",
+      "schedule": "Itinerary (subject to change): pickup 7:00-8:00, last 8:05; zipline ranch 9:00; buggies 12:30; river and Casa de Coco about 13:30; leave buggy ranch 14:05; hotel zone about 15:30. Operating days not stated",
+      "pickup": "Included: transportation. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Zipline entrance",
+        "Equipment and instructor",
+        "Water and soft drinks",
+        "Fruit, coffee and chocolate tasting",
+        "Transportation",
+        "Buffet lunch at the ranch (description)"
+      ],
+      "restrictions": [
+        "Ages: children 6-12, adults 13-90",
+        "Minimum age 6; ages 6-12 zip only up to line 8",
+        "Buggy driver must be 18+ with a valid licence held at least 1 year",
+        "Closed shoes or ankle-strap sandals (no flip-flops)",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)",
+        "Not for pregnancy, heart disease, disabilities or mobility problems",
+        "Kids 6-8 do the first 8 cables only"
+      ],
+      "priceAdult": "Per Honda Pioneer 700 buggy by number of riders (USD): 1 person $179; 2 people $249; 3 people $329; 4 people $409",
+      "priceChild": "No separate child price (buggy priced by riders)",
+      "fareharborItem": "154246",
+      "pageLastModified": "2024-10-18",
+      "notes": [
+        "Price is per buggy by number of riders; the page does not say if it is a total or per person",
+        "Listing card on /all-adventures/: From $179, 9 Hours"
+      ]
+    },
+    {
+      "name": "Santo Domingo Full Day Tour – La Romana",
+      "url": "https://www.runnersadventures.com/city-tours/santo-domingo-full-day-tour-la-romana/",
+      "region": "La Romana/Bayahibe",
+      "visits": [
+        "Colonial Zone of Santo Domingo",
+        "First Cathedral of the Americas (Catedral Primada)",
+        "Calle Las Damas",
+        "Museo de las Casas Reales (outside)",
+        "National Pantheon",
+        "Alcázar de Colón (permanently closed; Fortaleza Ozama instead)",
+        "Calle Atarazanas",
+        "National Palace (photo stop)",
+        "Movie in a 4D cinema",
+        "Malecón: Fine Arts Palace, National Theatre",
+        "Columbus Lighthouse",
+        "Lunch at a typical restaurant"
+      ],
+      "duration": "11 hours",
+      "schedule": "Leaves early morning; on Mondays the museums are seen from outside only, with extra free time. Operating days not stated",
+      "pickup": "Included: hotel pickup and drop-off, A/C bus. Site area tags: Bayahibe, La Romana",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Water and soft drinks (non-alcoholic)",
+        "Lunch: rice, beans, Creole chicken and beef, salad bar, fruit",
+        "Audio guide"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$85 USD (Adult 13+)",
+      "priceChild": "$43 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89835",
+      "pageLastModified": "2024-07-20",
+      "notes": [
+        "Listing card on /all-adventures/: From $85, 11 Hours"
+      ]
+    },
+    {
+      "name": "Cayo Arena Excursion from Puerto Plata",
+      "url": "https://www.runnersadventures.com/guided-adventures/cayo-arena/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Drive to Punta Rusia (La Isabela Bay)",
+        "Speedboat about 45 min through mangroves in a national park (manatees possible)",
+        "Cayo Arena (Paradise Island): snorkeling and beach time",
+        "Dominican buffet lunch at a restaurant"
+      ],
+      "duration": "10 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup (A/C bus); pickups from Cabarete, Sosúa, Cofresí and Puerto Plata. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Buffet lunch",
+        "Hotel pickup",
+        "National park admission",
+        "Official guide",
+        "Snorkel equipment",
+        "Soft drinks and water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$95 USD (Adult 13+)",
+      "priceChild": "$75 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89950",
+      "pageLastModified": "2024-02-29",
+      "notes": [
+        "Listing card on /all-adventures/: From $95, 10 Hours"
+      ]
+    },
+    {
+      "name": "Damajagua Waterfalls Tour",
+      "url": "https://www.runnersadventures.com/guided-adventures/damajagua-waterfalls/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Damajagua (27 Charcos): 12 limestone waterfalls, natural slides and pools",
+        "Interpretive nature trail",
+        "Buffet lunch",
+        "Local market in Imbert"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Buffet lunch",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Water and soft drinks (non-alcoholic)",
+        "Safari truck transport"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Minimum age 8",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$75 USD (Adult 13+)",
+      "priceChild": "$37.50 USD (Child 3-12)",
+      "fareharborItem": "89924",
+      "pageLastModified": "2024-02-29",
+      "notes": [
+        "Listing card on /all-adventures/: From $75, 8 Hours"
+      ]
+    },
+    {
+      "name": "Monkeyland – Puerto Plata",
+      "url": "https://www.runnersadventures.com/monkeyland/monkeyland-puerto-plata/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Monkeyland: feeding squirrel monkeys",
+        "Botanical garden: medicinal plants and fruit trees",
+        "Organic coffee and cacao tasting",
+        "Typical countryside home"
+      ],
+      "duration": "4.5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, open-air safari truck. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Safari truck transport",
+        "Water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "No sunscreen or insect repellent",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$69 USD (Adult 13+)",
+      "priceChild": "$45 USD (Child 3-12); Infant 2 and under: Free",
+      "fareharborItem": "212887",
+      "pageLastModified": "2024-02-29",
+      "notes": [
+        "Header says 'All Ages!'",
+        "Listing card on /all-adventures/: From $69, 4.5 Hours"
+      ]
+    },
+    {
+      "name": "Full Day Monkeyland Tour – Juan Dolio",
+      "url": "https://www.runnersadventures.com/monkeyland/monkeyland-juan-dolio-full-day/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Typical country house: coffee and cocoa",
+        "Coffee and cocoa plantation",
+        "Botanical garden",
+        "Monkeyland: about 45 minutes",
+        "Monkeyland gift shop",
+        "Buffet lunch"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Boca Chica, Juan Dolio",
+      "includes": [
+        "Buffet lunch",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Bottled water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "No sunscreen or insect repellent",
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)",
+        "Not for anyone with a cold or flu"
+      ],
+      "priceAdult": "$95 USD (Adult 13+)",
+      "priceChild": "$60 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89778",
+      "pageLastModified": "2023-12-01",
+      "notes": [
+        "Listing card on /all-adventures/: From $95, 8 Hours"
+      ]
+    },
+    {
+      "name": "La Romana shopping tour from Juan Dolio & Boca Chica",
+      "url": "https://www.runnersadventures.com/from-juan-dolio-boca-chica/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Altos de Chavón: artisan village, Regional Archaeological Museum, amphitheater",
+        "Cigar museum and small factory",
+        "Riverboat ride on the Chavón River",
+        "Local market",
+        "Shopping for coffee, rum, cocoa, cigars, larimar and amber"
+      ],
+      "duration": "Not stated on the page (listing card: 5 hours)",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off; pickups from Juan Dolio and Boca Chica. Site area tags: Boca Chica",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Water and soft drinks (non-alcoholic)"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$55 USD (Adult 13+)",
+      "priceChild": "$30 USD (Child 3-12); Infant 2 and under: Free",
+      "fareharborItem": "490000",
+      "pageLastModified": "2023-08-30",
+      "notes": [
+        "Listing card on /all-adventures/: From $55, 5 Hours"
+      ]
+    },
+    {
+      "name": "El Limon Waterfall & Horseback Riding Tour",
+      "url": "https://www.runnersadventures.com/guided-adventures/el-limon-waterfall/",
+      "region": "Samaná",
+      "visits": [
+        "Coffee or tea to start",
+        "Horseback ride through forest to El Limón waterfall (Rancho Limón Adventure)",
+        "Swim in the pool at the foot of the falls"
+      ],
+      "duration": "4 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck; from Las Terrenas, Las Galeras and Samaná town. Site area tags: Samaná",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Water and soft drinks (non-alcoholic)",
+        "Fresh fruit",
+        "Safari truck transport"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems"
+      ],
+      "priceAdult": "$49 USD (Adult 13+)",
+      "priceChild": "$25 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89897",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $49, 4 Hours"
+      ]
+    },
+    {
+      "name": "Bayaguana Nature & Culture Tour",
+      "url": "https://www.runnersadventures.com/guided-adventures/bayaguana-runners/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Old road toward Santo Domingo through cane fields (taste fresh cane)",
+        "LA Dodgers and Boston Red Sox training camps, San Pedro de Macorís",
+        "Typical rural home: coffee, cacao, fruit",
+        "Bayaguana town (Monte Plata) and its market",
+        "Santo Cristo de los Milagros sanctuary",
+        "Sponsored school",
+        "Salto Alto waterfalls (swim)",
+        "Lunch at Salto Alto Ranch"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Boca Chica, Juan Dolio",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Fresh fruit",
+        "Beer, rum, soft drinks and water",
+        "Safari truck transport",
+        "Lunch (in the header and description, not the inclusions list)"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$85 USD (Adult 13+)",
+      "priceChild": "$43 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89725",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $85, 8 Hours"
+      ]
+    },
+    {
+      "name": "Monkeyland Samaná",
+      "url": "https://www.runnersadventures.com/guided-adventures/monkeyland-samana/",
+      "region": "Samaná",
+      "visits": [
+        "Monkeyland: squirrel monkeys on a 5-acre park",
+        "Typical Dominican house",
+        "Monkeyland gift shop"
+      ],
+      "duration": "4 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Samaná",
+      "includes": [
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Transportation",
+        "Water"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$65 USD (Adult 13+)",
+      "priceChild": "$50 USD (Child 3-12); Infant 2 and under: Free",
+      "fareharborItem": "274332",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $65, 1 Hour, 4 Hours"
+      ]
+    },
+    {
+      "name": "El Limon Waterfall & Zipline Adventure",
+      "url": "https://www.runnersadventures.com/el-limon-waterfall-zipline-adventure/",
+      "region": "Samaná",
+      "visits": [
+        "Zipline near Juana Vicente: 10 lines on 20 platforms (85 to 450 m), views of Cayo Levantado and Los Haitises",
+        "El Limón Adventure Ranch: buffet lunch",
+        "Horseback ride and hike to El Limón waterfall, swim"
+      ],
+      "duration": "6 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Samaná",
+      "includes": [
+        "Equipment and training",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "Helmets",
+        "Dominican buffet lunch",
+        "Horseback ride",
+        "Safari truck transport"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Must attend the safety briefing",
+        "Closed shoes required",
+        "Weight 20-127 kg (44-280 lb); waist up to 112 cm (44 in)"
+      ],
+      "priceAdult": "$110 USD (Adult 13+)",
+      "priceChild": "$55 USD (Child 12 and under)",
+      "fareharborItem": "415082",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "No minimum age stated; child price covers 12 and under",
+        "Listing card on /all-adventures/: From $110, 6 Hours"
+      ]
+    },
+    {
+      "name": "Full Day Santo Domingo Tour from Juan Dolio",
+      "url": "https://www.runnersadventures.com/city-tours/santo-domingo-full-day-tour-juan-dolio-boca-chica/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Colonial Zone of Santo Domingo",
+        "First Cathedral of the Americas (Catedral Primada)",
+        "Calle Las Damas",
+        "Museo de las Casas Reales (outside)",
+        "Alcázar de Colón (permanently closed; Fortaleza Ozama instead)",
+        "Pirate movie in a 4D cinema",
+        "Malecón: Fine Arts Palace, National Theatre, Presidential Palace",
+        "Lunch at a typical restaurant"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van. Site area tags: Boca Chica, Juan Dolio",
+      "includes": [
+        "Audio guide",
+        "Experienced guides",
+        "Hotel pickup and drop-off",
+        "A/C coach or van",
+        "Water and soft drinks (non-alcoholic)",
+        "Lunch: rice, beans, Creole chicken and beef, salad bar, fruit"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Closed shoes required",
+        "Long trousers and sunscreen advised",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$70 USD (Adult 13+)",
+      "priceChild": "$40 USD (Child 3-12); Infant: Free",
+      "fareharborItem": "89730",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $70, 8 Hours"
+      ]
+    },
+    {
+      "name": "San Pedro Cigar, Rum, & Culture Tour",
+      "url": "https://www.runnersadventures.com/city-tours/san-pedro-culture-cigars-rum/",
+      "region": "Juan Dolio/Boca Chica",
+      "visits": [
+        "Cathedral of San Pedro Apóstol",
+        "Macorix Cigars factory",
+        "Central Park and craft shops",
+        "Old town and Malecón",
+        "Sugar mill and baseball field (seen from the road)",
+        "Ron Barceló Historical Center"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off. Site area tags: Boca Chica, Juan Dolio",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Water, soft drinks and rum"
+      ],
+      "restrictions": [
+        "Adults 18+ only (only an adult rate is sold)",
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$55 USD (Adult, ages 18+)",
+      "priceChild": "None (adults 18+ only)",
+      "fareharborItem": "89738",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $55, 5 Hours"
+      ]
+    },
+    {
+      "name": "Cayo Arena VIP Catamaran to Paradise Island",
+      "url": "https://www.runnersadventures.com/guided-adventures/cayo-arena-vip/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Drive to Punta Rusia (La Isabela Bay)",
+        "Catamaran to an ocean natural pool: floating bar and champagne",
+        "VIP restaurant lunch: grilled fish, lobster, wine",
+        "Cayo Arena: snorkeling and beach time",
+        "Mangroves in a national park (manatee habitat)"
+      ],
+      "duration": "12 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van; departs from Puerto Plata. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Glass of champagne",
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "A/C coach or van",
+        "Snorkel mask, fins and snorkel",
+        "Buffet lunch with lobster and wine",
+        "Unlimited beer, rum, soft drinks and water",
+        "Canapés on board (description)"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Soft-soled shoes; no heels or flimsy sandals",
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Not recommended with back problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$160 USD (Adult 13+)",
+      "priceChild": "$80 USD (Child 3-12)",
+      "fareharborItem": "89970",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $160, 12 Hours"
+      ]
+    },
+    {
+      "name": "Puerto Plata Runners",
+      "url": "https://www.runnersadventures.com/guided-adventures/puerto-plata-runners/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Villages, schools and colmados",
+        "Sugar cane plantation",
+        "Bay of Maimón",
+        "Mountain road viewpoint about 110 m above sea level",
+        "Horseback ride",
+        "Cigar rolling",
+        "Local family home: cacao, fruit, plants",
+        "Buffet lunch at a typical ranch",
+        "Guzmancito private beach: boogie boarding"
+      ],
+      "duration": "8 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, open-air safari truck. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Buffet lunch",
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "Fruit, coffee and chocolate",
+        "Open-air safari truck",
+        "Beer, rum, soft drinks and water"
+      ],
+      "restrictions": [
+        "Liability waiver required",
+        "Bring swimwear, towel, sunglasses and sunscreen",
+        "Not for pregnant women",
+        "Children must be with an adult",
+        "Not for people with heart conditions",
+        "Not for people with disabilities or mobility problems"
+      ],
+      "priceAdult": "$75 USD (Adult 13+)",
+      "priceChild": "$38 USD (Child 3-12); Infant 2 and under: Free",
+      "fareharborItem": "89963",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $75, 8 Hours"
+      ]
+    },
+    {
+      "name": "Carnival Tour from Puerto Plata",
+      "url": "https://www.runnersadventures.com/locations/cabarete-sosua-cofresi-puerto-plata/carnival-tour-from-puerto-plata/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Central Park: carnival craft exhibits",
+        "Catedral San Felipe Apóstol",
+        "Crafts market",
+        "Victorian houses",
+        "Malecón VIP stand for the carnival parade (king and queen, masks, music)"
+      ],
+      "duration": "5 hours",
+      "schedule": "An afternoon outing during the Puerto Plata carnival; dates not stated",
+      "pickup": "Included: round-trip transportation. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Guide",
+        "VIP stand tickets",
+        "Water, rum and soda",
+        "Round-trip transportation"
+      ],
+      "restrictions": [
+        "Not for pregnant clients",
+        "Not for people with heart disease",
+        "Not for people with disabilities or mobility problems"
+      ],
+      "priceAdult": "$67 USD (Adult 13+)",
+      "priceChild": "$50 USD (Child 3-12); Infant 2 and under: Free",
+      "fareharborItem": "212900",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Header says 'All Ages!'",
+        "Listing card on /all-adventures/: From $67, 5 Hours"
+      ]
+    },
+    {
+      "name": "Monkeyland + Damajagua Waterfalls + Buggies",
+      "url": "https://www.runnersadventures.com/monkeyland/monkeyland-damajagua-waterfalls-buggies/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Buggy drive (2-seat Polaris RZR Turbo) about 30 min through villages, with a river crossing",
+        "Damajagua waterfalls: about 40 min hike, jumps, slides and canyoning",
+        "Typical colmado",
+        "Monkeyland: about 40 minutes",
+        "Dominican buffet lunch"
+      ],
+      "duration": "Conflicting: header says 8.5 hours; Quick Details and the listing card say 4 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, safari truck. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Guide",
+        "Water and soft drinks",
+        "Hotel pickup and drop-off",
+        "Safari truck transport",
+        "Dominican buffet lunch",
+        "Damajagua and Monkeyland entrance fees"
+      ],
+      "restrictions": [
+        "Valid driver's licence to drive the buggy",
+        "Minimum age 8",
+        "Maximum weight 325 lb",
+        "Not after surgery in the last 6 months, in pregnancy, or with heart, breathing, neck or back problems"
+      ],
+      "priceAdult": "Per buggy (USD): Single Buggy $199; Double Buggy $299",
+      "priceChild": "No separate child price shown",
+      "fareharborItem": "212910",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Priced per buggy (single or double), no per-person or child rate",
+        "Listing card on /all-adventures/: From $199, 4 Hours"
+      ]
+    },
+    {
+      "name": "Buggies + Monkeyland at Puerto Plata",
+      "url": "https://www.runnersadventures.com/buggies-monkeyland-at-puerto-plata/",
+      "region": "Puerto Plata/Sosúa/Cabarete",
+      "visits": [
+        "Buggy drive (Polaris RZR Turbo) about 30 min through villages, with a river crossing",
+        "Damajagua river area (the page names the Damajagua falls but describes no waterfall hike)",
+        "Typical colmado",
+        "Monkeyland: about 40 minutes"
+      ],
+      "duration": "5.5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Open-air safari truck transport is listed as a highlight; hotel pickup is not stated. Site area tags: Cofresí, Sosúa, Cabarete, Puerto Plata, Playa Dorada",
+      "includes": [
+        "Not listed on the page"
+      ],
+      "restrictions": [
+        "Valid driver's licence to drive the buggy",
+        "Minimum age 8",
+        "Maximum weight 325 lb",
+        "Not after surgery in the last 6 months, in pregnancy, or with heart, breathing, neck or back problems",
+        "Children must be with an adult",
+        "Not recommended with back problems"
+      ],
+      "priceAdult": "Per buggy (USD): Single Buggy $169; Double Buggy $259",
+      "priceChild": "No separate child price shown",
+      "fareharborItem": "441909",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Page has no inclusions list",
+        "Priced per buggy (single or double), no per-person or child rate",
+        "Listing card on /all-adventures/: From $169, 5.5 Hours"
+      ]
+    },
+    {
+      "name": "Whale Watching & El Limón Waterfall",
+      "url": "https://www.runnersadventures.com/whale-watching-el-limon-waterfall/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Drive with views of Miches and the Anamuya mountains",
+        "Double-deck catamaran whale watching in Samaná Bay",
+        "El Limón waterfall in the rainforest",
+        "Lunch"
+      ],
+      "duration": "11 hours",
+      "schedule": "Seasonal (humpback breeding season, once a year); dates not stated on this page",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van; pickups from Bávaro, Uvero Alto, Macao and Punta Cana. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Buffet lunch",
+        "Hotel pickup and drop-off",
+        "National park admission",
+        "Official guide",
+        "A/C coach or van",
+        "Water, rum and soft drinks on the boat"
+      ],
+      "restrictions": [
+        "None listed on the page"
+      ],
+      "priceAdult": "$169 USD (Adult 13+)",
+      "priceChild": "$99 USD (Child 3-12); Infant 2 and under: Free",
+      "fareharborItem": "281355",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Page shows a special promotion of 10% off regular adult pricing (the amount above is the price as shown)",
+        "Listing card on /all-adventures/: From $169, 11 Hours"
+      ]
+    },
+    {
+      "name": "Guided Higuey City Tour",
+      "url": "https://www.runnersadventures.com/city-tours/higuey-city-tour/",
+      "region": "Punta Cana/Bávaro",
+      "visits": [
+        "Altagracia museum",
+        "Basílica de Nuestra Señora de la Altagracia",
+        "Main street and the Cross of Forgiveness",
+        "San Dionisio church",
+        "Higüey market area",
+        "Cigar making and shop",
+        "Rum and craft shopping"
+      ],
+      "duration": "5 hours",
+      "schedule": "Not stated on the page (days and start times live in the FareHarbor calendar, not read)",
+      "pickup": "Included: hotel pickup and drop-off, A/C coach or van; departs from Punta Cana and Bávaro. Site area tags: Bávaro, Uvero Alto, Macao, Punta Cana, Cabeza de Toro",
+      "includes": [
+        "Hotel pickup and drop-off",
+        "Official guide",
+        "A/C coach or van",
+        "Water and soft drinks (non-alcoholic)"
+      ],
+      "restrictions": [
+        "Not for pregnant women",
+        "Not for people with disabilities or mobility problems",
+        "Cruise passengers cannot book direct (book through the cruise line)"
+      ],
+      "priceAdult": "$55 USD (Adult 13+)",
+      "priceChild": "$28 USD (Children 3-12); Infants: Free",
+      "fareharborItem": "89801",
+      "pageLastModified": "2023-08-03",
+      "notes": [
+        "Listing card on /all-adventures/: From $55, 5 Hours"
+      ]
+    }
+  ],
+  "otherListings": [
+    {
+      "name": "Ocean Runners + Jungle Buggies Adventures",
+      "region": "Punta Cana/Bávaro",
+      "url": "https://fareharbor.com/embeds/book/runnersadventures/items/685940/?full-items=yes&branding=yes&package=30134&bookable-only=yes&flow=no",
+      "fareharborItem": "685940 (package 30134)",
+      "listingPrice": "From $75",
+      "pickupAreaTag": "Cabeza de Toro",
+      "note": "Combo with no activity page, not in the sitemap; listed on /all-adventures/ and the Punta Cana region page"
+    },
+    {
+      "name": "Ocean Runners + Monkeyland and Plantation tour Punta Cana",
+      "region": "Punta Cana/Bávaro",
+      "url": "https://fareharbor.com/embeds/book/runnersadventures/items/685940/?full-items=yes&branding=yes&package=30133&bookable-only=yes&flow=no",
+      "fareharborItem": "685940 (package 30133)",
+      "listingPrice": "From $75",
+      "pickupAreaTag": "Cabeza de Toro",
+      "note": "Combo with no activity page, not in the sitemap; listed on /all-adventures/ and the Punta Cana region page"
+    }
+  ],
+  "siteNotes": [
+    "Prices are shown with '$'; the listing markup tags them as USD (class 'price -usd').",
+    "Nearly every tour page offers promo code EARLY10: 10% off when booking 10 or more days ahead.",
+    "Most pages refuse direct bookings from cruise passengers (they must book through their cruise line).",
+    "Region assignment follows the site's own region pages (/locations/...); no tour departs from Santo Domingo itself. Santo Domingo is visited on day trips from Punta Cana, La Romana and Juan Dolio.",
+    "'Site area tags' in each pickup field are the location filter tags on the /all-adventures/ card, not a hotel-by-hotel pickup list.",
+    "The sitemap's 53rd URL, /all-adventures/transfers/, redirects to /all-adventures/; there is no transfers product page.",
+    "The Punta Cana, La Romana and Juan Dolio zipline pages all describe the same Anamuya mountain course (12 lines, 18 platforms, longest 800 m)."
+  ],
+  "gaps": [
+    "No page lists the days a tour runs (the Santo Domingo pages only say what changes on Mondays). Pickup or start times appear only in the itineraries on 7 pages: Ocean Runners; Jungle Buggies + Zipline Adventure Punta Cana; Jungle Buggies Adventures; Triple Jungle Adventure Park Punta Cana; Monkeyland + Jungle Buggies Punta Cana; Jungle Buggies + Monkeyland La Romana; Jungle Buggies + Ziplines from Romana. The other 45 pages give no times. Days and times live in the FareHarbor calendars, which were not opened (read-only brief).",
+    "No inclusions list on: Ziplines + Monkeyland Samaná; Buggies + Monkeyland at Puerto Plata.",
+    "No restrictions listed on: El Limon Waterfall & Bacardi Island from La Romana; Ziplines + Monkeyland Samaná; Samana Runners Tour; Bacardi Island (Cayo Levantado); Santo Domingo Full Day Tour – La Romana; La Romana shopping tour from Juan Dolio & Boca Chica; Monkeyland Samaná; Whale Watching & El Limón Waterfall.",
+    "Monkeyland and Plantation tour Punta Cana has no single FareHarbor item id: its Book Now opens flow 530851.",
+    "Ziplines + Monkeyland Samaná gives no transport details at all; Buggies + Monkeyland at Puerto Plata does not say hotel pickup is included.",
+    "Duration conflicts: Monkeyland Punta Cana (5 vs 5.5 h), Monkeyland La Romana (5 h page vs 6.5 h card), Jungle Buggies + Zipline Punta Cana (8 h vs 6 h card), Triple Jungle Punta Cana (10 h vs 8 h card), Monkeyland + Damajagua + Buggies (8.5 h header vs 4 h), Monkeyland Samaná (4 h vs '1 Hour, 4 Hours' card); La Romana shopping from Juan Dolio states none.",
+    "Price conflicts: the home page promotes the Puerto Plata City Tour 'FROM $64' (page $73) and El Limón Waterfall & Bacardi Island 'FROM $169' (page $149); listing cards show $218 struck to $179 on two Punta Cana buggy combos that show no struck price on their pages.",
+    "Buggy tours are priced per vehicle by number of riders (Honda Pioneer 700: 1 to 4 people; Polaris in Puerto Plata: single or double); whether each figure is the vehicle total is not stated. Helicopter route prices do not say per person or per seat.",
+    "Two whale-watching pages show a 10% adult promotion next to the price; whether the shown price already includes it is unclear.",
+    "Whale season dates: one page says mid-January to mid-April, another swaps Cayo Levantado for whales from January 18 to March 20; Whale Watching & El Limón gives no dates. The Carnival tour gives no dates.",
+    "Pickup areas come from the site's region tags and a few taglines; no page lists hotels, pickup times by hotel or any zone surcharge.",
+    "Age rules conflict on some ziplines (child price 3-12 while the minimum age is 6) and several pages state no minimum age.",
+    "Cancellation terms appear only on La Romana Explore and the helicopter page; no site-wide policy page was found.",
+    "Some pages carry copy from another departure (the La Romana and Juan Dolio pages that mention Punta Cana); facts here follow each page's own lists.",
+    "Infant price is blank (not 'Free') on El Limón Waterfall & Bacardi Island from La Romana and Bacardi Island (Cayo Levantado)."
+  ]
+}

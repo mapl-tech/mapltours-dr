@@ -1,0 +1,12 @@
+{
+ "about": "Where lib/ride-card.json and lib/transfer-points.json came from. Areas: Lasanc Transfers Tours' own zones (docs/partners/lasanc-site.json, read Dec 10 2026) in docs/partners/dr-transfer-areas.json. Hotels: the north-coast hotels in docs/partners/dr-hotels.json, first read from Dominican Airport Transfers' place list on Dec 5 2026 and regrouped into Lasanc's zones, with Lasanc's own names for the hotels it lists. Points: OpenStreetMap via Nominatim. Drive times: OSRM car profile, no traffic, mean of both directions. Data © OpenStreetMap contributors, ODbL 1.0.",
+ "source": {
+  "extract": "https://download.geofabrik.de/central-america/haiti-and-domrep/haiti-and-domrep-latest.osm.pbf",
+  "md5": "a13f8860c0e465dcb72b30a68f6a9896",
+  "downloaded": "2026-12-05",
+  "engine": "OSRM 26.10.0",
+  "profile": "car.lua as shipped"
+ },
+ "sampleRate": "Lasanc's public fare per vehicle from the airport to any hotel in the Puerto Plata area (docs/partners/dr-transfer-areas.json airports[].fareUsd); 5 to 7 guests: a fifth of that a head, at least US$7, never under the party rate",
+ "setAside": []
+}

@@ -1,0 +1,2927 @@
+{
+  "source": "dominicanairporttransfers.com",
+  "readAt": "2026-12-05",
+  "airports": [
+    {
+      "code": "PUJ",
+      "name": "Punta Cana Airport (PUJ)",
+      "pageName": "Punta Cana International Airport (PUJ)",
+      "airportPage": "https://dominicanairporttransfers.com/transfers/puntacanatransfers.aspx",
+      "notes": "Airport page names Bavaro, Cap Cana, Uvero Alto and Bayahibe as destinations. DAT route pages from PUJ also go to Casa de Campo, Hilton La Romana and Dreams Dominicus (La Romana, Bayahibe), Miches resorts, and the La Romana cruise ship port (from PUJ or any all-inclusive resort). In the place search almost every Punta Cana hotel carries the label \"Punta Cana\"; the zone areas below are split only where the entry's own text names the zone.",
+      "areas": [
+        {
+          "name": "Bavaro",
+          "hotels": [
+            "Apartamentos Las Olas de Bavaro, Punta Cana",
+            "Aparthotel Bavaro Green, Punta Cana",
+            "Bahia Principe Explore Bavaro (Families), Punta Cana",
+            "Barcelo Bavaro Beach Adults only, Punta Cana",
+            "Barcelo Bavaro Grand Resort, Punta Cana",
+            "Barcelo Bavaro Palace All Inclusive, Punta Cana",
+            "Barcelo Bavaro Palace Premium Level, Punta Cana",
+            "Bavaro 2 Hotel, Punta Cana",
+            "Bavaro Green Apartments, Punta Cana",
+            "Bavaro Hostel, Punta Cana",
+            "Bavaro Princess All Suites Resort Spa & Casino, Punta Cana",
+            "Bavaro Princess Royal Suites, Punta Cana",
+            "Catalonia Bavaro Beach Golf Casino Resort, Punta Cana",
+            "Catalonia Royal Bavaro, Punta Cana",
+            "Grand Bavaro Princess, Punta Cana",
+            "Grand Palladium Select Bavaro, Punta Cana",
+            "Iberostar Selection Bavaro Coral level, Punta Cana",
+            "Iberostar Selection Bavaro Suites, Punta Cana",
+            "JOIA Bavaro by Iberostar, Punta Cana",
+            "Lopesan Costa Bavaro, Punta Cana",
+            "Princess Family Club Bavaro, Punta Cana",
+            "Riu Palace Bavaro, Punta Cana",
+            "Royalton Bavaro Resort Spa, Punta Cana",
+            "Sunscape Bavaro Beach, Punta Cana",
+            "Unique at Lopesan Costa Bavaro, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Bavaro Area Airbnb Zone\"). Entries whose text names Bavaro. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "namedOnPages": [
+            "Barcelo Bavaro (route page \"Punta Cana Airport to Barcelo Bavaro Resorts\")",
+            "Grand Bavaro Princess",
+            "Lopesan Costa Bavaro Resort Spa & casino",
+            "Grand Palladium Bavaro Suites Resort & Spa",
+            "Royalton Bavaro"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Cap Cana",
+          "hotels": [
+            "7MARES at Cap Cana, Punta Cana",
+            "A23 Punta Palmera Cap Cana",
+            "Akana Villas Cap Cana, Punta Cana",
+            "ANDARA CAP CANA, Punta Cana",
+            "AQM Building 1 Cap Cana, Punta Cana",
+            "Aqua Marina Luxury Residences Cap Cana, Punta Cana",
+            "Arrecife 23 Luxury Villa Rental Cap Cana",
+            "Azul Beach Resort Cap Cana, Punta Cana",
+            "Azzure at Cap Cana, Punta Cana",
+            "Bella Luna Villa, Cap Cana",
+            "Dreams Cap Cana, Punta Cana",
+            "Eden Roc at Cap Cana, Punta Cana",
+            "Hyatt Regency, Cap Cana, Punta Cana",
+            "Hyatt Zilara Cap Cana, Punta Cana",
+            "Hyatt Ziva Cap Cana Playa Juanillo, Punta Cana",
+            "Margaritaville Island Reserve Cap Cana Hammock (ADULTS ONLY), Punta Cana",
+            "Margaritaville Island Reserve Cap Cana Wave (Family), Punta Cana",
+            "Sanctuary Cap Cana by Playa Hotels & Resorts, Punta Cana",
+            "Secrets Cap Cana Resort Spa, Punta Cana",
+            "Solaya Hotels & Resorts at Eden Roc Cap Cana, Punta Cana",
+            "The Castle At Sanctuary Cap Cana, Punta Cana",
+            "TRS Cap Cana, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Cap Cana Area Airbnb Zone\"). Entries whose text names Cap Cana. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "namedOnPages": [
+            "Hyatt Zilara Cap Cana",
+            "Hyatt Ziva Cap Cana",
+            "Sanctuary Cap Cana",
+            "Secrets Cap Cana",
+            "Eden Roc Cap Cana",
+            "TRS Cap Cana Waterfront & Marina Hotel",
+            "Azul Beach Resort Cap Cana (route page URL)",
+            "Margarita Village Resorts (route page)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Uvero Alto",
+          "hotels": [
+            "Azul Beach Resort Punta Cana, Uvero Alto, Punta Cana",
+            "Dreams Macao Beach Uvero Alto, Punta Cana",
+            "Dreams Onyx Uvero Alto, Punta Cana",
+            "Dreams Punta Cana Uvero Alto, Punta Cana",
+            "Las Dunas Condo Uvero Alto, Punta Cana",
+            "Palms Resort Uvero Alto, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Uvero Alto Area Airbnb Zone\"). Place search for \"uvero\" returned 6 hotels (under the cap), so this is complete for entries naming Uvero Alto.",
+          "placeSearchLabel": "Punta Cana",
+          "namedOnPages": [
+            "Dreams Onyx",
+            "Dreams Macao (DAT page places it at Macao Beach)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Macao",
+          "hotels": [
+            "Hacienda Macao, Punta Cana",
+            "Hostal Johnnier Macao, Punta Cana",
+            "HOTEL VILLA LORA PUNTA CANA-MACAO, Punta Cana",
+            "Macao Beach Apartments, Punta Cana",
+            "Macao Beach Hostel, Punta Cana",
+            "Millon Macao Hostal, Punta Cana",
+            "Punta Cana  Macao Beach Hostel, Punta Cana",
+            "Punta Cana Macao Guest House & Hostel, Punta Cana",
+            "Riu Palace Macao (Adults Only), Punta Cana",
+            "Secrets Macao Beach, Punta Cana"
+          ],
+          "notes": "Named on DAT's luxury overview page. Entries whose text names Macao (one with both Macao and Uvero Alto is under Uvero Alto). Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "namedOnPages": [
+            "Dreams Macao Resort",
+            "Hotel Riu Palace Macao"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Cabeza de Toro",
+          "hotels": [
+            "Dreams Flora Resort & Spa (Cabeza de Toro), Punta Cana",
+            "Jewel Palm Beach Cabeza de Toro, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Cabeza de Toro Area Airbnb Zone\"). Place search for \"cabeza de toro\" returned 2 hotels (complete for entries naming it).",
+          "placeSearchLabel": "Punta Cana",
+          "namedOnPages": [
+            "Jewel Palm Beach Resort (route page; the place search spells it \"Jewel Palm Beach Cabeza de Toro\")"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "El Cortecito",
+          "hotels": [
+            "Cortecito Inn, Punta Cana",
+            "Cortecito Villas & Apartments, Punta Cana",
+            "Cortecito Villas & Appartments, Punta Cana",
+            "Eleven Palms El Cortecito, Punta Cana",
+            "Estrella del Mar El Cortecito, Punta Cana",
+            "Palms Suites Apartments El Cortecito, Punta Cana",
+            "Playa Turqueza Condos El Cortecito, Punta Cana",
+            "Presidential Suites El Cortecito, Punta Cana",
+            "Sol Tropical Condo El Cortecito, Punta Cana",
+            "Whala Bavaro, Cortecito, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"El Cortecito Area Airbnb Zone\"). Entries whose text names Cortecito. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Los Corales",
+          "hotels": [
+            "Beach Garden 3, Los Corales, Punta Cana",
+            "CARIBBEAN VILLAS LOS CORALES, Punta Cana",
+            "Corales Colonial Apartments, Los Corales area, Punta Cana",
+            "Gardenia Los Corales Condo, Punta Cana",
+            "Gava Hostel Los Corales, Punta Cana",
+            "Los Corales Beach Villa J2",
+            "Los Corales Beach Village, Punta Cana",
+            "Navio Los Corales Apt, Punta Cana",
+            "Paradise Inn Los Corales, Punta Cana",
+            "The SANCTUARY Los Corales (No Cap Cana), Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Los Corales Area Airbnb Zone\"). Entries whose text names Los Corales. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Punta Cana Village",
+          "hotels": [
+            "Bora Suites Punta Cana Village, Punta Cana",
+            "Casa Hajdu Punta Cana Village, Punta Cana",
+            "Coralillo Numero 1 Punta Cana Village, Punta Cana",
+            "COTOPERI 3 Punta Cana Village, Punta Cana",
+            "Edificio Palmareca I Punta Cana Village, Punta Cana",
+            "Four Points by Sheraton Puntacana Village, Punta Cana",
+            "Green One Punta Cana Village",
+            "Los Naranjos Punta Cana Village, Punta Cana",
+            "Lumina at Flats Punta Cana Village, Punta Cana",
+            "Navio Lodging House Punta Cana Village, Punta Cana",
+            "Siena Del Mar Punta Cana Village, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Punta Cana Village Area Airbnb Zone\"). Entries whose text names Punta Cana Village. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "hotelsComplete": false
+        },
+        {
+          "name": "White Sands",
+          "hotels": [
+            "Laguna Golf White Sands Apartment, Punta Cana",
+            "Villa Coral Bavaro Calle Matilde II White Sands Golf",
+            "White Sands Hostel, Punta Cana"
+          ],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"White Sands Area Airbnb Zone\"). Place search for \"white sands\" returned 3 hotels (complete for entries naming it).",
+          "placeSearchLabel": "Punta Cana",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Arena Gorda",
+          "hotels": [],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Arena Gorda Area Airbnb Zone\"). The place search returns nothing for \"arena gorda\".",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Punta Blanca",
+          "hotels": [],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Punta Blanca Area Airbnb Zone\"). The place search returns nothing for \"punta blanca\".",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Punta Cana Beach Resort",
+          "hotels": [],
+          "notes": "One of the 11 Punta Cana Airbnb zones DAT lists in its FAQ (\"Punta Cana Beach Resort Airbnb Zone\"). Not matched to place-search entries (entries such as \"Westin Puntacana Resort\" are listed under the next area).",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Punta Cana (no zone named in the entry)",
+          "hotels": [
+            "365 Hotel Club Punta Cana, Punta Cana",
+            "AC Hotel by Marriott Down Town, Punta Cana",
+            "Alfa Beach, Punta Cana",
+            "Ambar Life, Punta Cana",
+            "Ansaya at Aldea, Punta Cana",
+            "Aparta Hotel Veron, Punta Cana",
+            "Aparta Hotel Villa Facal, Punta Cana",
+            "Apartments Punta Cana by Be Live, Punta Cana",
+            "Bahia Principe Escape Ambar (drop-off and pickup will be at Aquamarine) Adults, Punta Cana",
+            "Bahia Principe Escape Aquamarine Adults, Punta Cana",
+            "Bahia Principe Explore Esmeralda (drop-off and pickup will be at the Legend) Adults, Punta Cana",
+            "Bahia Principe Explore Legend (Families), Punta Cana",
+            "Bahia Principe Explore Punta Cana (Families), Punta Cana",
+            "Be Live Collection Punta Cana Adults Only, Punta Cana",
+            "Be Live Collection Punta Cana, Punta Cana",
+            "Blue Wave Bed & Breakfast, Av. Barcelo, Residencial Espinal II, Apt A6, Punta Cana",
+            "BREATHLESS PUNTA CANA XHALE CLUB, Punta Cana",
+            "Breathless, Punta Cana",
+            "Caribe Deluxe Princess, Punta Cana",
+            "Catalonia Punta Cana, Punta Cana",
+            "Ciudad La Palma AIRBNB, Punta Cana",
+            "Club Med Punta Cana, Punta Cana",
+            "Condo Apartments Paradisus Not the Hotel, Punta Cana",
+            "Condominio Coral Golf, Punta Cana",
+            "Condominio Paradisus, Punta Cana",
+            "Coral Bay, Punta Cana",
+            "Dreams Royal Beach Preferred, Punta Cana",
+            "Dreams Royal Beach, Punta Cana",
+            "El Beso Adults Only At Ocean El Faro, Punta Cana",
+            "Embassy Village Residencial, Punta Cana",
+            "Excellence El Carmen, Punta Cana",
+            "Excellence Punta Cana, Punta Cana",
+            "Falcons Resort by Melia All Suites, Punta Cana",
+            "Finest Punta Cana by Excellence, Punta Cana",
+            "Garden Suites Paradisus by Melia, Punta Cana",
+            "Grand Palladium Palace Suites Resort Spa, Punta Cana",
+            "Grand Palladium Punta Cana Resort Spa, Punta Cana",
+            "Grand Palladium Royal Suites Turquesa TRS, Punta Cana",
+            "Grand Sirenis Punta Cana Resort Casino & Aquagames, Punta Cana",
+            "Hard Rock Hotel, Punta Cana",
+            "Hideaway at Royalton, Punta Cana",
+            "Hyatt Vivid Punta Cana, Punta Cana",
+            "Iberostar Punta Cana, Punta Cana",
+            "Iberostar Waves Dominicana, Punta Cana",
+            "Iberostar Waves Punta Cana, Punta Cana",
+            "Iberostate Condos Iberostar Complex, Punta Cana",
+            "Impressive Premium Resort Spa, Punta Cana",
+            "Impressive Resorts and Spas, Punta Cana",
+            "Impressive Royal Resorts Spas, Punta Cana",
+            "Live Aqua Punta Cana, Punta Cana",
+            "Lopesan Caoba Lagoon, Punta Cana",
+            "Lopesan Serenity Bay, Punta Cana",
+            "Lopesan Splash Cove, Punta Cana",
+            "Majestic Colonial, Punta Cana",
+            "Majestic Elegance, Punta Cana",
+            "Majestic Mirage, Punta Cana",
+            "Melia Caribe Beach, Punta Cana",
+            "Melia Punta Cana Beach Wellness Inclusive, Punta Cana",
+            "Moon Palace The Grand, Punta Cana",
+            "Nickelodeon, Punta Cana",
+            "Occidental Caribe, Punta Cana",
+            "Occidental Punta Cana Royal Level, Punta Cana",
+            "Occidental Punta Cana, Punta Cana",
+            "Ocean Blue & Sand, Punta Cana",
+            "Ocean El Faro Resort, Punta Cana",
+            "Oriel 2-3 by AllBNB, Punta Cana",
+            "Oriel 5 by AllBNB, Punta Cana",
+            "PARADISUS GRAND CANA All Suites, Punta Cana",
+            "Paradisus Palma Real Golf and Spa Resort, Punta Cana",
+            "Punta Cana Princess Adults (18+), Punta Cana",
+            "Riu Bambu, Punta Cana",
+            "Riu Naiboa, Punta Cana",
+            "Riu Palace Punta Cana, Punta Cana",
+            "Riu Republica, Punta Cana",
+            "Royalton CHIC, Punta Cana",
+            "Royalton Hideaway Punta Cana, Punta Cana",
+            "Royalton Luxury Punta Cana Resort & Casino, Punta Cana",
+            "Royalton Splash, Punta Cana",
+            "Secrets Royal Beach, Punta Cana",
+            "Secrets Tides, Punta Cana",
+            "Serenade Adults Only Punta Cana Beach & Spa Resort, Punta Cana",
+            "Serenade Caribe Club, Punta Cana",
+            "Serenade Family Punta Cana Beach & Spa Resort, Punta Cana",
+            "Sirenis Cocotal, Punta Cana",
+            "Sunscape Coco, Punta Cana",
+            "Sunscape Dominican Beach, Punta Cana",
+            "The Estates at Puntacana Resort Club, Punta Cana",
+            "Tortuga Bay Hotel at Puntacana Resort Club, Punta Cana",
+            "Tropical Deluxe Princess, Punta Cana",
+            "Tropical Princess Beach Resort Spa, Punta Cana",
+            "Tropical Tiny Sanctuary- Tiny Home Vacation Rental, Punta Cana",
+            "TRS Turquesa, Punta Cana",
+            "VIK Arena Blanca, Punta Cana",
+            "VIK Hotel Cayena Beach, Punta Cana",
+            "Vista Sol Punta Cana Beach Resort Spa, Punta Cana",
+            "Westin Puntacana Resort, Punta Cana",
+            "Whala Urban Punta Cana, Punta Cana",
+            "Zoetry Agua, Punta Cana"
+          ],
+          "notes": "Entries labelled only \"Punta Cana\" whose text names no zone (most all-inclusives, e.g. Majestic, Royalton, Excellence, Hard Rock, Riu). Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Punta Cana",
+          "namedOnPages": [
+            "Breathless Punta Cana Resort & Spa",
+            "Dreams Royal Beach Punta Cana",
+            "Excellence El Carmen",
+            "Finest Punta Cana",
+            "Hard Rock Hotel & Casino Punta Cana",
+            "Live Aqua Punta Cana",
+            "Majestic Elegance Punta Cana",
+            "Majestic Colonial Punta Cana",
+            "Majestic Mirage Punta Cana",
+            "Melia Caribe Beach Resort",
+            "Ocean El Faro",
+            "Grand Palladium Punta Cana Resort & Spa",
+            "Playa Palmera Beach Resort",
+            "Hotel Riu Bambu",
+            "Hotel Riu Palace Punta Cana",
+            "Royalton Chic Punta Cana Resort & Spa",
+            "Royalton Splash",
+            "Secrets Tides Punta Cana",
+            "Serenade Punta Cana Beach & Spa Resort",
+            "Moon Palace The Grand Punta Cana (route page URL)",
+            "Nickelodeon Resorts (route page)",
+            "Catalonia Resorts (route page)",
+            "Melia Resorts (route page)",
+            "RIU Resorts (route page)",
+            "Palladium Resorts (route page)",
+            "Dreams Resorts (route page)",
+            "Excellence Punta Cana",
+            "Bahia Principe Luxury Ambar, Esmeralda, Fantasia (named on the Bahia Principe page)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Miches",
+          "hotels": [
+            "Club Med Miches Exclusive Colletion, Miches",
+            "Coco Loco Beach Club, Hotel and Restaurant, Miches",
+            "Coco Loco Beach Club, Miches",
+            "Desire Miches Resort, Punta Cana, Miches",
+            "Dreams Playa Esmeralda, Miches",
+            "Four Seasons Resort and Residences Dominican Republic at Tropicalia, Miches",
+            "Hotel Atabay, Miches",
+            "Hotel La Loma, Miches",
+            "Hotel Limon, Miches",
+            "Marriott Miches Beach, An All-Inclusive Resort, Miches",
+            "Paradisus MIches, Miches",
+            "Secrets Playa Esmeralda, Miches",
+            "Temptation Grand Resort, Miches",
+            "Viva Miches by Wyndham, Miches"
+          ],
+          "notes": "DAT route pages: \"Punta Cana Airport to Miches Resorts\" and \"Punta Cana Airport to Club Med Miches Playa Esmeralda\"; SDQ also has \"Santo Domingo Airport to Miches All Resorts\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Miches",
+          "namedOnPages": [
+            "Club Med Miches Playa Esmeralda"
+          ],
+          "hotelsComplete": false
+        }
+      ],
+      "routePages": [
+        {
+          "label": "Punta Cana Airport to Casa de Campo",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-casa-de-campo",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Dreams Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-dreams-resorts",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Excellence Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-excellence-resorts",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Hilton La Romana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hilton-la-romana-resort",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Hyatt Zilara Cap Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hyatt-zilara-cap-cana",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Hyatt Ziva Cap Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hyatt-ziva-cap-cana",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Sanctuary Cap Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-sanctuary-cap-cana",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Secrets Cap Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-secrets-cap-cana",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Dreams Macao Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-dreams-macao-resort",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to RIU Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-riu-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Palladium Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-palladium-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport or any other all-inclusive resort to La Romana Cruise Ship Port",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-to-la-romana-cruise-ship-port",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Bahia Principe Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-bahia-principe-resorts",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Catalonia Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-catalonia-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Hard Rock Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hard-rock-resort",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Majestic Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-majestic-resorts",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Margarita Village Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-margarita-village-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Melia Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-melia-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Miches Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-miches-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Nickelodeon Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-nickelodeon-resorts",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Royalton Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-royalton-resorts",
+          "read": true
+        },
+        {
+          "label": "Punta Cana Airport to Barcelo Bavaro Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-barcelo-bavaro-resorts",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfer to all Punta Cana Resorts",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-all-punta-cana-resorts",
+          "read": true
+        },
+        {
+          "label": "Luxury Airport Transfers to Casa de Campo Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-casa-de-campo-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfer to Dreams Macao Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-dreams-macao-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to Dreams Onyx Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-dreams-onyx-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to Excellence Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-excellence-resorts",
+          "read": false
+        },
+        {
+          "label": "Luxury Transfers to the Finest Punta Cana Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-finest-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to Hard Rock Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-hard-rock-hotel",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to Hilton La Romana Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-hilton-la-romana-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to the Hyatt Zilara in Cap Cana Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-hyatt-ziva-cap-cana-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to Hyatt Ziva Cap Cana Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-hyatt-zilara-cap-cana-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to Majestic in Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-majestic-resorts",
+          "read": false
+        },
+        {
+          "label": "Luxury Transfer to the Royalton Resorts Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-royalton-resorts",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to the Sanctuary Cap Cana Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-sanctuary-cap-cana-resort",
+          "read": false
+        },
+        {
+          "label": "Luxury Airport Transfers to the Secrets Cap Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-secrets-cap-cana-resort",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Breathless Punta Cana Resort & Spa",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-breathless-punta-cana-resort-spa",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Grand Bavaro Princess",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-grand-bavaro-princess",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Club Med Miches Playa Esmeralda",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-club-med-miches-playa-esmeralda",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Dreams Dominicus La Romana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-dreams-dominicus-la-romana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Dreams Royal Beach Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-dreams-royal-beach-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Eden Roc Cap Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-eden-roc-cap-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Excellence El Carmen",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-excellence-el-carmen",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Finest Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-finest-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Jewel Palm Beach Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-jewel-palm-beach-resort",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Live Aqua Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-live-aqua-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Lopesan Costa Bavaro Resort Spa & casino",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-lopesan-costa-bavaro-resort-spa-casino",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Majestic Elegance Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-majestic-elegance-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Majestic Colonial Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-majestic-colonial-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Majestic Mirage Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-majestic-mirage-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Melia Caribe Beach Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-melia-caribe-beach-resort",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Ocean El Faro",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-ocean-el-faro",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Grand Palladium Punta Cana Resort & Spa",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-grand-palladium-punta-cana-resort-spa",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Grand Palladium Bavaro Suites Resort & Spa",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-grand-palladium-bavaro-suites-resort-spa",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Playa Palmera Beach Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-playa-palmera-beach-resort",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Hotel Riu Bambu",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hotel-riu-bambu",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Hotel Riu Palace Macao",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hotel-riu-palace-macao",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Hotel Riu Palace Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hotel-riu-palace-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Royalton Chic Punta Cana Resort & Spa",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-royalton-chic-punta-cana-resort-spa",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Secrets Tides Punta Cana",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-secrets-tides-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to Serenade Punta Cana Beach & Spa Resort",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-serenade-punta-cana-beach-spa-resort",
+          "read": false
+        },
+        {
+          "label": "Punta Cana Airport to TRS Cap Cana Waterfront & Marina Hotel",
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-trs-cap-cana-waterfront-marina-hotel",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-azul-beach-resort-cap-cana",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-moon-palace-the-grand-punta-cana",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        }
+      ]
+    },
+    {
+      "code": "SDQ",
+      "name": "Santo Domingo Airport (SDQ)",
+      "pageName": "Santo Domingo Airport (SDQ); also called Las Américas International Airport (SDQ) on the Airbnb pages",
+      "airportPage": "https://dominicanairporttransfers.com/transfers/santodomingotransfers.aspx",
+      "notes": "Airport page names the Colonial Zone, Boca Chica, Juan Dolio and La Romana. DAT route pages from SDQ also reach La Romana resorts and Casa de Campo, Bahia Principe La Romana, Cap Cana and named Punta Cana resorts (Barcelo Bavaro, Catalonia, Dreams, Excellence, Hard Rock, Hyatt Cap Cana, Majestic, Melia, Palladium, Royalton), Miches, Samana and Las Terrenas, Puerto Plata resorts, Cabarete and Sosua, Barahona, Bahia de las Aguilas, Cabrera, and the La Romana cruise ship port. Hotel lists for those areas sit under the airport that is their home on DAT's pages (LRM, PUJ, AZS, POP).",
+      "areas": [
+        {
+          "name": "Santo Domingo",
+          "hotels": [
+            "454 Suites, Santo Domingo",
+            "Aarony House Hotel, Santo Domingo",
+            "Abyta Hotel, Santo Domingo",
+            "Acuarium Resort, Santo Domingo",
+            "Adonai XXIX, Santo Domingo",
+            "Adrianos Apartahotel, Santo Domingo",
+            "Airbnb Gladys, Santo Domingo",
+            "Aparta Hotel Los Corales, Santo Domingo",
+            "Barcelo, Santo Domingo",
+            "Catalonia Santo Domingo, Santo Domingo",
+            "Courtyard by Marriott Hotel, Santo Domingo",
+            "Courtyard by Marriott Piantini, Santo Domingo",
+            "Embassy Suites by Hilton, Santo Domingo",
+            "Emporium Tower, Santo Domingo",
+            "Four Points by Sheraton Santo Domingo, Santo Domingo",
+            "Hampton by Hilton Santo Domingo Airport, Santo Domingo",
+            "Hodelpa Caribe Colonial, Santo Domingo",
+            "Hodelpa Nicolas de Ovando, Santo Domingo",
+            "Homewood Suites by Hilton, Santo Domingo",
+            "Hotel Unico, Santo Domingo",
+            "Hyatt Centric Santo Domingo, Santo Domingo",
+            "Hyatt Centric, Santo Domingo",
+            "Intercontinental Real, Santo Domingo",
+            "JW Marriott Hotel, Santo Domingo",
+            "La Cataleya Airbnb, Santo Domingo",
+            "Ramada by Wyndham Princess, Santo Domingo",
+            "Ramada Santo Domingo Princess Hotel, Santo Domingo",
+            "Sanchez Residence at Colonial Zone, Santo Domingo",
+            "Santo Domingo Marriott Hotel Piantini, Santo Domingo",
+            "Sheraton Santo Domingo, Santo Domingo",
+            "Torre Catalonia IV, Santo Domingo",
+            "Torre Catalonia MET, Santo Domingo",
+            "Torre Catalonia VI, Santo Domingo",
+            "Torre Melian, Santo Domingo"
+          ],
+          "notes": "Route page \"Santo Domingo Airport to Santo Domingo Hotels\" names the Colonial Zone, Gazcue and the Malecón area; the Airbnb page adds Piantini and Bella Vista. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Santo Domingo",
+          "namedOnPages": [
+            "Colonial Zone",
+            "Gazcue",
+            "Malecón",
+            "Piantini",
+            "Bella Vista"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Boca Chica",
+          "hotels": [
+            "Agua Dulce Hotel, Boca Chica",
+            "Aparta Hotel Azzurra, Boca Chica",
+            "Aparta Hotel Bruno, Boca Chica",
+            "Aparta hotel Villa Rozenuda, Boca Chica",
+            "Aparthotel ElSol Rent Apartment, Boca Chica",
+            "Batey Hotel Boutique, Boca Chica",
+            "Be Live Experience Hamaca Beach, Boca Chica",
+            "Be Live Experience Hamaca Garden, Boca Chica",
+            "Be Live Experience Hamaca Suites, Boca Chica",
+            "BelleVue Dominican Bay, Boca Chica",
+            "Whala Boca Chica, Boca Chica"
+          ],
+          "notes": "Route page \"Santo Domingo Airport to Bocachica Hotels\" and an Airbnb page. Also a CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Boca Chica",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Juan Dolio",
+          "hotels": [
+            "Albatros Resort, Juan Dolio",
+            "Ambar Aqua Club, Juan Dolio",
+            "Apart Hotel Loky, Juan Dolio",
+            "Aparta Hotel Caribe Paraíso, Juan Dolio",
+            "Aparta Hotel Jemar, Juan Dolio",
+            "Apartahotel Caribe Paraiso y Perla Mar I, Juan Dolio",
+            "Apartahotel Carimar, Juan Dolio",
+            "Aqua Loft, Juan Dolio",
+            "Aqua Tower, Juan Dolio",
+            "Aquarella, Juan Dolio",
+            "Condominio Playa Coral, Juan Dolio",
+            "Coral Cliffs, Juan Dolio",
+            "Coral Costa Caribe Resort Spa, Juan Dolio",
+            "Emotions by Hodelpa, Juan Dolio",
+            "Hodelpa Garden Suites Golf & Beach Club, Juan Dolio",
+            "Rancho Maria Amelia, Juan Dolio"
+          ],
+          "notes": "Route page \"Santo Domingo Airport to Juan Dolio Hotels\" and an Airbnb page. Also a CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Juan Dolio",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Barahona",
+          "hotels": [
+            "APARTA HOTEL LOS DEYSI, Barahona",
+            "Aparta Hotel Pontevedra, Barahona",
+            "Casa Bonita Tropical Lodge, Barahona",
+            "Casa de Hospedaje Narda, Barahona",
+            "Casa del Mar Lodge, Barahona",
+            "El Paraiso Perdido Beach Hotel, Paraiso, Barahona",
+            "Hospedaje Doña Cornelia, Barahona",
+            "Hostal Rural Backpackers, Barahona",
+            "Hotel Al Mare, Barahona",
+            "Hotel Barahona, Barahona"
+          ],
+          "notes": "Route page \"Santo Domingo Airport to Barahona City Hotels\". Also a CITY OR DESTINATION entry; Barahona Airport (BRX) is in the place search too. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Barahona",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Pedernales (Bahia de las Aguilas)",
+          "hotels": [
+            "Aya Beach Bahia de Las Aguilas, Pedernales",
+            "Casa Bahia de las Aguilas, Pedernales",
+            "Cueva de Las Aguilas Hotel, Pedernales",
+            "Eco Del Mar Hotel, Bahia de las Aguilas, Pedernales",
+            "Hostal Vista de Aguilas, Pedernales",
+            "Vista de Aguilas Ecolodge, Pedernales"
+          ],
+          "notes": "Route page \"Santo Domingo Airport to Bahia de las Aguilas\"; place-search entries carry the label \"Pedernales\" (query \"aguilas\" returned 6 hotels, under the cap). Cabo Rojo Port, Pedernales is in the ports list.",
+          "placeSearchLabel": "Pedernales",
+          "namedOnPages": [
+            "Bahia de las Aguilas"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Cabrera",
+          "hotels": [
+            "Baoba Beach Club, Cabrera",
+            "Caliente Caribe, Cabrera",
+            "Casa Almendra B B, Cabrera",
+            "Catalina Tropical Lodge, Cabrera",
+            "El Malecon BB Hotel, Cabrera",
+            "El Mirador de Cabrera, Cabrera",
+            "Hotel Cabrera Inn, Cabrera",
+            "House in Los Farallones, Cabrera",
+            "Luxury Cabarete East Caelux, Cabrera"
+          ],
+          "notes": "Route page \"Santo Domingo Airport to Cabrera Hotels\". Also a CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Cabrera",
+          "hotelsComplete": false
+        }
+      ],
+      "routePages": [
+        {
+          "label": "Santo Domingo Airport to La Romana Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-la-romana-resorts",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Santo Domingo Hotels",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-santo-domingo-hotels",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to La Romana Cruise Ship Port",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfer-from-sdq-airport-to-la-romana-cruise-ship-port",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Bahia de las Aguilas",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-bahia-de-las-aguilas",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Bahia Principe La Romana Resort",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-bahia-principe-la-romana-resort",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Barahona City Hotels",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-barahona-city-hotels",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Barcelo Bavaro Resort",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-barcelo-bavaro-resort",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Bocachica Hotels",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-bocachica-hotels",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Cabarete and Sosua All Hotels",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-cabarete-and-sosua-all-hotels",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Cabrera Hotels",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-cabrera-hotels",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Cap Cana All Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-cap-cana-all-resorts",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Casa de Campo Resort",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-casa-de-campo-resort",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Catalonia Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-catalonia-resorts",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Dreams Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-dreams-resorts",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Excellence Resorts Punta Cana",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-excellence-resorts-punta-cana",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Hard Rock Punta Cana",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-hard-rock-punta-cana",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo Airport to Hilton La Romana Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-hilton-la-romana-resorts",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Hyatt Resort Cap Cana",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-hyatt-resort-cap-cana",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Juan Dolio Hotels",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-juan-dolio-hotels",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo to Majestic Resorts Punta Cana",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-majestic-resorts-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo to Melia Resorts Punta Cana",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-melia-resorts-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Miches All Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-miches-all-resorts",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Palladium Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-palladium-resorts",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo to Puerto Plata to all Resorts",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-puerto-plata-to-all-resorts",
+          "read": true
+        },
+        {
+          "label": "Santo Domingo to Royalton Resorts Punta Cana",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-royalton-resorts-punta-cana",
+          "read": false
+        },
+        {
+          "label": "Santo Domingo Airport to Samana and Las Terrenas",
+          "url": "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-samana-and-las-terrenas",
+          "read": true
+        }
+      ]
+    },
+    {
+      "code": "LRM",
+      "name": "La Romana Airport (LRM)",
+      "pageName": "La Romana Airport (LRM)",
+      "airportPage": "https://dominicanairporttransfers.com/transfers/laromanatransfers.aspx",
+      "notes": "Airport page names Casa de Campo, Bayahibe, Dominicus and La Romana city. These areas are also sold from PUJ and SDQ on DAT's route pages. La Romana Port is in the ports list.",
+      "areas": [
+        {
+          "name": "Casa de Campo",
+          "hotels": [
+            "Cas de Campo Villa Harmony Luxury Oasis",
+            "Cas de Campo Villa La Hacienda",
+            "Cas de Campo Villa Las Lomas 5",
+            "Casa Campo Villa Los Mangos 44",
+            "Casa de Campo  Villa Sunny Vacation 17",
+            "Casa de Campo Hotel Premier Lobby, Casa de Campo",
+            "Casa de Campo Hotel Regular Lobby, Casa de Campo",
+            "Casa de Campo Los Altos Apartment II 103",
+            "Casa de Campo Los Altos II 1502",
+            "Casa de Campo Los Altos Residences",
+            "Casa de Campo Minitas Beach Apartments",
+            "Casa de Campo Ribera de Rios Condos",
+            "Casa de Campo Villa Agape",
+            "Casa de Campo Villa Agua",
+            "Casa de Campo Villa Alegre 49 A",
+            "Casa de Campo Villa Anacaona",
+            "Casa de Campo Villa Ariana",
+            "Casa de Campo Villa Bahia Chavon 10",
+            "Casa de Campo Villa Bahia Chavon 11 E",
+            "Casa de Campo Villa Bahia Chavon 15",
+            "Casa de Campo Villa Bahia Chavon 43",
+            "Casa de Campo Villa Bahia Chavon 7",
+            "Casa de Campo Villa Bahia Minitas 5",
+            "Casa de Campo Villa Bahia Minitas 6",
+            "Casa de Campo Villa Bahia Minitas 7",
+            "Casa de Campo Villa Barranca 1",
+            "Casa de Campo Villa Barranca 21",
+            "Casa de Campo Villa Barranca 29",
+            "Casa de Campo Villa Barranca 30",
+            "Casa de Campo Villa Barranca 31",
+            "Casa de Campo Villa Barranca 33",
+            "Casa de Campo Villa Barranca 39",
+            "Casa de Campo Villa Barranca Este 20",
+            "Casa de Campo Villa Barranca Este 21",
+            "Casa de Campo Villa Barranca Este 27",
+            "Casa de Campo Villa Barranca Este 51",
+            "Casa de Campo Villa Barranca Este 56",
+            "Casa de Campo Villa Barranca Este 68",
+            "Casa de Campo Villa Barranca Oeste 1",
+            "Casa de Campo Villa Barranca Oeste 6",
+            "Casa de Campo Villa Barranca Sur 3",
+            "Casa de Campo Villa Batey 12",
+            "Casa de Campo Villa Batey 16",
+            "Casa de Campo Villa Batey 18",
+            "Casa de Campo Villa Batey 20",
+            "Casa de Campo Villa Batey 22",
+            "Casa de Campo Villa Batey 23",
+            "Casa de Campo Villa Beach Side Chic",
+            "Casa de Campo Villa Beyond Expectations",
+            "Casa de Campo Villa Blanca",
+            "Casa de Campo Villa Boca Chavon 2",
+            "Casa de Campo Villa Cacique 1",
+            "Casa de Campo Villa Cacique 31",
+            "Casa de Campo Villa Cacique 8",
+            "Casa de Campo Villa Cajuiles 2",
+            "Casa de Campo Villa Cajuiles 41",
+            "Casa de Campo Villa Cajuiles 61",
+            "Casa de Campo Villa Caliche",
+            "Casa de Campo Villa Carlina",
+            "Casa de Campo Villa Casa Amia",
+            "Casa de Campo Villa Casa Amigos",
+            "Casa de Campo Villa Casa Bella",
+            "Casa de Campo Villa Casa Eden",
+            "Casa de Campo Villa Casa Linda",
+            "Casa de Campo Villa Casa Luna Llena",
+            "Casa de Campo Villa Casa Miralejos",
+            "Casa de Campo Villa Cerezas 37",
+            "Casa de Campo Villa Chez Moi",
+            "Casa de Campo Villa Cielo Azul",
+            "Casa de Campo Villa Costa Verde 1",
+            "Casa de Campo Villa Costa Verde 3",
+            "Casa de Campo Villa Costamar",
+            "Casa de Campo Villa de Giangi",
+            "Casa de Campo Villa del Campo",
+            "Casa de Campo Villa Du Cacique",
+            "Casa de Campo Villa Du Cacique 31",
+            "Casa de Campo Villa Dye Fore 1",
+            "Casa de Campo Villa El Batey 24",
+            "Casa de Campo Villa El Batey 8",
+            "Casa de Campo Villa El Batey 9",
+            "Casa de Campo Villa El Batey II 5",
+            "Casa de Campo Villa El Ingenio 24",
+            "Casa de Campo Villa El Ingenio 25",
+            "Casa de Campo Villa El Ingenio 26",
+            "Casa de Campo Villa El Ingenio 27",
+            "Casa de Campo Villa El Ingenio 7",
+            "Casa de Campo Villa El Ingenio 9",
+            "Casa de Campo Villa El Valle 1A",
+            "Casa de Campo Villa El Valle 20",
+            "Casa de Campo Villa El Valle 29",
+            "Casa de Campo Villa El Valle 2A",
+            "Casa de Campo Villa El Valle 30",
+            "Casa de Campo Villa Fontana di Rosa",
+            "Casa de Campo Villa Golf  54",
+            "Casa de Campo Villa Golf 103",
+            "Casa de Campo Villa Golf 104",
+            "Casa de Campo Villa Golf 111",
+            "Casa de Campo Villa Golf 120",
+            "Casa de Campo Villa Golf 124",
+            "Casa de Campo Villa Golf 134",
+            "Casa de Campo Villa Golf 138",
+            "Casa de Campo Villa Golf 142",
+            "Casa de Campo Villa Golf 143",
+            "Casa de campo Villa Golf 155",
+            "Casa de Campo Villa Golf 181",
+            "Casa de Campo Villa Golf 185",
+            "Casa de Campo Villa Golf 193",
+            "Casa de Campo Villa Golf 198",
+            "Casa de Campo Villa Golf 2",
+            "Casa de Campo Villa Golf 20",
+            "Casa de Campo Villa Golf 214",
+            "Casa de Campo Villa Golf 232",
+            "Casa de Campo Villa Golf 252",
+            "Casa de Campo Villa Golf 264",
+            "Casa de Campo Villa Golf 272",
+            "Casa de Campo Villa Golf 282",
+            "Casa de Campo Villa Golf 50",
+            "Casa de Campo Villa Golf 57",
+            "Casa de Campo Villa Golf 62",
+            "Casa de Campo Villa Golf 64",
+            "Casa de Campo Villa Golf 65",
+            "Casa de Campo Villa Golf 67",
+            "Casa de Campo Villa Golf 69",
+            "Casa de Campo Villa Golf 70",
+            "Casa de Campo Villa Golf 75",
+            "Casa de Campo Villa Golf 77 Casa Diana",
+            "Casa de Campo Villa Golf 8",
+            "Casa de Campo Villa Golf 81",
+            "Casa de Campo Villa Golf 84",
+            "Casa de Campo Villa Golf 85",
+            "Casa de Campo Villa Golf 89",
+            "Casa de Campo Villa Golf III No 30",
+            "Casa de Campo Villa Golf III No 70",
+            "Casa de Campo Villa Golf IV 118",
+            "Casa de Campo Villa Golf IV 99",
+            "Casa de Campo Villa Habibi",
+            "Casa de Campo Villa Jardin Minitas",
+            "Casa de Campo Villa Jimenez Patrocino",
+            "Casa de Campo Villa Kolomito",
+            "Casa de Campo Villa La Loma 3",
+            "Casa de Campo Villa La Marina 14",
+            "Casa de Campo Villa La Palmas 9",
+            "Casa de Campo Villa la Toronjas 11",
+            "Casa de Campo Villa Laguna",
+            "Casa de Campo Villa Las Canas 1, Casa de Campo",
+            "Casa de Campo Villa Las Canas 16",
+            "Casa de Campo Villa Las Canas 17",
+            "Casa de Campo Villa Las Canas 2, Casa de Campo",
+            "Casa de Campo Villa Las Canas 20",
+            "Casa de Campo Villa Las Canas 31, Casa de Campo",
+            "Casa de Campo Villa Las Canas 33",
+            "Casa de Campo Villa Las Canas 4, Casa de Campo",
+            "Casa de Campo Villa Las Canas 40, Casa de Campo",
+            "Casa de Campo Villa Las Canas 45, Casa de Campo",
+            "Casa de Campo Villa Las Canas 48, Casa de Campo",
+            "Casa de Campo Villa Las Canas 60",
+            "Casa de Campo Villa Las Canas 73",
+            "Casa de Campo Villa Las Canas 9",
+            "Casa de Campo Villa Las Canas II 15",
+            "Casa de Campo Villa Las Cerezas 11",
+            "Casa de Campo Villa Las Cerezas 12",
+            "Casa de Campo Villa Las Cerezas 15",
+            "Casa de Campo Villa Las Cerezas 2",
+            "Casa de Campo Villa Las Cerezas 34",
+            "Casa de Campo Villa Las Cerezas 35",
+            "Casa de Campo Villa Las Cerezas 36",
+            "Casa de Campo Villa Las Cerezas 37",
+            "Casa de Campo Villa Las Cerezas 58",
+            "Casa de Campo Villa Las Cerezas 59",
+            "Casa de Campo Villa Las Cerezas 60",
+            "Casa de Campo Villa Las Cerezas 61",
+            "Casa de Campo Villa Las Cerezas 62",
+            "Casa de Campo Villa Las Cerezas 7",
+            "Casa de Campo Villa Las Cerezas 70",
+            "Casa de Campo Villa Las Cerezas 8",
+            "Casa de Campo Villa Las Colinas 1",
+            "Casa de Campo Villa Las Colinas 17",
+            "Casa de Campo Villa Las Colinas 20",
+            "Casa de Campo Villa Las Colinas 21",
+            "Casa de Campo Villa Las Colinas 22",
+            "Casa de Campo Villa Las Colinas 3",
+            "Casa de Campo Villa Las Lomas 1",
+            "Casa de Campo Villa Las Lomas 13",
+            "Casa de Campo Villa Las Lomas 16",
+            "Casa de Campo Villa Las Lomas 2",
+            "Casa de Campo Villa Las Lomas 25",
+            "Casa de Campo Villa Las Lomas 5",
+            "Casa de Campo Villa Las Lomas 6",
+            "Casa de Campo Villa Las Palmas 18",
+            "Casa de Campo Villa Las Palmas 22",
+            "Casa de Campo Villa Las Palmas 8",
+            "Casa de Campo Villa Las Pinas",
+            "Casa de Campo Villa Las Pinas 13",
+            "Casa de Campo Villa Las Pinas 3",
+            "Casa de Campo Villa Las Pinas 5",
+            "Casa de Campo Villa Las Pinas 7",
+            "Casa de Campo Villa Las Pinas 9",
+            "Casa de Campo Villa Las Terrazas",
+            "Casa de Campo Villa Las Toronjas 3",
+            "Casa de Campo Villa Las Toronjas 9",
+            "Casa de Campo Villa Los Almendros 11",
+            "Casa de Campo Villa Los Almendros 14",
+            "Casa de Campo Villa Los Almendros 18",
+            "Casa de Campo Villa Los Framboyanes 5",
+            "Casa de Campo Villa Los Lagos 106",
+            "Casa de Campo Villa Los Lagos 16",
+            "Casa de Campo Villa Los Lagos 19",
+            "Casa de Campo Villa Los Lagos 21",
+            "Casa de Campo Villa Los Lagos 3",
+            "Casa de Campo Villa Los Lagos 31",
+            "Casa de Campo Villa Los Lagos 33",
+            "Casa de Campo Villa Los Lagos 34",
+            "Casa de Campo Villa Los Lagos 37",
+            "Casa de Campo Villa Los Lagos 40",
+            "Casa de Campo Villa Los Lagos 41",
+            "Casa de Campo Villa Los Lagos 48",
+            "Casa De Campo Villa Los Lagos 5",
+            "Casa de Campo Villa Los Lagos 51",
+            "Casa de Campo Villa Los Lagos 55",
+            "Casa de Campo Villa Los Lagos 60",
+            "Casa de Campo Villa Los Lagos 63",
+            "Casa de Campo Villa Los Lagos 65",
+            "Casa de Campo Villa Los Lagos 69",
+            "Casa de Campo Villa Los Lagos 75",
+            "Casa de Campo Villa Los Lagos 76",
+            "Casa de Campo Villa Los Lagos 79",
+            "Casa de Campo Villa Los Lagos 83",
+            "Casa de Campo Villa Los Lagos 88",
+            "Casa de Campo Villa Los Lagos 9",
+            "Casa de Campo Villa Los Limones 1",
+            "Casa de Campo Villa Los Limones 10",
+            "Casa de Campo Villa Los Limones 22",
+            "Casa de Campo Villa Los Limones 23",
+            "Casa de Campo Villa Los Limones 39",
+            "Casa de Campo Villa Los Limones 5",
+            "Casa de Campo Villa Los Mangos 11",
+            "Casa de Campo Villa Los Mangos 11A",
+            "Casa de Campo Villa Los Mangos 17",
+            "Casa de Campo Villa Los Mangos 18",
+            "Casa de Campo Villa Los Mangos 19",
+            "Casa de Campo Villa Los Mangos 2",
+            "Casa de Campo Villa Los Mangos 21",
+            "Casa de Campo Villa Los Mangos 25",
+            "Casa de Campo Villa Los Mangos 3",
+            "Casa de Campo Villa Los Mangos 43",
+            "Casa de Campo Villa Los Mangos 44",
+            "Casa de Campo Villa Los Naranjos 1",
+            "Casa de Campo Villa Los Naranjos 10",
+            "Casa de Campo Villa Los Naranjos 11",
+            "Casa de Campo Villa Los Naranjos 12",
+            "Casa de Campo Villa Los Naranjos 13",
+            "Casa de Campo Villa Los Naranjos 3",
+            "Casa de Campo Villa Los Naranjos 5",
+            "Casa de Campo Villa Los Naranjos 7",
+            "Casa de Campo Villa Los Naranjos 9",
+            "Casa de Campo Villa Los Pinos",
+            "Casa de Campo Villa Los Tamarindo 15",
+            "Casa de Campo Villa Los Tamarindos",
+            "Casa de Campo Villa Magna",
+            "Casa de Campo Villa Mar y Lago",
+            "Casa de Campo Villa Maud",
+            "Casa de Campo Villa P",
+            "Casa de Campo Villa Pristine",
+            "Casa de Campo Villa Punta Aguila 10 Infinidad",
+            "Casa de Campo Villa Punta Aguila 19",
+            "Casa de Campo Villa Punta Aguila 22",
+            "Casa de Campo Villa Punta Aguila 34",
+            "Casa de Campo Villa Punta Aguila 5",
+            "Casa de Campo Villa Punta Aguila 57",
+            "Casa de Campo Villa Punta Aguila 61",
+            "Casa de Campo Villa Punta Aguila 63",
+            "Casa de Campo Villa Rio Arriba 17",
+            "Casa de Campo Villa Riomar 2",
+            "Casa de Campo Villa Riomar 29",
+            "Casa de Campo Villa Riomar 30",
+            "Casa de Campo Villa Sea Front Hacienda",
+            "Casa de Campo Villa Serenity",
+            "Casa de Campo Villa Sunny Vacation 16",
+            "Casa de Campo Villa Sunny Vacation 67",
+            "Casa de Campo Villa Sunny Vacation 87",
+            "Casa de Campo Villa Tamarindo 1",
+            "Casa de Campo Villa Tamarindo 10",
+            "Casa de Campo Villa Tamarindo 17",
+            "Casa de Campo Villa Tamarindo 20",
+            "Casa de Campo Villa Tamarindo 3",
+            "Casa de Campo Villa Tamarindo 4",
+            "Casa de Campo Villa Tamarindo 6",
+            "Casa de Campo Villa Tamarindo 7",
+            "Casa de Campo Villa Tennis 2",
+            "Casa de Campo Villa Tennis 20",
+            "Casa de Campo Villa Tennis 34 B",
+            "Casa de Campo Villa Tennis H",
+            "Casa de Campo Villa Vista Chavon 20",
+            "Casa de Campo Villa Vista Chavon 7",
+            "Casa de Campo Villa Vista Lagos 1",
+            "Casa de Campo Villa Vista Mar 2",
+            "Casa de Campo Villa Vistamar 1",
+            "Casa de Campo Villa Vistamar 15",
+            "Casa de Campo Villa Vistamar 27",
+            "Casa de Campo Villa Vistamar 29",
+            "Casa de Campo Villa Vistamar 3",
+            "Casa de Campo Villa Vistamar 30",
+            "Casa de Campo Villa Vistamar 4",
+            "Casa de Campo Villa Vistamar 5",
+            "Casa de Campo Villa Vistamar 6",
+            "Casa de Campo Villa Vistamar 7",
+            "Casa de Campo Villa Vistamar 8",
+            "Casa de Campo Villa Vivero",
+            "Casa de Campo Villa Vivero 13",
+            "Casa de Campo Villa Vivero 24",
+            "Casa de Campo Villa Vivero 32",
+            "Casa de Campo Villa Vivero 37",
+            "Casa de Campo Villa Vivero 57",
+            "Casa de Campo Villa Vivero 60",
+            "Casa de Campo Villa Vivero II",
+            "Casa de Campo Villa Vivero II 8",
+            "Casa de Campo Villas Bahia Chavon",
+            "Casa de Campo Villas Barranca",
+            "Casa de Campo Villas Barranca Este",
+            "Casa de Campo Villas Barranca Oeste",
+            "Casa de Campo Villas Barranca Sur",
+            "Casa de Campo Villas Boca Chavon",
+            "Casa de Campo Villas Cacique",
+            "Casa de Campo Villas Cajuiles",
+            "Casa de Campo Villas Caleton",
+            "Casa de Campo Villas Caralva",
+            "Casa de Campo Villas Colinas",
+            "Casa de Campo Villas Costa Verde",
+            "Casa de Campo Villas El Batey",
+            "Casa De Campo Villas El Bosque",
+            "Casa de Campo Villas El Ingenio",
+            "Casa de Campo Villas El Molino",
+            "Casa de Campo Villas El Polo",
+            "Casa de Campo Villas El Valle",
+            "Casa de Campo Villas Golf  III",
+            "Casa de Campo Villas Golf I",
+            "Casa de Campo Villas Golf II",
+            "Casa de Campo Villas Golf IV",
+            "Casa de Campo Villas Golf V",
+            "Casa de Campo Villas Golf VI",
+            "Casa de Campo Villas Golf VII",
+            "Casa de Campo Villas Golf VIII",
+            "Casa de Campo Villas Jardin Minitas Townhouse Complex",
+            "Casa de Campo Villas La Catalina",
+            "Casa de Campo Villas La Vereda",
+            "Casa de Campo Villas Las Canas",
+            "Casa de Campo Villas Las Canas II",
+            "Casa de Campo Villas Las Cerezas",
+            "Casa de Campo Villas Las Lomas",
+            "Casa de Campo Villas Las Palmas",
+            "Casa de Campo Villas Las Terrazas",
+            "Casa de Campo Villas Las Toronjas",
+            "Casa de Campo Villas Los Almedros",
+            "Casa de Campo Villas Los Cajuiles Townhomes",
+            "Casa de Campo Villas Los Lagos",
+            "Casa de Campo Villas Los Limones",
+            "Casa de Campo Villas Los Mangos",
+            "Casa de Campo Villas Los Naranjos",
+            "Casa de Campo Villas Punta Aguila",
+            "Casa de Campo Villas Punta Aguila II",
+            "Casa de Campo Villas Punta Minitas",
+            "Casa de Campo Villas Rancho Arriba",
+            "Casa de Campo Villas Rio Arriba",
+            "Casa de Campo Villas Rio Mar",
+            "Casa de Campo Villas Tennis",
+            "Casa De Campo Villas Vereda",
+            "Casa de Campo Villas Vista Chavon",
+            "Casa de Campo Villas Vista Lagos",
+            "Casa de Campo Villas Vista Mar",
+            "Casa de Campo Villas Vivero I",
+            "Casa de Campo Villas Vivero II",
+            "Casa de Campo Vista de Altos Condos",
+            "Casa de Campo Vista de Altos F1 Vacation Rentals",
+            "Casa de Campo Vista Los Altos Apartments",
+            "Casa de Campo, Villa Las Canas 26",
+            "Casa se Campo Villa Fiumi",
+            "La Cana Bar and Lounge, Casa de Campo",
+            "Marina Casa de Campo, Casa de Campo",
+            "Teeth of the Dog Casa de Campo, Casa de Campo",
+            "VILLA ACQUA Location: Vivero 2",
+            "VILLA AITANA Location: Punta Aguila",
+            "VILLA ALEGRE Location: Los Lagos",
+            "VILLA ALONDRA Location: Los Tamarindos",
+            "VILLA AMAPOLA Location: Las Cañas",
+            "VILLA AMBAR Location: Las Colinas",
+            "VILLA ANA MELINDA Location: Vista Chavon",
+            "VILLA ANGELES Location: Las Lomas",
+            "VILLA AQUARIA Location: Los Tamarindos",
+            "VILLA AZALEA Location: Las Piñas",
+            "VILLA BALINESE Location: Punta Aguila",
+            "VILLA BONITA Location: Golf Villas",
+            "VILLA BRISA DEL ESTE Location: Polo",
+            "VILLA CASA ALBA Location: Costamar",
+            "VILLA CASA BAMBU Location: Golf Villas",
+            "VILLA CASA BELLA Location: Las Piñas",
+            "VILLA CASA DEL ROCIO Location: Vivero 2",
+            "VILLA CASA LE GARNIER Location: Cacique",
+            "VILLA CASA MARINA Location: Golf Villas",
+            "VILLA CASA SOL DE ORIENTE Location: Las Cañas",
+            "VILLA CASA SONARE Location: Las Canas",
+            "VILLA CASA STRAVAGANZA Location: Costamar",
+            "VILLA CASA VISTA BELLA Location: Punta Minitas",
+            "VILLA CIELO AZUL Location: Cacique",
+            "VILLA CLARO DE LUNA Location: Golf Villas",
+            "VILLA COLIBRÍ Location: Golf Villas",
+            "VILLA COLOSAL Location: Barranca Este",
+            "VILLA CORALINA Location: Las Cañas",
+            "VILLA DEL CAMPO Location: Vivero",
+            "VILLA EL DESCUBRIMIENTO Location: Las Palmas",
+            "VILLA ESPLENDOR Location: Rio Arriba",
+            "VILLA ESTRELLA Location: Los Mangos",
+            "VILLA FLAMBOYAN Location: Barranca Sur",
+            "VILLA FLORIDA Location: Costamar",
+            "VILLA GOLF AZUL Location: Golf Villas",
+            "VILLA GRAY Location: Vivero",
+            "VILLA INFINIDAD Location: Punta Aguila",
+            "VILLA JARDINES Location: Las Cerezas",
+            "VILLA LA LAGUNA DEL MAR Location: Punta Minitas",
+            "Villa La Serenisima",
+            "VILLA LAGO DE LOS CISNES Location: Los Lagos",
+            "VILLA LAS FUENTES Location: Los Naranjos",
+            "VILLA LAS PALMERAS Location: Las Palmas",
+            "VILLA LIENZO Location: Las Cañas",
+            "VILLA LOS ALTILLOS Location: Las Colinas",
+            "VILLA LOS CEDROS Location: Viveros II",
+            "VILLA LOS PINOS Location: Los Limones",
+            "VILLA LUNA NUEVA Location: Golf Villas",
+            "VILLA MAJESTIC Location: Vivero",
+            "VILLA MAR Y PALMA Location: Costa Verde",
+            "VILLA MARFIL Location: Los Limones",
+            "VILLA MARIPOSA Location: Las Cañas",
+            "VILLA MARMOL Location: Las Cañas",
+            "VILLA MARSELLA Location: Los Lagos – 3 Min from Minitas Beach",
+            "VILLA NERISSA Location: Costa Verde",
+            "VILLA OLIVO Location: Las Cañas",
+            "VILLA PALMARES Location: Caletón",
+            "VILLA PAZ Location: Los Lagos",
+            "VILLA PUERTA CELESTE Location: La Terraza",
+            "VILLA RADIANTE Location: Las Colinas",
+            "VILLA REFUGIO Location: Las Cañas",
+            "VILLA RENEE Location: Barranca Sur",
+            "VILLA SARAH MARIA Location: Barranca Este",
+            "VILLA SUGAR Location: Los Limones",
+            "VILLA TAINA Location: Costa Mar",
+            "VILLA TOSCANO Location: Los Mangos",
+            "VILLA VISTA LAGOS Location: Vista Lagos",
+            "VILLA VISTA VERDE Location: Vista Lagos",
+            "VILLA VOGUE Location: Las Palmas",
+            "VILLA ZEN Location: Golf Villas",
+            "Vista de Altos F1, Casa de Campo"
+          ],
+          "notes": "The place search has a separate group, \"CASA DE CAMPO RESORTS & VILLAS\", returned without a cap: 450 entries (the union of five vowel queries was also 450). Many entries are villas with a \"Location:\" suffix. Guests staying in Casa de Campo must send DAT a driver access permit (authorization number, driver name, driver ID) at least 10 hours before pickup, or the booking is cancelled without refund.",
+          "placeSearchLabel": "CASA DE CAMPO RESORTS & VILLAS",
+          "namedOnPages": [
+            "Casa de Campo Resort (route pages from PUJ and SDQ)"
+          ],
+          "hotelsComplete": true
+        },
+        {
+          "name": "La Romana, Bayahibe",
+          "hotels": [
+            "Altea Lodge, La Romana, Bayahibe",
+            "Apart Hotel Blue Dominicus, La Romana, Bayahibe",
+            "Aparta Hotel Villa Baya, La Romana, Bayahibe",
+            "Apartahotel Las Delicias, La Romana, Bayahibe",
+            "Apartahotel Le Terrazze, La Romana, Bayahibe",
+            "ApartaHotel Villa Baya, La Romana, Bayahibe",
+            "Apartamentos Bruno, La Romana, Bayahibe",
+            "Apartamentos de Casa Felicita, La Romana, Bayahibe",
+            "Apartamentos del Dominicus, La Romana, Bayahibe",
+            "Apartamentos Le Terrazze, La Romana, Bayahibe",
+            "Aqua Esmeralda Dominicus Beachfront, La Romana, Bayahibe",
+            "Bonagala Dominicus Residences All Inclusive, La Romana, Bayahibe",
+            "Byblos, Dominicus, La Romana, Bayahibe",
+            "Casa Felicita Bayahibe Dominicus, La Romana, Bayahibe",
+            "Catalonia Bayahibe, La Romana, Bayahibe",
+            "Catalonia Grand Dominicus, La Romana, Bayahibe",
+            "Catalonia Royal La Romana, La Romana, Bayahibe",
+            "Dominicus Marina Residence, La Romana, Bayahibe",
+            "Dominicus Marina Resort, La Romana, Bayahibe",
+            "Dominicus Reef Apartaments, La Romana, Bayahibe",
+            "Dreams Dominicus La Romana, La Romana, Bayahibe",
+            "Dreams Dominicus Preferred Club La Romana, La Romana, Bayahibe",
+            "Dreams La Romana, La Romana, Bayahibe",
+            "Hilton La Romana Family Resort, La Romana, Bayahibe",
+            "Hilton La Romana, Adults Only, La Romana, Bayahibe",
+            "Iberostar Hacienda Dominicus, La Romana, Bayahibe",
+            "Secrets La Romana, La Romana, Bayahibe",
+            "Sunscape Dominicus La Romana, La Romana, Bayahibe",
+            "Sunscape La Romana, La Romana, Bayahibe",
+            "Viva Caribe, La Romana, Bayahibe",
+            "Viva Dominicus Beach by Wyndham, La Romana, Bayahibe",
+            "Viva Dominicus Palace by Wyndham, La Romana, Bayahibe",
+            "Whala Bayahibe, La Romana, Bayahibe"
+          ],
+          "notes": "Place-search label \"La Romana, Bayahibe\" covers Bayahibe and Dominicus. Route pages: \"Punta Cana Airport to Hilton La Romana\", \"Punta Cana Airport to Dreams Dominicus La Romana\", \"Santo Domingo Airport to Hilton La Romana Resorts\", \"Santo Domingo Airport to La Romana Resorts\"; Airbnb page \"La Romana Bayahibe\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "La Romana, Bayahibe",
+          "namedOnPages": [
+            "Hilton La Romana (DAT page places it in Bayahibe)",
+            "Dreams Dominicus La Romana",
+            "Bayahibe resorts",
+            "Dominicus"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "La Romana City",
+          "hotels": [
+            "Casa Coral, La Romana",
+            "Hilton Garden Inn, La Romana"
+          ],
+          "notes": "CITY OR DESTINATION entry \"La Romana City\"; a few hotel entries carry the plain label \"La Romana\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "La Romana",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Playa Nueva Romana",
+          "hotels": [
+            "Bahia Principe Escape Bouganville, Playa Nueva Romana",
+            "Bahia Principe Explore La Romana (Bahia Principe Grand La Romana), Playa Nueva Romana",
+            "Beach Club Playa Nueva, Playa Nueva Romana",
+            "Grand Bahia Principe La Romana, Playa Nueva Romana",
+            "Hacienda Taina, Playa Nueva Romana",
+            "La Ensenada, Playa Nueva Romana",
+            "Las Olas Residential, Playa Nueva Romana",
+            "Mar e Lago Residences, Playa Nueva Romana",
+            "Mi Ranchito Ecolodge, Playa Nueva Romana",
+            "Parcela El Disfrute La Cana, Playa Nueva Romana"
+          ],
+          "notes": "Airbnb page \"Airport Transfers to Airbnb in Playa Nueva Romana\" (from PUJ, SDQ or LRM); route page \"Santo Domingo Airport to Bahia Principe La Romana Resort\". Also a CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Playa Nueva Romana",
+          "namedOnPages": [
+            "Bahía Príncipe La Romana Resort"
+          ],
+          "hotelsComplete": false
+        }
+      ],
+      "routePages": []
+    },
+    {
+      "code": "STI",
+      "name": "Santiago Cibao Airport (STI)",
+      "pageName": "Santiago Cibao International Airport (STI)",
+      "airportPage": "https://dominicanairporttransfers.com/transfers/santiagotransfers.aspx",
+      "notes": "Airport page names Puerto Plata, Cabarete, Sosua and Santiago itself. Route pages from STI: Puerto Plata hotels, Santiago de los Caballeros city, Moca city, La Vega city, plus four Santiago hotel pages (Agora, AC Hotel, Curio Collection by Hilton, Hampton by Hilton; URLs only). Puerto Plata, Sosua and Cabarete hotel lists are under POP.",
+      "areas": [
+        {
+          "name": "Santiago",
+          "hotels": [
+            "AC Hotel Santiago de los Caballeros, Santiago",
+            "Airbnb Luxury Soha II, Santiago",
+            "Alegria Hostal, Santiago",
+            "Alojamiento Paulino, Santiago",
+            "Apartahotel Jardines Metropolitanos, Santiago",
+            "Baia Residences, Santiago",
+            "Bambu Apartahotel, Santiago",
+            "BlueSky, Santiago",
+            "Bohios de Jacagua, Santiago",
+            "Brian Suites Hotel Boutique, Santiago",
+            "Centro Plaza Hodelpa, Santiago",
+            "Hampton by Hilton Santiago de los Caballeros, Santiago",
+            "Hodelpa Centro Plaza Hotel, Santiago",
+            "Hodelpa Garden Court, Santiago",
+            "Hodelpa Gran Almirante Hotel Casino, Santiago",
+            "Hotel Santiago, Curio Collection by Hilton, Santiago",
+            "Residence Inn by Marriott Santiago de los Caballeros, Santiago",
+            "The Hampton by Hilton Santiago, Santiago"
+          ],
+          "notes": "Route page \"Santiago Cibao Airport to Santiago de Los Caballeros City\". CITY OR DESTINATION entry \"Santiago\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Santiago",
+          "namedOnPages": [
+            "Agora Santiago de los Caballeros (route page URL)",
+            "AC Hotel Santiago de los Caballeros (route page URL)",
+            "Curio Collection by Hilton (route page URL)",
+            "Hampton by Hilton Santiago de los Caballeros (route page URL)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Moca",
+          "hotels": [
+            "Beverly Hills 2, Moca",
+            "Hacienda Juan Fernandez, Moca",
+            "Hotel Altos de Moca, Moca",
+            "Hotel Bienvenido, Moca",
+            "Hotel Boulevard Center, Moca",
+            "Hotel Green Palace, Moca",
+            "Hotel Jeyca, Moca",
+            "Hotel San Martin, Moca",
+            "La Casa del Bosque, Moca",
+            "MOREYCA 2, Moca",
+            "Residencial Barcelona, Moca"
+          ],
+          "notes": "Route page \"Santiago Cibao Airport to Moca City\". CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Moca",
+          "hotelsComplete": false
+        },
+        {
+          "name": "La Vega",
+          "hotels": [
+            "Aparta Hotel Los Pinos, La Vega",
+            "Atlas Aparta Hotel, La Vega",
+            "ECO-LODGE-IC, La Vega",
+            "El Ensueno Casa de Hospedaje, La Vega",
+            "Galaxy Aparta Hotel, La Vega",
+            "Gekkord Hotel & Airbnb, La Vega",
+            "Hotel Don Frank, La Vega",
+            "Hotel El Rey, La Vega",
+            "Hotel La Vega 2, La Vega",
+            "Hotel Mi Estrella, La Vega"
+          ],
+          "notes": "Route page \"Santiago Cibao Airport to La Vega City\". CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "La Vega",
+          "hotelsComplete": false
+        }
+      ],
+      "routePages": [
+        {
+          "label": "Santiago Cibao Airport to Puerto Plata Hotels",
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/transfers-from-santiago-cibao-airport-to-puerto-plata-hotels",
+          "read": true
+        },
+        {
+          "label": "Santiago Cibao Airport to Santiago de Los Caballeros City",
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/transfers-from-santiago-cibao-airport-to-santiago-de-los-caballeros-city",
+          "read": false
+        },
+        {
+          "label": "Santiago Cibao Airport to Moca City",
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/transfers-from-santiago-cibao-airport-to-moca-city",
+          "read": false
+        },
+        {
+          "label": "Santiago Cibao Airport to La Vega City",
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/transfers-from-santiago-cibao-airport-to-la-vega-city",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/agora-santiago-de-los-caballeros",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/ac-hotel-santiago-de-los-caballeros",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/curio-collection-by-hilton",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/santiago-cibao/hampton-by-hilton-santiago-de-los-caballeros",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        }
+      ]
+    },
+    {
+      "code": "POP",
+      "name": "Puerto Plata Airport (POP)",
+      "pageName": "Puerto Plata Airport (POP) / Puerto Plata International Airport",
+      "airportPage": "https://dominicanairporttransfers.com/transfers/puertoplatatransfers.aspx",
+      "notes": "Airport page names Sosua, Cabarete, Cofresi and Playa Dorada; route page \"Puerto Plata International Airport to Hotels\" adds the Sosua-Cabarete area. Seventeen POP resort route pages exist (XML sitemap only). Cruise ports in the place search: Amber Cove Port Puerto Plata and Taíno Bay Cruise Port Puerto Plata. The place search is accent-sensitive (\"maimon\" finds nothing, \"maimón\" finds 7).",
+      "areas": [
+        {
+          "name": "Puerto Plata Playa Dorada",
+          "hotels": [
+            "Allegro Puerto Plata Resort, Puerto Plata Playa Dorada",
+            "Barcelo Resort, Puerto Plata Playa Dorada",
+            "Beach House Resort & Spa, Puerto Plata Playa Dorada",
+            "Blue Jack Tar Hotel, Puerto Plata Playa Dorada",
+            "BlueBay Villas Doradas, Puerto Plata Playa Dorada",
+            "Casa Colonial Beach Spa, Puerto Plata Playa Dorada",
+            "Celuisma Tropical Hotel, Puerto Plata Playa Dorada",
+            "Cooee at Grand Paradise, Puerto Plata Playa Dorada",
+            "Dr Nights Exotic Resort & Private Villas, Puerto Plata Playa Dorada",
+            "Emotions by Hodelpa Puerto Plata, Puerto Plata Playa Dorada",
+            "Gran Ventana Beach Resort, Puerto Plata Playa Dorada",
+            "Hodelpa Emotions Puerto Plata, Puerto Plata Playa Dorada",
+            "Occidental Allegro Resort, Puerto Plata Playa Dorada",
+            "Occidental Caribbean Village, Puerto Plata Playa Dorada",
+            "Sunscape Resort, Puerto Plata Playa Dorada",
+            "VH Gran Ventana Beach Resort, Puerto Plata Playa Dorada",
+            "Viva Heavens by Wyndham, Puerto Plata Playa Dorada",
+            "Viva Wyndham Resort, Puerto Plata Playa Dorada",
+            "Viva Wyndham V Heavens, Puerto Plata Playa Dorada"
+          ],
+          "notes": "Named on the POP and SDQ pages. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Puerto Plata Playa Dorada",
+          "namedOnPages": [
+            "Playa Dorada Beach and Golf (route page URL)",
+            "Blue Bay Villas Dorada (route page URL)",
+            "Gran Ventana Beach Resort (route page URL)",
+            "Viva V Heavens (route page URL)",
+            "Sunscape Resort (route page URL)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Puerto Plata Costa Dorada",
+          "hotels": [
+            "Aqua, Puerto Plata Costa Dorada",
+            "Be Live  Marien, Puerto Plata Costa Dorada",
+            "Be live Collection Marien, Puerto Plata Costa Dorada",
+            "Iberostar Waves Costa Dorada, Puerto Plata Costa Dorada",
+            "Iberostar, Puerto Plata Costa Dorada",
+            "Residencial CORAL, Puerto Plata Costa Dorada",
+            "Three Sisters Condo, Puerto Plata Costa Dorada"
+          ],
+          "notes": "Named on the SDQ Puerto Plata page. Place search for \"costa dorada\" returned 7 hotels (under the cap of 10), so the list is complete for that label.",
+          "placeSearchLabel": "Puerto Plata Costa Dorada",
+          "namedOnPages": [
+            "Iberostar Waves Costa Dorada (route page URL)",
+            "Marien Resort (route page URL)"
+          ],
+          "hotelsComplete": true
+        },
+        {
+          "name": "Puerto Plata Cofresi",
+          "hotels": [
+            "Aqua Village Spa, Puerto Plata Cofresi",
+            "Bienda House, Puerto Plata Cofresi",
+            "Caribe del Sol, Puerto Plata Cofresi",
+            "Cofresi Eagle Village, Puerto Plata Cofresi",
+            "Cofresi Hills Next to Ocean World, Puerto Plata Cofresi",
+            "Cofresi Palm Beach & Spa Resort, Puerto Plata Cofresi",
+            "Crown Suites at Lifestyle Holidays, Puerto Plata Cofresi",
+            "Dominican Dream Villas Resort, Puerto Plata Cofresi",
+            "Dream Suite by Life style, Puerto Plata Cofresi",
+            "Edificio Coral Cofresi, Puerto Plata Cofresi",
+            "Lifestyle Crown & Royal Villas, Puerto Plata Cofresi",
+            "Lifestyle Crown Residence Suites, Puerto Plata Cofresi",
+            "Lifestyle Holidays Vacation Resort",
+            "Lifestyle Residential Royal Suites, Puerto Plata Cofresi",
+            "Lifestyle Tropical Beach Resort & Spa, Puerto Plata Cofresi",
+            "Presidential Suites - All Inclusive, Puerto Plata Cofresi",
+            "Residence Suites at Lifestyle Holidays, Puerto Plata Cofresi",
+            "Royal Suites at lifestyle holidays, Puerto Plata Cofresi"
+          ],
+          "notes": "Named on the POP and SDQ pages. \"Lifestyle Holidays Vacation Resort\" has no area label in the search; DAT's route page places Lifestyle Holidays in Cofresi. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Puerto Plata Cofresi",
+          "namedOnPages": [
+            "Cofresi Palm Beach Resort (route page URL)",
+            "Lifestyle Tropical Beach Resort (route page URL)",
+            "Lifestyle Holidays Cofresi (route page URL)",
+            "Presidential Suites by Lifestyle Resort (route page URL)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Puerto Plata Maimón",
+          "hotels": [
+            "Club Hotel Riu Bachata, Puerto Plata Maimón",
+            "Club Hotel Riu Mrengue, Puerto Plata Maimón",
+            "Dream View Estate, Puerto Plata Maimón",
+            "Playabachata Spa Resort, Puerto Plata Maimón",
+            "Riu Mambo, Puerto Plata Maimón",
+            "Riu Merengue, Puerto Plata Maimón",
+            "Senator Puerto Plata Spa Resort, Puerto Plata Maimón"
+          ],
+          "notes": "Label used for the Riu and Senator resorts east of Puerto Plata. Place search for \"maimón\" returned 7 hotels (under the cap of 10), so the list is complete for that label.",
+          "placeSearchLabel": "Puerto Plata Maimón",
+          "namedOnPages": [
+            "Senator Resort (route page URL)",
+            "Playa Bachata Resort (route page URL)"
+          ],
+          "hotelsComplete": true
+        },
+        {
+          "name": "Puerto Plata Costambar",
+          "hotels": [
+            "Apartments Tucan 2 Calle Castilla 4, Puerto Plata Costambar",
+            "Atlantic One Apts  Calle Anacaona 7, Puerto Plata Costambar",
+            "Costambar Margaritaville Calle Las Gargocas 19, Puerto Plata Costambar",
+            "SANCTUARY - EL SANCTUARIO Calle Guarocuya casa 4, Puerto Plata Costambar"
+          ],
+          "notes": "Label seen on a few apartment entries. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Puerto Plata Costambar",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Puerto Plata",
+          "hotels": [
+            "Aparments Tucan Two, Puerto Plata",
+            "Aparments Tucan Uno, Puerto Plata",
+            "Aparta Hotel Lomar, Puerto Plata",
+            "Apartamento las Caobas, Puerto Plata"
+          ],
+          "notes": "Town entries with the plain label \"Puerto Plata\"; CITY OR DESTINATION entry \"Puerto Plata Down Town\". Airbnb page \"Airport Transfers to Airbnb in Puerto Plata\" (its text describes Santo Domingo, a copy error on DAT's side). Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Puerto Plata",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Punta Bergantin",
+          "hotels": [],
+          "hotelsComplete": false,
+          "notes": "Three route pages (Planet Hollywood, Hyatt Zilara, Hyatt Ziva \"in Punta Bergantin\"; read: Planet Hollywood, described as new). The place search returns nothing for \"planet\", \"bergantin\" or \"bergantín\", and \"hyatt\"/\"ziva\"/\"zilara\" return only the Cap Cana and Santo Domingo Hyatts, so these resorts did not appear bookable in the search on the read date.",
+          "namedOnPages": [
+            "Planet Hollywood Punta Bergantín",
+            "Hyatt Zilara in Punta Bergantin (URL)",
+            "Hyatt Ziva in Punta Bergantin (URL)"
+          ]
+        },
+        {
+          "name": "Sosua",
+          "hotels": [
+            "Agua del Caribe, Sosua",
+            "Ahnvee Resort & Sport, Sosua",
+            "Ahnvee Resort & Sports, Sosua",
+            "Alicia Beach Hotel, Sosua",
+            "Alicia Beach, Sosua",
+            "Anton Reef, Sosua",
+            "APARTAMENTO RESIDENCIAL CONDO EL BATEY, Sosua",
+            "Apartamentos Esmeralda, Sosua",
+            "Apartamentos YULIMAR, Sosua",
+            "Aparthotel Michaela, Sosua",
+            "Casa Marina Beach Resort, Sosua",
+            "CASA Marina, Sosua",
+            "Coral Blanco Hotel, Sosua"
+          ],
+          "notes": "Airbnb page \"Airport Transfers to Airbnb in Sosua\" (from POP, STI or SDQ); route page \"Santo Domingo Airport to Cabarete and Sosua All Hotels\". CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Sosua",
+          "namedOnPages": [
+            "Casa Marina Beach Resort (route page URL)"
+          ],
+          "hotelsComplete": false
+        },
+        {
+          "name": "Cabarete",
+          "hotels": [
+            "Agualina Kite Resort, Cabarete",
+            "Albatros Condo, Cabarete",
+            "Aldiana Club Cabarete, Cabarete",
+            "Aqua Bella Hostel, Cabarete",
+            "Areca Apart Hotel Cabarete, Cabarete",
+            "Areca Hotel, Cabarete",
+            "Azzurro Club, Cabarete",
+            "Bahia Residence, Cabarete",
+            "Bali Hai Cabarete Townhouses, Cabarete",
+            "Barefoot Beach Pad, Cabarete",
+            "Lifestyle Imperial Suites, Cabarete",
+            "Presidential Suites, Cabarete",
+            "Viva Wyndham Tangerine Resort, Cabarete"
+          ],
+          "notes": "Airbnb page \"Airport Transfers to Airbnb in Cabarete\"; route page \"Santo Domingo Airport to Cabarete and Sosua All Hotels\". CITY OR DESTINATION entry. Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Cabarete",
+          "hotelsComplete": false
+        }
+      ],
+      "routePages": [
+        {
+          "label": "Puerto Plata International Airport to Hotels",
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-international-airport-to-resorts",
+          "read": true
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-planet-hollywood-in-punta-bergantin",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": true
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-hyatt-zilara-in-punta-bergantin",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-hyatt-ziva-in-punta-bergantin",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-iberostar-waves-costa-dorada-in-puerto-plata",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-blue-bay-villas-dorada",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-presidential-suites-by-lifestyle-resort-in-puerto-plata",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-cofresi-palm-beach-resort-in-puerto-plata",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-lifestyle-tropical-beach-resort-in-puerto-plata",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-sunscape-resort",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-lifestyle-holidays-cofresi",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-casa-marina-beach-resort",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-playa-bachata-resort",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-senator-resort",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-gran-ventana-beach-resort",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-viva-v-heavens",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-playa-dorada-beach-and-golf",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        },
+        {
+          "label": null,
+          "url": "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-marien-resort",
+          "note": "in the XML sitemap only (no label on the HTML site map)",
+          "read": false
+        }
+      ]
+    },
+    {
+      "code": "AZS",
+      "name": "Samana El Catey Airport (AZS)",
+      "pageName": "Samana El Catey International Airport (AZS)",
+      "airportPage": "https://dominicanairporttransfers.com/transfers/samanatransfers.aspx",
+      "notes": "Airport page names Las Terrenas and Las Galeras; route pages \"Samana El Catey Airport to Las Terrenas\" and \"... to Las Galeras\"; the Airbnb Samana page adds Playa Rincon. A paragraph on the POP airport page says Samana transfers are offered but limited and to contact DAT. SDQ also has \"Santo Domingo Airport to Samana and Las Terrenas\". Samana Port is in the ports list.",
+      "areas": [
+        {
+          "name": "Samana, Las Terrenas",
+          "hotels": [
+            "A CASA DO SOL, Samana, Las Terrenas",
+            "Afreeka Beach Hotel & Music Bar, Samana, Las Terrenas",
+            "Albachiara Beachfront Hotel, Samana, Las Terrenas",
+            "Albachiara Hotel, Samana, Las Terrenas",
+            "Aligio Aparthotel Spa, Samana, Las Terrenas",
+            "Alisei, Samana, Las Terrenas",
+            "ALOAN RESIDENCE, Samana, Las Terrenas",
+            "Amar'e Residences, Samana, Las Terrenas",
+            "Amare Apartahotel, Samana, Las Terrenas",
+            "Apartamento Fenix, Samana, Las Terrenas",
+            "Bahia Principe Explore El Portillo, Samana, Las Terrenas",
+            "Viva Residence Las Terrenas, Samana, Las Terrenas"
+          ],
+          "notes": "CITY OR DESTINATION entry \"Samana, Las Terrenas\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Samana, Las Terrenas",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Samana, Las Galeras",
+          "hotels": [
+            "21 Palms BB, Samana, Las Galeras",
+            "21 Palms Bed and Breakfast, Samana, Las Galeras",
+            "A La Bonne Franquette Vacation, Samana, Las Galeras",
+            "Araya Resort, Samana, Las Galeras",
+            "Arena Oceanview hotel & Terraza Restaurant, Samana, Las Galeras",
+            "Aventura Rincon Ecolodge, Samana, Las Galeras",
+            "Bahia Principe Escape Samana (Bahia Principe Grand Samana), Samana, Las Galeras",
+            "Bahia Principe Grand Samana, Samana, Las Galeras",
+            "Balcones del Atlantico Residences, Samana, Las Galeras",
+            "BB Aparthotel la Isleta, Samana, Las Galeras"
+          ],
+          "notes": "CITY OR DESTINATION entry \"Samana, Las Galeras\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Samana, Las Galeras",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Samana City",
+          "hotels": [
+            "Aire y Mar Hotel Apartment, Samana, City",
+            "Bahia Principe Grand Cayacoa, Samana, City",
+            "Bahia Principe Luxury Cayo Levantado, Samana, City",
+            "Bahia Principe Luxury Samana Adults, Samana, City",
+            "Casa Marina Bay, Samana, City",
+            "Hotel Bahia Estela By Viva, Samana, City"
+          ],
+          "notes": "CITY OR DESTINATION entry \"Samana City\"; hotel entries carry the label \"Samana, City\". Hotels are the entries DAT's booking place search returned to our queries (exact DAT spelling); the search shows at most 10 hotels per query, so this is a partial list.",
+          "placeSearchLabel": "Samana, City",
+          "hotelsComplete": false
+        },
+        {
+          "name": "Playa Rincon",
+          "hotels": [],
+          "hotelsComplete": false,
+          "notes": "Named on the Airbnb Samana page only; no place-search query was run for it."
+        }
+      ],
+      "routePages": [
+        {
+          "label": "Samana El Catey Airport to Las Terrenas",
+          "url": "https://dominicanairporttransfers.com/samana/transfers-from-samana-catey-airport-to-las-terrenas",
+          "read": true
+        },
+        {
+          "label": "Samana El Catey Airport to Las Galeras",
+          "url": "https://dominicanairporttransfers.com/samana/transfers-from-samana-catey-airport-to-las-galeras",
+          "read": true
+        }
+      ]
+    },
+    {
+      "code": "BRX",
+      "name": "Barahona Airport (BRX)",
+      "notes": "In the booking place search (AIRPORTS group) but DAT has no airport page or route page for it. Barahona hotels are listed under SDQ, which DAT pairs with Barahona.",
+      "areas": [],
+      "routePages": []
+    },
+    {
+      "code": "JBQ",
+      "name": "El Higuero La Isabela Airport (JBQ)",
+      "notes": "Santo Domingo's second airport. In the booking place search (AIRPORTS group) but DAT has no airport page or route page for it.",
+      "areas": [],
+      "routePages": []
+    }
+  ],
+  "services": [
+    {
+      "name": "Private Transfers (One Way / Round Trip)",
+      "what": "Private, non-shared door-to-door ride for one party between any two places in DAT's place list (airport, port, hotel, city, Airbnb zone or attraction).",
+      "airports": [
+        "PUJ",
+        "SDQ",
+        "LRM",
+        "STI",
+        "POP",
+        "AZS"
+      ],
+      "priceExamples": [],
+      "notes": "Fares appear only after the FIND TRANSFERS search, which was not run. AZS service described as limited. Booking form takes 1 to 54 people; after-hours (10 PM to 6 AM) and last-minute (within 24 h) trips cost more (amounts not shown).",
+      "page": "https://dominicanairporttransfers.com/transfers/privatetransfers.aspx"
+    },
+    {
+      "name": "Luxury Transfers",
+      "what": "Private transfer in a luxury or executive SUV with a uniformed driver, bottled water and leather seats (per the PUJ luxury overview page).",
+      "airports": [
+        "PUJ",
+        "SDQ",
+        "POP",
+        "STI",
+        "LRM"
+      ],
+      "priceExamples": [],
+      "notes": "Luxury page lists Chevy Suburban, Lincoln Navigator, 2025 BYD SONG PLUS (Eco-Friendly) and 2026 Deepal G-318 EV (Eco-Friendly); the PUJ luxury overview lists Cadillac Escalade, Chevy Suburban and Ford Expedition. 14 PUJ luxury route pages exist. An SUV upgrade can also be requested later in Manage My Bookings.",
+      "page": "https://dominicanairporttransfers.com/transfers/luxurytransfers.aspx"
+    },
+    {
+      "name": "Multiple Transfers or STOPS",
+      "what": "Up to 10 transfers in one booking between any listed places; a stop is booked as extra legs (e.g. airport to stop, stop to hotel, hotel to airport).",
+      "airports": [
+        "PUJ",
+        "SDQ",
+        "LRM",
+        "STI",
+        "POP",
+        "AZS"
+      ],
+      "priceExamples": [],
+      "notes": "Stops only at places listed on the site; stops are added and paid during booking.",
+      "page": "https://dominicanairporttransfers.com/transfers/multitransfers.aspx"
+    },
+    {
+      "name": "\"GO DAT\" - Where You Wish to Go",
+      "what": "Point-to-point rides from near the guest's accommodation to any listed place (sights, restaurants), booked through the Multiple Transfers page or by calling Operations ahead.",
+      "airports": [
+        "PUJ"
+      ],
+      "priceExamples": [],
+      "notes": "Page is framed around Punta Cana; the place search holds a \"PLACE TO GO\" group (restaurants, beaches, parks, clinics, car rentals) across the country.",
+      "page": "https://dominicanairporttransfers.com/info/godat.aspx"
+    },
+    {
+      "name": "Cruise port transfers",
+      "what": "Transfers to and from the six cruise ports in the place list.",
+      "airports": [
+        "PUJ",
+        "SDQ"
+      ],
+      "priceExamples": [],
+      "notes": "Route pages: \"Punta Cana Airport or any other all-inclusive resort to La Romana Cruise Ship Port\" and \"Santo Domingo Airport to La Romana Cruise Ship Port\". Ports: Amber Cove Port Puerto Plata, Cabo Rojo Port (Pedernales), La Romana Port, Samana Port, Santo Domingo Port, Taíno Bay Cruise Port Puerto Plata."
+    },
+    {
+      "name": "Airbnb / vacation-rental transfers",
+      "what": "Transfers to rentals, booked to a zone or town and then the exact address.",
+      "airports": [
+        "PUJ",
+        "SDQ",
+        "LRM",
+        "STI",
+        "POP",
+        "AZS"
+      ],
+      "priceExamples": [],
+      "notes": "Ten Airbnb area pages: Punta Cana, La Romana Bayahibe, Playa Nueva Romana, Samana, Sosua, Santo Domingo City, Boca Chica, Juan Dolio, Puerto Plata, Cabarete. The FAQ lists 11 Punta Cana Airbnb zones (see PUJ areas). DAT refuses estimated locations: without the host's exact address the booking is cancelled with the cancellation fee."
+    },
+    {
+      "name": "Luxury Hourly Service in Punta Cana PUJ (SUV's Hourly Service)",
+      "what": "Chauffeured SUV by the hour within the Punta Cana area (3 to 12 hours), requested by email and invoiced; card payment only.",
+      "airports": [
+        "PUJ"
+      ],
+      "priceExamples": [
+        "Chevrolet Suburban: US$325 for 3 hours",
+        "Each extra hour: US$100",
+        "Child seat: US$11 each",
+        "Calculator example: 5 hours with 1 child seat = US$325 + 2 x US$100 + US$11 = US$536"
+      ],
+      "notes": "Book at least 48 hours ahead; time starts when the driver reaches the pickup; no drinks included or sold; 50% cancellation fee whatever the reason; no-shows not refunded. Prices are loaded by the page from DAT's web service (GetOnDemandFees); that answer also carries two other SUV tiers (US$275 and US$375 for 3 hours, US$100 per extra hour) that the page does not offer.",
+      "page": "https://dominicanairporttransfers.com/punta-cana/luxury-hourly-services"
+    },
+    {
+      "name": "VIP Fast Track & Lounge Santo Domingo SDQ",
+      "what": "Meet and greet with fast-track immigration and security plus Premium Lounge, on arrival, departure or both.",
+      "airports": [
+        "SDQ"
+      ],
+      "priceExamples": [
+        "Arrival Fast-Track & Lounge: US$149 per adult, US$125 per child (3-12), infants (0-2) free",
+        "Departure Fast-Track & Lounge: US$149 per adult, US$125 per child (3-12), infants (0-2) free",
+        "Arrival \"VIP Price\" shown as US$149.99 (US$149 plus the US$0.99 processing fee)"
+      ],
+      "notes": "Arrival includes luggage pick-up and delivery at the lounge; departure starts at the Before Boarding counter after airline check-in and includes a car ride to the lounge; 3 hours allowed in the departure lounge; wheelchair option on the form; departure available with or without a DAT transfer. Bookable from two days ahead (12/07/2026 on the read date) to 09/11/2027. Prices come from the booking page's rate call (GetVIPRateSDQ), not the static page.",
+      "page": "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-santo-domingo"
+    },
+    {
+      "name": "VIP Fast Track & Lounge Santiago STI",
+      "what": "Meet and greet with fast-track formalities and the Santiago airport lounge, on arrival, departure or both.",
+      "airports": [
+        "STI"
+      ],
+      "priceExamples": [
+        "Arrival or departure Fast-Track & Lounge: US$99 per adult, US$90 per child (3-12), infants (0-2) free (each direction; arrival shown as US$99.99 with the processing fee)"
+      ],
+      "notes": "Same booking rules as SDQ.",
+      "page": "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-santiago"
+    },
+    {
+      "name": "VIP Fast Track & Lounge Puerto Plata POP",
+      "what": "Meet and greet with fast-track formalities and the Ambar Lounge, on arrival, departure or both.",
+      "airports": [
+        "POP"
+      ],
+      "priceExamples": [
+        "Arrival or departure Fast-Track & Lounge: US$89 per adult, US$60 per child (3-12), infants (0-2) free (each direction; arrival shown as US$89.99 with the processing fee)"
+      ],
+      "notes": "Departure lounge has a kids' area and a smoking area.",
+      "page": "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-puerto-plata"
+    },
+    {
+      "name": "Meet & Greet VIP Arrival Service Punta Cana PUJ",
+      "what": "Personal welcome on landing, priority immigration and security, baggage-claim help and escort to the guest's transport; ground transport not included.",
+      "airports": [
+        "PUJ"
+      ],
+      "priceExamples": [
+        "Adults US$139 per person",
+        "Children 0-7 free",
+        "Children 8+ US$75",
+        "Pets US$20"
+      ],
+      "notes": "Page suggests pairing it with a private Suburban transfer. Prices are loaded by the page (GetFeeVIPPUJ).",
+      "page": "https://dominicanairporttransfers.com/vip/punta-cana-arrival-fast-track"
+    },
+    {
+      "name": "VIP Comfort Departure Service (Only Fast Track) Punta Cana PUJ",
+      "what": "Fast-track security and immigration on departure, no lounge (Terminal B fast track).",
+      "airports": [
+        "PUJ"
+      ],
+      "priceExamples": [
+        "Adults US$49 per person",
+        "Children 0-7 free",
+        "Children 8+ US$35",
+        "Pets US$20"
+      ],
+      "notes": "Page lists the fast track under Terminal B.",
+      "page": "https://dominicanairporttransfers.com/vip/punta-cana-departure-only-fast-track"
+    },
+    {
+      "name": "VIP Plus Departure Service (Fast Track & Premium Lounge) Punta Cana PUJ",
+      "what": "Fast-track security and immigration plus VIP lounge access on departure.",
+      "airports": [
+        "PUJ"
+      ],
+      "priceExamples": [
+        "Adults US$115 per person",
+        "Infants 0-24 months free",
+        "Children 3+ US$35",
+        "Pets US$20"
+      ],
+      "notes": "Lounges: Terminal A gates 5/6 and gate 16; Terminal B gates 20-26F and 27-33.",
+      "page": "https://dominicanairporttransfers.com/vip/punta-cana-departure-lounge-fast-track"
+    },
+    {
+      "name": "Only Lounge Punta Cana PUJ",
+      "what": "VIP departure lounge access only (seating, drinks, snacks, Wi-Fi, flight screens, pools, showers, kids' area).",
+      "airports": [
+        "PUJ"
+      ],
+      "priceExamples": [
+        "Adults US$75 per person",
+        "Infants 0-24 months free",
+        "Children 3+ US$35",
+        "Pets US$20"
+      ],
+      "notes": "Pools in Terminal A near gate 16 and Terminal B near gates 24 and 31.",
+      "page": "https://dominicanairporttransfers.com/vip/punta-cana-vip-lounge"
+    },
+    {
+      "name": "Mobility scooter rental",
+      "what": "Rental of a mobility scooter linked to a transfer booking (cancelling the transfer cancels the scooter).",
+      "airports": [],
+      "priceExamples": [
+        "The Scout Transportable (3-wheel, 325 lb capacity): from US$57.00 per day",
+        "The Furgle Mobility Scooter (4-wheel, 325 lb capacity): from US$57.00 per day"
+      ],
+      "notes": "Seen only in DAT's scooter list service (GetScooters) and in the booking scripts; /mobilityscooters.aspx now serves the home page, so it may no longer be offered publicly."
+    },
+    {
+      "name": "Booking add-ons",
+      "what": "Child seats (rental), golf bags, surf boards and pets are priced extras on a transfer; extra-large luggage must be declared.",
+      "airports": [
+        "PUJ",
+        "SDQ",
+        "LRM",
+        "STI",
+        "POP",
+        "AZS"
+      ],
+      "priceExamples": [],
+      "notes": "Amounts appear only inside a booking; the hourly page lists child seats at US$11."
+    },
+    {
+      "name": "Travel agent program",
+      "what": "Agent registry and control panel with commissions or discounts on bookings.",
+      "airports": [],
+      "priceExamples": [],
+      "notes": "Accounts with no bookings for 6 consecutive months may be deactivated and lose accrued commission."
+    }
+  ],
+  "vehicles": [
+    {
+      "type": "Van (private van)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Named in the FAQ and on the home page; capacity not published."
+    },
+    {
+      "type": "SUV",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Named in the FAQ; capacity not published."
+    },
+    {
+      "type": "Minibus",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Named in the FAQ; capacity not published."
+    },
+    {
+      "type": "Bus",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Used for groups over 16; may have no seat belts (terms, section 15)."
+    },
+    {
+      "type": "15-passenger unit (vehicle type not named)",
+      "maxPassengers": 15,
+      "maxBags": null,
+      "notes": "Terms: to guarantee seat belts, a group over 16 must reserve several 15-passenger units."
+    },
+    {
+      "type": "Chevy Suburban / Chevrolet Suburban (luxury SUV)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Luxury transfers and the only vehicle offered for the hourly service."
+    },
+    {
+      "type": "Lincoln Navigator (luxury SUV)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Luxury transfers page."
+    },
+    {
+      "type": "Cadillac Escalade (luxury SUV)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "PUJ luxury overview page."
+    },
+    {
+      "type": "Ford Expedition (luxury SUV)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "PUJ luxury overview page."
+    },
+    {
+      "type": "2025 BYD SONG PLUS (Eco-Friendly)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Luxury transfers page."
+    },
+    {
+      "type": "2026 Deepal G-318 EV (Eco-Friendly)",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Luxury transfers page."
+    },
+    {
+      "type": "Mobility-friendly vehicle",
+      "maxPassengers": null,
+      "maxBags": null,
+      "notes": "Mentioned on the home page only."
+    }
+  ],
+  "policies": {
+    "cancellation": "Transfers: every refund, whatever the reason, loses a cancellation fee the pages load from DAT's settings, 12% on the read date (\"may change over time\"); no-shows are not refunded (arrival: once the flight lands and a driver is sent; departure: once the driver is en route or at the hotel, including last-minute cancellations). VIP services: cancel at least 24 h before for a refund less the same 12%; under 24 h, same day or after the meeting time is non-refundable. Hourly SUV service: 50% fee whatever the reason. Airbnb bookings without an exact address are cancelled with the 12% fee. Casa de Campo bookings without the driver access permit 10 h before pickup are cancelled without refund.",
+    "waitingTime": "Arrival: DAT tracks arrival flights and waits for delays at no extra charge; for a private arrival the driver waits up to 1 hour after the flight arrival time, after which, without contact, it is a no-show (FAQ). Early or late landings may mean the guest waits for the driver. Departure: the driver waits 10 minutes past the voucher pickup time at the hotel, then leaves (no-show); guests must be checked out and ready. Last-minute bookings (within 24 h): the guest may wait up to 30 minutes. Departure pickup-time changes through Manage My Bookings up to 48 h before; later changes are not guaranteed. Departure flights are not tracked.",
+    "childSeats": "Rented on the website or the guest brings their own; drivers install only DAT-owned seats; Dominican law (Law 6317, Article 69) requires car seats; parents must give the child's age, weight and seat type; a driver may refuse to carry a child without a safe seat; booked seats may be gone if the flight is delayed. Transfer seat price not shown statically; the hourly service lists US$11 per seat.",
+    "other": [
+      "Bookings only through the website; none by phone, email, WhatsApp or text; subject to availability; confirmation and vouchers by email.",
+      "Contact only by email or WhatsApp text (no phone calls); give the booking number from the voucher. VIP questions go to a separate maxvip@ mailbox.",
+      "Luggage: 1 large suitcase and 1 carry-on per passenger, no weight limit; extra-large items must be declared; excess luggage may cost extra or need a bigger vehicle, and refusing to pay makes it a no-show. DAT's booking scripts cap the luggage selector at 2 bags per passenger (22 bags for parties of 16 to 22).",
+      "Golf bags, bicycles and similar items cost extra depending on destination; pets travel only on private transfers, in a carrier with documents, for a fee.",
+      "Party size on the search form: 1 to 54 people.",
+      "After-hours fee for trips between 10:00 PM and 6:00 AM; it is not refundable.",
+      "Last-minute bookings (within 24 h): extra fee, subject to availability, ID check; may wait up to 30 minutes.",
+      "Passengers on different flights book on the latest flight and everyone waits; split the booking to avoid waiting.",
+      "Missed or cancelled arrival flights must be reported in advance or the booking is a no-show.",
+      "Stand-by flight passengers are not accepted; bookings can be put on hold for up to 12 months.",
+      "Minors must travel with an adult aged 18 or over.",
+      "ID may be requested for identity and card-fraud checks; every passenger signs the meeting card before boarding, or the booking is a no-show.",
+      "No alcohol may be consumed in vehicles (Ministry of Interior and Police Resolution 03-06); sealed bottles only. Drugs or threatening behaviour lead to denial of service without refund.",
+      "DAT may use affiliated subcontractors, so vehicles and drivers may not carry DAT branding. DAT describes itself as an intermediary between providers and clients.",
+      "Groups over 16 travel by bus that may lack seat belts unless several 15-passenger units are booked.",
+      "Written claims within 14 days after travel.",
+      "Rates are valid on the inquiry date, final as shown on the website, not negotiable; quotes by email, phone or text are not binding.",
+      "All charges in US dollars. Payment by credit, debit and prepaid cards and Apple Pay (PayPal also listed for SDQ/STI/POP VIP); domestic-only cards from Brazil, Argentina, Colombia, Peru, Venezuela must allow USD purchases. Card form is Stripe.",
+      "Every purchase carries a processing fee shown as \"¢ 0.99\"; text-message confirmation costs another 0.99.",
+      "Changes that do not change the price are self-service in Manage My Bookings; others by email with a new voucher.",
+      "Company claims: operating since 2001, BBB-accredited, US trademark No. 5,064,029; terms name Dominican Airport Transfers LLC. The alcohol clause in the terms names \"PCAT\" instead of DAT.",
+      "Site also published in Spanish (/es/), Portuguese (/br/), German (/de/) and French (/fr/)."
+    ]
+  },
+  "retailPriceExamples": [],
+  "pagesRead": [
+    "https://dominicanairporttransfers.com/",
+    "https://dominicanairporttransfers.com/sitemap.aspx",
+    "https://dominicanairporttransfers.com/page-sitemap.xml",
+    "https://dominicanairporttransfers.com/transfers/puntacanatransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/santodomingotransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/laromanatransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/santiagotransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/puertoplatatransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/samanatransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/privatetransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/luxurytransfers.aspx",
+    "https://dominicanairporttransfers.com/transfers/multitransfers.aspx",
+    "https://dominicanairporttransfers.com/punta-cana/luxury-hourly-services",
+    "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-santo-domingo",
+    "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-santiago",
+    "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-puerto-plata",
+    "https://dominicanairporttransfers.com/vip/punta-cana-arrival-fast-track",
+    "https://dominicanairporttransfers.com/vip/punta-cana-departure-only-fast-track",
+    "https://dominicanairporttransfers.com/vip/punta-cana-departure-lounge-fast-track",
+    "https://dominicanairporttransfers.com/vip/punta-cana-vip-lounge",
+    "https://dominicanairporttransfers.com/vip/vip-fast-track-and-lounge-punta-cana",
+    "https://dominicanairporttransfers.com/info/faq.aspx",
+    "https://dominicanairporttransfers.com/info/termsconditions.aspx",
+    "https://dominicanairporttransfers.com/info/termssdqvip.aspx",
+    "https://dominicanairporttransfers.com/info/termspujvip.aspx",
+    "https://dominicanairporttransfers.com/info/godat.aspx",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-casa-de-campo",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-punta-cana",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-dreams-resorts",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-excellence-resorts",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hilton-la-romana-resort",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hyatt-zilara-cap-cana",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hyatt-ziva-cap-cana",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-sanctuary-cap-cana",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-secrets-cap-cana",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-dreams-macao-resort",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-bahia-principe-resorts",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-hard-rock-resort",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-majestic-resorts",
+    "https://dominicanairporttransfers.com/punta-cana/transfers-from-punta-cana-airport-to-royalton-resorts",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-la-romana-resorts",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-santo-domingo-hotels",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-bahia-principe-la-romana-resort",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-cabarete-and-sosua-all-hotels",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-cap-cana-all-resorts",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-casa-de-campo-resort",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-dreams-resorts",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-excellence-resorts-punta-cana",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-hard-rock-punta-cana",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-samana-and-las-terrenas",
+    "https://dominicanairporttransfers.com/santo-domingo/transfers-from-santo-domingo-airport-to-puerto-plata-to-all-resorts",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-la-romana-bayahibe",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-playa-nueva-romana",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-samana",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-sosua",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-santo-domingo",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-boca-chica",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-juan-dolio",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-puerto-plata",
+    "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-cabarete",
+    "https://dominicanairporttransfers.com/samana/transfers-from-samana-catey-airport-to-las-terrenas",
+    "https://dominicanairporttransfers.com/samana/transfers-from-samana-catey-airport-to-las-galeras",
+    "https://dominicanairporttransfers.com/santiago-cibao/transfers-from-santiago-cibao-airport-to-puerto-plata-hotels",
+    "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-international-airport-to-resorts",
+    "https://dominicanairporttransfers.com/punta-cana/luxury-transfers-from-punta-cana-airport-to-all-punta-cana-resorts",
+    "https://dominicanairporttransfers.com/puerto-plata/transfers-from-puerto-plata-airport-to-planet-hollywood-in-punta-bergantin",
+    "https://dominicanairporttransfers.com/mobilityscooters.aspx"
+  ],
+  "gaps": [
+    "No transfer fares: no page shows a price for a private or luxury transfer; fares appear only after running the FIND TRANSFERS search, which was not done. retailPriceExamples is therefore empty.",
+    "Vehicle capacities (passengers and bags per vehicle) are not published on any static page; only the luggage rule (1 suitcase + 1 carry-on per passenger) and the 15-passenger unit in the terms.",
+    "Hotel lists are partial: the place search returns at most 10 hotels per query (5 cities, 5 places to go). Complete only for Casa de Campo (450, uncapped group), Puerto Plata Costa Dorada and Puerto Plata Maimón (queries under the cap). 508 unique hotel entries were collected from 124 queries.",
+    "The 11 Punta Cana Airbnb zones in the FAQ do not appear in the place search under those names (\"airbnb\", \"arena gorda\", \"punta blanca\", \"area\" return nothing relevant); how a guest picks one is only visible further into a booking.",
+    "Punta Bergantin resorts (Planet Hollywood, Hyatt Ziva and Hyatt Zilara Puerto Plata) have route pages but no place-search entries on 2026-12-05.",
+    "Amounts not shown anywhere static: after-hours fee, last-minute fee, transfer child seats, pets, golf bags, surf boards, SDQ/STI/POP VIP pet and wheelchair fees.",
+    "GetParamGeneral returns three more numbers (1.75, 1.30, 20.00) that no page labels; not interpreted.",
+    "Not read (budget of about 60 pages): 37 PUJ resort route pages, 13 PUJ luxury route pages, 15 SDQ route pages, 7 STI pages (3 city, 4 hotel), 16 POP resort pages, and the Spanish, Portuguese, German and French versions. Each routePages entry has a read flag; the pages read were all one-paragraph landing pages around the booking form, with no prices and no hotel lists.",
+    "Data quality on DAT's pages: the POP airport page carries the Samana paragraph; the Puerto Plata Airbnb page text describes Santo Domingo; the luxury page and the PUJ luxury overview list different SUVs; \"Club Med Miches Exclusive Colletion\" and \"Club Hotel Riu Mrengue\" are spelled that way in the place search.",
+    "Mobility scooter page (/mobilityscooters.aspx) now serves the home page; scooter prices come only from the list service.",
+    "Areas under BRX and JBQ: DAT publishes no pages for these airports; they appear only in the place search.",
+    "Assignment of areas to airports follows DAT's own route pages; destinations with no DAT route page are in otherDestinations, not under an airport."
+  ],
+  "otherDestinations": [
+    {
+      "name": "Jarabacoa",
+      "hotels": [
+        "Brisas De los Alpes, Jarabacoa",
+        "Cafe Colao Hotel y Restaurante, Jarabacoa",
+        "Gran Jimenoa Hotel, Jarabacoa",
+        "Hostal Jarabacoa, Jarabacoa",
+        "Hotel Brisas Del Yaque II, Jarabacoa",
+        "Hotel California, Jarabacoa",
+        "Hotel Carmen, Jarabacoa",
+        "Hotel Rancho Baiguate, Jarabacoa",
+        "Jarabacoa Mountain Hostel, Jarabacoa",
+        "Jarabacoa River Club & Resort, Jarabacoa"
+      ],
+      "notes": "CITY OR DESTINATION entry and hotel label; no DAT route page."
+    },
+    {
+      "name": "Rio San Juan",
+      "hotels": [
+        "Bahia Principe Grand San Juan, Rio San Juan"
+      ],
+      "notes": "Hotel label seen on \"Bahia Principe Grand San Juan\"; no DAT route page."
+    },
+    {
+      "name": "Bonao",
+      "hotels": [
+        "Hotel Akuarius, Bonao"
+      ],
+      "notes": "CITY OR DESTINATION entry and hotel label; no DAT route page."
+    },
+    {
+      "name": "Higuey",
+      "hotels": [
+        "Hotel Cabrera, Higuey"
+      ],
+      "notes": "CITY OR DESTINATION entry and hotel label; no DAT route page."
+    },
+    {
+      "name": "San Cristobal",
+      "hotels": [
+        "27 de Febrero #63, San Cristobal"
+      ],
+      "notes": "Hotel label seen once (\"27 de Febrero #63, San Cristobal\"); no DAT route page."
+    },
+    {
+      "name": "Azua",
+      "hotels": [],
+      "notes": "CITY OR DESTINATION entry in the place search; no DAT route page."
+    },
+    {
+      "name": "Bani",
+      "hotels": [],
+      "notes": "CITY OR DESTINATION entry in the place search; no DAT route page."
+    },
+    {
+      "name": "Constanza",
+      "hotels": [],
+      "notes": "CITY OR DESTINATION entry in the place search; no DAT route page."
+    },
+    {
+      "name": "Haiti Border by Mal Paso",
+      "hotels": [],
+      "notes": "CITY OR DESTINATION entry in the place search; no DAT route page."
+    },
+    {
+      "name": "Luperon",
+      "hotels": [],
+      "notes": "CITY OR DESTINATION entry in the place search; no DAT route page."
+    },
+    {
+      "name": "Nagua",
+      "hotels": [],
+      "notes": "CITY OR DESTINATION entry in the place search; no DAT route page."
+    }
+  ],
+  "airbnbRoutePages": [
+    {
+      "label": "Airport Transfers to Airbnb in Boca Chica",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-boca-chica",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Cabarete",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-cabarete",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Juan Dolio",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-juan-dolio",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in La Romana Bayahibe",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-la-romana-bayahibe",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Playa Nueva Romana",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-playa-nueva-romana",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Puerto Plata",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-puerto-plata",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Punta Cana",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-punta-cana",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Samana",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-samana",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Santo Domingo City",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-santo-domingo",
+      "read": true
+    },
+    {
+      "label": "Airport Transfers to Airbnb in Sosua",
+      "url": "https://dominicanairporttransfers.com/airbnb/airport-transfers-to-sosua",
+      "read": true
+    }
+  ],
+  "placeSearch": {
+    "endpoint": "POST /webservice/DAT_WS.asmx/GetTransferPlaces (form field \"place\"), the type-ahead behind the From and To boxes; minimum 1 character.",
+    "groups": [
+      "AIRPORTS",
+      "PORTS",
+      "RESORTS OR HOTELS",
+      "CASA DE CAMPO RESORTS & VILLAS",
+      "CITY OR DESTINATION",
+      "PLACE TO GO"
+    ],
+    "caps": "Per query: at most 10 RESORTS OR HOTELS, 5 CITY OR DESTINATION and 5 PLACE TO GO, in alphabetical order. AIRPORTS, PORTS and CASA DE CAMPO RESORTS & VILLAS came back uncapped. Matching is substring and accent-sensitive. Entry ids run past 7,000, so the full hotel list cannot be read through this search without thousands of calls.",
+    "airports": [
+      "Barahona Airport (BRX)",
+      "El Higuero La Isabela Airport (JBQ)",
+      "La Romana Airport (LRM)",
+      "Puerto Plata Airport (POP)",
+      "Punta Cana Airport (PUJ)",
+      "Samana El Catey Airport (AZS)",
+      "Santiago Cibao Airport (STI)",
+      "Santo Domingo Airport (SDQ)"
+    ],
+    "ports": [
+      "Amber Cove Port Puerto Plata",
+      "Cabo Rojo Port, Pedernales",
+      "La Romana Port",
+      "Samana Port",
+      "Santo Domingo Port",
+      "Taíno Bay Cruise Port Puerto Plata"
+    ],
+    "uniqueHotelsSeen": 508,
+    "casaDeCampoEntries": 450,
+    "cityOrDestinationSeen": [
+      "Azua",
+      "Bani",
+      "Barahona",
+      "Boca Chica",
+      "Bonao",
+      "Cabarete",
+      "Cabrera",
+      "Constanza",
+      "Haiti Border by Mal Paso",
+      "Higuey",
+      "IFA Villas Bavaro",
+      "Jarabacoa",
+      "Juan Dolio",
+      "La Romana City",
+      "La Vega",
+      "Luperon",
+      "Moca",
+      "Nagua",
+      "Playa Nueva Romana",
+      "Puerto Plata Down Town",
+      "Samana City",
+      "Samana, Las Galeras",
+      "Samana, Las Terrenas",
+      "Santiago",
+      "Sosua"
+    ],
+    "placeToGoSeen": [
+      "75 Grados Disco, Santo Domingo",
+      "Acentos Bistro Restaurant, Punta Cana",
+      "Acropolis Center, Santo Domingo",
+      "Adrian Tropical Restaurant, Santo Domingo",
+      "Adventure Park Bavaro, Punta Cana",
+      "Agora Mall Santo Domingo, Santo Domingo",
+      "Agora Santiago Center, Santiago",
+      "Alamo Car Rental Punta Cana Airport, Punta Cana",
+      "Alcazar de Colon Columbus Castle, Santo Domingo",
+      "Aloha Punta Cana Surf School, Punta Cana",
+      "Altos de Chavon, La Romana",
+      "American Embassy in the Dominican Republic, Santo Domingo",
+      "Andres Carnes Restaurant, Punta Cana",
+      "Apartamento La Cortesana, Samana, Las Terrenas",
+      "Aqua Games Uvero Alto At Sirenis Resort, Punta Cana",
+      "Bahia de las Aguilas Eagle Bay, Pedernales",
+      "Baseball City, Boca Chica",
+      "Baseball Park Cibao Santiago de los Caballeros., Santiago",
+      "Baseball Park Francisco Micheli La Romana, La Romana",
+      "Bavaro Adventure Park, Punta Cana",
+      "Bavaro Express Veron, Punta Cana",
+      "Bayahibe Fine Cigars, La Romana, Bayahibe",
+      "Bayahibe Port to Saona Island, La Romana, Bayahibe",
+      "Bayahibe Public Beach, La Romana, Bayahibe",
+      "Blu Cafe, La Romana, Bayahibe",
+      "Blue Grill & Bar by Eden Roc, Punta Cana",
+      "Boca Marina Restaurant, Boca Chica",
+      "Buen Hombre Kiteboarding School, Cabarete",
+      "Burger King Puerto Plata, Puerto Plata",
+      "Cabrera Liquor Store, Puerto Plata",
+      "Captain Kidd Restaurant, La Romana, Bayahibe",
+      "Caribe Express Bavaro, Punta Cana",
+      "Caribe Tours Puerto Plata, Puerto Plata",
+      "Caribe Tours, Sosua",
+      "Cave of Wonders, Playa Nueva Romana",
+      "Centro Cultural Cayuco, Miches",
+      "Centro Medico Bavaro, Punta Cana",
+      "Chris & Madys Restaurant, Cofresi, Puerto Plata Playa Dorada",
+      "Club Nautico Isabel de Torres, Puerto Plata Maimón",
+      "Coral Point Diving, La Romana, Bayahibe",
+      "Cueva de Las Maravillas Caves of Wonders, Playa Nueva Romana",
+      "Discoteca Conga Bachata, Punta Cana",
+      "Dominicus Public Beach, La Romana, Bayahibe",
+      "Donde Valerio Restaurant Playa Coson, Samana, Las Terrenas",
+      "Dreams Playa Esmeralda Resorts, Miches",
+      "Ebano Verde Scientific Reserve, Jarabacoa",
+      "El Choco National Park, Cabarete",
+      "El Dorado Water Park Cap Cana, Punta Cana",
+      "El Meson Espanol, Restaurant, Juan Dolio",
+      "El Pelicano Restaurant, Boca Chica",
+      "El Salto del Limon, Samana, City",
+      "El Salto Jimenoa, Jarabacoa",
+      "Escuela Taller y Museo Larimar, Barahona",
+      "Fortaleza Ozama Colonial Zone, Santo Domingo",
+      "Gourmet Market (Punta Cana Village), Punta Cana",
+      "Guavaberry Golf and Country Club, Juan Dolio",
+      "Hainamosa Free Zone, Santo Domingo",
+      "Hard Rock Cafe Restaurant Downtown, Punta Cana",
+      "Hard Rock Cafe Santo Domingo, Santo Domingo",
+      "Hard Rock Casino, Punta Cana",
+      "Harrisons Fine Caribbean Jewelers, Punta Cana",
+      "Hawk Paragliding School, Jarabacoa",
+      "Hoyo Azul Lagoon Cap Cana, Punta Cana",
+      "Iberostar Golf Course, Punta Cana",
+      "Icon Bay Residences Cap Cana, Punta Cana",
+      "Industrial Free Zone Americas, Santo Domingo",
+      "Janet's Supermarket, Cabarete",
+      "Juanillo Beach Cap Cana, Punta Cana",
+      "Kviar Casino Cofresi, Puerto Plata Cofresi",
+      "La Cava Kitchen and Bar (Punta Cana Village), Punta Cana",
+      "La Confluencia, Jarabacoa",
+      "La Marina Cap Cana, Punta Cana",
+      "La Palapa Restaurant by Eden Roc, Punta Cana",
+      "La Terraza Restaurant, Boca Chica",
+      "Laboratorio Referencia Punta Cana Village, Punta Cana",
+      "Laguna El Dudu, Cabrera",
+      "Las Terrazas Condo Los Corales Village, Punta Cana",
+      "Los Corales Golf Club, Punta Cana",
+      "Los Haitises National Park, Samana, City",
+      "Macao Beach, Punta Cana, Punta Cana",
+      "Macao Surf Camp, Punta Cana",
+      "Marinarium, Punta Cana",
+      "Metro Country Club Add drop off or Collection place on the comments box, Juan Dolio",
+      "Montana Redonda, Miches",
+      "Monumento a La Muneca sin Rostro, Moca",
+      "National Aquarium, Santo Domingo",
+      "Neptunos Club Restaurant, Boca Chica",
+      "Nicos Beach Lounge, Juan Dolio",
+      "Observatorio de Ballenas, Samana, City",
+      "Ocean Sands Casino, Cabarete",
+      "Ocean World Marina, Puerto Plata Cofresi",
+      "Paladart Restaurant, Juan Dolio",
+      "Parque Japones Japanese Park, Jarabacoa",
+      "Passion Restaurant at Paradisus Punta Cana, Punta Cana",
+      "Playa Coson, Samana, Las Terrenas",
+      "Playa La Cueva Bahia de Las Aguilas, Pedernales",
+      "Playa los patos, Barahona",
+      "Playa Publica Dominicus, La Romana, Bayahibe",
+      "Playa Quemaito Beach, Barahona",
+      "Playa San Rafael, Barahona",
+      "Playa Serena at Puntacana Resort & Club, Punta Cana",
+      "Plaza Bolera Punta Cana Village, Punta Cana",
+      "Polo Magnetico Magnetic Pole, Barahona",
+      "Punta Cana Real Estate Lifestyle and Homes, Punta Cana",
+      "Punta Cana Village, Punta Cana",
+      "Restaurant Bachata Rosa, Punta Cana",
+      "Restaurant Costa Las Ballenas, Samana, Las Terrenas",
+      "Restaurant La Palapa by Eden Roc, Punta Cana",
+      "Saona Dreams, La Romana, Bayahibe",
+      "Sea Aquarium Punta Cana, Punta Cana",
+      "Terraza Ocean World, Puerto Plata Cofresi",
+      "U.S. Embassy, Santo Domingo",
+      "Uvero Alto Surf School, Punta Cana",
+      "Vista Sol Casino, Punta Cana"
+    ],
+    "unplacedHotels": [],
+    "queries": [
+      "a",
+      "aguilas",
+      "airbnb",
+      "airport",
+      "area",
+      "arena gorda",
+      "bachata",
+      "bahia principe",
+      "bahia principe fantasia",
+      "bahia principe grand",
+      "bahia principe luxury",
+      "barahona",
+      "barcelo",
+      "bavaro",
+      "bayahibe",
+      "be live",
+      "bergantin",
+      "bergantín",
+      "bluebay",
+      "bnb",
+      "boca chica",
+      "breathless",
+      "cabarete",
+      "cabeza de toro",
+      "cabrera",
+      "cap cana",
+      "casa de campo",
+      "casa marina",
+      "catalonia",
+      "club med",
+      "cofresi",
+      "coral",
+      "cortecito",
+      "costa dorada",
+      "dominicus",
+      "dreams",
+      "dreams royal",
+      "e",
+      "eden roc",
+      "embassy",
+      "excellence",
+      "finest",
+      "gran ventana",
+      "hard rock",
+      "hilton",
+      "hodelpa",
+      "hyatt",
+      "i",
+      "iberostar",
+      "impressive",
+      "intercontinental",
+      "jarabacoa",
+      "jewel",
+      "juan dolio",
+      "la romana",
+      "la vega",
+      "las galeras",
+      "las terrenas",
+      "lifestyle",
+      "live aqua",
+      "lopesan",
+      "los corales",
+      "macao",
+      "maimon",
+      "maimón",
+      "majestic",
+      "margaritaville",
+      "marriott",
+      "melia",
+      "miches",
+      "moca",
+      "moon palace",
+      "nickelodeon",
+      "o",
+      "occidental",
+      "ocean blue",
+      "ocean el faro",
+      "palladium",
+      "paradisus",
+      "planet",
+      "planet hollywood",
+      "playa bachata",
+      "playa dorada",
+      "playa nueva romana",
+      "port",
+      "presidential suites",
+      "princess",
+      "puerto plata",
+      "punta blanca",
+      "punta cana",
+      "punta cana village",
+      "puntacana resort",
+      "riu",
+      "riu palace",
+      "riu republica",
+      "royalton",
+      "samana",
+      "sanctuary",
+      "santiago",
+      "secrets",
+      "senator",
+      "serenade",
+      "sheraton",
+      "sirenis",
+      "sosua",
+      "sunscape",
+      "temptation",
+      "trs",
+      "u",
+      "unico",
+      "uvero",
+      "vik",
+      "vista sol",
+      "viva",
+      "westin",
+      "whala",
+      "white sands",
+      "zilara",
+      "ziva",
+      "zoetry",
+      "zone"
+    ],
+    "callsMade": 124
+  },
+  "dataEndpointsRead": [
+    "GET /webservice/DAT_WS.asmx (service description; answered 302, not available)",
+    "POST /webservice/DAT_WS.asmx/GetTransferPlaces x124 (type-ahead; terms in placeSearch.queries)",
+    "POST /webservice/DAT_WS.asmx/GetOnDemandFees (hourly page prices)",
+    "POST /webservice/DAT_WS.asmx/GetParamGeneral (terms/FAQ figures: cancel percent, processing fee, SMS fee)",
+    "POST /webservice/DAT_WS.asmx/GetFeeVIPPUJ (PUJ VIP page prices)",
+    "POST /webservice/DAT_WS.asmx/GetVIPRateSDQ x3 (SDQ, STI, POP VIP rates, vip_type RT)",
+    "POST /webservice/DAT_WS.asmx/GetScooters (scooter list)"
+  ],
+  "otherFilesRead": [
+    "https://dominicanairporttransfers.com/robots.txt",
+    "https://dominicanairporttransfers.com/js/transfer_script.js",
+    "https://dominicanairporttransfers.com/js/script.js",
+    "https://dominicanairporttransfers.com/js/utils.js",
+    "https://dominicanairporttransfers.com/js/misc.js",
+    "https://dominicanairporttransfers.com/js/vip_script.js",
+    "https://dominicanairporttransfers.com/js/scooter_script.js"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+ "note": "The ride areas for MAPL Tours Dominican Republic since Dec 10 2026, from our transport partner Lasanc Transfers Tours' own zones (its transfer quote tool, docs/partners/lasanc-site.json transfers.zones): the north coast from Maimón to Cabarete. Each area is served from Gregorio Luperón airport (POP, its home) and sold from the four airports Lasanc runs fixed-price rides from. An airport's `fareUsd` is Lasanc's one public fare per vehicle between it and a hotel in the Puerto Plata area (the same for every area), standing in for its net rate until it sends one (lib/partner-status.json). `lasancZones` are Lasanc's zone names exactly. Its cruise-port zone (Amber Cove and Taino Bay) is not an area: Lasanc publishes no fare from the piers yet.",
+ "airports": [
+  {
+   "code": "POP",
+   "name": "Gregorio Luperón International Airport",
+   "short": "Puerto Plata airport",
+   "city": "Puerto Plata",
+   "province": "Puerto Plata",
+   "fareUsd": 50,
+   "fareText": "US$50 per vehicle (US$60 before the sale)",
+   "lasancProduct": "https://lasanc.com.do/activity/ab915bad7aa8",
+   "lasancDuration": "45 minutes"
+  },
+  {
+   "code": "STI",
+   "name": "Cibao International Airport",
+   "short": "Santiago airport",
+   "city": "Santiago de los Caballeros",
+   "province": "Santiago",
+   "fareUsd": 110,
+   "fareText": "US$110 per vehicle",
+   "lasancProduct": "https://lasanc.com.do/activity/a83f51af657e",
+   "lasancDuration": "2 hours"
+  },
+  {
+   "code": "SDQ",
+   "name": "Las Américas International Airport",
+   "short": "Santo Domingo airport",
+   "city": "Santo Domingo",
+   "province": "Santo Domingo",
+   "fareUsd": 220,
+   "fareText": "US$220 per vehicle (US$260 before the sale)",
+   "lasancProduct": "https://lasanc.com.do/activity/7b084f13c319",
+   "lasancDuration": "3 hours"
+  },
+  {
+   "code": "PUJ",
+   "name": "Punta Cana International Airport",
+   "short": "Punta Cana airport",
+   "city": "Punta Cana",
+   "province": "La Altagracia",
+   "fareUsd": 460,
+   "fareText": "US$460 per vehicle (US$500 before the sale)",
+   "lasancProduct": "https://lasanc.com.do/activity/ed5796352285",
+   "lasancDuration": "6 hours"
+  }
+ ],
+ "areas": [
+  {
+   "key": "puerto-plata",
+   "label": "Puerto Plata city",
+   "province": "Puerto Plata",
+   "home": "POP",
+   "soldFrom": [
+    "POP",
+    "STI",
+    "SDQ",
+    "PUJ"
+   ],
+   "lasancZones": [
+    "Puerto Plata City"
+   ]
+  },
+  {
+   "key": "playa-dorada",
+   "label": "Playa Dorada & Costa Dorada",
+   "province": "Puerto Plata",
+   "home": "POP",
+   "soldFrom": [
+    "POP",
+    "STI",
+    "SDQ",
+    "PUJ"
+   ],
+   "lasancZones": [
+    "Playa Dorada"
+   ]
+  },
+  {
+   "key": "cofresi",
+   "label": "Cofresí & Costambar",
+   "province": "Puerto Plata",
+   "home": "POP",
+   "soldFrom": [
+    "POP",
+    "STI",
+    "SDQ",
+    "PUJ"
+   ],
+   "lasancZones": [
+    "Cofresí"
+   ]
+  },
+  {
+   "key": "maimon",
+   "label": "Maimón & Amber Cove",
+   "province": "Puerto Plata",
+   "home": "POP",
+   "soldFrom": [
+    "POP",
+    "STI",
+    "SDQ",
+    "PUJ"
+   ],
+   "lasancZones": [
+    "Maimón (near Amber Cove)"
+   ]
+  },
+  {
+   "key": "sosua",
+   "label": "Sosúa",
+   "province": "Puerto Plata",
+   "home": "POP",
+   "soldFrom": [
+    "POP",
+    "STI",
+    "SDQ",
+    "PUJ"
+   ],
+   "lasancZones": [
+    "Sosúa"
+   ]
+  },
+  {
+   "key": "cabarete",
+   "label": "Cabarete",
+   "province": "Puerto Plata",
+   "home": "POP",
+   "soldFrom": [
+    "POP",
+    "STI",
+    "SDQ",
+    "PUJ"
+   ],
+   "lasancZones": [
+    "Cabarete"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1800 @@
+{
+ "about": "Built by scripts/build-ride-card.mts; do not edit by hand. Rates are SAMPLES (Lasanc Transfers Tours' public fares) until Lasanc sends its net rates (lib/partner-status.json).",
+ "sample": true,
+ "zones": [
+  {
+   "code": "POP:puerto-plata",
+   "airport": "POP",
+   "area": "puerto-plata",
+   "label": "Puerto Plata city",
+   "province": "Puerto Plata",
+   "home": true,
+   "duration": "About 25 min from POP",
+   "driveMin": 25,
+   "driveMaxMin": 25,
+   "baseRate": 50,
+   "extraPerPerson": 10,
+   "measuredHotels": 1
+  },
+  {
+   "code": "STI:puerto-plata",
+   "airport": "STI",
+   "area": "puerto-plata",
+   "label": "Puerto Plata city",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "70–75 min from STI",
+   "driveMin": 74,
+   "driveMaxMin": 75,
+   "baseRate": 110,
+   "extraPerPerson": 22,
+   "measuredHotels": 1
+  },
+  {
+   "code": "SDQ:puerto-plata",
+   "airport": "SDQ",
+   "area": "puerto-plata",
+   "label": "Puerto Plata city",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "3–3½ hrs from SDQ",
+   "driveMin": 202,
+   "driveMaxMin": 210,
+   "baseRate": 220,
+   "extraPerPerson": 44,
+   "measuredHotels": 1
+  },
+  {
+   "code": "PUJ:puerto-plata",
+   "airport": "PUJ",
+   "area": "puerto-plata",
+   "label": "Puerto Plata city",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "5–5½ hrs from PUJ",
+   "driveMin": 326,
+   "driveMaxMin": 330,
+   "baseRate": 460,
+   "extraPerPerson": 92,
+   "measuredHotels": 1
+  },
+  {
+   "code": "POP:playa-dorada",
+   "airport": "POP",
+   "area": "playa-dorada",
+   "label": "Playa Dorada & Costa Dorada",
+   "province": "Puerto Plata",
+   "home": true,
+   "duration": "20–25 min from POP",
+   "driveMin": 23,
+   "driveMaxMin": 25,
+   "baseRate": 50,
+   "extraPerPerson": 10,
+   "measuredHotels": 8
+  },
+  {
+   "code": "STI:playa-dorada",
+   "airport": "STI",
+   "area": "playa-dorada",
+   "label": "Playa Dorada & Costa Dorada",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "70–75 min from STI",
+   "driveMin": 72,
+   "driveMaxMin": 75,
+   "baseRate": 110,
+   "extraPerPerson": 22,
+   "measuredHotels": 8
+  },
+  {
+   "code": "SDQ:playa-dorada",
+   "airport": "SDQ",
+   "area": "playa-dorada",
+   "label": "Playa Dorada & Costa Dorada",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "3–3½ hrs from SDQ",
+   "driveMin": 199,
+   "driveMaxMin": 210,
+   "baseRate": 220,
+   "extraPerPerson": 44,
+   "measuredHotels": 8
+  },
+  {
+   "code": "PUJ:playa-dorada",
+   "airport": "PUJ",
+   "area": "playa-dorada",
+   "label": "Playa Dorada & Costa Dorada",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "5–5½ hrs from PUJ",
+   "driveMin": 323,
+   "driveMaxMin": 330,
+   "baseRate": 460,
+   "extraPerPerson": 92,
+   "measuredHotels": 8
+  },
+  {
+   "code": "POP:cofresi",
+   "airport": "POP",
+   "area": "cofresi",
+   "label": "Cofresí & Costambar",
+   "province": "Puerto Plata",
+   "home": true,
+   "duration": "30–35 min from POP",
+   "driveMin": 33,
+   "driveMaxMin": 35,
+   "baseRate": 50,
+   "extraPerPerson": 10,
+   "measuredHotels": 1
+  },
+  {
+   "code": "STI:cofresi",
+   "airport": "STI",
+   "area": "cofresi",
+   "label": "Cofresí & Costambar",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "75–80 min from STI",
+   "driveMin": 79,
+   "driveMaxMin": 80,
+   "baseRate": 110,
+   "extraPerPerson": 22,
+   "measuredHotels": 1
+  },
+  {
+   "code": "SDQ:cofresi",
+   "airport": "SDQ",
+   "area": "cofresi",
+   "label": "Cofresí & Costambar",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "3–3½ hrs from SDQ",
+   "driveMin": 206,
+   "driveMaxMin": 210,
+   "baseRate": 220,
+   "extraPerPerson": 44,
+   "measuredHotels": 1
+  },
+  {
+   "code": "PUJ:cofresi",
+   "airport": "PUJ",
+   "area": "cofresi",
+   "label": "Cofresí & Costambar",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "About 5½ hrs from PUJ",
+   "driveMin": 330,
+   "driveMaxMin": 330,
+   "baseRate": 460,
+   "extraPerPerson": 92,
+   "measuredHotels": 1
+  },
+  {
+   "code": "POP:maimon",
+   "airport": "POP",
+   "area": "maimon",
+   "label": "Maimón & Amber Cove",
+   "province": "Puerto Plata",
+   "home": true,
+   "duration": "35–40 min from POP",
+   "driveMin": 38,
+   "driveMaxMin": 40,
+   "baseRate": 50,
+   "extraPerPerson": 10,
+   "measuredHotels": 3
+  },
+  {
+   "code": "STI:maimon",
+   "airport": "STI",
+   "area": "maimon",
+   "label": "Maimón & Amber Cove",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "About 75 min from STI",
+   "driveMin": 75,
+   "driveMaxMin": 75,
+   "baseRate": 110,
+   "extraPerPerson": 22,
+   "measuredHotels": 3
+  },
+  {
+   "code": "SDQ:maimon",
+   "airport": "SDQ",
+   "area": "maimon",
+   "label": "Maimón & Amber Cove",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "3–3½ hrs from SDQ",
+   "driveMin": 202,
+   "driveMaxMin": 210,
+   "baseRate": 220,
+   "extraPerPerson": 44,
+   "measuredHotels": 3
+  },
+  {
+   "code": "PUJ:maimon",
+   "airport": "PUJ",
+   "area": "maimon",
+   "label": "Maimón & Amber Cove",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "5–5½ hrs from PUJ",
+   "driveMin": 326,
+   "driveMaxMin": 330,
+   "baseRate": 460,
+   "extraPerPerson": 92,
+   "measuredHotels": 3
+  },
+  {
+   "code": "POP:sosua",
+   "airport": "POP",
+   "area": "sosua",
+   "label": "Sosúa",
+   "province": "Puerto Plata",
+   "home": true,
+   "duration": "10–15 min from POP",
+   "driveMin": 14,
+   "driveMaxMin": 15,
+   "baseRate": 50,
+   "extraPerPerson": 10,
+   "measuredHotels": 2
+  },
+  {
+   "code": "STI:sosua",
+   "airport": "STI",
+   "area": "sosua",
+   "label": "Sosúa",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "80–85 min from STI",
+   "driveMin": 82,
+   "driveMaxMin": 85,
+   "baseRate": 110,
+   "extraPerPerson": 22,
+   "measuredHotels": 2
+  },
+  {
+   "code": "SDQ:sosua",
+   "airport": "SDQ",
+   "area": "sosua",
+   "label": "Sosúa",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "3–3½ hrs from SDQ",
+   "driveMin": 204,
+   "driveMaxMin": 210,
+   "baseRate": 220,
+   "extraPerPerson": 44,
+   "measuredHotels": 2
+  },
+  {
+   "code": "PUJ:sosua",
+   "airport": "PUJ",
+   "area": "sosua",
+   "label": "Sosúa",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "5–5½ hrs from PUJ",
+   "driveMin": 328,
+   "driveMaxMin": 330,
+   "baseRate": 460,
+   "extraPerPerson": 92,
+   "measuredHotels": 2
+  },
+  {
+   "code": "POP:cabarete",
+   "airport": "POP",
+   "area": "cabarete",
+   "label": "Cabarete",
+   "province": "Puerto Plata",
+   "home": true,
+   "duration": "25–30 min from POP",
+   "driveMin": 27,
+   "driveMaxMin": 30,
+   "baseRate": 50,
+   "extraPerPerson": 10,
+   "measuredHotels": 2
+  },
+  {
+   "code": "STI:cabarete",
+   "airport": "STI",
+   "area": "cabarete",
+   "label": "Cabarete",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "70–75 min from STI",
+   "driveMin": 73,
+   "driveMaxMin": 75,
+   "baseRate": 110,
+   "extraPerPerson": 22,
+   "measuredHotels": 2
+  },
+  {
+   "code": "SDQ:cabarete",
+   "airport": "SDQ",
+   "area": "cabarete",
+   "label": "Cabarete",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "3–3½ hrs from SDQ",
+   "driveMin": 190,
+   "driveMaxMin": 210,
+   "baseRate": 220,
+   "extraPerPerson": 44,
+   "measuredHotels": 2
+  },
+  {
+   "code": "PUJ:cabarete",
+   "airport": "PUJ",
+   "area": "cabarete",
+   "label": "Cabarete",
+   "province": "Puerto Plata",
+   "home": false,
+   "duration": "5–5½ hrs from PUJ",
+   "driveMin": 314,
+   "driveMaxMin": 330,
+   "baseRate": 460,
+   "extraPerPerson": 92,
+   "measuredHotels": 2
+  }
+ ],
+ "destinations": [
+  {
+   "id": "pop-aparta-hotel-lomar",
+   "hotelId": "aparta-hotel-lomar",
+   "name": "Aparta Hotel Lomar",
+   "parish": "Puerto Plata",
+   "zone": "POP:puerto-plata"
+  },
+  {
+   "id": "pop-puerto-plata-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Puerto Plata city",
+   "parish": "Puerto Plata",
+   "zone": "POP:puerto-plata"
+  },
+  {
+   "id": "sti-aparta-hotel-lomar",
+   "hotelId": "aparta-hotel-lomar",
+   "name": "Aparta Hotel Lomar",
+   "parish": "Puerto Plata",
+   "zone": "STI:puerto-plata"
+  },
+  {
+   "id": "sti-puerto-plata-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Puerto Plata city",
+   "parish": "Puerto Plata",
+   "zone": "STI:puerto-plata"
+  },
+  {
+   "id": "sdq-aparta-hotel-lomar",
+   "hotelId": "aparta-hotel-lomar",
+   "name": "Aparta Hotel Lomar",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:puerto-plata"
+  },
+  {
+   "id": "sdq-puerto-plata-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Puerto Plata city",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:puerto-plata"
+  },
+  {
+   "id": "puj-aparta-hotel-lomar",
+   "hotelId": "aparta-hotel-lomar",
+   "name": "Aparta Hotel Lomar",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:puerto-plata"
+  },
+  {
+   "id": "puj-puerto-plata-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Puerto Plata city",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:puerto-plata"
+  },
+  {
+   "id": "pop-barcelo-puerto-plata",
+   "hotelId": "barcelo-puerto-plata",
+   "name": "Barceló Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-be-live-collection-marien",
+   "hotelId": "be-live-collection-marien",
+   "name": "Be Live Collection Marien",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-beach-house-resort-and-spa",
+   "hotelId": "beach-house-resort-and-spa",
+   "name": "Beach House Resort & Spa",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-blue-jacktar",
+   "hotelId": "blue-jacktar",
+   "name": "Blue JackTar",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-bluebay-villas-doradas",
+   "hotelId": "bluebay-villas-doradas",
+   "name": "BlueBay Villas Doradas",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-casa-colonial-beach-and-spa",
+   "hotelId": "casa-colonial-beach-and-spa",
+   "name": "Casa Colonial Beach & Spa",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-celuisma-tropical-hotel",
+   "hotelId": "celuisma-tropical-hotel",
+   "name": "Celuisma Tropical Hotel",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-cooee-at-grand-paradise-playa-dorada",
+   "hotelId": "cooee-at-grand-paradise-playa-dorada",
+   "name": "Cooee at Grand Paradise Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-dr-nights-exotic-resort-and-private-villas",
+   "hotelId": "dr-nights-exotic-resort-and-private-villas",
+   "name": "Dr Nights Exotic Resort & Private Villas",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-emotions-by-hodelpa-puerto-plata",
+   "hotelId": "emotions-by-hodelpa-puerto-plata",
+   "name": "Emotions by Hodelpa Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-iberostar-waves-costa-dorada",
+   "hotelId": "iberostar-waves-costa-dorada",
+   "name": "Iberostar Waves Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-occidental-allegro-playa-dorada",
+   "hotelId": "occidental-allegro-playa-dorada",
+   "name": "Occidental Allegro Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-residencial-coral",
+   "hotelId": "residencial-coral",
+   "name": "Residencial Coral",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-sunscape-puerto-plata",
+   "hotelId": "sunscape-puerto-plata",
+   "name": "Sunscape Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-three-sisters-condos",
+   "hotelId": "three-sisters-condos",
+   "name": "Three Sisters Condos",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-vh-gran-ventana-beach-resort",
+   "hotelId": "vh-gran-ventana-beach-resort",
+   "name": "VH Gran Ventana Beach Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-viva-heavens-by-wyndham",
+   "hotelId": "viva-heavens-by-wyndham",
+   "name": "Viva Heavens by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "pop-playa-dorada-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Playa Dorada & Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "POP:playa-dorada"
+  },
+  {
+   "id": "sti-barcelo-puerto-plata",
+   "hotelId": "barcelo-puerto-plata",
+   "name": "Barceló Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-be-live-collection-marien",
+   "hotelId": "be-live-collection-marien",
+   "name": "Be Live Collection Marien",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-beach-house-resort-and-spa",
+   "hotelId": "beach-house-resort-and-spa",
+   "name": "Beach House Resort & Spa",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-blue-jacktar",
+   "hotelId": "blue-jacktar",
+   "name": "Blue JackTar",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-bluebay-villas-doradas",
+   "hotelId": "bluebay-villas-doradas",
+   "name": "BlueBay Villas Doradas",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-casa-colonial-beach-and-spa",
+   "hotelId": "casa-colonial-beach-and-spa",
+   "name": "Casa Colonial Beach & Spa",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-celuisma-tropical-hotel",
+   "hotelId": "celuisma-tropical-hotel",
+   "name": "Celuisma Tropical Hotel",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-cooee-at-grand-paradise-playa-dorada",
+   "hotelId": "cooee-at-grand-paradise-playa-dorada",
+   "name": "Cooee at Grand Paradise Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-dr-nights-exotic-resort-and-private-villas",
+   "hotelId": "dr-nights-exotic-resort-and-private-villas",
+   "name": "Dr Nights Exotic Resort & Private Villas",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-emotions-by-hodelpa-puerto-plata",
+   "hotelId": "emotions-by-hodelpa-puerto-plata",
+   "name": "Emotions by Hodelpa Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-iberostar-waves-costa-dorada",
+   "hotelId": "iberostar-waves-costa-dorada",
+   "name": "Iberostar Waves Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-occidental-allegro-playa-dorada",
+   "hotelId": "occidental-allegro-playa-dorada",
+   "name": "Occidental Allegro Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-residencial-coral",
+   "hotelId": "residencial-coral",
+   "name": "Residencial Coral",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-sunscape-puerto-plata",
+   "hotelId": "sunscape-puerto-plata",
+   "name": "Sunscape Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-three-sisters-condos",
+   "hotelId": "three-sisters-condos",
+   "name": "Three Sisters Condos",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-vh-gran-ventana-beach-resort",
+   "hotelId": "vh-gran-ventana-beach-resort",
+   "name": "VH Gran Ventana Beach Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-viva-heavens-by-wyndham",
+   "hotelId": "viva-heavens-by-wyndham",
+   "name": "Viva Heavens by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sti-playa-dorada-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Playa Dorada & Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "STI:playa-dorada"
+  },
+  {
+   "id": "sdq-barcelo-puerto-plata",
+   "hotelId": "barcelo-puerto-plata",
+   "name": "Barceló Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-be-live-collection-marien",
+   "hotelId": "be-live-collection-marien",
+   "name": "Be Live Collection Marien",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-beach-house-resort-and-spa",
+   "hotelId": "beach-house-resort-and-spa",
+   "name": "Beach House Resort & Spa",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-blue-jacktar",
+   "hotelId": "blue-jacktar",
+   "name": "Blue JackTar",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-bluebay-villas-doradas",
+   "hotelId": "bluebay-villas-doradas",
+   "name": "BlueBay Villas Doradas",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-casa-colonial-beach-and-spa",
+   "hotelId": "casa-colonial-beach-and-spa",
+   "name": "Casa Colonial Beach & Spa",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-celuisma-tropical-hotel",
+   "hotelId": "celuisma-tropical-hotel",
+   "name": "Celuisma Tropical Hotel",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-cooee-at-grand-paradise-playa-dorada",
+   "hotelId": "cooee-at-grand-paradise-playa-dorada",
+   "name": "Cooee at Grand Paradise Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-dr-nights-exotic-resort-and-private-villas",
+   "hotelId": "dr-nights-exotic-resort-and-private-villas",
+   "name": "Dr Nights Exotic Resort & Private Villas",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-emotions-by-hodelpa-puerto-plata",
+   "hotelId": "emotions-by-hodelpa-puerto-plata",
+   "name": "Emotions by Hodelpa Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-iberostar-waves-costa-dorada",
+   "hotelId": "iberostar-waves-costa-dorada",
+   "name": "Iberostar Waves Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-occidental-allegro-playa-dorada",
+   "hotelId": "occidental-allegro-playa-dorada",
+   "name": "Occidental Allegro Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-residencial-coral",
+   "hotelId": "residencial-coral",
+   "name": "Residencial Coral",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-sunscape-puerto-plata",
+   "hotelId": "sunscape-puerto-plata",
+   "name": "Sunscape Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-three-sisters-condos",
+   "hotelId": "three-sisters-condos",
+   "name": "Three Sisters Condos",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-vh-gran-ventana-beach-resort",
+   "hotelId": "vh-gran-ventana-beach-resort",
+   "name": "VH Gran Ventana Beach Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-viva-heavens-by-wyndham",
+   "hotelId": "viva-heavens-by-wyndham",
+   "name": "Viva Heavens by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "sdq-playa-dorada-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Playa Dorada & Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:playa-dorada"
+  },
+  {
+   "id": "puj-barcelo-puerto-plata",
+   "hotelId": "barcelo-puerto-plata",
+   "name": "Barceló Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-be-live-collection-marien",
+   "hotelId": "be-live-collection-marien",
+   "name": "Be Live Collection Marien",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-beach-house-resort-and-spa",
+   "hotelId": "beach-house-resort-and-spa",
+   "name": "Beach House Resort & Spa",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-blue-jacktar",
+   "hotelId": "blue-jacktar",
+   "name": "Blue JackTar",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-bluebay-villas-doradas",
+   "hotelId": "bluebay-villas-doradas",
+   "name": "BlueBay Villas Doradas",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-casa-colonial-beach-and-spa",
+   "hotelId": "casa-colonial-beach-and-spa",
+   "name": "Casa Colonial Beach & Spa",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-celuisma-tropical-hotel",
+   "hotelId": "celuisma-tropical-hotel",
+   "name": "Celuisma Tropical Hotel",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-cooee-at-grand-paradise-playa-dorada",
+   "hotelId": "cooee-at-grand-paradise-playa-dorada",
+   "name": "Cooee at Grand Paradise Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-dr-nights-exotic-resort-and-private-villas",
+   "hotelId": "dr-nights-exotic-resort-and-private-villas",
+   "name": "Dr Nights Exotic Resort & Private Villas",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-emotions-by-hodelpa-puerto-plata",
+   "hotelId": "emotions-by-hodelpa-puerto-plata",
+   "name": "Emotions by Hodelpa Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-iberostar-waves-costa-dorada",
+   "hotelId": "iberostar-waves-costa-dorada",
+   "name": "Iberostar Waves Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-occidental-allegro-playa-dorada",
+   "hotelId": "occidental-allegro-playa-dorada",
+   "name": "Occidental Allegro Playa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-residencial-coral",
+   "hotelId": "residencial-coral",
+   "name": "Residencial Coral",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-sunscape-puerto-plata",
+   "hotelId": "sunscape-puerto-plata",
+   "name": "Sunscape Puerto Plata",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-three-sisters-condos",
+   "hotelId": "three-sisters-condos",
+   "name": "Three Sisters Condos",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-vh-gran-ventana-beach-resort",
+   "hotelId": "vh-gran-ventana-beach-resort",
+   "name": "VH Gran Ventana Beach Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-viva-heavens-by-wyndham",
+   "hotelId": "viva-heavens-by-wyndham",
+   "name": "Viva Heavens by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "puj-playa-dorada-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Playa Dorada & Costa Dorada",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:playa-dorada"
+  },
+  {
+   "id": "pop-aqua-village-spa",
+   "hotelId": "aqua-village-spa",
+   "name": "Aqua Village Spa",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-cofresi-eagle-village",
+   "hotelId": "cofresi-eagle-village",
+   "name": "Cofresí Eagle Village",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-cofresi-palm-beach-and-spa-resort",
+   "hotelId": "cofresi-palm-beach-and-spa-resort",
+   "name": "Cofresí Palm Beach & Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-dominican-dream-villas-resort",
+   "hotelId": "dominican-dream-villas-resort",
+   "name": "Dominican Dream Villas Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-edificio-coral-cofresi",
+   "hotelId": "edificio-coral-cofresi",
+   "name": "Edificio Coral Cofresí",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-lifestyle-holidays-vacation-resort",
+   "hotelId": "lifestyle-holidays-vacation-resort",
+   "name": "Lifestyle Holidays Vacation Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-tucan-apartments-costambar",
+   "hotelId": "tucan-apartments-costambar",
+   "name": "Tucan Apartments, Costambar",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "pop-cofresi-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cofresí & Costambar",
+   "parish": "Puerto Plata",
+   "zone": "POP:cofresi"
+  },
+  {
+   "id": "sti-aqua-village-spa",
+   "hotelId": "aqua-village-spa",
+   "name": "Aqua Village Spa",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-cofresi-eagle-village",
+   "hotelId": "cofresi-eagle-village",
+   "name": "Cofresí Eagle Village",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-cofresi-palm-beach-and-spa-resort",
+   "hotelId": "cofresi-palm-beach-and-spa-resort",
+   "name": "Cofresí Palm Beach & Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-dominican-dream-villas-resort",
+   "hotelId": "dominican-dream-villas-resort",
+   "name": "Dominican Dream Villas Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-edificio-coral-cofresi",
+   "hotelId": "edificio-coral-cofresi",
+   "name": "Edificio Coral Cofresí",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-lifestyle-holidays-vacation-resort",
+   "hotelId": "lifestyle-holidays-vacation-resort",
+   "name": "Lifestyle Holidays Vacation Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-tucan-apartments-costambar",
+   "hotelId": "tucan-apartments-costambar",
+   "name": "Tucan Apartments, Costambar",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sti-cofresi-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cofresí & Costambar",
+   "parish": "Puerto Plata",
+   "zone": "STI:cofresi"
+  },
+  {
+   "id": "sdq-aqua-village-spa",
+   "hotelId": "aqua-village-spa",
+   "name": "Aqua Village Spa",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-cofresi-eagle-village",
+   "hotelId": "cofresi-eagle-village",
+   "name": "Cofresí Eagle Village",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-cofresi-palm-beach-and-spa-resort",
+   "hotelId": "cofresi-palm-beach-and-spa-resort",
+   "name": "Cofresí Palm Beach & Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-dominican-dream-villas-resort",
+   "hotelId": "dominican-dream-villas-resort",
+   "name": "Dominican Dream Villas Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-edificio-coral-cofresi",
+   "hotelId": "edificio-coral-cofresi",
+   "name": "Edificio Coral Cofresí",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-lifestyle-holidays-vacation-resort",
+   "hotelId": "lifestyle-holidays-vacation-resort",
+   "name": "Lifestyle Holidays Vacation Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-tucan-apartments-costambar",
+   "hotelId": "tucan-apartments-costambar",
+   "name": "Tucan Apartments, Costambar",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "sdq-cofresi-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cofresí & Costambar",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cofresi"
+  },
+  {
+   "id": "puj-aqua-village-spa",
+   "hotelId": "aqua-village-spa",
+   "name": "Aqua Village Spa",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-cofresi-eagle-village",
+   "hotelId": "cofresi-eagle-village",
+   "name": "Cofresí Eagle Village",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-cofresi-palm-beach-and-spa-resort",
+   "hotelId": "cofresi-palm-beach-and-spa-resort",
+   "name": "Cofresí Palm Beach & Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-dominican-dream-villas-resort",
+   "hotelId": "dominican-dream-villas-resort",
+   "name": "Dominican Dream Villas Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-edificio-coral-cofresi",
+   "hotelId": "edificio-coral-cofresi",
+   "name": "Edificio Coral Cofresí",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-lifestyle-holidays-vacation-resort",
+   "hotelId": "lifestyle-holidays-vacation-resort",
+   "name": "Lifestyle Holidays Vacation Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-tucan-apartments-costambar",
+   "hotelId": "tucan-apartments-costambar",
+   "name": "Tucan Apartments, Costambar",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "puj-cofresi-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cofresí & Costambar",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cofresi"
+  },
+  {
+   "id": "pop-playabachata-resort",
+   "hotelId": "playabachata-resort",
+   "name": "Playabachata Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:maimon"
+  },
+  {
+   "id": "pop-riu-bachata",
+   "hotelId": "riu-bachata",
+   "name": "Riu Bachata",
+   "parish": "Puerto Plata",
+   "zone": "POP:maimon"
+  },
+  {
+   "id": "pop-riu-mambo",
+   "hotelId": "riu-mambo",
+   "name": "Riu Mambo",
+   "parish": "Puerto Plata",
+   "zone": "POP:maimon"
+  },
+  {
+   "id": "pop-riu-merengue",
+   "hotelId": "riu-merengue",
+   "name": "Riu Merengue",
+   "parish": "Puerto Plata",
+   "zone": "POP:maimon"
+  },
+  {
+   "id": "pop-senator-puerto-plata-spa-resort",
+   "hotelId": "senator-puerto-plata-spa-resort",
+   "name": "Senator Puerto Plata Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:maimon"
+  },
+  {
+   "id": "pop-maimon-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Maimón & Amber Cove",
+   "parish": "Puerto Plata",
+   "zone": "POP:maimon"
+  },
+  {
+   "id": "sti-playabachata-resort",
+   "hotelId": "playabachata-resort",
+   "name": "Playabachata Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:maimon"
+  },
+  {
+   "id": "sti-riu-bachata",
+   "hotelId": "riu-bachata",
+   "name": "Riu Bachata",
+   "parish": "Puerto Plata",
+   "zone": "STI:maimon"
+  },
+  {
+   "id": "sti-riu-mambo",
+   "hotelId": "riu-mambo",
+   "name": "Riu Mambo",
+   "parish": "Puerto Plata",
+   "zone": "STI:maimon"
+  },
+  {
+   "id": "sti-riu-merengue",
+   "hotelId": "riu-merengue",
+   "name": "Riu Merengue",
+   "parish": "Puerto Plata",
+   "zone": "STI:maimon"
+  },
+  {
+   "id": "sti-senator-puerto-plata-spa-resort",
+   "hotelId": "senator-puerto-plata-spa-resort",
+   "name": "Senator Puerto Plata Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:maimon"
+  },
+  {
+   "id": "sti-maimon-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Maimón & Amber Cove",
+   "parish": "Puerto Plata",
+   "zone": "STI:maimon"
+  },
+  {
+   "id": "sdq-playabachata-resort",
+   "hotelId": "playabachata-resort",
+   "name": "Playabachata Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:maimon"
+  },
+  {
+   "id": "sdq-riu-bachata",
+   "hotelId": "riu-bachata",
+   "name": "Riu Bachata",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:maimon"
+  },
+  {
+   "id": "sdq-riu-mambo",
+   "hotelId": "riu-mambo",
+   "name": "Riu Mambo",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:maimon"
+  },
+  {
+   "id": "sdq-riu-merengue",
+   "hotelId": "riu-merengue",
+   "name": "Riu Merengue",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:maimon"
+  },
+  {
+   "id": "sdq-senator-puerto-plata-spa-resort",
+   "hotelId": "senator-puerto-plata-spa-resort",
+   "name": "Senator Puerto Plata Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:maimon"
+  },
+  {
+   "id": "sdq-maimon-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Maimón & Amber Cove",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:maimon"
+  },
+  {
+   "id": "puj-playabachata-resort",
+   "hotelId": "playabachata-resort",
+   "name": "Playabachata Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:maimon"
+  },
+  {
+   "id": "puj-riu-bachata",
+   "hotelId": "riu-bachata",
+   "name": "Riu Bachata",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:maimon"
+  },
+  {
+   "id": "puj-riu-mambo",
+   "hotelId": "riu-mambo",
+   "name": "Riu Mambo",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:maimon"
+  },
+  {
+   "id": "puj-riu-merengue",
+   "hotelId": "riu-merengue",
+   "name": "Riu Merengue",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:maimon"
+  },
+  {
+   "id": "puj-senator-puerto-plata-spa-resort",
+   "hotelId": "senator-puerto-plata-spa-resort",
+   "name": "Senator Puerto Plata Spa Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:maimon"
+  },
+  {
+   "id": "puj-maimon-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Maimón & Amber Cove",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:maimon"
+  },
+  {
+   "id": "pop-ahnvee-resort-and-sports",
+   "hotelId": "ahnvee-resort-and-sports",
+   "name": "Ahnvee Resort & Sports",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-alicia-beach-hotel",
+   "hotelId": "alicia-beach-hotel",
+   "name": "Alicia Beach Hotel",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-anton-reef",
+   "hotelId": "anton-reef",
+   "name": "Anton Reef",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-apartamentos-esmeralda",
+   "hotelId": "apartamentos-esmeralda",
+   "name": "Apartamentos Esmeralda",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-apartamentos-yulimar",
+   "hotelId": "apartamentos-yulimar",
+   "name": "Apartamentos Yulimar",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-aparthotel-michaela",
+   "hotelId": "aparthotel-michaela",
+   "name": "Aparthotel Michaela",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-casa-marina-beach-and-reef",
+   "hotelId": "casa-marina-beach-and-reef",
+   "name": "Casa Marina Beach & Reef",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-coral-blanco-hotel",
+   "hotelId": "coral-blanco-hotel",
+   "name": "Coral Blanco Hotel",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "pop-sosua-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Sosúa",
+   "parish": "Puerto Plata",
+   "zone": "POP:sosua"
+  },
+  {
+   "id": "sti-ahnvee-resort-and-sports",
+   "hotelId": "ahnvee-resort-and-sports",
+   "name": "Ahnvee Resort & Sports",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-alicia-beach-hotel",
+   "hotelId": "alicia-beach-hotel",
+   "name": "Alicia Beach Hotel",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-anton-reef",
+   "hotelId": "anton-reef",
+   "name": "Anton Reef",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-apartamentos-esmeralda",
+   "hotelId": "apartamentos-esmeralda",
+   "name": "Apartamentos Esmeralda",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-apartamentos-yulimar",
+   "hotelId": "apartamentos-yulimar",
+   "name": "Apartamentos Yulimar",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-aparthotel-michaela",
+   "hotelId": "aparthotel-michaela",
+   "name": "Aparthotel Michaela",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-casa-marina-beach-and-reef",
+   "hotelId": "casa-marina-beach-and-reef",
+   "name": "Casa Marina Beach & Reef",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-coral-blanco-hotel",
+   "hotelId": "coral-blanco-hotel",
+   "name": "Coral Blanco Hotel",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sti-sosua-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Sosúa",
+   "parish": "Puerto Plata",
+   "zone": "STI:sosua"
+  },
+  {
+   "id": "sdq-ahnvee-resort-and-sports",
+   "hotelId": "ahnvee-resort-and-sports",
+   "name": "Ahnvee Resort & Sports",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-alicia-beach-hotel",
+   "hotelId": "alicia-beach-hotel",
+   "name": "Alicia Beach Hotel",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-anton-reef",
+   "hotelId": "anton-reef",
+   "name": "Anton Reef",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-apartamentos-esmeralda",
+   "hotelId": "apartamentos-esmeralda",
+   "name": "Apartamentos Esmeralda",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-apartamentos-yulimar",
+   "hotelId": "apartamentos-yulimar",
+   "name": "Apartamentos Yulimar",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-aparthotel-michaela",
+   "hotelId": "aparthotel-michaela",
+   "name": "Aparthotel Michaela",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-casa-marina-beach-and-reef",
+   "hotelId": "casa-marina-beach-and-reef",
+   "name": "Casa Marina Beach & Reef",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-coral-blanco-hotel",
+   "hotelId": "coral-blanco-hotel",
+   "name": "Coral Blanco Hotel",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "sdq-sosua-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Sosúa",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:sosua"
+  },
+  {
+   "id": "puj-ahnvee-resort-and-sports",
+   "hotelId": "ahnvee-resort-and-sports",
+   "name": "Ahnvee Resort & Sports",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-alicia-beach-hotel",
+   "hotelId": "alicia-beach-hotel",
+   "name": "Alicia Beach Hotel",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-anton-reef",
+   "hotelId": "anton-reef",
+   "name": "Anton Reef",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-apartamentos-esmeralda",
+   "hotelId": "apartamentos-esmeralda",
+   "name": "Apartamentos Esmeralda",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-apartamentos-yulimar",
+   "hotelId": "apartamentos-yulimar",
+   "name": "Apartamentos Yulimar",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-aparthotel-michaela",
+   "hotelId": "aparthotel-michaela",
+   "name": "Aparthotel Michaela",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-casa-marina-beach-and-reef",
+   "hotelId": "casa-marina-beach-and-reef",
+   "name": "Casa Marina Beach & Reef",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-coral-blanco-hotel",
+   "hotelId": "coral-blanco-hotel",
+   "name": "Coral Blanco Hotel",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "puj-sosua-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Sosúa",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:sosua"
+  },
+  {
+   "id": "pop-agualina-kite-resort",
+   "hotelId": "agualina-kite-resort",
+   "name": "Agualina Kite Resort",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-albatros-cabarete-apartahotel",
+   "hotelId": "albatros-cabarete-apartahotel",
+   "name": "Albatros Cabarete Apartahotel",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-aqua-bella-hostel",
+   "hotelId": "aqua-bella-hostel",
+   "name": "Aqua Bella Hostel",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-areca-hotel",
+   "hotelId": "areca-hotel",
+   "name": "Areca Hotel",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-bahia-residence",
+   "hotelId": "bahia-residence",
+   "name": "Bahia Residence",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-bali-hai-cabarete-townhouses",
+   "hotelId": "bali-hai-cabarete-townhouses",
+   "name": "Bali Hai Cabarete Townhouses",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-presidential-suites-cabarete",
+   "hotelId": "presidential-suites-cabarete",
+   "name": "Presidential Suites Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-viva-tangerine-by-wyndham",
+   "hotelId": "viva-tangerine-by-wyndham",
+   "name": "Viva Tangerine by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "pop-cabarete-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "POP:cabarete"
+  },
+  {
+   "id": "sti-agualina-kite-resort",
+   "hotelId": "agualina-kite-resort",
+   "name": "Agualina Kite Resort",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-albatros-cabarete-apartahotel",
+   "hotelId": "albatros-cabarete-apartahotel",
+   "name": "Albatros Cabarete Apartahotel",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-aqua-bella-hostel",
+   "hotelId": "aqua-bella-hostel",
+   "name": "Aqua Bella Hostel",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-areca-hotel",
+   "hotelId": "areca-hotel",
+   "name": "Areca Hotel",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-bahia-residence",
+   "hotelId": "bahia-residence",
+   "name": "Bahia Residence",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-bali-hai-cabarete-townhouses",
+   "hotelId": "bali-hai-cabarete-townhouses",
+   "name": "Bali Hai Cabarete Townhouses",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-presidential-suites-cabarete",
+   "hotelId": "presidential-suites-cabarete",
+   "name": "Presidential Suites Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-viva-tangerine-by-wyndham",
+   "hotelId": "viva-tangerine-by-wyndham",
+   "name": "Viva Tangerine by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sti-cabarete-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "STI:cabarete"
+  },
+  {
+   "id": "sdq-agualina-kite-resort",
+   "hotelId": "agualina-kite-resort",
+   "name": "Agualina Kite Resort",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-albatros-cabarete-apartahotel",
+   "hotelId": "albatros-cabarete-apartahotel",
+   "name": "Albatros Cabarete Apartahotel",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-aqua-bella-hostel",
+   "hotelId": "aqua-bella-hostel",
+   "name": "Aqua Bella Hostel",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-areca-hotel",
+   "hotelId": "areca-hotel",
+   "name": "Areca Hotel",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-bahia-residence",
+   "hotelId": "bahia-residence",
+   "name": "Bahia Residence",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-bali-hai-cabarete-townhouses",
+   "hotelId": "bali-hai-cabarete-townhouses",
+   "name": "Bali Hai Cabarete Townhouses",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-presidential-suites-cabarete",
+   "hotelId": "presidential-suites-cabarete",
+   "name": "Presidential Suites Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-viva-tangerine-by-wyndham",
+   "hotelId": "viva-tangerine-by-wyndham",
+   "name": "Viva Tangerine by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "sdq-cabarete-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "SDQ:cabarete"
+  },
+  {
+   "id": "puj-agualina-kite-resort",
+   "hotelId": "agualina-kite-resort",
+   "name": "Agualina Kite Resort",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-albatros-cabarete-apartahotel",
+   "hotelId": "albatros-cabarete-apartahotel",
+   "name": "Albatros Cabarete Apartahotel",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-aqua-bella-hostel",
+   "hotelId": "aqua-bella-hostel",
+   "name": "Aqua Bella Hostel",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-areca-hotel",
+   "hotelId": "areca-hotel",
+   "name": "Areca Hotel",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-bahia-residence",
+   "hotelId": "bahia-residence",
+   "name": "Bahia Residence",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-bali-hai-cabarete-townhouses",
+   "hotelId": "bali-hai-cabarete-townhouses",
+   "name": "Bali Hai Cabarete Townhouses",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-presidential-suites-cabarete",
+   "hotelId": "presidential-suites-cabarete",
+   "name": "Presidential Suites Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-viva-tangerine-by-wyndham",
+   "hotelId": "viva-tangerine-by-wyndham",
+   "name": "Viva Tangerine by Wyndham",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  },
+  {
+   "id": "puj-cabarete-other",
+   "hotelId": null,
+   "name": "Other hotel or villa, Cabarete",
+   "parish": "Puerto Plata",
+   "zone": "PUJ:cabarete"
+  }
+ ]
+}
