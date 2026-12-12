@@ -23,7 +23,7 @@ const DIRS = ['app', 'components', 'emails', 'lib', 'netlify', 'supabase/templat
 /** Data, not copy: Wise's address rules for every country it serves, Jamaica among them. */
 const NOT_COPY = new Set(['lib/referrals/wise-address.json'])
 
-const TERMS = /\bJamaica\b|\bJamaican|\bJamaïque|\bJamaika|ジャマイカ|牙买加|자메이카|\bMBJ\b|Sangster|Montego|\bMoBay\b|Negril|Ocho Rios|\bOchi\b|\bKingston\b|Port Antonio|Falmouth|Runaway Bay|\bLucea\b|\bTrelawny\b|\bCollin\b|Dunn'?s River|Rick'?s Caf|mapltours\.com|\bJMD\b|J\$|enterjamaica|Bob Marley|Blue Mountains?|\bpatois\b|\+1[ -]?\(?876|\b1876\d{7}\b|\bPJ \d{4}\b|Devon Brown/gi
+const TERMS = /\bJamaica\b|\bJamaican|\bJamaïque|\bJamaika|ジャマイカ|牙买加|자메이카|\bMBJ\b|Sangster|Montego|\bMoBay\b|Negril|Ocho Rios|\bOchi\b|\bKingston\b|Port Antonio|Falmouth|Runaway Bay|\bLucea\b|\bTrelawny\b|\bCollin\b|Dunn'?s River|Rick'?s Caf|mapltours\.com|\bJMD\b|J\$|enterjamaica|Bob Marley|Blue Mountains?|\bpatois\b|\+1[ -]?\(?876|\b1876\d{7}\b|\bPJ \d{4}\b|Devon Brown|🇯🇲/gi
 
 const SISTER = 'the sister brand by name, as the owner set it out on Dec 5 2026'
 const LEGAL = 'legal text, rewritten only on the owner\'s word (GO-LIVE.md step 2)'
@@ -90,6 +90,8 @@ describe('no Jamaica copy ships on the Dominican site', () => {
     expect(found['components/checkout/LegalModal.tsx']?.length).toBeGreaterThan(0)
     expect('Arriving at MBJ'.match(TERMS)).toEqual(['MBJ'])
     expect('a ride to Negril or Ocho Rios'.match(TERMS)).toEqual(['Negril', 'Ocho Rios'])
+    // Jamaica's flag closed ten empty states (the trip, the ride checkout, saved tours, six admin lists) until Dec 12 2026.
+    expect('Nothing in your trip yet. 🇯🇲'.match(TERMS)).toEqual(['🇯🇲'])
   })
 })
 

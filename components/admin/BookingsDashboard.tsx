@@ -468,7 +468,7 @@ export default function BookingsDashboard({ bookings, focusId = null }: {
     : when === 'upcoming' ? 'Paid trips from today on, soonest first.' : when === 'past' ? 'Trips that have happened, most recent first.' : 'Every paid booking, newest payment first.'
   const empty = query.trim()
     ? `Nothing matches "${query.trim()}". Try a surname, an email or the MAPL reference.`
-    : status === 'abandoned' ? 'No abandoned carts. 🇯🇲' : when === 'upcoming' ? 'No upcoming trips yet. New bookings show here as they come in. 🇯🇲' : 'No bookings here.'
+    : status === 'abandoned' ? 'No abandoned carts. 🇩🇴' : when === 'upcoming' ? 'No upcoming trips yet. New bookings show here as they come in. 🇩🇴' : 'No bookings here.'
 
   return (
     <div className="adm">

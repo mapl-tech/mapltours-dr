@@ -904,7 +904,7 @@ function EmptyCart() {
         <Leaf size={24} color="var(--text-tertiary)" />
       </div>
       <h2 style={{ fontSize: 20, fontFamily: FONT, fontWeight: 700, marginBottom: 8 }}>Nothing in your trip yet</h2>
-      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 300 }}>Pick a tour and it lands here, ready to book. 🇯🇲</p>
+      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 300 }}>Pick a tour and it lands here, ready to book. 🇩🇴</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         <Link href="/explore" className="btn-primary" style={{ height: 46, padding: '0 28px', fontSize: 15, display: 'inline-flex', alignItems: 'center' }}>Browse tours</Link>
         <Link href="/transfers" className="btn-outline" style={{ height: 46, padding: '0 24px', fontSize: 15, display: 'inline-flex', alignItems: 'center' }}>Book an airport transfer</Link>

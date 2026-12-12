@@ -301,7 +301,7 @@ export default function RefundQueue({ rows }: { rows: Row[] }) {
       <section className="adm-section" aria-labelledby="rf-waiting">
         <h2 id="rf-waiting" ref={waitingHeading} tabIndex={-1} className="adm-h2">Awaiting decision</h2>
         {pending.length === 0 ? (
-          <p className="adm-empty">Nothing waiting. 🇯🇲</p>
+          <p className="adm-empty">Nothing waiting. 🇩🇴</p>
         ) : (
           <ol className="adm-list">{pending.map((r) => <RequestCard key={r.id} row={r} onDecided={onDecided} />)}</ol>
         )}

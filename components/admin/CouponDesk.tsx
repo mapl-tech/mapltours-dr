@@ -373,7 +373,7 @@ export default function CouponDesk() {
 
       {coupons === null && loading && <p className="adm-empty">Loading coupons…</p>}
       {coupons && shown.length === 0 && (
-        <p className="adm-empty">{all.length === 0 ? 'No coupons yet. Make the first one with New coupon. 🇯🇲' : 'Nothing matches that filter.'}</p>
+        <p className="adm-empty">{all.length === 0 ? 'No coupons yet. Make the first one with New coupon. 🇩🇴' : 'Nothing matches that filter.'}</p>
       )}
 
       <ol className="adm-list adm-cp-list">

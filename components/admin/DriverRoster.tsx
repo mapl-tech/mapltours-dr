@@ -247,7 +247,7 @@ export default function DriverRoster() {
 
       {loadError && <p role="alert" className="adm-error" style={{ marginTop: 16 }}>{loadError}</p>}
       {drivers === null && !loadError && <p className="adm-empty">Loading drivers…</p>}
-      {drivers !== null && working.length === 0 && <p className="adm-empty">No drivers saved yet. Add the first one with Add a driver. 🇯🇲</p>}
+      {drivers !== null && working.length === 0 && <p className="adm-empty">No drivers saved yet. Add the first one with Add a driver. 🇩🇴</p>}
       {working.length > 0 && <ol className="adm-list" aria-label="Working drivers">{working.map(item)}</ol>}
       {retired.length > 0 && (
         <>

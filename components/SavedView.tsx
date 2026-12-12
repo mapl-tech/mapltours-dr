@@ -65,7 +65,7 @@ export default function SavedView() {
       <Shell>
         <EmptyState
           headingLevel={2}
-          emoji="🇯🇲"
+          emoji="🇩🇴"
           title="Sign in to save tours"
           body="Save any tour you like and it will be here when you come back, ready to drop into your trip."
           action={{ label: 'Sign in', href: '/login?redirect=%2Fsaved' }}

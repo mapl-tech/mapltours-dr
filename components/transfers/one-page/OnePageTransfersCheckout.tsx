@@ -668,7 +668,7 @@ function EmptyRide() {
         <Car size={24} color="var(--text-tertiary)" />
       </div>
       <h2 style={{ fontSize: 20, fontFamily: FONT, fontWeight: 700, marginBottom: 8 }}>No ride in your cart yet</h2>
-      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 320 }}>Pick your hotel on the transfers page and the fare lands here, ready to book. 🇯🇲</p>
+      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 320 }}>Pick your hotel on the transfers page and the fare lands here, ready to book. 🇩🇴</p>
       <Link href="/transfers" className="btn-primary" style={{ height: 46, padding: '0 28px', fontSize: 15, display: 'inline-flex', alignItems: 'center' }}>Get a fare</Link>
     </div>
   )

@@ -147,7 +147,7 @@ export default function VideoQueue({ videos, loading, refresh, moderate }: {
       <p className={waiting ? 'adm-vid-waiting adm-vid-waiting--on' : 'adm-vid-waiting'}>
         {loading && videos.length === 0 ? 'Loading clips…'
           : waiting ? <><strong>{waiting === 1 ? '1 clip is' : `${waiting} clips are`} waiting for review.</strong></>
-          : 'All caught up. Nothing is waiting for review. 🇯🇲'}
+          : 'All caught up. Nothing is waiting for review. 🇩🇴'}
       </p>
 
       <div className="adm-vid-filter">

@@ -340,7 +340,7 @@ export default function CashflowView({ rows, notice = null }: { rows: CashRow[];
       <section className="adm-section" aria-labelledby="cf-tx">
         <h2 id="cf-tx" className="adm-h3">Transactions</h2>
         {shown.length === 0 ? (
-          <p className="adm-empty">No paid bookings in this period. 🇯🇲</p>
+          <p className="adm-empty">No paid bookings in this period. 🇩🇴</p>
         ) : (
           <>
             <div className="adm-cf-scroll" role="region" aria-label="Transactions table, scrolls sideways" tabIndex={0}>
