@@ -1,18 +1,17 @@
 'use client'
 
 import Image from 'next/image'
-import { SITE_IMAGES } from '@/lib/images'
+import { SITE_IMAGES, SITE_IMAGE_POSITION } from '@/lib/images'
 import Footer from './Footer'
 
-const bannerImages: Record<string, string> = {
-  about: SITE_IMAGES.about,
-  careers: SITE_IMAGES.careers,
-  press: SITE_IMAGES.press,
-  blog: SITE_IMAGES.blog,
-  help: SITE_IMAGES.help,
-  safety: SITE_IMAGES.safety,
-  accessibility: SITE_IMAGES.accessibility,
-  gifts: SITE_IMAGES.aboutStory,
+/** Each page's own photo and where it is held (lib/images); the legal pages share the calm view of the bay. */
+const BANNERS: Record<string, keyof typeof SITE_IMAGES> = {
+  careers: 'careers',
+  press: 'press',
+  safety: 'safety',
+  accessibility: 'accessibility',
+  privacy: 'legal',
+  terms: 'legal',
 }
 
 export default function EditorialPage({
@@ -29,29 +28,27 @@ export default function EditorialPage({
   return (
     <div style={{ minHeight: '100vh', paddingTop: 'var(--nav-h)' }}>
       {/* Hero banner */}
+      {/* 240px on a phone, up to 340 on a desktop (4.5 wide per tall at 1440, from 6.0), so a wide screen keeps more
+          of the photo than a sliver. */}
       <div style={{
-        position: 'relative', height: 240, overflow: 'hidden',
+        position: 'relative', height: 'clamp(240px, 22vw, 340px)', overflow: 'hidden',
         display: 'flex', alignItems: 'flex-end',
       }}>
         {/* The banner is the page's largest paint, so it loads first; it is
             decorative (the h1 over it names the page), so it has no alt. */}
         <Image
-          src={bannerImages[slug] || bannerImages.about}
+          src={SITE_IMAGES[BANNERS[slug] ?? 'legal']}
           alt=""
           priority
           fill sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 50%' }}
+          style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION[BANNERS[slug] ?? 'legal'] ?? 'center 50%' }}
         />
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.1) 100%)',
         }} />
         <div className="container" style={{ position: 'relative', zIndex: 1, paddingBottom: 28, maxWidth: 900 }}>
-          <p style={{
-            fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-            letterSpacing: '0.1em', color: 'var(--gold-warm)',
-            fontFamily: 'var(--font-dm-sans)', marginBottom: 8,
-          }}>
+          <p className="photo-eyebrow" style={{ marginBottom: 10 }}>
             {label}
           </p>
           <h1 style={{

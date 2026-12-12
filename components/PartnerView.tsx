@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { SITE_IMAGES, SITE_IMAGE_ALT } from '@/lib/images'
+import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { BRAND, CONTACT_EMAIL, COUNTRY } from '@/lib/region'
 import Arrow from '@/components/ui/Arrow'
 import Footer from './Footer'
@@ -245,10 +245,10 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
         background: INK,
       }}>
         <Image
-          src={SITE_IMAGES.help}
-          alt={SITE_IMAGE_ALT.help}
+          src={SITE_IMAGES.partner}
+          alt={SITE_IMAGE_ALT.partner}
           fill priority sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 55%' }}
+          style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION.partner }}
         />
         <div style={{
           position: 'absolute', inset: 0,
@@ -265,11 +265,7 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
           maxWidth: 1260, margin: '0 auto',
           padding: '0 6vw clamp(48px, 7vh, 88px)',
         }}>
-          <p style={{
-            fontFamily: 'var(--font-dm-sans)', fontSize: 11,
-            fontWeight: 600, textTransform: 'uppercase',
-            letterSpacing: '0.24em', color: 'var(--gold-warm)', marginBottom: 20,
-          }}>
+          <p className="photo-eyebrow" style={{ marginBottom: 20 }}>
             Partner with us
           </p>
           <h1 style={{
@@ -411,8 +407,8 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
         <div className="about-split">
           <div className="about-split-img">
             <Image
-              src={SITE_IMAGES.careers}
-              alt={SITE_IMAGE_ALT.careers}
+              src={SITE_IMAGES.partnerStory}
+              alt={SITE_IMAGE_ALT.partnerStory}
               fill sizes="(max-width: 768px) 100vw, 45vw"
               style={{ objectFit: 'cover' }}
             />
@@ -892,7 +888,7 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
                           id="partner-business" className="field-input"
                           // WCAG 1.3.5: name, email and organization say what they are, so browsers can fill them. Not the province: a browser would offer the visitor's own home one.
                           autoComplete="organization"
-                          placeholder={referralAsk ? 'Hotel, villa or channel name' : 'Name, or your own if it’s just you'}
+                          placeholder={referralAsk ? 'Hotel, villa or channel name' : 'Business, or your own name'}
                           value={form.business}
                           onChange={(e) => setForm({ ...form, business: e.target.value })}
                         />

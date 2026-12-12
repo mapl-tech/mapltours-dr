@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { singleExperiences, packageExperiences } from '@/lib/experiences'
-import { SITE_IMAGES, SITE_IMAGE_ALT } from '@/lib/images'
+import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { MAX_TRANSFER_PASSENGERS, ZONES } from '@/lib/airport-transfers'
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
 import { ADMIN_CHARGE_PERCENT, CANCELLATION_WINDOW_HOURS } from '@/lib/refund-pricing'
@@ -83,7 +83,7 @@ export default function AboutPage() {
           src={SITE_IMAGES.about}
           alt={SITE_IMAGE_ALT.about}
           fill priority sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 55%' }}
+          style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION.about }}
         />
         {/* Ink wash, readable without washing out the image: the middle, where the heading
             wraps on a phone, is darker than Jamaica's photo needed (Dec 5 2026). */}
@@ -108,22 +108,8 @@ export default function AboutPage() {
         }}>
           {/* Small labels over a bright photo: each on its own ink chip, so they
               read at 4.5:1 or better whatever lies under them. */}
-          <span style={{
-            fontFamily: 'var(--font-dm-sans)', fontSize: 12,
-            fontWeight: 600, textTransform: 'uppercase',
-            letterSpacing: '0.22em', color: GOLD_WARM,
-            background: 'rgba(23,22,20,0.85)', padding: '5px 10px', borderRadius: 9999,
-          }}>
-            Our Story
-          </span>
-          <span style={{
-            fontFamily: 'var(--font-dm-sans)', fontSize: 12,
-            fontWeight: 500, textTransform: 'uppercase',
-            letterSpacing: '0.26em', color: 'rgba(255,255,255,0.86)',
-            background: 'rgba(23,22,20,0.85)', padding: '5px 10px', borderRadius: 9999,
-          }}>
-            {COUNTRY}
-          </span>
+          <span className="photo-eyebrow">Our Story</span>
+          <span className="photo-eyebrow photo-eyebrow--quiet">{COUNTRY}</span>
         </div>
 
         {/* Title block, anchored bottom-left, editorial hang */}

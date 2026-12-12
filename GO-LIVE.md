@@ -73,10 +73,8 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
 ## 3. Accounts (never Jamaica's)
 
 - **Domain (done Dec 12 2026):** mapltoursdr.com, its DNS on Netlify DNS (as mapltours.com's is), serving the Netlify site, www
-  redirecting to it. **Still to do: the contact mailbox `contact@mapltoursdr.com`.** The domain has no MX record, so mail to it
-  bounces, and every guest reply, contact form and operations alert is addressed there. MAPL Tours Jamaica's mail is at Zoho:
-  add mapltoursdr.com in Zoho Mail's admin (Domains), then put the verification TXT, the MX records and Zoho's SPF on the
-  root in Netlify DNS (Resend's SPF is on `send.`, so the two never clash).
+  redirecting to it. The contact mailbox is at Zoho Mail (the owner added the domain that evening: MX, SPF and DKIM in Netlify
+  DNS); check that `contact@mapltoursdr.com` exists as a mailbox or alias and that a test message arrives.
 - **Supabase (created Dec 5 2026):** project "MAPL Tours Dominican Republic" (`vtpbjgguqlwhypayklkr`, us-east-1) in this
   site's own Supabase account, never Jamaica's. `node scripts/setup-supabase.mjs` made it and is safe to run again: it applies any
   migration not yet recorded (001 to 047 are in, each recorded in `supabase_migrations.schema_migrations`), sets sign-in, writes
@@ -84,11 +82,11 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
   on every table, and both keys. Its structure was compared with Jamaica's production the same day: identical (columns, the 25
   function bodies, the 36 policies, grants, indexes, constraints) except what Jamaica made in its dashboard: two tables no code
   uses (`contact_submissions`, `newsletter_subscribers`), an unused `email-media` bucket, and the two webhooks in step 3. Still to do:
-  1. **A mail server (done Dec 12 2026):** Resend's SMTP (`smtp.resend.com`, port 465, user `resend`), with a key that can send
-     from mapltoursdr.com only (`DR_RESEND_API_KEY` in `.env.local`, in the Resend account shared with MAPL Tours Jamaica on the
-     owner's word; Jamaica's own keys and domain are untouched), sender `contact@mapltoursdr.com`, name "MAPL Tours Dominican
-     Republic", 60 emails an hour. `node scripts/setup-supabase.mjs` sets it from that key and uploaded the three branded
-     emails. Checked: a sign-up confirmation sent to Resend's test inbox was delivered, from the brand at mapltoursdr.com.
+  1. **A mail server (done Dec 12 2026):** Resend's SMTP (`smtp.resend.com`, port 465, user `resend`) with a key of this
+     site's own Resend account ("mapltoursdr") that can send from mapltoursdr.com only (`DR_RESEND_API_KEY` in `.env.local`),
+     sender `contact@mapltoursdr.com`, name "MAPL Tours Dominican Republic", 60 emails an hour. `node scripts/setup-supabase.mjs`
+     sets it from that key and uploaded the three branded emails. Checked: a sign-up confirmation sent to Resend's test inbox
+     was delivered, from the brand at mapltoursdr.com.
   2. **Google sign-in:** this site's own OAuth client (Google Cloud, consent screen "MAPL Tours Dominican Republic", redirect
      `https://vtpbjgguqlwhypayklkr.supabase.co/auth/v1/callback`), its id and secret in Authentication, then Providers, then
      Google. Never Jamaica's client: its consent screen names Jamaica.
@@ -105,8 +103,8 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
   `https://mapltoursdr.com/api/webhooks/stripe`, with the events Jamaica's checklist lists, its signing secret as
   `STRIPE_WEBHOOK_SECRET` on Netlify (production), and Apple Pay domain verification for mapltoursdr.com. Until the secret is
   set, production takes no payment (`lib/payments-ready`): every checkout says to email us instead.
-- **Resend (done Dec 12 2026):** mapltoursdr.com verified in the shared account (DKIM, SPF on `send.`, DMARC `p=none`, all in
-  Netlify DNS); `RESEND_API_KEY` on Netlify (production, secret) is the mapltoursdr.com-only key; `EMAIL_FROM` = `MAPL Tours
+- **Resend (done Dec 12 2026):** mapltoursdr.com verified in this site's own account, "mapltoursdr" (DKIM, the `send` and
+  `rsend` CNAMEs, DMARC `p=none`, all in Netlify DNS); `RESEND_API_KEY` on Netlify (production, secret) is its mapltoursdr.com-only key; `EMAIL_FROM` = `MAPL Tours
   Dominican Republic <contact@mapltoursdr.com>`, `EMAIL_SUPPORT` and `OPERATIONS_EMAIL` = `contact@mapltoursdr.com` (or the
   inboxes chosen), `NEXT_PUBLIC_SITE_URL` = `https://mapltoursdr.com`. Never Jamaica's `contact@mapltours.com`.
 - **Wise:** a profile and token for the payout job (`WISE_API_TOKEN`, `WISE_PROFILE_ID`, `WISE_BALANCE_ID`, `WISE_ENV`), then the webhook subscription.

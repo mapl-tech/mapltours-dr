@@ -3329,6 +3329,57 @@
    "grantedOn": "2026-12-12",
    "grantedBy": "the owner, reporting the permission of Lasanc Transfers Tours",
    "licenceNoteBefore": "A still from Lasanc's own YouTube film of its city tour, used on this machine while Lasanc's written permission is asked for, like its tour clips. Not to be deployed until Lasanc agrees in writing. No person in it."
+  },
+  {
+   "file": "/media/partners/lasanc/waterfall-damajagua/gallery-ac17246d3517.webp",
+   "tourPlanId": 104,
+   "lasancPage": "https://lasanc.com.do/ (its photo gallery)",
+   "source": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/ac17246d3517.webp",
+   "width": 1920,
+   "height": 1280,
+   "bytes": 380764,
+   "owner": "Lasanc Transfers Tours",
+   "licence": "granted",
+   "licenceNote": "Permission reported by the owner on Dec 12 2026 ('Do it, we have permission', before the project went to its public repository; then 'fix it for me' to clear the deploy guard). Keep the written permission with the project's records.",
+   "addedAt": "2026-12-12",
+   "use": "The contact page's top since Dec 12 2026 (owner, of the footer pages: \"Make sure these pages are perfect as well including the images use for the hero\"; the waterfall photo before it, 1280 px wide, stood on four pages and was drawn at up to 2.25 times its pixels): a waterfall at Damajagua falling into its turquoise pool between mossy rock walls, no one in it. The 63rd photo of Lasanc's own gallery, uncaptioned; listed against 104, the Damajagua tour.",
+   "edit": "Graded on Dec 12 2026 from Lasanc's original (the source, 1920x1280, 234,996 bytes) with scripts/media/grade_photo.py: levels, a gentle contrast curve, midtone clarity, vibrance (half on skin) and fine sharpening, saved as WebP quality 90. Nothing added or removed.",
+   "grantedOn": "2026-12-12",
+   "grantedBy": "the owner, reporting the permission of Lasanc Transfers Tours"
+  },
+  {
+   "file": "/media/partners/adobe-stock/amber-cove-sunset.webp",
+   "tourPlanId": null,
+   "source": "https://stock.adobe.com/231778348",
+   "width": 2560,
+   "height": 1707,
+   "bytes": 518464,
+   "owner": "Adobe Stock",
+   "licence": "granted",
+   "licenceNote": "Adobe Stock, standard licence, licensed on Dec 12 2026 through the Adobe connector at the owner's okay (a free asset: no charge). Commercial use on the site; no attribution needed.",
+   "adobeStock": 231778348,
+   "adobeStockTitle": "Amber Cove at Sunset",
+   "download": "AdobeStock_231778348.jpeg, 5904x3936, SHA-256 b76510dbf1217e3fc8520149b31a85737e8b79cd7245e6eaad8fc939e3d62448",
+   "addedAt": "2026-12-12",
+   "use": "The partner page's top since Dec 12 2026 (owner, of the footer pages: \"everything must be perfect\"): Amber Cove at Maimón from above at dusk, the cruise terminal's pastel buildings and the resort along the shore, the hills behind and the bay in front. No person in it. Partners are hotels, villa hosts and the cruise guests' desks: this is where many guests arrive.",
+   "edit": "Resized from the Adobe Stock original as licensed (2560 px wide, so a 1440 px window on a Retina screen draws it near its pixels), WebP quality 82; not graded: a stock photo comes finished."
+  },
+  {
+   "file": "/media/partners/lasanc/waterfall-damajagua/gallery-149ce4ed8988.webp",
+   "tourPlanId": 104,
+   "lasancPage": "https://lasanc.com.do/ (its photo gallery)",
+   "source": "https://sm-content.atlantictech.solutions/client_data/b420854c4fed/gallery_images/149ce4ed8988.webp",
+   "width": 1920,
+   "height": 1280,
+   "bytes": 276748,
+   "owner": "Lasanc Transfers Tours",
+   "licence": "granted",
+   "licenceNote": "Permission reported by the owner on Dec 12 2026 ('Do it, we have permission', before the project went to its public repository; then 'fix it for me' to clear the deploy guard). Keep the written permission with the project's records.",
+   "addedAt": "2026-12-12",
+   "use": "The safety page's top since Dec 12 2026 (owner, of the footer pages: \"Make sure these pages are perfect as well including the images use for the hero\"; its photo before it was a zip-line cable over a slope with nobody on it): a guest in a red helmet and a blue life jacket, smiling, crouched at a pool under a waterfall at Damajagua. The 70th photo of Lasanc's own gallery, uncaptioned; listed against 104. Chosen over a group in the pool because no crop the page makes of it (4.5, 3.2 and 1.6 wide per tall) cuts a face (OpenCV's YuNet); the group lost heads in every wide strip.",
+   "edit": "Graded on Dec 12 2026 from Lasanc's original (the source, 1920x1280) with scripts/media/grade_photo.py: levels, a gentle contrast curve, midtone clarity, vibrance (half on skin) and fine sharpening, saved as WebP quality 90. Nothing added or removed.",
+   "grantedOn": "2026-12-12",
+   "grantedBy": "the owner, reporting the permission of Lasanc Transfers Tours"
   }
  ]
 }

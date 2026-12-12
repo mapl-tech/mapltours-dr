@@ -12,7 +12,10 @@ const nextConfig = {
     ],
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // 2560 since Dec 12 2026: a full-width hero on a 1440px Retina screen wants 2880 pixels, and was given 1920 (drawn
+    // at 1.5 times). The optimiser never enlarges, so a 1920 px photo still comes back at 1920; only the larger
+    // originals (the Adobe Stock and Pixabay heroes, 2560 wide) gain.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2560],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   compress: true,

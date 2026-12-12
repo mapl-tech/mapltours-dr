@@ -15,7 +15,7 @@ export default function CareersPage() {
   return (
     <EditorialPage slug="careers" label="Join Us" title="Careers at MAPL&nbsp;Tours Dominican&nbsp;Republic">
       <Section title="No open roles right now">
-        <p>{BRAND} is the sister of MAPL Tours Jamaica. Our airport rides are run by a local transport partner with its own drivers and vehicles, and our tours by a long-established local tour operator with its own parks and transport. There are no open positions right now. When that changes, this page will say so, and the roles on it will be real.</p>
+        <p>{BRAND} is the sister of MAPL Tours Jamaica. One local operator in Puerto Plata drives every airport ride and runs every tour, with its own drivers, guides and air-conditioned minivans. There are no open positions right now. When that changes, this page will say so, and the roles on it will be real.</p>
       </Section>
 
       <Section title="Drive or host with us">

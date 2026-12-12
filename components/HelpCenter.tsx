@@ -5,7 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CalendarDays, RotateCcw, Sparkles, CreditCard, UserRound, Mail, Search, Plane, ChevronRight } from 'lucide-react'
 import Footer from './Footer'
-import { SITE_IMAGES } from '@/lib/images'
+import { SITE_IMAGES, SITE_IMAGE_POSITION } from '@/lib/images'
+import { CONTACT_EMAIL } from '@/lib/region'
 import { HELP_CATEGORIES } from '@/lib/help-faqs'
 import { copyText } from '@/components/connect/copy'
 
@@ -112,7 +113,7 @@ export default function HelpCenter() {
           src={SITE_IMAGES.help}
           alt="Help Center"
           fill sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
+          style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION.help }}
           priority
         />
         <div style={{
@@ -124,11 +125,7 @@ export default function HelpCenter() {
           position: 'relative', zIndex: 1, textAlign: 'center',
           maxWidth: 620, padding: '0 24px',
         }}>
-          <p style={{
-            fontSize: 12, fontWeight: 700, textTransform: 'uppercase',
-            letterSpacing: '0.14em', color: 'var(--gold-warm)',
-            fontFamily: 'var(--font-dm-sans)', marginBottom: 12,
-          }}>
+          <p className="photo-eyebrow" style={{ marginBottom: 12 }}>
             Support
           </p>
           <h1 style={{
@@ -249,11 +246,11 @@ export default function HelpCenter() {
           </div>
         ) : (
           <>
-            {/* Category tabs */}
+            {/* Category tabs, wrapping onto a second row rather than scrolling: in one scrolling row with no scrollbar
+                the last one ("Your Account") was out of reach at 1440 for anyone without a trackpad (Dec 12 2026). */}
             <div style={{
-              display: 'flex', gap: 8, overflowX: 'auto',
+              display: 'flex', flexWrap: 'wrap', gap: 8,
               paddingTop: 36, paddingBottom: 8,
-              scrollbarWidth: 'none',
             }}>
               {categories.map((cat) => {
                 const active = activeCategory === cat.id
@@ -355,13 +352,14 @@ export default function HelpCenter() {
                   }}>
                     Email us
                   </p>
-                  <a href="mailto:contact@mapltoursdr.com" style={{
+                  <a href={`mailto:${CONTACT_EMAIL}`} style={{
+                    display: 'inline-flex', alignItems: 'center', minHeight: 44,
                     fontSize: 15, fontWeight: 600, color: 'var(--text-primary)',
                     fontFamily: 'var(--font-dm-sans)',
                     textDecoration: 'underline', textUnderlineOffset: 3,
-                    padding: '10px 4px',
+                    padding: '0 4px',
                   }}>
-                    contact@mapltoursdr.com
+                    {CONTACT_EMAIL}
                   </a>
                   <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 8 }}>
                     <Link href="/contact" className="btn-primary" style={{ height: 44 }}>
@@ -372,7 +370,7 @@ export default function HelpCenter() {
                       className="btn-outline"
                       style={{ height: 44 }}
                       onClick={async (e) => {
-                        const ok = await copyText('contact@mapltoursdr.com', e.currentTarget)
+                        const ok = await copyText(CONTACT_EMAIL, e.currentTarget)
                         setCopyState(ok ? 'copied' : 'failed')
                         window.setTimeout(() => setCopyState('idle'), 2500)
                       }}

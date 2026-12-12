@@ -83,7 +83,7 @@ function romanize(n: number): string {
 // The journal is dated in the Dominican Republic, wherever it is read.
 const JOURNAL_TZ = TIME_ZONE
 
-function Masthead({ renderedAt }: { renderedAt: string }) {
+function Masthead({ renderedAt, subject }: { renderedAt: string; subject?: string }) {
   // The server HTML carries the real dateline, from the moment the page was
   // rendered (the deploy, for this static page), and the first client render
   // uses that same moment, so hydration matches. The effect then moves it to
@@ -155,8 +155,9 @@ function Masthead({ renderedAt }: { renderedAt: string }) {
             MAPL Tours{' '}
             <span style={{ fontStyle: 'italic', fontWeight: 500 }}>Journal</span>
           </h1>
+          {/* What the journal is about, in the words of the page's title (app/blog/page.tsx, lib/seo-copy BLOG_SUBJECT). */}
           <Kicker color="var(--gold-text)" size={12}>
-            Guides to the {COUNTRY}, beyond the resort
+            {subject ?? `Guides to the ${COUNTRY}, beyond the resort`}
           </Kicker>
         </div>
 
@@ -187,9 +188,12 @@ function Masthead({ renderedAt }: { renderedAt: string }) {
 /* ─── Category nav (editorial, not pills) ─── */
 
 function CategoryNav({
+  categories,
   active,
   onSelect,
 }: {
+  /** Only the categories that hold a post below the lead (Dec 12 2026: "Stories" and "Food" opened on an empty page). */
+  categories: (typeof BLOG_CATEGORIES)[number][]
   active: (typeof BLOG_CATEGORIES)[number]
   onSelect: (c: (typeof BLOG_CATEGORIES)[number]) => void
 }) {
@@ -219,7 +223,7 @@ function CategoryNav({
           overflowX: 'auto',
         }}
       >
-        {BLOG_CATEGORIES.map((cat, i) => {
+        {categories.map((cat, i) => {
           const isActive = cat === active
           return (
             <button
@@ -227,7 +231,7 @@ function CategoryNav({
               onClick={() => onSelect(cat)}
               style={{
                 marginLeft: i === 0 ? 'auto' : undefined,
-                marginRight: i === BLOG_CATEGORIES.length - 1 ? 'auto' : undefined,
+                marginRight: i === categories.length - 1 ? 'auto' : undefined,
                 background: 'transparent',
                 border: 'none',
                 padding: '4px 6px',
@@ -525,7 +529,7 @@ function Colophon() {
 
 /* ─── Main ─── */
 
-export default function BlogIndex({ posts, renderedAt }: { posts: BlogCard[]; renderedAt: string }) {
+export default function BlogIndex({ posts, renderedAt, subject }: { posts: BlogCard[]; renderedAt: string; subject?: string }) {
   const [active, setActive] = useState<(typeof BLOG_CATEGORIES)[number]>('All')
 
   const lead = useMemo(() => posts.find((p) => p.featured) ?? posts[0], [posts])
@@ -536,13 +540,19 @@ export default function BlogIndex({ posts, renderedAt }: { posts: BlogCard[]; re
     return rest.filter((p) => p.category === active)
   }, [rest, active])
 
+  // A category is offered only while a post below the lead is in it, so no tab opens on an empty page.
+  const categories = useMemo(
+    () => BLOG_CATEGORIES.filter((c) => c === 'All' || rest.some((p) => p.category === c)),
+    [rest],
+  )
+
   const [spread1, spread2, ...tail] = filtered
 
   // No posts yet (a new site): say so plainly rather than render an empty magazine.
   if (!lead) {
     return (
       <div style={{ minHeight: '100vh', paddingTop: 'var(--nav-h)', background: 'var(--bg)' }}>
-        <Masthead renderedAt={renderedAt} />
+        <Masthead renderedAt={renderedAt} subject={subject} />
         <section className="container" style={{ maxWidth: 720, paddingTop: 64, paddingBottom: 96, textAlign: 'center' }}>
           <p style={{ fontSize: 40, margin: 0 }} aria-hidden="true">🌴</p>
           <h2 style={{ fontFamily: 'var(--font-syne)', fontWeight: 700, fontSize: 'var(--fs-h3, 24px)', margin: '12px 0 8px' }}>The first stories are on their way.</h2>
@@ -554,9 +564,9 @@ export default function BlogIndex({ posts, renderedAt }: { posts: BlogCard[]; re
 
   return (
     <div style={{ minHeight: '100vh', paddingTop: 'var(--nav-h)', background: 'var(--bg)' }}>
-      <Masthead renderedAt={renderedAt} />
+      <Masthead renderedAt={renderedAt} subject={subject} />
 
-      <CategoryNav active={active} onSelect={setActive} />
+      <CategoryNav categories={categories} active={active} onSelect={setActive} />
 
       {/* Lead */}
       {active === 'All' && (

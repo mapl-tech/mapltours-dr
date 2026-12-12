@@ -92,32 +92,79 @@ export const CULTURE_IMAGE_POSITION = '50% 50%'
  * after a place (Jamaica's pages asked for "Negril" or "Ocho Rios", and a
  * renamed place silently broke them). Each `*_ALT` below says what the photo
  * shows, for the pages that describe it.
+ *
+ * The footer pages each have a photo of their own (Dec 12 2026; owner: "Make
+ * sure these pages are perfect as well including the images use for the
+ * hero"): until then one 1280 px waterfall stood on four of them and was drawn
+ * at up to 2.25 times its pixels, About and the blog index opened on the same
+ * view, Press cut the PUERTO PLATA letters to fragments and Careers and
+ * Accessibility cut heads. Every photo here is the north coast or a tour we
+ * sell, none repeats among these pages, and no crop a page makes of one cuts a
+ * face (SITE_IMAGE_POSITION, checked with OpenCV's YuNet at each page's shapes), and no centred heading sits over one.
  */
+const STOCK = (file: string) => `/media/partners/adobe-stock/${file}`
 export const SITE_IMAGES = {
-  /** Sign-in and the driver sign-in: the city and the bay from Mount Isabel de Torres. */
+  /** Sign-in, the driver sign-in and the legal pages: the city and the bay from Mount Isabel de Torres. */
   login: L('cable-car', '04.webp'),
   driverLogin: L('cable-car', '04.webp'),
-  /** About: the city and the bay from Mount Isabel de Torres, then Umbrella Street. */
-  about: L('cable-car', '04.webp'),
+  legal: L('cable-car', '04.webp'),
+  /** About: guests sharing a Dominican lunch above the sea, then Umbrella Street. */
+  about: L('city-tour-with-food', '10.webp'),
   aboutStory: L('city-tour', '03.webp'),
-  /** Help, contact and the partner page's top: a waterfall at Damajagua, with the canyon's ladders. */
-  help: L('damajagua-city-tour', '14.webp'),
-  /** Careers and the partner page: the gazebo in Independencia Central Park. */
-  careers: L('city-tour', '10.webp'),
-  /** Press: the PUERTO PLATA letters by the sea. */
-  press: L('cable-car', '20.webp'),
+  /** Contact: a waterfall at Damajagua, falling into its turquoise pool. */
+  contact: L('waterfall-damajagua', 'gallery-ac17246d3517.webp'),
+  /** Help: Independencia Central Park and its gazebo. */
+  help: STOCK('independencia-central-park.webp'),
+  /** Careers: a buggy splashing through a river. */
+  careers: L('buggy-per-couples', '05.webp'),
+  /** Partner: Amber Cove at Maimón at dusk; and, beside how it works, the central park's statues. */
+  partner: STOCK('amber-cove-sunset.webp'),
+  partnerStory: L('city-tour', '10.webp'),
+  /** Press: a cannon of Fortaleza San Felipe aimed through its embrasure at the sea (a 4K still of the city tour's film). */
+  press: L('city-tour', 'fortress-cannon-embrasure.webp'),
   blog: L('buggy-per-couples', '13.webp'),
-  safety: L('city-tour-zip-line', '03.webp'),
-  accessibility: L('monkeys-home', '17.webp'),
+  /** Safety: a guest in a helmet and a life jacket at a pool under a waterfall at Damajagua. */
+  safety: L('waterfall-damajagua', 'gallery-149ce4ed8988.webp'),
+  /** Accessibility: the Malecón's wide promenade from above (Pixabay). */
+  accessibility: '/media/partners/pixabay/malecon-from-above.webp',
+  /** Gift cards: Umbrella Street's canopy of rainbow umbrellas from below (no single subject, so the centred heading
+   *  hides no one: a couple under an umbrella sat right behind it, Dec 12 2026); the card shows a Damajagua waterfall. */
+  gifts: L('city-tour', 'umbrella-street-overhead-1920.webp'),
+  giftCard: L('damajagua-city-tour', '14.webp'),
 } as const
 
 /** What each of those photos shows, for the pages that give it alt text. */
 export const SITE_IMAGE_ALT = {
-  about: 'Puerto Plata and its bay from Mount Isabel de Torres',
+  about: 'Guests sharing a Dominican lunch on a terrace above the sea near Puerto Plata',
   aboutStory: 'Umbrella Street in Puerto Plata',
-  help: 'A waterfall at Damajagua, Puerto Plata',
-  careers: 'The gazebo in Independencia Central Park, Puerto Plata',
+  contact: 'A waterfall falling into a turquoise pool at Damajagua, near Puerto Plata',
+  help: 'Independencia Central Park and its gazebo, Puerto Plata',
+  careers: 'A buggy splashing through a river on a tour near Puerto Plata',
+  partner: 'Amber Cove at Maimón at dusk, the cruise terminal and the resort along the shore',
+  partnerStory: 'The gazebo in Independencia Central Park, Puerto Plata',
+  press: 'A cannon of Fortaleza San Felipe aimed through its embrasure at the sea, Puerto Plata',
+  safety: 'A guest in a helmet and life jacket at a waterfall pool at Damajagua',
+  accessibility: "Puerto Plata's Malecón, the wide seafront promenade, from above",
+  gifts: 'Rainbow umbrellas over Umbrella Street in Puerto Plata',
+  giftCard: 'A waterfall at Damajagua, near Puerto Plata',
 } as const
+
+/**
+ * Where each photo is held when a page crops it (CSS object-position), so its subject and every face stay whole from
+ * a phone's tall crop to a desktop's wide strip (YuNet, Dec 12 2026: About at 2.05, 1.0 and 0.59 wide per tall;
+ * the strips at 4.5, 3.2 and 1.6; gift cards at 3.4, 1.8 and 0.9).
+ */
+export const SITE_IMAGE_POSITION: Partial<Record<keyof typeof SITE_IMAGES, string>> = {
+  about: '28% 50%',
+  contact: '50% 60%',
+  help: '50% 55%',
+  careers: '50% 40%',
+  partner: '75% 55%',
+  press: '50% 25%',
+  safety: '50% 35%',
+  accessibility: '50% 62%',
+  gifts: '50% 50%',
+}
 
 /** Place tiles take their photos from lib/popular-cities; none are typed here. */
 export const DESTINATIONS: Record<string, string> = {}

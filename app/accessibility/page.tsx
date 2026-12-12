@@ -25,7 +25,7 @@ export default function AccessibilityPage() {
 
       <Section title="Experience Accessibility">
         <ValueCard title="Airport Rides" desc="Every airport ride is private, so your driver takes the time you need. If you travel with a wheelchair or need a particular vehicle, write to us before you book and we will check what can be arranged." />
-        <ValueCard title="Tours" desc="Our tours are run by a local tour operator, which sets who can join. Most are not open to guests with a disability or mobility problems, and some have weight, age or health limits; each tour page lists them. Write to us before booking and we will ask the operator whether a tour can work for you." />
+        <ValueCard title="Tours" desc="Our tours are run by a local operator in Puerto Plata, which sets who can join. Several mean climbing, jumping into water, riding an ATV or a buggy, or walking on uneven ground, and each tour page gives its ages and fitness notes where they apply. Write to us before booking and we will ask the operator whether a tour can work for you." />
         <ValueCard title="Dietary Accommodations" desc="Many tours include a meal. Put dietary needs and allergies in the special requests box at checkout, and we pass them on to the tour operator with your booking." />
       </Section>
 

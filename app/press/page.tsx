@@ -39,27 +39,47 @@ export default function PressPage() {
           publication and the date so it can be verified. The same goes for a
           founding year, ratings or reviews: none is quoted until it is real. */}
 
-      <Section title="Key Facts">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 8 }}>
+      <Section title="Key facts">
+        {/* A fact sheet a journalist can lift: each value from the catalogue, the ride card or lib/region, never
+            typed; the values set larger than their labels so they read as the facts (Dec 12 2026: the four cards before
+            set both at body size, and two repeated the paragraph above). */}
+        <dl className="press-facts">
           {[
-            { label: 'Tours', value: String(TOURS_ON_SALE) },
-            { label: 'North-coast areas', value: String(AREAS_SERVED) },
-            { label: 'Airports for rides', value: String(AIRPORT_CODES.length) },
+            { label: 'Based in', value: `Puerto Plata, ${COUNTRY}` },
+            { label: 'Serves', value: `${AREAS_SERVED} north-coast areas, from Maimón to Cabarete` },
+            { label: 'Airport rides', value: `From ${AIRPORT_CODES.length} airports: ${AIRPORT_CODES.join(', ')}` },
+            { label: 'Tours', value: `${TOURS_ON_SALE} private tours from Puerto Plata` },
             { label: 'Sister brand', value: 'MAPL Tours Jamaica' },
+            { label: 'Media contact', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
           ].map((item) => (
-            <div key={item.label} style={{
-              padding: '18px 20px', borderRadius: 'var(--r-lg)',
-              border: '1px solid var(--border)',
-            }}>
-              <p style={{ fontSize: 12, color: 'var(--text-tertiary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 4 }}>{item.label}</p>
-              <p style={{ fontSize: 16, fontWeight: 700, fontFamily: 'var(--font-dm-sans)', color: 'var(--text-primary)' }}>{item.value}</p>
+            <div key={item.label} className="press-fact">
+              <dt>{item.label}</dt>
+              <dd>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </Section>
 
-      <Section title="Media Inquiries">
-        <p>For press inquiries, interviews, or brand assets, contact us at <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{CONTACT_EMAIL}</span>.</p>
+      <Section title="Brand assets">
+        <p>Our logo and icon, free to use in coverage of {BRAND}. Please keep the logo whole and unaltered.</p>
+        <ul className="press-assets">
+          {[
+            { label: 'Logo, for light backgrounds', meta: 'SVG', href: '/mapl-logo.svg' },
+            { label: 'Logo, for dark backgrounds', meta: 'SVG', href: '/mapl-logo-dark.svg' },
+            { label: 'Icon', meta: 'PNG, 1024 by 1024 pixels', href: '/brand/mapl-icon-1024.png' },
+          ].map((a) => (
+            <li key={a.href}>
+              <a href={a.href} download>
+                <span>{a.label}</span>
+                <span className="press-assets-meta">{a.meta}, download</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Media inquiries">
+        <p>For interviews, facts to check or photographs, write to <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>{CONTACT_EMAIL}</a>. A person replies within 24 hours.</p>
       </Section>
     </EditorialPage>
   )

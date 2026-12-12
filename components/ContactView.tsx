@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { Leaf, Send, Check } from 'lucide-react'
 import { SOCIALS } from '@/components/Socials'
-import { SITE_IMAGES, SITE_IMAGE_ALT } from '@/lib/images'
+import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { BRAND, COUNTRY } from '@/lib/region'
 import { trackLead } from '@/lib/analytics'
 import AskFirst from '@/components/AskFirst'
@@ -51,21 +51,17 @@ export default function ContactView() {
         display: 'flex', alignItems: 'flex-end',
       }}>
         <Image
-          src={SITE_IMAGES.help}
-          alt={SITE_IMAGE_ALT.help}
+          src={SITE_IMAGES.contact}
+          alt={SITE_IMAGE_ALT.contact}
           fill sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 60%' }}
+          style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION.contact }}
         />
         <div style={{
           position: 'absolute', inset: 0,
           background: 'linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.15) 100%)',
         }} />
         <div className="container" style={{ position: 'relative', zIndex: 1, paddingBottom: 32 }}>
-          <p style={{
-            fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-            letterSpacing: '0.1em', color: 'var(--gold-warm)',
-            fontFamily: 'var(--font-dm-sans)', marginBottom: 8,
-          }}>
+          <p className="photo-eyebrow" style={{ marginBottom: 10 }}>
             Get in touch
           </p>
           <h1 style={{
@@ -101,7 +97,7 @@ export default function ContactView() {
                 fontFamily: 'var(--font-dm-sans)', lineHeight: 1.65,
                 maxWidth: 340,
               }}>
-                We are here to help you plan your {COUNTRY} trip. Write to us and a person will get back to you within 24 hours.
+                We are here to help you plan your {COUNTRY} trip: the ride from the airport, the days out, and anything in between.
               </p>
             </div>
 

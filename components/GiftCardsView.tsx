@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { Check, Loader2 } from 'lucide-react'
-import { SITE_IMAGES } from '@/lib/images'
+import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { GIFT_MIN, GIFT_MAX, GIFT_VALID_MONTHS } from '@/lib/gift-cards'
 import { CONTACT_EMAIL, COUNTRY } from '@/lib/region'
 import Footer from './Footer'
@@ -203,10 +203,10 @@ export default function GiftCardsView() {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
         <Image
-          src={SITE_IMAGES.aboutStory}
-          alt="Gift Cards"
+          src={SITE_IMAGES.gifts}
+          alt={SITE_IMAGE_ALT.gifts}
           fill sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: 'center 40%' }}
+          style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION.gifts }}
           priority
         />
         <div style={{
@@ -221,12 +221,7 @@ export default function GiftCardsView() {
           {/* --gold-warm measures 2.91:1 against this hero's mid-tone
               photograph, under the 4.5 AA floor for 12px text. This lighter
               gold measures 4.59:1 on the same ground and keeps the hue. */}
-          <p style={{
-            fontSize: 12, fontWeight: 700, textTransform: 'uppercase',
-            letterSpacing: '0.16em', color: '#E8D08A',
-            fontFamily: 'var(--font-dm-sans)', marginBottom: 16,
-            textShadow: '0 1px 6px rgba(0,0,0,0.5)',
-          }}>
+          <p className="photo-eyebrow" style={{ marginBottom: 16 }}>
             Give the {COUNTRY}
           </p>
           <h1 style={{
@@ -267,14 +262,16 @@ export default function GiftCardsView() {
               boxShadow: '0 20px 60px rgba(0,0,0,0.15), 0 4px 16px rgba(0,0,0,0.08)',
             }}>
               <Image
-                src={SITE_IMAGES.help}
-                alt="Gift card"
+                src={SITE_IMAGES.giftCard}
+                alt={SITE_IMAGE_ALT.giftCard}
                 fill sizes="50vw"
                 style={{ objectFit: 'cover' }}
               />
               <div style={{
                 position: 'absolute', inset: 0,
-                background: 'linear-gradient(160deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 100%)',
+                // The brand's navy, 0.65 where the small words sit: white on it with a white photo behind is 5.5:1.
+                // The black wash before it was 0.2 there, and the words 45 to 50% white (2.0 to 3.6:1).
+                background: 'linear-gradient(160deg, rgba(0,27,61,0.65) 0%, rgba(0,27,61,0.8) 100%)',
               }} />
 
               {/* Card content */}
@@ -292,7 +289,7 @@ export default function GiftCardsView() {
                       MAPL Tours
                     </p>
                     <p style={{
-                      fontSize: 12, fontWeight: 700, color: 'rgba(255,255,255,0.5)',
+                      fontSize: 12, fontWeight: 700, color: '#FFFFFF',
                       fontFamily: 'var(--font-dm-sans)', letterSpacing: '0.12em',
                       textTransform: 'uppercase',
                     }}>
@@ -300,7 +297,7 @@ export default function GiftCardsView() {
                     </p>
                   </div>
                   <p style={{
-                    fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.45)',
+                    fontSize: 12, fontWeight: 600, color: '#FFFFFF',
                     fontFamily: 'var(--font-dm-sans)', letterSpacing: '0.08em',
                     textTransform: 'uppercase',
                   }}>
@@ -311,7 +308,7 @@ export default function GiftCardsView() {
                 <div>
                   {recipientName && (
                     <p style={{
-                      fontSize: 13, color: 'rgba(255,255,255,0.6)',
+                      fontSize: 13, color: '#FFFFFF',
                       fontFamily: 'var(--font-dm-sans)', marginBottom: 6,
                     }}>
                       For {recipientName}
@@ -322,11 +319,11 @@ export default function GiftCardsView() {
                     fontSize: finalAmount > 0 ? 48 : 36, color: 'white',
                     letterSpacing: '-0.03em', lineHeight: 1,
                   }}>
-                    {finalAmount > 0 ? `$${finalAmount}` : '$0'}
+                    {finalAmount > 0 ? `$${finalAmount.toLocaleString('en-US')}` : 'Your amount'}
                   </p>
                   {senderName && (
                     <p style={{
-                      fontSize: 12, color: 'rgba(255,255,255,0.45)',
+                      fontSize: 12, color: '#FFFFFF',
                       fontFamily: 'var(--font-dm-sans)', marginTop: 8,
                     }}>
                       From {senderName}
@@ -576,7 +573,7 @@ export default function GiftCardsView() {
                     marginTop: 12, lineHeight: 1.5,
                   }}>
                     Emailed to {recipientEmail.trim() || 'your recipient'} as soon as payment
-                    clears. Between ${GIFT_MIN} and ${GIFT_MAX}. Valid for {GIFT_VALID_MONTHS} months.
+                    clears. Between ${GIFT_MIN.toLocaleString('en-US')} and ${GIFT_MAX.toLocaleString('en-US')}. Valid for {GIFT_VALID_MONTHS} months.
                     Gift card purchases are non-refundable.
                   </p>
                 </div>

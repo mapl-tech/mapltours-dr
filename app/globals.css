@@ -2150,11 +2150,15 @@ img[alt="Devon House Patty & Ice Cream Tour"] {
 
 /* ── Partner page ──────────────────────────────────────────────────────
    Mirrors the About page's split/grid rhythm so the two read as siblings. */
+/* Both of its grids hold four cards: one column on a phone, two from 640px, four from 1200px; never three, which left
+   the fourth card alone on its row (Dec 12 2026, measured at 1440). */
 .partner-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
   gap: clamp(24px, 3vw, 40px);
 }
+@media (min-width: 640px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .partner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .partner-split {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -7130,6 +7134,34 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 }
 .xfer-towns-list a:focus-visible { border-radius: 999px; }
 .xfer-towns-from { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+
+/* ── The press page's fact sheet and brand assets (app/press, Dec 12 2026) ── */
+.press-facts { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 8px 0 0; }
+@media (min-width: 600px) { .press-facts { grid-template-columns: 1fr 1fr; } }
+.press-fact { padding: 18px 20px; border-radius: var(--r-lg); border: 1px solid var(--border); background: #fff; }
+.press-fact dt { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-tertiary); }
+.press-fact dd { margin: 0; font-family: var(--font-dm-sans); font-size: 19px; font-weight: 700; line-height: 1.35; color: var(--text-primary); text-wrap: balance; overflow-wrap: anywhere; }
+.press-fact dd a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.press-assets { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.press-assets a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: #fff;
+  color: var(--text-primary); font-weight: 600; text-decoration: none;
+}
+.press-assets a:hover { border-color: var(--accent); }
+.press-assets a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.press-assets-meta { font-size: 13px; font-weight: 500; color: var(--text-tertiary); white-space: nowrap; }
+
+/* ── A small label over a photo (the footer pages' heroes, About's masthead; Dec 12 2026) ──
+   On its own navy chip, so it reads whatever the photo does under it: straight on their photos these labels measured
+   1.1 to 4.4:1. The accent on the chip with pure white behind: 6.2:1; white: 13:1. */
+.photo-eyebrow {
+  display: inline-block; width: fit-content; margin: 0; padding: 5px 11px; border-radius: 9999px; /* fit-content: a flex column stretched it into a bar */
+  background: rgba(0, 27, 61, 0.92); color: var(--accent-on-dark);
+  font-family: var(--font-dm-sans); font-size: 12px; font-weight: 700; line-height: 1.4;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.photo-eyebrow--quiet { color: var(--text-on-dark); font-weight: 500; letter-spacing: 0.2em; }
 
 /* ── The quote under the quote card's Book button (components/transfers/PickupQuote, Dec 12 2026) ── */
 .pickup-quote {
