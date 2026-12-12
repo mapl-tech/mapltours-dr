@@ -84,18 +84,22 @@ export default function Avatar({
  *  The previous palette drew near-black initials on the bright versions, and
  *  measured 2.97:1 on the caribbean blue and 4.26:1 on the deep green,
  *  so the letter failed AA outright on two of the eight names a guest could
- *  be given, at random. Measured now, white on each: 7.89, 8.52, 8.10, 9.58,
- *  9.62, 7.90, 8.66, 8.67. */
+ *  be given, at random. Measured now, white on each: 7.89, 8.52, 8.79, 9.58,
+ *  9.62, 7.90, 8.66, 9.74.
+ *
+ *  The two greens were MAPL Tours Jamaica's; this brand keeps green for
+ *  success only and its flag and logo have none, so they became the logo's
+ *  panel blue and the bougainvillea over Puerto Plata's lanes (Dec 12 2026). */
 function colorForName(name?: string | null): string {
   const palette = [
     '#002D62', // flag navy
     '#8A2D14', // coral
-    '#0B5C33', // emerald
+    '#0A44A6', // the logo's panel blue
     '#0A4A68', // caribbean
     '#4B2E9E', // culture purple
     '#A50E1E', // flag red, deepened
     '#7A0C19', // the coach's red glass
-    '#14563A', // deep green
+    '#6B2D5C', // bougainvillea
   ]
   const key = (name || 'guest').toLowerCase()
   let h = 0
