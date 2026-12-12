@@ -1257,7 +1257,7 @@ function p4(): Draft {
           // lib/help-faqs.ts, "What currencies and payment methods do you
           // accept?": cards, Apple Pay, Google Pay, charged in USD;
           // TRANSFER_FAQS: "taken online up front".
-          ['Paying', 'Online when you book, in US dollars, by card, Apple Pay or Google Pay.'],
+          ['Paying', 'Online when you book, in US dollars, by card, or with Apple Pay, Google Pay or Link where your device offers them.'],
           // lib/help-faqs.ts, "How far in advance should I book?" (rides: the
           // pickup is a real time, isPickupBookable; tours: TOUR_NOTICE).
           ['How far ahead', 'Book a ride at least 12 hours before pickup. Tour days count from midnight in the Dominican Republic, so book a Friday tour by noon on Thursday.'],

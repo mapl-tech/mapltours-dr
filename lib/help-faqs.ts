@@ -130,7 +130,7 @@ export const HELP_CATEGORIES: HelpCategory[] = [
     faqs: [
       {
         q: 'What currencies and payment methods do you accept?',
-        a: 'We accept all major credit and debit cards, Apple Pay, and Google Pay. Prices are in USD and your card is charged in USD. To see approximate amounts in your own currency while you browse, use the currency switcher: in the header on a computer, in the menu on a phone.',
+        a: 'We accept all major credit and debit cards, and Apple Pay, Google Pay or Link where your device offers them. Prices are in USD and your card is charged in USD. To see approximate amounts in your own currency while you browse, use the currency switcher: in the header on a computer, in the menu on a phone.',
       },
       {
         q: 'Is my payment information secure?',
