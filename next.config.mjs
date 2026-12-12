@@ -115,7 +115,8 @@ const nextConfig = {
             "default-src 'self'",
             "base-uri 'self'",
             "object-src 'none'",
-            "frame-ancestors 'none'",
+            // No frame-ancestors: a report-only policy ignores it and Safari says so on every page. Framing is refused
+            // by X-Frame-Options: DENY above.
             "form-action 'self'",
             "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://*.js.stripe.com https://www.googletagmanager.com https://static.hotjar.com https://script.hotjar.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -128,6 +129,9 @@ const nextConfig = {
             "worker-src 'self' blob:",
             // No upgrade-insecure-requests: a report-only policy ignores it
             // and Chrome logs an error for it on every page.
+            // Where violations go (app/api/csp-report logs one line each): without it the policy reported to no one,
+            // and Safari logged that on every page (Dec 12 2026).
+            'report-uri /api/csp-report',
           ].join('; '),
         },
       ],
