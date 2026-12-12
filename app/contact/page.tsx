@@ -1,13 +1,12 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
+import { BRAND } from '@/lib/region'
 import ContactView from '@/components/ContactView'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Contact Us',
-  description: 'Get in touch with MAPL Tours Dominican Republic about an airport ride, a tour or a booking. We answer every message.',
-  alternates: {
-    canonical: 'https://mapltoursdr.com/contact',
-  },
-}
+  description: `Write to ${BRAND} about an airport ride, a tour or a booking in Puerto Plata, Sosúa or Cabarete. A person replies within 24 hours.`,
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return <ContactView />

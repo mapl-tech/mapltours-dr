@@ -1,14 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
+import { BRAND } from '@/lib/region'
 import HelpCenter from '@/components/HelpCenter'
 import { HELP_CATEGORIES } from '@/lib/help-faqs'
 
-export const metadata: Metadata = {
-  title: 'Help Center',
-  description: 'Get help with your MAPL Tours Dominican Republic booking. FAQs on cancellations, refunds, what to bring, payments, and how to reach support.',
-  alternates: {
-    canonical: 'https://mapltoursdr.com/help',
-  },
-}
+export const metadata = pageMetadata({
+  title: 'Help: Booking, Cancellations, Pickup and Payment',
+  description: `Answers on booking, cancellations and refunds, pickup, payment and your account with ${BRAND}, and how to reach a person.`,
+  path: '/help',
+})
 
 // FAQPage structured data, built from the same array the page renders, so
 // Google can surface these answers directly in search and the two can never

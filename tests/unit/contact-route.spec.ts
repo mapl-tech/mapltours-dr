@@ -154,7 +154,7 @@ describe('contact route', () => {
 
   test('the general contact form keeps the general reply', async () => {
     await POST(req({ name: 'Ana', email: 'ana@example.com', subject: 'Question', message: 'Do you do weddings?', website: '' }))
-    expect(sent[1].subject).toBe('We got your message, MAPL Tours Dominican Republic')
+    expect(sent[1].subject).toBe('Thanks for writing to MAPL Tours Dominican Republic')
     expect(await render(sent[1].react, { plainText: true })).not.toContain('team in Jamaica')
   })
 

@@ -1,15 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
 import EditorialPage, { Section } from '@/components/EditorialPage'
-import { BRAND, CONTACT_EMAIL, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { BRAND, CONTACT_EMAIL, COUNTRY } from '@/lib/region'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Careers',
   description: `Working with ${BRAND}: no open roles today, and always glad to hear from drivers, tour operators and hosts in the ${COUNTRY}.`,
-  alternates: {
-    canonical: `${SITE_ORIGIN}/careers`,
-  },
-}
+  path: '/careers',
+})
 
 export default function CareersPage() {
   return (

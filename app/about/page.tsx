@@ -1,11 +1,11 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import Image from 'next/image'
 import { singleExperiences, packageExperiences } from '@/lib/experiences'
 import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { MAX_TRANSFER_PASSENGERS, ZONES } from '@/lib/airport-transfers'
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
 import { ADMIN_CHARGE_PERCENT, CANCELLATION_WINDOW_HOURS } from '@/lib/refund-pricing'
-import { BRAND, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { BRAND, COUNTRY } from '@/lib/region'
 import Footer from '@/components/Footer'
 
 /** The tours a guest can book today (a paused tour keeps its page but is not on sale). */
@@ -24,12 +24,11 @@ const AIRPORT_TOWNS = (() => {
 /** The north-coast areas the rides serve, each once (the card has a row per airport): "Puerto Plata city", "Sosúa", ... */
 const AREAS_SERVED = Array.from(new Set(Object.values(ZONES).map((z) => z.area))).length
 
-export const metadata: Metadata = {
-  // Short, like every other page: the root layout's title template adds " | MAPL Tours Dominican Republic".
-  title: 'About',
-  description: `Who ${BRAND} is: private airport rides from ${inWords(AIRPORT_CODES.length)} airports to the north coast at one flat price per vehicle for 1 to 4 guests, and ${TOURS_ON_SALE} private tours from Puerto Plata with pickup at your hotel or cruise terminal, booked and paid online.`,
-  alternates: { canonical: `${SITE_ORIGIN}/about` },
-}
+export const metadata = pageMetadata({
+  title: 'About Us: Private Rides and Tours in Puerto Plata',
+  description: `${BRAND} sells private rides from ${inWords(AIRPORT_CODES.length)} airports and ${TOURS_ON_SALE} private tours on the north coast, run by a local operator in Puerto Plata.`,
+  path: '/about',
+})
 
 const VALUES = [
   {

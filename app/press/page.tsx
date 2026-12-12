@@ -1,17 +1,15 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import EditorialPage, { Section } from '@/components/EditorialPage'
 import { singleExperiences, packageExperiences } from '@/lib/experiences'
 import { DESTINATIONS as TRANSFER_DESTINATIONS, ZONES } from '@/lib/airport-transfers'
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
-import { BRAND, CONTACT_EMAIL, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { BRAND, CONTACT_EMAIL, COUNTRY } from '@/lib/region'
 
-export const metadata: Metadata = {
-  title: 'Press',
-  description: `Press kit for ${BRAND}: what we sell, key facts and a media contact for journalists covering Caribbean travel.`,
-  alternates: {
-    canonical: `${SITE_ORIGIN}/press`,
-  },
-}
+export const metadata = pageMetadata({
+  title: 'Press and Media Kit',
+  description: `Facts, logos and a media contact for journalists covering ${BRAND}: private airport rides and tours on the north coast.`,
+  path: '/press',
+})
 
 // Counted from the live catalogue and the ride card, never typed: a press
 // page is the one page a journalist will check.

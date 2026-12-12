@@ -1,15 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import EditorialPage, { Section, ValueCard } from '@/components/EditorialPage'
 import { ADMIN_CHARGE_PERCENT, CANCELLATION_WINDOW_HOURS } from '@/lib/refund-pricing'
-import { BRAND, CONTACT_EMAIL, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { BRAND, CONTACT_EMAIL, COUNTRY } from '@/lib/region'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Safety',
-  description: `How ${BRAND} keeps you safe: private airport rides with your driver named before pickup, private tours run by a local operator in Puerto Plata, and a person on email within 24 hours.`,
-  alternates: {
-    canonical: `${SITE_ORIGIN}/safety`,
-  },
-}
+  description: `How ${BRAND} keeps you safe: private rides with your driver named before pickup, private guided tours, and a person on email.`,
+  path: '/safety',
+})
 
 export default function SafetyPage() {
   return (

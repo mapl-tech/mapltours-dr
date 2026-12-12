@@ -233,7 +233,7 @@ export async function POST(req: NextRequest) {
     : await sendEmail({
         to: email,
         from: CONTACT_FROM,
-        subject: 'We got your message, MAPL Tours Dominican Republic',
+        subject: 'Thanks for writing to MAPL Tours Dominican Republic',
         react: ContactAutoReply({ firstName }),
         tags: [{ name: 'category', value: 'contact_auto_reply' }],
       })

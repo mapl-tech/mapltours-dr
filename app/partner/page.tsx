@@ -1,9 +1,8 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import PartnerView, { type PartnerReferralTerms } from '@/components/PartnerView'
 import { singleExperiences, packageExperiences } from '@/lib/experiences'
 import { AIRPORT_CODES } from '@/lib/airports'
 import { CANCELLATION_WINDOW_HOURS } from '@/lib/refund-pricing'
-import { BRAND, COUNTRY, SITE_ORIGIN } from '@/lib/region'
 import { DEFAULT_COMMISSION_PERCENT, MAX_LIVE_CODES, PAYOUT_DAY_OF_MONTH, REFERRAL_DISCOUNT_PERCENT, percentText } from '@/lib/referrals/rules'
 
 /**
@@ -20,22 +19,11 @@ const REFERRAL: PartnerReferralTerms = {
   windowHours: CANCELLATION_WINDOW_HOURS,
 }
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Partner With Us: List an Experience or Refer Guests',
-  description:
-    `Guides, tour companies, drivers and restaurants: reach travellers before they land. Hotels, hosts and creators: your guests get ${REFERRAL.discount} off and you earn ${REFERRAL.rate}.`,
-  alternates: { canonical: `${SITE_ORIGIN}/partner` },
-  openGraph: {
-    title: `Partner With ${BRAND}`,
-    description:
-      `You know the ${COUNTRY}. We will bring you the guests. Partner with ${BRAND} to reach travellers looking for exactly what you run.`,
-    url: `${SITE_ORIGIN}/partner`,
-    type: 'website',
-    // A page that sets its own openGraph loses the site's share image unless
-    // it names one.
-    images: [{ url: `${SITE_ORIGIN}/opengraph-image`, width: 1200, height: 630 }],
-  },
-}
+  description: `Guides, tour companies, drivers and restaurants: reach travellers before they land. Hotels, hosts and creators: your guests get ${REFERRAL.discount} off and you earn ${REFERRAL.rate}.`,
+  path: '/partner',
+})
 
 export default function PartnerPage() {
   // Counted here, on the server, so the page's sentence about what is on the

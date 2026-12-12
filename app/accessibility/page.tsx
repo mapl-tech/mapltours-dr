@@ -1,14 +1,12 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/page-metadata'
 import EditorialPage, { Section, ValueCard } from '@/components/EditorialPage'
-import { BRAND, CONTACT_EMAIL, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { BRAND, CONTACT_EMAIL, COUNTRY } from '@/lib/region'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Accessibility',
-  description: `${BRAND} is committed to making travel accessible to everyone. Learn about our accessibility features and accommodations.`,
-  alternates: {
-    canonical: `${SITE_ORIGIN}/accessibility`,
-  },
-}
+  description: `How ${BRAND} makes its site, its rides and its tours work for every traveller, and how to tell us what you need.`,
+  path: '/accessibility',
+})
 
 export default function AccessibilityPage() {
   return (

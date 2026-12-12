@@ -137,10 +137,10 @@ export default function RootLayout({
         {/* Search Console's verification tag goes here once this site's own property exists:
             MAPL Tours Jamaica's token proves only its own domain. */}
         {/* Geo targeting: anchored on Puerto Plata, where every tour starts and every ride ends. */}
+        {/* The region served, not a point: a coordinate (geo.position, ICBM) read as a storefront at Parque Central,
+            which the business does not have (removed Dec 12 2026, as the JSON-LD's geo was). */}
         <meta name="geo.region" content="DO-18" />
         <meta name="geo.placename" content="Puerto Plata, Dominican Republic" />
-        <meta name="geo.position" content="19.7977;-70.6933" />
-        <meta name="ICBM" content="19.7977, -70.6933" />
         <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
       </head>
       <body className={dmSans.variable}>
