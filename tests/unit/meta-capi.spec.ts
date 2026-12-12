@@ -1,10 +1,16 @@
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 
-// This site has no GA4 property yet (lib/region ANALYTICS is all null); a stand-in stream keeps the
-// reading and sending tested. Never MAPL Tours Jamaica's (tests/unit/region.spec.ts).
+// This site has no GA4 property or Meta pixel yet (lib/region ANALYTICS is all null); a stand-in
+// stream and pixel keep the reading and sending tested. Never MAPL Tours Jamaica's
+// (tests/unit/region.spec.ts). The pixel is held here so a test can take it away or change it:
+// since Dec 12 2026 the server reports only to this site's own pixel (lib/meta-capi thisSitesPixel).
+const site = vi.hoisted(() => ({ metaPixel: '1000000000000055' as string | null }))
 vi.mock('../../lib/region', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/region')>()),
-  ANALYTICS: { ga4: 'G-TEST0STREAM', googleAds: null, metaPixel: null, hotjar: null },
+  ANALYTICS: {
+    ga4: 'G-TEST0STREAM', googleAds: null, hotjar: null,
+    get metaPixel() { return site.metaPixel },
+  },
 }))
 import { createHash } from 'node:crypto'
 import { buildPurchaseEvent, reportMetaPurchase } from '../../lib/meta-capi'
@@ -27,6 +33,7 @@ const NOW = Date.parse('2026-09-07T15:00:30Z')
 
 describe('server-side Meta purchase (Conversions API)', () => {
   beforeEach(() => {
+    site.metaPixel = '1000000000000055'
     process.env.META_PIXEL_ID = '1000000000000055'
     process.env.META_CAPI_TOKEN = 'test-token'
   })
@@ -70,6 +77,26 @@ describe('server-side Meta purchase (Conversions API)', () => {
     const ev = (p.body.data as Record<string, unknown>[])[0]
     expect(ev.event_source_url).toBe('https://mapltours.do/checkout/confirm')
     expect((ev.custom_data as { contents: unknown }).contents).toEqual([{ id: 'tour', quantity: 1, item_price: 199 }])
+  })
+
+  // Dec 12 2026: the machine this site is built on holds MAPL Tours Jamaica's pixel and token, so a
+  // forwarded Stripe event or a copied pair would have counted Dominican bookings in Jamaica's
+  // dataset. The variables alone no longer decide: the pixel has to be this site's own.
+  test('reports only to this site\'s own pixel: none yet, or another pixel in the variables, sends nothing', async () => {
+    site.metaPixel = null
+    expect(buildPurchaseEvent(booking, NOW)).toEqual({ skipped: 'no Meta pixel for this site yet (lib/region ANALYTICS)' })
+    site.metaPixel = '1000000000000055'
+    process.env.META_PIXEL_ID = '1000000000000099'
+    expect(buildPurchaseEvent(booking, NOW)).toEqual({ skipped: 'META_PIXEL_ID is not this site\'s pixel (lib/region ANALYTICS)' })
+    // Nothing reaches Meta on either refusal.
+    const fetchSpy = vi.spyOn(globalThis, 'fetch')
+    expect(await reportMetaPurchase(booking)).toBe('skipped')
+    expect(fetchSpy).not.toHaveBeenCalled()
+    // The same pair, once the pixel is this site's, sends as before.
+    process.env.META_PIXEL_ID = '1000000000000055'
+    const p = buildPurchaseEvent(booking, NOW)
+    if ('skipped' in p) throw new Error('unexpected skip')
+    expect(p.url).toContain('/1000000000000055/events')
   })
 
   test('skips rather than guesses: no token, no amount, and no identifiers at all', () => {

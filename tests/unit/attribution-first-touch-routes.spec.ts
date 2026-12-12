@@ -271,6 +271,8 @@ beforeEach(reset)
 const VOLATILE = new Set(['id', 'created_at', 'waiver_accepted_at'])
 const stable = (row: Row) => Object.fromEntries(Object.entries(row).filter(([k]) => !VOLATILE.has(k) && k !== 'attribution'))
 const omit = (o: Record<string, unknown>, keys: string[]) => Object.fromEntries(Object.entries(o).filter(([k]) => !keys.includes(k)))
+/** What an intent's description says for its booking (lib/payment-labels): the brand in full and the booking ref. */
+const describes = (bookingId: unknown) => `MAPL Tours Dominican Republic MAPL-${String(bookingId).slice(0, 8).toUpperCase()}`
 
 for (const r of routes) {
   const post = (body: Record<string, unknown>) =>
@@ -302,11 +304,14 @@ for (const r of routes) {
 
       expect(a.pi.metadata.booking_id).toBe(a.row.id)
       expect(b.pi.metadata.booking_id).toBe(b.row.id)
+      // Each intent's description names its own booking (lib/payment-labels, Dec 12 2026), like its booking_id.
+      expect(a.pi.params.description).toBe(describes(a.row.id))
+      expect(b.pi.params.description).toBe(describes(b.row.id))
       const metaA = omit(a.pi.metadata, ['booking_id'])
       const metaB = omit(b.pi.metadata, ['booking_id'])
       expect(metaB).toEqual(metaA)
       expect(b.pi.amount).toBe(a.pi.amount)
-      expect({ ...b.pi.params, metadata: metaB }).toEqual({ ...a.pi.params, metadata: metaA })
+      expect({ ...omit(b.pi.params, ['description']), metadata: metaB }).toEqual({ ...omit(a.pi.params, ['description']), metadata: metaA })
       expect(JSON.stringify(b.pi.params)).not.toContain('chatgpt')
       expect(JSON.stringify(b.pi.params)).not.toContain('IwAR1')
 
@@ -349,11 +354,12 @@ for (const r of routes) {
       expect(b.row.cart_hash).toBe(r.hash)
       expect(b.row.attribution).toEqual(MUSE)
       expect(stable(b.row)).toEqual(stable(a.row))
+      expect(b.pi.params.description).toBe(describes(b.row.id))
       const metaA = omit(a.pi.metadata, ['booking_id'])
       const metaB = omit(b.pi.metadata, ['booking_id'])
       expect(metaB).toEqual(metaA)
       expect(b.pi.amount).toBe(a.pi.amount)
-      expect({ ...b.pi.params, metadata: metaB }).toEqual({ ...a.pi.params, metadata: metaA })
+      expect({ ...omit(b.pi.params, ['description']), metadata: metaB }).toEqual({ ...omit(a.pi.params, ['description']), metadata: metaA })
       expect(JSON.stringify(b.pi.params)).not.toContain('muse')
       expect(JSON.stringify(b.pi.params)).not.toContain('chrome-linux')
       expect(omit(b.data, ['bookingId', 'clientSecret', 'requestId'])).toEqual(omit(a.data, ['bookingId', 'clientSecret', 'requestId']))

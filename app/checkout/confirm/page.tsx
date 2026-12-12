@@ -9,6 +9,7 @@ import PrivateConfirmation from '@/components/checkout/PrivateConfirmation'
 import { canSeeConfirmation } from '@/lib/confirm-proof-server'
 import { partyForConfirmation, type ConfirmParty } from '@/lib/travel-party-server'
 import TravelPartyCard from '@/components/checkout/TravelPartyCard'
+import { isUuid } from '@/lib/uuid'
 
 /**
  * Post-checkout confirmation page. Lands here from:
@@ -157,7 +158,10 @@ async function resolveConfirm(
     .eq('booking_type', 'tour')
     .maybeSingle()
 
-  if (!booking && typeof pi.metadata?.booking_id === 'string') {
+  // Only a UUID can be one of our bookings (lib/uuid, Dec 12 2026): the Stripe
+  // account is shared, so another site's intent can arrive here with metadata
+  // of its own.
+  if (!booking && isUuid(pi.metadata?.booking_id)) {
     const { data: byMeta } = await supabase
       .from('bookings')
       .select(

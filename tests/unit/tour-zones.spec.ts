@@ -4,7 +4,7 @@ import { AIRPORT_CODES, airportLabel } from '@/lib/airports'
 import { PICKUP_PLACES } from '@/components/checkout/one-page/pickup-places'
 import { pickupText } from '@/lib/agent/booking-link'
 import { TOUR_ZONES, TOUR_ZONE_LABEL, TOUR_ZONE_OF_AREA, isTourZone } from '@/lib/tour-zones'
-import { pickupNeedsArea, zoneFromPlaceText, zoneOfDestination, zoneOfPickup } from '@/lib/tour-zone-of'
+import { inTownOffTheCard, OUT_OF_AREA, pickupNeedsArea, zoneFromPlaceText, zoneOfDestination, zoneOfPickup } from '@/lib/tour-zone-of'
 
 /**
  * Which tour region a guest is in decides which tours they can book online.
@@ -132,15 +132,20 @@ describe('the tour checkout pickup list', () => {
     }
   })
 
-  test('Puerto Plata’s airport is a pickup in the region; the other three are typed places, in no region until an area is chosen for them', () => {
+  test('Puerto Plata’s airport is a pickup in the region; Santiago’s and Santo Domingo’s are typed places, in no region until an area is chosen for them; Punta Cana’s is in none at all', () => {
     expect(PICKUP_PLACES.some((p) => p.name === airportLabel('POP'))).toBe(true)
     expect(zoneOfPickup(airportLabel('POP'))).toBe('puerto_plata')
     expect(pickupNeedsArea(airportLabel('POP'))).toBe(false)
     expect(AIRPORT_CODES.filter((c) => c !== 'POP')).toEqual(['STI', 'SDQ', 'PUJ'])
-    for (const c of AIRPORT_CODES.filter((c) => c !== 'POP')) {
+    for (const c of ['STI', 'SDQ'] as const) {
       expect(zoneOfPickup(airportLabel(c)), c).toBeNull()
       expect(pickupNeedsArea(airportLabel(c)), c).toBe(true)
     }
+    // Its name is a town off the north coast (lib/tour-zone-of OUT_OF_AREA), so since Dec 12 2026 no
+    // area is asked for and none can make it a pickup.
+    expect(zoneOfPickup(airportLabel('PUJ'))).toBeNull()
+    expect(zoneOfPickup(airportLabel('PUJ'), 'puerto_plata')).toBeNull()
+    expect(pickupNeedsArea(airportLabel('PUJ'))).toBe(false)
   })
 
   test('a listed place prices from its own region, or from none', () => {
@@ -184,9 +189,57 @@ describe('zoneOfPickup: what a place says beats what the guest picks', () => {
     expect(pickupNeedsArea('Riu Bachata')).toBe(false)
     expect(pickupNeedsArea('Cofresí Palm Beach & Spa Resort')).toBe(false)
     expect(pickupNeedsArea('Taino Bay Cruise Port')).toBe(false)
-    // A hotel on the ride card until Dec 10 2026 (from Punta Cana airport) is a place no list knows now.
-    expect(pickupNeedsArea('Barceló Bávaro Palace')).toBe(true)
+    // A hotel on the ride card until Dec 10 2026 (from Punta Cana airport) is a place no list knows
+    // now, and its name says it is off the north coast: since Dec 12 2026 no area is asked for it,
+    // because none could make it a pickup (lib/tour-zone-of inTownOffTheCard).
+    expect(pickupNeedsArea('Barceló Bávaro Palace')).toBe(false)
+    expect(zoneOfPickup('Barceló Bávaro Palace', 'puerto_plata')).toBeNull()
+    // Near Puerto Plata's own airport is a pickup we serve: it still asks.
+    expect(pickupNeedsArea('Villa Mar, near Gregorio Luperón airport')).toBe(true)
     expect(pickupNeedsArea('')).toBe(false)
+  })
+})
+
+// Dec 12 2026: checkout sold a typed "Hard Rock Hotel Punta Cana" with the area "Puerto Plata,
+// Sosúa & Cabarete" a tour pickup five hours from every tour; the agent tools already refused it.
+// One list of the towns off the north coast (OUT_OF_AREA) now serves both.
+describe('inTownOffTheCard: a typed place off the north coast is in no region, whatever area comes with it', () => {
+  test.each([
+    'Hard Rock Hotel & Casino Punta Cana',
+    'Barceló Bávaro Palace',
+    'Casa de Campo Resort, La Romana',
+    'Hotel in Santo Domingo',
+    'Villa Serena, Las Terrenas',
+    'Apartment in Santiago de los Caballeros',
+    'Cabaña in Jarabacoa',
+    'Hotel Higüey centro',
+    'Villa in Luperón town',
+  ])('%s', (place) => {
+    expect(inTownOffTheCard(place)).toBe(true)
+    expect(zoneOfPickup(place, 'puerto_plata')).toBeNull()
+    expect(pickupNeedsArea(place)).toBe(false)
+  })
+
+  test.each([
+    'Seaview Villa',
+    'Our Airbnb in Cabarete',
+    'Casa Linda, Sosúa',
+    'Villa Mar, near Gregorio Luperón airport',
+    'Condo at Costambar',
+  ])('%s is not off the card: its area decides', (place) => {
+    expect(inTownOffTheCard(place)).toBe(false)
+    expect(zoneOfPickup(place, 'puerto_plata')).toBe('puerto_plata')
+  })
+
+  test('a place a list knows is never read for a town: its own region decides', () => {
+    // Listed and rate-card names come first, so a hotel whose name carries a town keeps its region.
+    expect(zoneOfPickup(airportLabel('POP'), 'elsewhere')).toBe('puerto_plata')
+    expect(zoneOfPickup('Riu Bachata', 'elsewhere')).toBe('puerto_plata')
+  })
+
+  test('the agent tools read the same list', () => {
+    expect(OUT_OF_AREA.test('punta cana')).toBe(true)
+    expect(OUT_OF_AREA.test('cabarete')).toBe(false)
   })
 })
 

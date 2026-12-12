@@ -13,6 +13,7 @@
 import { createElement } from 'react'
 import OpsAlert from '@/emails/OpsAlert'
 import { sendEmail } from '@/lib/email/send'
+import { CONTACT_EMAIL } from '@/lib/region'
 import { dayLabel } from './plan'
 import { arrivesAfter, type PayeeReport, type PayoutReport, type ReportLine } from './run'
 
@@ -89,9 +90,9 @@ export function payoutSummary(r: PayoutReport): OpsMessage {
   return { subject: title, title, body, lines: lines.slice(0, 80) }
 }
 
-/** The operations inbox, as OPERATIONS_EMAIL lists it (contact@mapltours.do when unset). */
+/** The operations inbox, as OPERATIONS_EMAIL lists it (this site's own contact inbox, lib/region, when unset). */
 export function opsRecipients(env: Record<string, string | undefined> = process.env): string[] {
-  return (env.OPERATIONS_EMAIL ?? 'contact@mapltours.do').split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
+  return (env.OPERATIONS_EMAIL ?? CONTACT_EMAIL).split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
 }
 
 export async function sendOpsMessage(m: OpsMessage, dedupe: string): Promise<boolean> {

@@ -3,9 +3,11 @@ import Stripe from 'stripe'
 import { createServiceClient } from '@/lib/supabase/service'
 import {
   validateGiftAmount, giftAmountMessage, generateGiftCode, giftExpiryFrom,
-  classifyGiftBackendError, giftBackendMessage,
+  classifyGiftBackendError, giftBackendMessage, GIFT_PAYMENT_KIND,
 } from '@/lib/gift-cards'
 import { rateLimit, getIp } from '@/lib/rate-limit'
+import { paymentsReady, missingForPayments, paymentsNotReadyBody, GIFTS_NOT_READY_MESSAGE } from '@/lib/payments-ready'
+import { PAYMENT_SITE, giftPaymentDescription } from '@/lib/payment-labels'
 
 /**
  * Buy a gift card.
@@ -47,6 +49,14 @@ async function reserveCode(
 }
 
 export async function POST(req: Request) {
+  // First, before any card row or intent (Dec 12 2026): a deployment that
+  // cannot confirm the payment or email the card sells none, and says how to
+  // get one instead (lib/payments-ready).
+  if (!paymentsReady()) {
+    console.error('[gift-checkout] selling no gift card, missing:', missingForPayments().join(', '))
+    return NextResponse.json(paymentsNotReadyBody(GIFTS_NOT_READY_MESSAGE), { status: 503 })
+  }
+
   const ip = getIp(req as never)
   if (rateLimit(ip, { bucket: 'gift-checkout', max: 10, windowMs: 60_000 })) {
     return NextResponse.json({ error: 'Too many attempts. Please wait a moment.' }, { status: 429 })
@@ -117,11 +127,19 @@ export async function POST(req: Request) {
         amount: amount * 100,
         currency: 'usd',
         automatic_payment_methods: { enabled: true },
-        receipt_email: purchaserEmail || undefined,
+        // No receipt_email (Dec 12 2026): the Stripe account is MAPL Tours
+        // Jamaica's too, so Stripe's own receipt came in its name, with its
+        // support details. The buyer gets this site's receipt instead, with
+        // the code (lib/email/gift-card).
+        description: giftPaymentDescription(card.id),
+        // Our own kind, so the other site's webhook never takes this sale for
+        // one of its cards (lib/gift-cards GIFT_PAYMENT_KIND). No recipient
+        // address either: Stripe sends this metadata to both sites' webhooks,
+        // and the card row already holds it.
         metadata: {
-          kind: 'gift_card',
+          kind: GIFT_PAYMENT_KIND,
+          site: PAYMENT_SITE,
           gift_card_id: card.id,
-          recipient_email: recipientEmail,
         },
       },
       // One PaymentIntent per card row, so a double-submit cannot double-charge.

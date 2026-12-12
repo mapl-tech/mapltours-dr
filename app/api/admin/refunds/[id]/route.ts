@@ -5,6 +5,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { sendCancellationEmails, sendRefundDeclinedEmail } from '@/lib/email/cancellation'
 import { refundToGiftCard } from '@/lib/gift-redemption'
 import { removeBookingFromCalendar } from '@/lib/google-calendar'
+import { REFUND_POLICY_TAG } from '@/lib/refund-pricing'
 
 /**
  * Admin decision on a pending cancellation request.
@@ -247,7 +248,9 @@ export async function POST(req: Request, { params }: { params: { id: string } })
           metadata: {
             booking_id: booking.id,
             approved_by: user.id,
-            policy: 'flexible-48h-of-booking-less-20pct',
+            // Read from the rule itself (lib/refund-pricing), never typed: it
+            // said 20% for a week after the charge became 10% (Dec 12 2026).
+            policy: REFUND_POLICY_TAG,
           },
         },
         { idempotencyKey: `refund:${booking.id}` },

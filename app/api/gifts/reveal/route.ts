@@ -4,6 +4,8 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { activateGiftCard } from '@/lib/gift-activation'
 import { rateLimit, getIp } from '@/lib/rate-limit'
 import { requestHoldsSecret } from '@/lib/confirm-proof-server'
+import { isGiftPaymentKind } from '@/lib/gift-cards'
+import { isUuid } from '@/lib/uuid'
 
 /**
  * Show the buyer the code they just paid for.
@@ -74,10 +76,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: NO_PROOF }, { status: 403 })
   }
 
-  if (pi.metadata?.kind !== 'gift_card') {
+  // This site's own kind since Dec 12 2026, and the shared 'gift_card' before
+  // it (lib/gift-cards isGiftPaymentKind).
+  if (!isGiftPaymentKind(pi.metadata?.kind)) {
     return NextResponse.json({ error: 'That payment is not a gift card.' }, { status: 400 })
   }
-  const giftId = typeof pi.metadata?.gift_card_id === 'string' ? pi.metadata.gift_card_id : null
+  // A card id that is not a UUID is no card of ours (lib/uuid).
+  const giftId = isUuid(pi.metadata?.gift_card_id) ? pi.metadata.gift_card_id : null
   if (!giftId) {
     return NextResponse.json({ error: 'That payment is not linked to a gift card.' }, { status: 400 })
   }

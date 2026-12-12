@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { GOOGLE_OFF_MESSAGE, startGoogleSignIn } from '@/lib/google-sign-in'
 
 export type AdminSignInState = 'signed_out' | 'not_admin' | 'unavailable'
 
@@ -14,7 +15,7 @@ export type AdminSignInState = 'signed_out' | 'not_admin' | 'unavailable'
  */
 export default function AdminSignIn({ next, state, email, signedIn }: { next: string; state: AdminSignInState; email: string | null; signedIn: boolean }) {
   const [busy, setBusy] = useState<'google' | 'switch' | null>(null)
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState<false | 'failed' | 'off'>(false)
 
   async function google() {
     if (busy) return
@@ -23,14 +24,8 @@ export default function AdminSignIn({ next, state, email, signedIn }: { next: st
     const supabase = createClient()
     // Signed in with another account: sign out first, so Google asks which account to use.
     if (signedIn) { try { await supabase.auth.signOut() } catch { /* carry on */ } }
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(next)}`,
-        queryParams: { prompt: 'select_account' },
-      },
-    })
-    if (error) { setBusy(null); setFailed(true) }
+    const result = await startGoogleSignIn(supabase, next, { chooseAccount: true })
+    if (result !== 'started') { setBusy(null); setFailed(result) }
   }
 
   async function useAnother() {
@@ -53,7 +48,7 @@ export default function AdminSignIn({ next, state, email, signedIn }: { next: st
       {state === 'unavailable' && (
         <p className="adm-note adm-note--bad" role="alert">The admin check could not be made just now. Wait a minute, then reload this page.</p>
       )}
-      {failed && <p className="adm-note adm-note--bad" role="alert">Google sign-in did not start. Try again in a moment.</p>}
+      {failed && <p className="adm-note adm-note--bad" role="alert">{failed === 'off' ? GOOGLE_OFF_MESSAGE : 'Google sign-in did not start. Try again in a moment.'}</p>}
       <button type="button" className="adm-btn adm-signin-google" onClick={google} aria-disabled={busy ? true : undefined} aria-busy={busy === 'google' || undefined}>
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />

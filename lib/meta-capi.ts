@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { bookingRef } from './dispatch'
 import { readMetaIds } from './attribution'
 import { matchFields } from './meta-match'
-import { SITE_HOST, SITE_ORIGIN } from './region'
+import { ANALYTICS, SITE_HOST, SITE_ORIGIN } from './region'
 
 /** A page of this site, www or not. */
 const OUR_PAGE = new RegExp(`^https://(www\\.)?${SITE_HOST.replace(/\./g, '\\.')}/`)
@@ -42,8 +42,9 @@ const OUR_PAGE = new RegExp(`^https://(www\\.)?${SITE_HOST.replace(/\./g, '\\.')
  *
  * Never throws, never blocks fulfilment: the webhook awaits it with a short
  * timeout and carries on whatever happens. Dormant until META_PIXEL_ID and
- * META_CAPI_TOKEN are set, so it is a no-op in every environment that has not
- * been given the token.
+ * META_CAPI_TOKEN are set and the pixel is this site's own (thisSitesPixel,
+ * lib/region ANALYTICS), so it is a no-op in every environment that has not
+ * been given this site's token.
  */
 export interface PurchaseBookingRow {
   id: string
@@ -89,13 +90,32 @@ function metaClickId(attr: Record<string, unknown>): string | undefined {
   return `fb.1.${stamp}.${fbclid}`
 }
 
+/**
+ * The Meta dataset the server may report to: this site's own pixel and no other (Dec 12 2026).
+ *
+ * The two variables alone used to decide, and the machine this site is built on holds MAPL Tours
+ * Jamaica's (.env.local): a Stripe event forwarded to the dev server, or the pair copied to Netlify,
+ * would have counted Dominican bookings in Jamaica's dataset and filled its ad audiences with them.
+ * So an event goes only when this site has a pixel of its own (lib/region ANALYTICS, null until the
+ * owner opens one) and META_PIXEL_ID is that pixel. The browser pixel already follows the same id
+ * (components/Trackers).
+ */
+function thisSitesPixel(): { pixelId: string; token: string } | { skipped: string } {
+  const pixelId = process.env.META_PIXEL_ID
+  const token = process.env.META_CAPI_TOKEN
+  if (!pixelId || !token) return { skipped: 'META_PIXEL_ID/META_CAPI_TOKEN not set' }
+  if (!ANALYTICS.metaPixel) return { skipped: 'no Meta pixel for this site yet (lib/region ANALYTICS)' }
+  if (pixelId !== ANALYTICS.metaPixel) return { skipped: 'META_PIXEL_ID is not this site\'s pixel (lib/region ANALYTICS)' }
+  return { pixelId, token }
+}
+
 export function buildPurchaseEvent(
   b: PurchaseBookingRow,
   nowMs: number = Date.now(),
 ): { url: string; body: Record<string, unknown> } | { skipped: string } {
-  const pixelId = process.env.META_PIXEL_ID
-  const token = process.env.META_CAPI_TOKEN
-  if (!pixelId || !token) return { skipped: 'META_PIXEL_ID/META_CAPI_TOKEN not set' }
+  const pixel = thisSitesPixel()
+  if ('skipped' in pixel) return pixel
+  const { pixelId, token } = pixel
 
   const value = b.total_paid == null || b.total_paid === '' ? NaN : Number(b.total_paid)
   if (!Number.isFinite(value) || value < 0) return { skipped: 'no total_paid' }
@@ -238,9 +258,9 @@ export function buildLeadEvent(
   i: LeadInput,
   nowMs: number = Date.now(),
 ): { url: string; body: Record<string, unknown> } | { skipped: string } {
-  const pixelId = process.env.META_PIXEL_ID
-  const token = process.env.META_CAPI_TOKEN
-  if (!pixelId || !token) return { skipped: 'META_PIXEL_ID/META_CAPI_TOKEN not set' }
+  const pixel = thisSitesPixel()
+  if ('skipped' in pixel) return pixel
+  const { pixelId, token } = pixel
   if (!/^[\w-]{8,64}$/.test(i.eventId)) return { skipped: 'no event id' }
   const em = hashedEmail(i.email)
   if (!em) return { skipped: 'no email to match on' }

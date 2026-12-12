@@ -24,6 +24,8 @@ const state = vi.hoisted(() => ({
   emailOpts: [] as Array<Record<string, unknown> | undefined>,
   bookingUpdates: [] as Array<Record<string, unknown>>,
   refundCreate: (async () => ({ id: 're_1' })) as () => Promise<unknown>,
+  /** What each refund was created with. */
+  refundParams: [] as Array<Record<string, unknown>>,
   refundList: (async () => ({ data: [] })) as () => Promise<unknown>,
   giftCredited: true,
   calendar: (async () => ({ ok: true })) as (id: string) => Promise<{ ok: boolean; reason?: string }>,
@@ -35,7 +37,7 @@ vi.mock('stripe', () => ({
       retrieve: async () => ({ latest_charge: { amount_captured: 15000, amount_refunded: 0 } }),
     }
     refunds = {
-      create: () => state.refundCreate(),
+      create: (params: Record<string, unknown>) => { state.refundParams.push(params); return state.refundCreate() },
       list: () => state.refundList(),
     }
   },
@@ -109,6 +111,7 @@ beforeEach(() => {
   state.emailOpts = []
   state.bookingUpdates = []
   state.refundCreate = async () => ({ id: 're_1' })
+  state.refundParams = []
   state.refundList = async () => ({ data: [] })
   state.giftCredited = true
   state.calendar = async () => ({ ok: true })
@@ -231,5 +234,21 @@ describe('the calendar never gates the refund', () => {
       expect.stringContaining('calendar event NOT removed'),
       expect.objectContaining({ booking: ID }),
     )
+  })
+})
+
+// Dec 12 2026: the refund's Stripe metadata had "less-20pct" typed, the charge
+// until Dec 5, so every refund since told the Dashboard (and any dispute
+// evidence drawn from it) a charge the guest was never asked to pay.
+describe('the policy a refund names in Stripe is read from the rule', () => {
+  test('the window and the charge are the ones lib/refund-pricing holds today', async () => {
+    const { ADMIN_CHARGE_PERCENT, CANCELLATION_WINDOW_HOURS, REFUND_POLICY_TAG } = await import('../../lib/refund-pricing')
+    const res = await decide('approve')
+    expect(res.status).toBe(200)
+    expect(state.refundParams).toHaveLength(1)
+    const metadata = state.refundParams[0].metadata as Record<string, string>
+    expect(metadata).toMatchObject({ booking_id: ID, approved_by: 'admin-1' })
+    expect(metadata.policy).toBe(REFUND_POLICY_TAG)
+    expect(metadata.policy).toBe(`flexible-${CANCELLATION_WINDOW_HOURS}h-of-booking-less-${ADMIN_CHARGE_PERCENT}`)
   })
 })

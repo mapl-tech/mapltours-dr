@@ -1,4 +1,4 @@
-import { COUNTRY } from '../region'
+import { COUNTRY, CONTACT_EMAIL } from '../region'
 import { createServiceClient } from '@/lib/supabase/service'
 import { sendEmail, operatorAlertRecipients } from '@/lib/email/send'
 import { claimEmailChannel, releaseEmailChannel } from '@/lib/email/claim'
@@ -30,8 +30,10 @@ const CUSTOMER_CHANNEL = 'cancellation_email_sent_at'
 const OPS_CHANNEL = 'ops_cancellation_email_sent_at'
 
 // Same distribution list as booking alerts. Kept in sync deliberately: ops
-// needs cancellations at the same addresses that receive the bookings.
-const OPS_RECIPIENTS_DEFAULT = ['contact@mapltours.do', 'collinsadventuretours@gmail.com']
+// needs cancellations at the same addresses that receive the bookings. Unset,
+// this site's own contact inbox alone (Dec 12 2026): the fork's default also
+// named MAPL Tours Jamaica's tour operator.
+const OPS_RECIPIENTS_DEFAULT = [CONTACT_EMAIL]
 
 function resolveOpsRecipients(): string[] {
   const raw = process.env.OPERATIONS_EMAIL

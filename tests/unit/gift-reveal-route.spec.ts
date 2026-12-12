@@ -9,7 +9,9 @@ import { NextRequest } from 'next/server'
  */
 
 const SECRET = 'pi_gift123_secret_abcDEF456'
-const state = vi.hoisted(() => ({ created: 0, status: 'succeeded' as string, kind: 'gift_card', fail: null as null | { type: string } }))
+// A card id as the database makes them: a UUID. Since Dec 12 2026 nothing else is looked up (lib/uuid).
+const CARD_ID = '6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b'
+const state = vi.hoisted(() => ({ created: 0, status: 'succeeded' as string, kind: 'do_gift_card', cardId: '', fail: null as null | { type: string } }))
 
 vi.mock('stripe', () => ({
   default: class {
@@ -18,7 +20,7 @@ vi.mock('stripe', () => ({
         if (state.fail) throw Object.assign(new Error('stripe'), state.fail)
         return {
           id, status: state.status, created: state.created, client_secret: SECRET,
-          metadata: { kind: state.kind, gift_card_id: 'g1' },
+          metadata: { kind: state.kind, gift_card_id: state.cardId },
         }
       },
     }
@@ -53,7 +55,8 @@ const reveal = (cookie?: string) =>
 beforeEach(() => {
   state.created = Math.floor(Date.now() / 1000) - 60
   state.status = 'succeeded'
-  state.kind = 'gift_card'
+  state.kind = 'do_gift_card'
+  state.cardId = CARD_ID
   state.fail = null
 })
 
@@ -62,6 +65,32 @@ describe('the gift code reveal', () => {
     const res = await reveal(addProof('', SECRET))
     expect(res.status).toBe(200)
     expect(await res.json()).toMatchObject({ ready: true, code: 'MAPL-ACDE-FHJK' })
+  })
+
+  // Dec 12 2026: this site's gift intents carry a kind of their own, so the other site sharing the
+  // Stripe account never takes them for its cards; a card bought before then still carries the
+  // shared 'gift_card' and must still show its code.
+  test.each(['do_gift_card', 'gift_card'])('a %s payment is a gift card', async (kind) => {
+    state.kind = kind
+    const res = await reveal(addProof('', SECRET))
+    expect(res.status).toBe(200)
+    expect(await res.json()).toMatchObject({ ready: true, code: 'MAPL-ACDE-FHJK' })
+  })
+
+  test('any other payment, even with proof, is not a gift card', async () => {
+    state.kind = 'tour'
+    const res = await reveal(addProof('', SECRET))
+    expect(res.status).toBe(400)
+    expect((await res.json()).error).toBe('That payment is not a gift card.')
+  })
+
+  test('a card id that is not a UUID is no card of ours: nothing is looked up or shown', async () => {
+    state.cardId = 'g1'
+    const res = await reveal(addProof('', SECRET))
+    expect(res.status).toBe(400)
+    const body = await res.json()
+    expect(body.code).toBeUndefined()
+    expect(body.error).toBe('That payment is not linked to a gift card.')
   })
 
   test('a payment id alone reveals nothing: no code, no recipient', async () => {

@@ -23,7 +23,7 @@ type Row = Record<string, unknown>
 const db = vi.hoisted(() => ({
   tables: {} as Record<string, Record<string, unknown>[]>,
   seq: 0,
-  intents: new Map<string, { id: string; client_secret: string; status: string; amount: number; metadata: Record<string, string> }>(),
+  intents: new Map<string, { id: string; client_secret: string; status: string; amount: number; metadata: Record<string, string>; description?: string; receipt_email?: string }>(),
   idem: new Map<string, string>(),
   /** Every intent the route asked Stripe to cancel (and Stripe accepted). */
   canceled: [] as string[],
@@ -65,6 +65,8 @@ vi.mock('stripe', () => {
           status: 'requires_payment_method',
           amount: Number(params.amount),
           metadata: { ...(params.metadata as Record<string, string>) },
+          description: params.description as string | undefined,
+          receipt_email: params.receipt_email as string | undefined,
         }
         db.intents.set(id, pi)
         if (key) db.idem.set(key, id)
@@ -242,6 +244,20 @@ beforeEach(() => {
   db.onCreate = null
   db.failUpdate = null
   db.items.clear()
+})
+
+// Dec 12 2026: the Stripe account is shared with MAPL Tours Jamaica, so its
+// Dashboard lists both sites' payments side by side (lib/payment-labels).
+describe('POST /api/transfers/checkout: the intent says which site and booking it is for', () => {
+  it('carries the site and a description naming the brand and the booking ref, and asks Stripe for no receipt', async () => {
+    const res = await post(order(2))
+    const data = await res.json()
+    expect(res.status).toBe(200)
+    const pi = intentOf(data.bookingId)
+    expect(pi.metadata).toMatchObject({ site: 'mapltours.do', booking_id: data.bookingId, booking_type: 'transfer' })
+    expect(pi.description).toBe(`MAPL Tours Dominican Republic MAPL-${String(data.bookingId).slice(0, 8).toUpperCase()}`)
+    expect(pi.receipt_email).toBeUndefined()
+  })
 })
 
 describe('POST /api/transfers/checkout: supersedeBookingId', () => {

@@ -17,6 +17,25 @@ export const GIFT_MAX = 1000
 export const GIFT_VALID_MONTHS = 24
 
 /**
+ * metadata.kind on this site's gift card PaymentIntents (Dec 12 2026).
+ *
+ * The Stripe account is shared with MAPL Tours Jamaica, and Stripe sends every event in it to both
+ * sites' webhooks. Jamaica's webhook treats any intent of kind 'gift_card' as one of its own cards,
+ * finds none, and answers 500, so Stripe retried each of this site's gift sales against it for three
+ * days. A kind of our own keeps our sales out of that branch without touching Jamaica's code.
+ */
+export const GIFT_PAYMENT_KIND = 'do_gift_card'
+
+/**
+ * A gift card purchase, as this site's webhook and code reveal read it: our own kind, or the shared
+ * 'gift_card' this site minted until Dec 12 2026. A card of either kind that is not in this site's
+ * database is the other site's, and the webhook acknowledges it.
+ */
+export function isGiftPaymentKind(kind: unknown): boolean {
+  return kind === GIFT_PAYMENT_KIND || kind === 'gift_card'
+}
+
+/**
  * Alphabet with no confusable pair intact. For each look-alike pair at most
  * ONE member survives: O/0 and I/1 and S/5 are dropped entirely, B and Z and
  * G are dropped so 8, 2 and 6 are unambiguous. Codes get read aloud, dictated

@@ -92,3 +92,44 @@ describe('no Jamaica copy ships on the Dominican site', () => {
     expect('a ride to Negril or Ocho Rios'.match(TERMS)).toEqual(['Negril', 'Ocho Rios'])
   })
 })
+
+/**
+ * No inbox outside this site's own may be written into the source that ships (Dec 12 2026).
+ *
+ * The fork's default operations list, in three files (the Stripe webhook, lib/email/booking and
+ * lib/email/cancellation), still named MAPL Tours Jamaica's tour operator's personal inbox, so any
+ * deployment without OPERATIONS_EMAIL mailed a Dominican guest's name, phone and hotel to Jamaica.
+ * An inbox the site mails is either this site's own (lib/region CONTACT_EMAIL) or set in the
+ * environment (OPERATIONS_EMAIL, DRIVER_NOTIFY_EMAIL, TOUR_OPERATOR_EMAIL), never typed:
+ *  - that operator's inbox may not appear anywhere, comments included;
+ *  - no personal Gmail address may appear in what runs. Comments are read past, as above: a few
+ *    explain real bugs with an example address (lib/pg-like, lib/contact-spam).
+ */
+const JAMAICA_OPERATOR_INBOX = /collinsadventuretours/i
+/** Every personal Gmail address in a text. A fresh expression each call: a shared global one keeps its place. */
+const personalInboxes = (text: string): string[] => text.match(/[A-Z0-9._%+-]+@(?:gmail|googlemail)\.com\b/gi) ?? []
+
+describe('no inbox but this site\'s own ships in the source', () => {
+  const files = DIRS.flatMap((dir) => walk(path.join(ROOT, dir)))
+
+  test('MAPL Tours Jamaica\'s tour operator\'s inbox is nowhere, comments included', () => {
+    const hits = files.filter((f) => JAMAICA_OPERATOR_INBOX.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(ROOT, f))
+    expect(hits).toEqual([])
+  })
+
+  test('no personal Gmail address in what runs', () => {
+    const hits = files.flatMap((f) => personalInboxes(copyOf(f)).map((m) => `${path.relative(ROOT, f)}: ${m}`))
+    expect(hits).toEqual([])
+  })
+
+  test('the scan would catch one', () => {
+    expect(files.length).toBeGreaterThan(300)
+    expect(personalInboxes("const OPS = ['ops@gmail.com']")).toEqual(['ops@gmail.com'])
+    expect(personalInboxes('to: "Someone.Else@GoogleMail.com"')).toEqual(['Someone.Else@GoogleMail.com'])
+    expect(personalInboxes('contact@mapltours.do')).toEqual([])
+    expect(JAMAICA_OPERATOR_INBOX.test("'someone.collinsadventuretours@example.com'")).toBe(true)
+    // A comment is read past, as everywhere in this file: lib/pg-like explains a real bug with one.
+    expect(personalInboxes(copyOf(path.join(ROOT, 'lib/pg-like.ts')))).toEqual([])
+    expect(personalInboxes(fs.readFileSync(path.join(ROOT, 'lib/pg-like.ts'), 'utf8')).length).toBeGreaterThan(0)
+  })
+})

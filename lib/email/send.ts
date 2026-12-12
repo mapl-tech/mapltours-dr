@@ -1,6 +1,7 @@
 import { createHash } from 'crypto'
 import { Resend } from 'resend'
 import { render } from '@react-email/render'
+import { BRAND, CONTACT_EMAIL } from '@/lib/region'
 
 /**
  * Thin Resend wrapper used by every transactional email in the app.
@@ -12,8 +13,9 @@ import { render } from '@react-email/render'
  */
 
 // The brand in full (Dec 12 2026; "MAPL Tours" until then, the sister site's sender name too).
-const FROM_FALLBACK = 'MAPL Tours Dominican Republic <contact@mapltours.do>'
-const REPLY_TO_FALLBACK = 'contact@mapltours.do'
+// Both read from lib/region, the one place the site's own inbox is written.
+const FROM_FALLBACK = `${BRAND} <${CONTACT_EMAIL}>`
+const REPLY_TO_FALLBACK = CONTACT_EMAIL
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -397,13 +399,13 @@ export function operatorAlertRecipients(ops: string[], kind: AlertKind = 'transf
  * number, and he should see exactly what the guest was told.
  */
 export function confirmationBcc(guestEmail?: string | null): string[] {
-  const ops = list(process.env.OPERATIONS_EMAIL ?? 'contact@mapltours.do')
+  const ops = list(process.env.OPERATIONS_EMAIL ?? CONTACT_EMAIL)
   const guest = (guestEmail ?? '').toLowerCase()
   return Array.from(new Set(ops.map((e) => e.toLowerCase()))).filter((e) => e !== guest)
 }
 
 export function opsBcc(guestEmail?: string | null, extra?: (string | null | undefined)[]): string[] {
-  const ops = list(process.env.OPERATIONS_EMAIL ?? 'contact@mapltours.do')
+  const ops = list(process.env.OPERATIONS_EMAIL ?? CONTACT_EMAIL)
 
   const notify = list(process.env.DRIVER_NOTIFY_EMAIL)
   const allowed = list(process.env.DRIVER_ALLOWED_EMAILS)

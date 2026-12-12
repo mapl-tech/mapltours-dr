@@ -29,6 +29,8 @@ import { hashTransferCart as hashCart } from '@/lib/transfer-cart-hash'
 import { withConfirmProof } from '@/lib/confirm-proof-server'
 import { departureFlightRecord } from '@/lib/ride-times'
 import { verifyPlaceForRide, type VerifiedPlace } from '@/lib/unlisted-place-server'
+import { paymentsReady, missingForPayments, paymentsNotReadyBody } from '@/lib/payments-ready'
+import { PAYMENT_SITE, bookingPaymentDescription } from '@/lib/payment-labels'
 
 /**
  * Transfers checkout, sibling of /api/checkout, with the same hardening:
@@ -130,6 +132,15 @@ async function checkout(request: NextRequest) {
   let bookingIdOut: string | null = null
   try {
     reqId = crypto.randomBytes(6).toString('hex')
+
+    // First, before any row or intent (Dec 12 2026): a deployment that cannot
+    // confirm a payment or send the confirmation takes no money, and says how
+    // to book instead (lib/payments-ready). The AI assistants' payment tool
+    // books through this route, so it is held here too.
+    if (!paymentsReady()) {
+      console.error('[transfers/checkout]', reqId, 'taking no payment, missing:', missingForPayments().join(', '))
+      return NextResponse.json({ ...paymentsNotReadyBody(), requestId: reqId }, { status: 503 })
+    }
 
     if (rateLimit(getIp(request), { windowMs: 60_000, max: 10, bucket: 'transfers-checkout' })) {
       return NextResponse.json(
@@ -1190,7 +1201,12 @@ async function checkout(request: NextRequest) {
       amount: chargeCents,
       currency: 'usd',
       automatic_payment_methods: { enabled: true },
+      // The Stripe account is shared with MAPL Tours Jamaica (Dec 12 2026), so
+      // every intent says which site and which booking it is for, in the
+      // Dashboard and in a refund made there by hand (lib/payment-labels).
+      description: bookingPaymentDescription(bookingId!),
       metadata: {
+        site: PAYMENT_SITE,
         booking_id: bookingId!,
         booking_type: 'transfer',
         item_count: String(priced.length),

@@ -4,7 +4,8 @@ import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest'
 // reading and sending tested. Never MAPL Tours Jamaica's (tests/unit/region.spec.ts).
 vi.mock('../../lib/region', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/region')>()),
-  ANALYTICS: { ga4: 'G-TEST0STREAM', googleAds: null, metaPixel: null, hotjar: null },
+  // A stand-in pixel too (Dec 12 2026): the server reports only to this site's own (lib/meta-capi).
+  ANALYTICS: { ga4: 'G-TEST0STREAM', googleAds: null, metaPixel: '1000000000000055', hotjar: null },
 }))
 import {
   attributionLabel,
@@ -674,7 +675,9 @@ describe('readers of bookings.attribution ignore every first_* key', () => {
   afterEach(() => { vi.unstubAllEnvs() })
 
   test('the Meta Conversions API event is identical, and first_fbclid never becomes fbc', () => {
-    vi.stubEnv('META_PIXEL_ID', '1234567890')
+    // The server reports only to this site's own pixel (lib/meta-capi, Dec 12 2026): the stand-in
+    // pixel of this file's lib/region mock.
+    vi.stubEnv('META_PIXEL_ID', '1000000000000055')
     vi.stubEnv('META_CAPI_TOKEN', 'test-token')
     const before = buildPurchaseEvent(row(LAST_TOUCH), NOW)
     const after = buildPurchaseEvent(row({ ...LAST_TOUCH, ...FIRST_TOUCH }), NOW)

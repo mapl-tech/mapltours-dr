@@ -27,7 +27,8 @@ const ENV_FILE = path.join(ROOT, '.env.local')
 const NAME = 'MAPL Tours Dominican Republic'
 const REGION = 'us-east-1'
 const JAMAICA_REF = 'eybeezhvuokziyczkkkl'
-const SITE = 'https://mapltours.do'
+// The live domain (Dec 12 2026): the owner attached mapltoursdr.com to the Netlify site; mapltours.do is not registered.
+const SITE = 'https://mapltoursdr.com'
 const API = 'https://api.supabase.com/v1'
 
 function readEnv() {
@@ -138,7 +139,10 @@ console.log(`Migrations: ${applied} applied now, ${files.length} in all.`)
 // booking-ownership rule depends on it: CLAUDE-jamaica, "mailer_autoconfirm is off").
 await api('PATCH', `/projects/${ref}/config/auth`, {
   site_url: SITE,
-  uri_allow_list: [`${SITE}/**`, 'https://www.mapltours.do/**', 'http://localhost:3000/**', 'http://localhost:3200/**'].join(','),
+  // The live domain and its www, the Netlify site and its previews, and the two local dev ports. Only domains we
+  // hold: a return address on a domain anyone could register would hand them sign-in codes (mapltours.do came
+  // out on Dec 12 2026 for that reason; it is not registered).
+  uri_allow_list: [`${SITE}/**`, 'https://www.mapltoursdr.com/**', 'https://mapltours-dr.netlify.app/**', 'https://*--mapltours-dr.netlify.app/**', 'http://localhost:3000/**', 'http://localhost:3200/**'].join(','),
   mailer_autoconfirm: false,
   external_email_enabled: true,
 })

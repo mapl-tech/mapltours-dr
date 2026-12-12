@@ -46,6 +46,14 @@ export const ADMIN_CHARGE_PERCENT = `${Math.round(ADMIN_CHARGE_RATE * 100)}%`
 export const CANCELLATION_WINDOW_HOURS = 48
 
 /**
+ * The policy an approved refund names in its Stripe metadata: "flexible-48h-of-booking-less-10%".
+ * Built from the two numbers above (Dec 12 2026). The admin refund route had typed
+ * "less-20pct", the charge until Dec 5, so every refund since then told the Dashboard, and any
+ * dispute evidence drawn from it, a charge the guest was never asked to pay.
+ */
+export const REFUND_POLICY_TAG = `flexible-${CANCELLATION_WINDOW_HOURS}h-of-booking-less-${ADMIN_CHARGE_PERCENT}`
+
+/**
  * The cancellation promise, in the guest's words, derived from the numbers
  * above so the microcopy and the rule can never disagree.
  *

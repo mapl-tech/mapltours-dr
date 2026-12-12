@@ -50,6 +50,9 @@ const state = vi.hoisted(() => ({
   cancellationResult: { customer: 'sent', ops: 'sent' } as { customer: string; ops: string },
   calendarSynced: [] as string[],
   calendarRemoved: [] as string[],
+  /** Gift card ids the handler asked to activate, and whether the fake says the card was delivered. */
+  giftActivated: [] as string[],
+  giftDelivered: true,
 }))
 
 const db = vi.hoisted(() => ({
@@ -61,6 +64,8 @@ const db = vi.hoisted(() => ({
   beforeUpdate: null as null | ((table: string, patch: Record<string, unknown>) => Promise<void>),
   /** Every table the handler opened, in order. */
   froms: [] as string[],
+  /** A table whose reads answer a database error, as an outage would. */
+  failRead: null as string | null,
 }))
 
 // This site has no default driver (lib/dispatch DEFAULT_DRIVER is null: our ride partner names each
@@ -95,7 +100,9 @@ vi.mock('@/lib/google-calendar', () => ({
   syncBookingToCalendar: async (b: { id: string }) => { state.calendarSynced.push(b.id); return { ok: true } },
   removeBookingFromCalendar: async (id: string) => { state.calendarRemoved.push(id); return { ok: true } },
 }))
-vi.mock('@/lib/gift-activation', () => ({ activateGiftCard: async () => ({ delivered: true }) }))
+vi.mock('@/lib/gift-activation', () => ({
+  activateGiftCard: async (id: string) => { state.giftActivated.push(id); return { delivered: state.giftDelivered } },
+}))
 vi.mock('@/lib/gift-redemption', () => ({
   settleGiftClaim: async (_s: unknown, id: string) => { state.settled.push(id) },
   releaseGiftClaim: async (_s: unknown, id: string) => { state.released.push(id) },
@@ -131,12 +138,21 @@ function atom(expr: string): Pred {
   if (op === 'is') return (r) => (r[col] ?? null) === val
   throw new Error(`fake PostgREST: unsupported or() operator ${op}`)
 }
+// These columns are uuid in the real database, and Postgres refuses to compare
+// one with text that is not a UUID (22P02). The fake does the same (Dec 12
+// 2026), so a handler that looks up whatever an event's metadata names fails
+// here as it would in production.
+const UUID_COLUMNS: Record<string, string[]> = { bookings: ['id'], gift_cards: ['id'] }
+const UUID_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 function builder(table: string) {
   const rows = (db.tables[table] ??= [])
   const preds: Pred[] = []
   let op: 'select' | 'update' | 'delete' = 'select'
   let patch: Row = {}
-  const run = async () => {
+  let notUuid: string | null = null
+  const run = async (): Promise<{ data: Row[]; error: { code?: string; message: string } | null }> => {
+    if (notUuid !== null) return { data: [], error: { code: '22P02', message: `invalid input syntax for type uuid: "${notUuid}"` } }
+    if (op === 'select' && db.failRead === table) return { data: [], error: { code: '08006', message: 'connection failure' } }
     if (op === 'update' && db.beforeUpdate) await db.beforeUpdate(table, patch)
     // Matched at run time, not build time: a concurrent write that landed
     // while this query was queued is visible, exactly as in Postgres.
@@ -154,7 +170,10 @@ function builder(table: string) {
     select: ch(() => {}),
     update: ch((p: never) => { op = 'update'; patch = { ...(p as Row) } }),
     delete: ch(() => { op = 'delete' }),
-    eq: ch((c: never, v: never) => preds.push((r) => String(r[c]) === String(v))),
+    eq: ch((c: never, v: never) => {
+      if ((UUID_COLUMNS[table] ?? []).includes(String(c)) && !UUID_SHAPE.test(String(v))) notUuid = String(v)
+      preds.push((r) => String(r[c]) === String(v))
+    }),
     neq: ch((c: never, v: never) => preds.push((r) => String(r[c]) !== String(v))),
     in: ch((c: never, v: never) => preds.push((r) => (v as unknown[]).map(String).includes(String(r[c])))),
     is: ch((c: never, v: never) => preds.push((r) => (r[c] ?? null) === v)),
@@ -169,8 +188,8 @@ function builder(table: string) {
     }),
     order: ch(() => {}),
     limit: ch(() => {}),
-    maybeSingle: async () => { const r = await run(); return { data: r.data[0] ?? null, error: null } },
-    single: async () => { const r = await run(); return { data: r.data[0] ?? null, error: r.data[0] ? null : { message: 'no row' } } },
+    maybeSingle: async () => { const r = await run(); return { data: r.error ? null : r.data[0] ?? null, error: r.error } },
+    single: async () => { const r = await run(); return { data: r.data[0] ?? null, error: r.error ?? (r.data[0] ? null : { message: 'no row' }) } },
     then: (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) => run().then(ok, err),
   })
   return b
@@ -277,6 +296,9 @@ beforeEach(() => {
   state.cancellationResult = { customer: 'sent', ops: 'sent' }
   state.calendarSynced.length = 0
   state.calendarRemoved.length = 0
+  state.giftActivated.length = 0
+  state.giftDelivered = true
+  db.failRead = null
 })
 afterEach(() => { vi.useRealTimers() })
 afterAll(() => {
@@ -634,5 +656,100 @@ describe('stripe webhook: the default driver', () => {
     // The ride is still confirmed to the guest and to the operator; dispatch names the driver later.
     expect(guestConfirmations()).toHaveLength(1)
     expect(operatorAlerts()).toHaveLength(1)
+  })
+})
+
+// Dec 12 2026: the Stripe account is shared with MAPL Tours Jamaica, and Stripe
+// sends every event in it to both sites' webhooks. An event this site never
+// caused is acknowledged and left alone: a 500 makes Stripe retry it for three
+// days and email the owner that the endpoint is failing.
+describe('stripe webhook: the other site\'s payments, in the shared Stripe account', () => {
+  const GIFT_ID = '3b9a7c1e-5d2f-4a6b-8c0d-1e2f3a4b5c6d'
+  const OTHER_SITES_GIFT = '7e6d5c4b-3a29-4180-9f7e-6d5c4b3a2918'
+  const giftIntent = (kind: string, giftId: string) =>
+    intent('pi_gift', { metadata: { kind, gift_card_id: giftId }, amount: 10000, amount_received: 10000 })
+
+  it.each(['gift_card', 'do_gift_card'])('a %s sale of a card this site never sold is acknowledged, and nothing is activated or sent', async (kind) => {
+    db.tables.gift_cards = [{ id: GIFT_ID, status: 'pending' }]
+    const res = await POST(delivery('payment_intent.succeeded', giftIntent(kind, OTHER_SITES_GIFT)))
+    expect(res.status).toBe(200)
+    expect(state.giftActivated).toEqual([])
+    expect(db.writes).toHaveLength(0)
+    expect(state.emails).toHaveLength(0)
+  })
+
+  it('a card id that is not a UUID is acknowledged without being looked up', async () => {
+    const res = await POST(delivery('payment_intent.succeeded', giftIntent('gift_card', 'gc_from_elsewhere')))
+    expect(res.status).toBe(200)
+    expect(db.froms).not.toContain('gift_cards')
+    expect(state.giftActivated).toEqual([])
+  })
+
+  it.each(['gift_card', 'do_gift_card'])('this site\'s own %s card is still activated and delivered', async (kind) => {
+    db.tables.gift_cards = [{ id: GIFT_ID, status: 'pending' }]
+    const res = await POST(delivery('payment_intent.succeeded', giftIntent(kind, GIFT_ID)))
+    expect(res.status).toBe(200)
+    expect(state.giftActivated).toEqual([GIFT_ID])
+  })
+
+  it('this site\'s own card whose delivery failed still asks Stripe to retry', async () => {
+    db.tables.gift_cards = [{ id: GIFT_ID, status: 'pending' }]
+    state.giftDelivered = false
+    const res = await POST(delivery('payment_intent.succeeded', giftIntent('do_gift_card', GIFT_ID)))
+    expect(res.status).toBe(500)
+    expect(state.giftActivated).toEqual([GIFT_ID])
+  })
+
+  it('a card lookup that errors is never read as "not ours": Stripe retries', async () => {
+    db.tables.gift_cards = [{ id: GIFT_ID, status: 'pending' }]
+    db.failRead = 'gift_cards'
+    const res = await POST(delivery('payment_intent.succeeded', giftIntent('do_gift_card', GIFT_ID)))
+    expect(res.status).toBe(500)
+    expect(state.giftActivated).toEqual([])
+  })
+
+  it.each(['payment_intent.succeeded', 'payment_intent.payment_failed', 'payment_intent.canceled'])(
+    '%s naming a booking id that is not a UUID is acknowledged, and no booking is touched',
+    async (type) => {
+      seedBooking({ status: 'pending', stripe_payment_id: 'pi_current' })
+      const res = await POST(delivery(type, intent('pi_elsewhere', { metadata: { booking_id: 'MAPL-1234', booking_type: 'tour' } })))
+      expect(res.status).toBe(200)
+      expect(booking()).toMatchObject({ status: 'pending', stripe_payment_id: 'pi_current' })
+      expect(db.writes).toHaveLength(0)
+      expect(state.emails).toHaveLength(0)
+    },
+  )
+
+  it('a refund whose charge names a booking id that is not a UUID is acknowledged, and no booking is touched', async () => {
+    seedBooking({ status: 'paid', stripe_payment_id: 'pi_current' })
+    const res = await POST(delivery('charge.refunded', {
+      id: 'ch_elsewhere', object: 'charge', refunded: true, amount: 5000, amount_refunded: 5000,
+      payment_intent: 'pi_elsewhere', metadata: { booking_id: 'R-9' },
+    }))
+    expect(res.status).toBe(200)
+    expect(booking()).toMatchObject({ status: 'paid', stripe_payment_id: 'pi_current' })
+    // The refund's own intent is looked for (and matches nothing); no write lands.
+    expect(db.writes.filter((w) => w.matched.length > 0)).toHaveLength(0)
+    expect(state.cancellations).toHaveLength(0)
+  })
+})
+
+// Dec 12 2026: the fork's default list also named MAPL Tours Jamaica's tour
+// operator, so a deployment without OPERATIONS_EMAIL mailed a Dominican guest's
+// name, phone and hotel to Jamaica.
+describe('stripe webhook: the operator alert with no OPERATIONS_EMAIL set', () => {
+  it('goes to this site\'s own contact inbox alone', async () => {
+    const saved = process.env.OPERATIONS_EMAIL
+    delete process.env.OPERATIONS_EMAIL
+    try {
+      seedBooking()
+      const res = await POST(delivery('payment_intent.succeeded', intent('pi_current')))
+      expect(res.status).toBe(200)
+      const alerts = operatorAlerts()
+      expect(alerts).toHaveLength(1)
+      expect(alerts[0].to).toEqual(['contact@mapltours.do'])
+    } finally {
+      process.env.OPERATIONS_EMAIL = saved
+    }
   })
 })

@@ -27,7 +27,7 @@ type Row = Record<string, unknown>
 const db = vi.hoisted(() => ({
   tables: {} as Record<string, Record<string, unknown>[]>,
   seq: 0,
-  intents: new Map<string, { id: string; client_secret: string; status: string; amount: number; metadata: Record<string, string> }>(),
+  intents: new Map<string, { id: string; client_secret: string; status: string; amount: number; metadata: Record<string, string>; description?: string; receipt_email?: string }>(),
   idem: new Map<string, string>(),
   /** Every intent the route asked Stripe to cancel (and Stripe accepted). */
   canceled: [] as string[],
@@ -69,6 +69,8 @@ vi.mock('stripe', () => {
           status: 'requires_payment_method',
           amount: Number(params.amount),
           metadata: { ...(params.metadata as Record<string, string>) },
+          description: params.description as string | undefined,
+          receipt_email: params.receipt_email as string | undefined,
         }
         db.intents.set(id, pi)
         if (key) db.idem.set(key, id)
@@ -462,6 +464,20 @@ describe('POST /api/checkout: the liability waiver', () => {
     const res = await post({ amount: total(2), items: cart(2), customer, waiverAccepted: true })
     expect(res.status).toBe(200)
     expect(bookingRow((await res.json()).bookingId).waiver_accepted_at).toBeUndefined()
+  })
+})
+
+// Dec 12 2026: the Stripe account is shared with MAPL Tours Jamaica, so its
+// Dashboard lists both sites' payments side by side (lib/payment-labels).
+describe('POST /api/checkout: the intent says which site and booking it is for', () => {
+  it('carries the site and a description naming the brand and the booking ref, and asks Stripe for no receipt', async () => {
+    const res = await post({ amount: total(2), items: cart(2), customer, waiverAccepted: true })
+    const data = await res.json()
+    expect(res.status).toBe(200)
+    const pi = intentOf(data.bookingId)
+    expect(pi.metadata).toMatchObject({ site: 'mapltours.do', booking_id: data.bookingId, booking_type: 'tour' })
+    expect(pi.description).toBe(`MAPL Tours Dominican Republic MAPL-${String(data.bookingId).slice(0, 8).toUpperCase()}`)
+    expect(pi.receipt_email).toBeUndefined()
   })
 })
 
@@ -887,12 +903,43 @@ describe('POST /api/checkout: tours priced by where the guest is staying', () =>
     expect(res.status).toBe(400)
     expect((await res.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
     // A guest staying off the north coast types their resort, which no list
-    // knows, with no area: refused in a sentence that says how to get a price.
+    // knows: it names a town off the card (Bávaro), so it is in no region and
+    // no area could change that (lib/tour-zone-of, Dec 12 2026). Refused in
+    // the same sentence as any pickup outside every region, never asked to
+    // choose an area.
     const off = await post({ amount: total(2), items: cart(2), customer: at(OFF_THE_COAST), waiverAccepted: true })
     expect(off.status).toBe(400)
-    expect((await off.json()).error).toBe('Monkey Park & Plantation is priced by where you are staying. Choose your hotel or its area, or write to contact@mapltours.do for a price.')
+    expect((await off.json()).error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
     expect(db.tables.bookings ?? []).toHaveLength(0)
     expect(db.intents.size).toBe(0)
+  })
+
+  // Dec 12 2026: with the area "Puerto Plata, Sosúa & Cabarete" chosen, a typed
+  // Punta Cana resort used to be priced and sold a pickup five hours from every
+  // tour. The agent tools already refused it; now checkout does too, before
+  // any row or intent exists.
+  it.each([
+    OFF_THE_COAST,
+    'Hard Rock Hotel & Casino Punta Cana',
+    'Villa Serena, Las Terrenas',
+    'Hotel in Santiago de los Caballeros',
+  ])('refuses a typed place off the north coast whatever area is sent: %s', async (place) => {
+    const res = await post({ amount: total(2), items: cart(2), customer: at(place, { pickupArea: 'puerto_plata' }), waiverAccepted: true })
+    expect(res.status).toBe(400)
+    const { error } = await res.json()
+    expect(error).toBe('Monkey Park & Plantation is booked online only for pickups in Puerto Plata. For a pickup there, write to contact@mapltours.do and we will send you a price, or remove it from your trip.')
+    expect(error).not.toMatch(/[–—]/)
+    expect(db.tables.bookings ?? []).toHaveLength(0)
+    expect(db.intents.size).toBe(0)
+  })
+
+  it('still sells a typed villa near Gregorio Luperón airport: the airport is ours, the town of Luperón is not', async () => {
+    const villa = 'Villa Mar, near Gregorio Luperón airport'
+    const res = await post({ amount: total(2), items: cart(2), customer: at(villa, { pickupArea: 'puerto_plata' }), waiverAccepted: true })
+    const data = await res.json()
+    expect(res.status).toBe(200)
+    expect(intentOf(data.bookingId).amount).toBe(cents(total(2)))
+    expect(bookingRow(data.bookingId).pickup).toBe(`${villa} (Puerto Plata, Sosúa & Cabarete)`)
   })
 
   it('leaves a tour with one price everywhere alone: sold to a Punta Cana resort as to any other', async () => {

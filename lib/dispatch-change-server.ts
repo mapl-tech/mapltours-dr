@@ -20,7 +20,7 @@ import {
 } from '@/lib/dispatch-change-words'
 import { updateBookingInCalendar } from '@/lib/google-calendar'
 import type { LegEdits } from '@/lib/ride-times'
-import { FEATURES } from '@/lib/region'
+import { CONTACT_EMAIL, FEATURES } from '@/lib/region'
 
 /**
  * Changes saved from the driver portal by a fleet manager (Nov 24 2026): who
@@ -190,7 +190,7 @@ export async function planFor(svc: Svc, bookingId: string, input: ChangeInput, n
 /* ── The office ── */
 
 function opsInbox(): string[] {
-  return (process.env.OPERATIONS_EMAIL ?? 'contact@mapltours.do').split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
+  return (process.env.OPERATIONS_EMAIL ?? CONTACT_EMAIL).split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
 }
 
 export async function tellOffice(subject: string, title: string, body: string, lines: string[], dedupe: string): Promise<boolean> {

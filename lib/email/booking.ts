@@ -1,5 +1,5 @@
 import 'server-only'
-import { BRAND, COUNTRY } from '@/lib/region'
+import { BRAND, COUNTRY, CONTACT_EMAIL } from '@/lib/region'
 import type { createServiceClient } from '@/lib/supabase/service'
 import { sendEmail, operatorAlertRecipients, confirmationBcc } from '@/lib/email/send'
 import { CONFIRMATION_SEND } from '@/lib/email/confirmation-send'
@@ -262,14 +262,14 @@ export async function maybeSendTravelerConfirmation(
   return { ok: false, reason: res.error ?? 'unknown_send_error', retryable: true }
 }
 
-// Operations distribution list. Both addresses receive every operator
-// alert (tour bookings AND transfer bookings). Override via the
-// OPERATIONS_EMAIL env var with a comma-separated list if the recipient
-// set ever changes, empty / unset falls back to this default.
-const OPS_RECIPIENTS_DEFAULT = [
-  'contact@mapltours.do',
-  'collinsadventuretours@gmail.com',
-]
+// Operations distribution list: every operator alert (tour bookings AND
+// transfer bookings) goes to it. OPERATIONS_EMAIL sets it as a
+// comma-separated list; empty or unset falls back to this site's own contact
+// inbox alone (Dec 12 2026). The fork's default also named MAPL Tours
+// Jamaica's tour operator, so any deployment without OPERATIONS_EMAIL mailed a
+// Dominican guest's name, phone and hotel to Jamaica. Kept identical to the
+// webhook's copy (app/api/webhooks/stripe) and lib/email/cancellation.ts.
+const OPS_RECIPIENTS_DEFAULT = [CONTACT_EMAIL]
 
 export function resolveOpsRecipients(): string[] {
   // Only OPERATIONS_EMAIL can override. The default is now the same address

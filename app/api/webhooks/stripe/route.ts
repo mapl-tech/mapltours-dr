@@ -1,4 +1,6 @@
-import { BRAND, COUNTRY } from '@/lib/region'
+import { BRAND, COUNTRY, CONTACT_EMAIL } from '@/lib/region'
+import { isGiftPaymentKind } from '@/lib/gift-cards'
+import { isUuid } from '@/lib/uuid'
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createServiceClient } from '@/lib/supabase/service'
@@ -182,10 +184,12 @@ async function loadBooking(pi: Stripe.PaymentIntent) {
   // Fallback: pi.metadata.booking_id. Covers the orphan case where checkout
   // created the PI but the attach update never persisted.
   if (!booking) {
-    const metaId =
-      typeof pi.metadata?.booking_id === 'string' && pi.metadata.booking_id.length > 0
-        ? pi.metadata.booking_id
-        : null
+    // Only a UUID can be one of our bookings (lib/uuid, Dec 12 2026). The
+    // account is shared with MAPL Tours Jamaica, so this metadata may have
+    // been written by anyone, and Postgres errors on a uuid compared with any
+    // other text, which used to answer Stripe 500 for an event that is simply
+    // not ours.
+    const metaId = isUuid(pi.metadata?.booking_id) ? pi.metadata.booking_id : null
     if (metaId) {
       const { data: byMeta, error: byMetaErr } = await supabase
         .from('bookings')
@@ -232,8 +236,9 @@ async function loadBooking(pi: Stripe.PaymentIntent) {
 
 async function handlePaymentSucceeded(pi: Stripe.PaymentIntent) {
   // Gift-card purchases are not bookings. Branch before loadBooking, which
-  // would otherwise log them as unknown and drop them.
-  if (pi.metadata?.kind === 'gift_card') {
+  // would otherwise log them as unknown and drop them. This site's own kind
+  // since Dec 12 2026, and the shared 'gift_card' before it (lib/gift-cards).
+  if (isGiftPaymentKind(pi.metadata?.kind)) {
     await handleGiftPaid(pi)
     return
   }
@@ -804,14 +809,14 @@ async function maybeSendTravelerConfirmation(
   return { ok: false, reason: res.error ?? 'unknown_send_error', retryable: true }
 }
 
-// Operations distribution list. Both addresses receive every operator
-// alert (tour bookings AND transfer bookings). Override via the
-// OPERATIONS_EMAIL env var with a comma-separated list if the recipient
-// set ever changes, empty / unset falls back to this default.
-const OPS_RECIPIENTS_DEFAULT = [
-  'contact@mapltours.do',
-  'collinsadventuretours@gmail.com',
-]
+// Operations distribution list: every operator alert (tour bookings AND
+// transfer bookings) goes to it. OPERATIONS_EMAIL sets it as a
+// comma-separated list; empty or unset falls back to this site's own contact
+// inbox alone (Dec 12 2026). The fork's default also named MAPL Tours
+// Jamaica's tour operator, so any deployment without OPERATIONS_EMAIL mailed a
+// Dominican guest's name, phone and hotel to Jamaica. The same default is in
+// lib/email/booking.ts and lib/email/cancellation.ts.
+const OPS_RECIPIENTS_DEFAULT = [CONTACT_EMAIL]
 
 function resolveOpsRecipients(): string[] {
   // Only OPERATIONS_EMAIL can override. The default is now the same address
@@ -1034,6 +1039,29 @@ async function handleGiftPaid(pi: Stripe.PaymentIntent) {
     console.warn('[stripe-webhook] gift payment with no gift_card_id', pi.id)
     return
   }
+
+  // A card this site never sold is the other site's: acknowledged, never
+  // failed (Dec 12 2026). The Stripe account is shared with MAPL Tours
+  // Jamaica, so its gift sales reach this webhook too, and a card that is not
+  // in this database used to read as a failed delivery and answer 500, which
+  // Stripe retried for three days. Only a UUID can be one of our cards
+  // (lib/uuid). A lookup that errors is not an answer: thrown, so Stripe
+  // retries, because a real card of ours must never be dropped by a blip.
+  if (!isUuid(giftId)) {
+    console.log('[stripe-webhook] gift payment for a card id this site never issues, acknowledged', { pi: pi.id })
+    return
+  }
+  const { data: ours, error: lookupErr } = await createServiceClient()
+    .from('gift_cards')
+    .select('id')
+    .eq('id', giftId)
+    .maybeSingle()
+  if (lookupErr) throw new Error(`gift card lookup failed: ${lookupErr.message}`)
+  if (!ours) {
+    console.log('[stripe-webhook] gift payment for a card not in this database (the other site\'s), acknowledged', { pi: pi.id })
+    return
+  }
+
   // Shared with the buyer's own return-from-payment path, so a slow or
   // missing webhook cannot leave a paid card undelivered. Idempotent.
   const { delivered } = await activateGiftCard(giftId, pi.id)
@@ -1051,7 +1079,10 @@ async function handleGiftPaid(pi: Stripe.PaymentIntent) {
 async function handleChargeRefunded(charge: Stripe.Charge) {
   if (!charge.refunded) return
   const piId = typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.payment_intent?.id
-  const metaBookingId = typeof charge.metadata?.booking_id === 'string' ? charge.metadata.booking_id : null
+  // Only a UUID can be one of our bookings (lib/uuid, Dec 12 2026): any other
+  // text in a shared account's metadata made Postgres error, and the refund
+  // answered 500 for days. Anything else is simply not found here.
+  const metaBookingId = isUuid(charge.metadata?.booking_id) ? charge.metadata.booking_id : null
   if (!piId && !metaBookingId) return
   const supabase = createServiceClient()
 

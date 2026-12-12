@@ -400,7 +400,9 @@ describe('readers of bookings.attribution ignore ua and the AI labels', () => {
   afterEach(() => { vi.unstubAllEnvs() })
 
   test('the Meta Conversions API event is identical with and without ua', () => {
-    vi.stubEnv('META_PIXEL_ID', '1234567890')
+    // This file's stand-in pixel (its lib/region mock): since Dec 12 2026 the server reports only to
+    // this site's own pixel (lib/meta-capi).
+    vi.stubEnv('META_PIXEL_ID', '1000000000000055')
     vi.stubEnv('META_CAPI_TOKEN', 'test-token')
     const before = buildPurchaseEvent(row(BASE), NOW)
     expect('body' in before).toBe(true)

@@ -1,8 +1,9 @@
 'use client'
 
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { GOOGLE_OFF_MESSAGE, startGoogleSignIn } from '@/lib/google-sign-in'
 import { SITE_IMAGES } from '@/lib/images'
 
 /**
@@ -30,18 +31,23 @@ function DriverLoginContent() {
   const searchParams = useSearchParams()
   const error = searchParams.get('error')
   const notAllowed = error === 'not_allowed'
-  // From lib/driver-access (Nov 25 2026): a retired driver, or an access check that could not be made.
-  const message = error === 'retired'
-    ? 'Your driver access has been turned off. If that is a mistake, ask your fleet manager or write to contact@mapltours.do.'
-    : error === 'unavailable'
-      ? 'The portal could not check your access just now. Wait a minute, then sign in again.'
-      : null
+  // A Google sign-in that could not start (Google off in Supabase, lib/google-sign-in), else from
+  // lib/driver-access (Nov 25 2026): a retired driver, or an access check that could not be made.
+  const [started, setStarted] = useState<null | 'off' | 'failed'>(null)
+  const message = started === 'off'
+    ? GOOGLE_OFF_MESSAGE
+    : started === 'failed'
+      ? 'Google sign-in did not start. Try again in a moment.'
+      : error === 'retired'
+        ? 'Your driver access has been turned off. If that is a mistake, ask your fleet manager or write to contact@mapltours.do.'
+        : error === 'unavailable'
+          ? 'The portal could not check your access just now. Wait a minute, then sign in again.'
+          : null
 
   async function signIn() {
-    await createClient().auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent('/driver')}` },
-    })
+    setStarted(null)
+    const result = await startGoogleSignIn(createClient(), '/driver')
+    if (result !== 'started') setStarted(result)
   }
 
   return (

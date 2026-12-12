@@ -9,6 +9,7 @@ import { DESTINATIONS, getTransferPrice } from '@/lib/airport-transfers'
 import { BRAND, CONTACT_EMAIL, COUNTRY, COUNTRY_CODE, SITE_ORIGIN } from '@/lib/region'
 import { TOUR_ZONES, TOUR_ZONE_LABEL } from '@/lib/tour-zones'
 import { isTourPaused } from '@/lib/tour-pause'
+import { HEAD_WHITESPACE_FIX } from '@/lib/head-whitespace-fix'
 
 // Prices in the site-wide structured data, worked out from the live rate
 // cards like every other price on the site (they were typed by hand, and
@@ -198,6 +199,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: HEAD_WHITESPACE_FIX }} />
         <JsonLd />
         {/* Search Console's verification tag goes here once this site's own property exists:
             MAPL Tours Jamaica's token proves only its own domain. */}

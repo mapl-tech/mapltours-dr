@@ -12,6 +12,7 @@ import { canSeeConfirmation } from '@/lib/confirm-proof-server'
 import { partyForConfirmation, type ConfirmParty } from '@/lib/travel-party-server'
 import TravelPartyCard from '@/components/checkout/TravelPartyCard'
 import Arrow from '@/components/ui/Arrow'
+import { isUuid } from '@/lib/uuid'
 
 export const dynamic = 'force-dynamic'
 
@@ -130,8 +131,11 @@ async function resolveConfirm(
     .eq('booking_type', 'transfer')
     .maybeSingle()
 
-  // Fall back to metadata.booking_id if attach update never persisted.
-  if (!booking && typeof pi.metadata?.booking_id === 'string') {
+  // Fall back to metadata.booking_id if attach update never persisted. Only a
+  // UUID can be one of our bookings (lib/uuid, Dec 12 2026): the Stripe
+  // account is shared, so another site's intent can arrive here with metadata
+  // of its own.
+  if (!booking && isUuid(pi.metadata?.booking_id)) {
     const { data: byMeta } = await supabase
       .from('bookings')
       .select(

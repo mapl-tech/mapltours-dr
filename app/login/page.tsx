@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { getSafeRedirect } from '@/lib/safe-redirect'
+import { GOOGLE_OFF_MESSAGE, startGoogleSignIn } from '@/lib/google-sign-in'
 import { SITE_IMAGES } from '@/lib/images'
 import Arrow from '@/components/ui/Arrow'
 
@@ -91,15 +92,14 @@ function LoginContent() {
   }
 
   // Google is the only social sign-in: Apple is not enabled in Supabase, so
-  // its button could only ever fail (removed Oct 31 2026).
-  async function handleOAuth(provider: 'google') {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider,
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirect)}`,
-      },
-    })
-    if (error) setError(error.message)
+  // its button could only ever fail (removed Oct 31 2026). While Google is off
+  // in Supabase the page says so, rather than Supabase's bare JSON (lib/google-sign-in).
+  async function handleOAuth() {
+    setError('')
+    setMessage('')
+    const result = await startGoogleSignIn(supabase, redirect)
+    if (result === 'off') setError(GOOGLE_OFF_MESSAGE)
+    else if (result === 'failed') setError('Google sign-in did not start. Try again in a moment.')
   }
 
   async function handleForgotPassword() {
@@ -278,7 +278,7 @@ function LoginContent() {
           {/* OAuth buttons */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
             <button
-              onClick={() => handleOAuth('google')}
+              onClick={() => handleOAuth()}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.background = 'var(--bg-warm)' }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-strong)'; e.currentTarget.style.background = 'white' }}
               style={{

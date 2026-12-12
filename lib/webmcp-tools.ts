@@ -83,7 +83,7 @@ import {
 import { isTourPaused, pausedAgentLine, pausedLine } from './tour-pause'
 import { CANCELLATION_SUMMARY } from './refund-pricing'
 import { TOUR_ZONE_LABEL, type TourZone } from './tour-zones'
-import { pickupNeedsArea, zoneFromPlaceText, zoneOfPickup } from './tour-zone-of'
+import { inTownOffTheCard, OUT_OF_AREA, pickupNeedsArea, zoneFromPlaceText, zoneOfPickup } from './tour-zone-of'
 
 export interface WebMcpTool {
   name: string
@@ -283,14 +283,9 @@ const AIRPORTS_OR = ((xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slic
 /** "Puerto Plata city, Playa Dorada, Cofresí, Maimón, Sosúa and Cabarete": each ride area once, read from the card. */
 const NORTH_COAST_AREAS = ((xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`))(Array.from(new Set(Object.values(ZONES).map((z) => z.label.split(' & ')[0]))))
 
-/**
- * Towns guests name that are on no ride area (lib/ride-card.json): quoted by
- * email, never booked online. Matched on the folded text, so "Baní" is "bani".
- * Since Dec 10 2026 every ride area is on the north coast, so the regions the
- * old ride partner served (Punta Cana, La Romana, Santo Domingo, Samaná...) are
- * here too. A town with hotels on the card is not.
- */
-const OUT_OF_AREA = /\b(?:punta cana|bavaro|cap cana|uvero alto|macao|miches|la romana|bayahibe|dominicus|casa de campo|santo domingo|boca chica|juan dolio|samana|las terrenas|las galeras|cabrera|santiago|jarabacoa|constanza|monte ?cristi|luperon|punta rucia|rio san juan|nagua|bani|azua|san cristobal|higuey|barahona|dajabon|san juan de la maguana)\b/
+// The towns guests name that are on no ride area and in no tour region
+// (OUT_OF_AREA) live in lib/tour-zone-of since Dec 12 2026, so the checkout
+// refuses the same places these tools do.
 const outOfAreaHint = `Places off the rate card (anywhere outside ${NORTH_COAST_AREAS}, such as Punta Cana, Santo Domingo or Samaná) are quoted by email at ${CONTACT_EMAIL} and cannot be booked online.`
 /**
  * The traveller named a town off the card, and no hotel found carries every
@@ -505,7 +500,7 @@ function priceForParty(exp: Experience, guests: number, zone: TourZone | null = 
   const pickupGiven = !!pickup.trim()
   // A pickup in a town off the card (Punta Cana, Santo Domingo...) is in no tour region; a name we cannot place
   // (a villa) may well be in one, and checkout asks the traveller which area it is in.
-  const pickupOffCard = pickupGiven && OUT_OF_AREA.test(fold(pickup))
+  const pickupOffCard = pickupGiven && inTownOffTheCard(pickup)
   if (isZonePriced(p)) {
     // The traveller's area is known and the tour is not booked from it: no
     // price to quote them (a tour from outside its pickup region).
@@ -891,7 +886,7 @@ export function buildWebMcpTools(actions: WebMcpActions): WebMcpTool[] {
       const pickupText = str(input.pickup_hotel).slice(0, 120)
       const area = zoneFromPlaceText(pickupText)
       if (area && !zoneSells(r.exp.pricing, area)) return { error: notSoldForAgent(r.exp, area) }
-      if (!area && isZonePriced(r.exp.pricing) && OUT_OF_AREA.test(fold(pickupText))) return { error: notBookedThereForAgent(r.exp) }
+      if (!area && isZonePriced(r.exp.pricing) && inTownOffTheCard(pickupText)) return { error: notBookedThereForAgent(r.exp) }
       const res = actions.addTour(r.exp, guests, date, clip(str(input.pickup_hotel), 120) || undefined)
       if (!res.added) {
         return { error: `${res.reason ?? `${r.exp.title} could not be added to the day already in the cart.`} Remove the other tour on the checkout page first, or book it separately.` }

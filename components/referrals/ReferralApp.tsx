@@ -7,6 +7,7 @@ import type { PayoutAccountInput } from '@/lib/referrals/payout-account'
 import { codeProblem, codeProblemMessage, dayText, normalizeReferralCode, shortDay, usd, percentText, LABEL_MAX_LENGTH, REAUTH_MAX_AGE_MINUTES } from '@/lib/referrals/rules'
 import { earningGroup, setupState, shareMessage, SETUP_STEPS, type ReferralExample } from '@/lib/referrals/share'
 import { createClient } from '@/lib/supabase/client'
+import { startGoogleSignIn } from '@/lib/google-sign-in'
 import PayoutAccountForm, { emptyPayoutValues, type PayoutValues, type SaveOutcome } from './PayoutAccountForm'
 import TermsDialog from './TermsDialog'
 
@@ -1214,10 +1215,8 @@ function AccountPanel({ view, take, lastSignInAt, provider, note, onSaved, onOpe
     const supabase = createClient()
     try { await supabase.auth.signOut() } catch { /* carry on */ }
     if (provider === 'google') {
-      await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent('/referrals')}`, queryParams: { prompt: 'select_account' } },
-      })
+      // Google off or not started: the referral login page says which (lib/google-sign-in).
+      if ((await startGoogleSignIn(supabase, '/referrals', { chooseAccount: true })) !== 'started') window.location.assign('/referrals/login')
     } else {
       window.location.assign('/login?redirect=%2Freferrals')
     }

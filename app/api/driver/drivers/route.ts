@@ -9,6 +9,7 @@ import { commitEdit, planEdit, retireBlock } from '@/lib/driver-edit-server'
 import { rateLimit } from '@/lib/rate-limit'
 import { sendEmail } from '@/lib/email/send'
 import OpsAlert from '@/emails/OpsAlert'
+import { CONTACT_EMAIL } from '@/lib/region'
 
 /**
  * The saved drivers, for a fleet manager in the driver portal (Nov 24 2026:
@@ -72,7 +73,7 @@ function duplicateMessage(err: { message?: string; details?: string } | null, na
 
 async function tellOfficeAboutName(actorLabel: string, name: string, what: 'added' | 'restored') {
   if (payeeKnown(name) !== false) return
-  const to = (process.env.OPERATIONS_EMAIL ?? 'contact@mapltours.do').split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
+  const to = (process.env.OPERATIONS_EMAIL ?? CONTACT_EMAIL).split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
   if (!to.length) return
   const lead = what === 'added' ? `${actorLabel} added a driver, ${name}, in the driver portal.` : `${actorLabel} brought ${name} back onto the drivers list in the driver portal.`
   try {

@@ -4,6 +4,13 @@ import { NextRequest } from 'next/server'
 import { buildLeadEvent } from '../../lib/meta-capi'
 
 vi.mock('@/lib/rate-limit', () => ({ rateLimit: () => false, getIp: () => '203.0.113.9' }))
+// This site has no Meta pixel yet (lib/region ANALYTICS); since Dec 12 2026 the server reports a
+// lead only to this site's own pixel (lib/meta-capi), so a stand-in keeps the sending tested. Never
+// MAPL Tours Jamaica's (tests/unit/region.spec.ts).
+vi.mock('../../lib/region', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../lib/region')>()),
+  ANALYTICS: { ga4: null, googleAds: null, metaPixel: '1000000000000055', hotjar: null },
+}))
 // This site has no lead function of its own yet; a stand-in keeps the relay tested (never Jamaica's bio).
 vi.hoisted(() => { process.env.LEAD_UPSTREAM_URL = 'https://lead.example.test/api/lead' })
 

@@ -25,6 +25,8 @@ import { addSettledBookingToOpsCalendar } from '@/lib/ops-calendar'
 import { withConfirmProof } from '@/lib/confirm-proof-server'
 import { zoneOfPickup, pickupNeedsArea } from '@/lib/tour-zone-of'
 import { TOUR_ZONE_LABEL, type TourZone } from '@/lib/tour-zones'
+import { paymentsReady, missingForPayments, paymentsNotReadyBody } from '@/lib/payments-ready'
+import { PAYMENT_SITE, bookingPaymentDescription } from '@/lib/payment-labels'
 
 /**
  * Tour checkout, creates (or atomically reuses) a pending booking row
@@ -202,6 +204,16 @@ async function checkout(request: NextRequest) {
   let bookingIdOut: string | null = null
   try {
     reqId = crypto.randomBytes(6).toString('hex')
+
+    // First, before any row or intent (Dec 12 2026): a deployment that cannot
+    // confirm a payment (no webhook signing secret) or send the confirmation
+    // (no Resend key) takes no money at all, and says how to book instead
+    // (lib/payments-ready). The quiet save hears it too, so the guest reads it
+    // before reaching for a card.
+    if (!paymentsReady()) {
+      console.error('[checkout]', reqId, 'taking no payment, missing:', missingForPayments().join(', '))
+      return NextResponse.json({ ...paymentsNotReadyBody(), requestId: reqId }, { status: 503 })
+    }
 
     // Light per-IP throttle so scripted checkout-attempts can't spam Stripe
     // PaymentIntent creation. Real users complete checkout once or twice.
@@ -1475,7 +1487,12 @@ async function checkout(request: NextRequest) {
       amount: chargeCents,
       currency: 'usd',
       automatic_payment_methods: { enabled: true },
+      // The Stripe account is shared with MAPL Tours Jamaica (Dec 12 2026), so
+      // every intent says which site and which booking it is for, in the
+      // Dashboard and in a refund made there by hand (lib/payment-labels).
+      description: bookingPaymentDescription(bookingId!),
       metadata: {
+        site: PAYMENT_SITE,
         booking_id: bookingId!,
         booking_type: 'tour',
         item_count: String(pricing.lines.length),

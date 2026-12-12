@@ -22,12 +22,42 @@ export function zoneOfDestination(d: Pick<TransferDestination, 'area'>): TourZon
 
 const norm = (s: string) => s.normalize('NFC').trim().toLowerCase()
 
+/** Lowercase with the accents taken off, so "Baní" is "bani" and "Higüey" is "higuey". */
+export const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+/**
+ * Towns guests name that are on no ride area (lib/ride-card.json) and in no
+ * tour region: quoted by email, never booked online. Matched on folded text
+ * (fold). Since Dec 10 2026 every ride area and every tour pickup is on the
+ * north coast, so the regions the old ride partner served (Punta Cana, La
+ * Romana, Santo Domingo, Samaná...) are here too. A town with hotels on the
+ * card is not. Moved here from lib/webmcp-tools on Dec 12 2026, so the
+ * checkout and the agent tools read one list.
+ */
+export const OUT_OF_AREA = /\b(?:punta cana|bavaro|cap cana|uvero alto|macao|miches|la romana|bayahibe|dominicus|casa de campo|santo domingo|boca chica|juan dolio|samana|las terrenas|las galeras|cabrera|santiago|jarabacoa|constanza|monte ?cristi|luperon|punta rucia|rio san juan|nagua|bani|azua|san cristobal|higuey|barahona|dajabon|san juan de la maguana)\b/
+
+/**
+ * Whether typed text names a town off the north coast (OUT_OF_AREA). Puerto
+ * Plata's own airport carries the name of the town of Luperón, which is off
+ * the card, so "Gregorio Luperón" is taken out before the test: a villa "near
+ * Gregorio Luperón airport" is a pickup we serve.
+ */
+export function inTownOffTheCard(text: string | null | undefined): boolean {
+  const t = fold(text ?? '').replace(/\bgregorio luperon\b/g, ' ')
+  return OUT_OF_AREA.test(t)
+}
+
 /**
  * The zone a tour is picked up from.
  *  1. A place on the checkout's pickup list: that place's zone, or none.
  *  2. A transfer hotel, by its exact name (a tour email's or an agent's link
  *     carries one): that hotel's zone.
- *  3. Anything else, a typed hotel or villa: the area the guest chose for it.
+ *  3. Anything else, a typed hotel or villa: the area the guest chose for it,
+ *     unless it names a town off the north coast (inTownOffTheCard). Then it
+ *     has no zone whatever area is sent, and checkout refuses it, as the agent
+ *     tools already did (Dec 12 2026): "Hard Rock Hotel Punta Cana" with the
+ *     area "Puerto Plata, Sosúa & Cabarete" was sold a pickup five hours from
+ *     every tour.
  * The guest's area never overrides a place we already know, so nobody is
  * quoted a tour for a pickup it does not serve by picking the wrong area.
  */
@@ -38,6 +68,7 @@ export function zoneOfPickup(pickup: string | null | undefined, area?: string | 
   if (listed) return listed.zone ?? null
   const hotel = DESTINATIONS.find((d) => norm(d.name) === name)
   if (hotel) return zoneOfDestination(hotel)
+  if (inTownOffTheCard(name)) return null
   return isTourZone(area) ? area : null
 }
 
@@ -77,10 +108,14 @@ export function zoneFromPlaceText(text: string | null | undefined): TourZone | n
 /**
  * Whether the guest still has to say which area an unlisted pickup is in:
  * true for a typed place (or "Other hotel or villa" with no name yet) that no
- * list knows. A listed place or a known transfer hotel never asks.
+ * list knows. A listed place or a known transfer hotel never asks, and nor
+ * does a place in a town off the north coast (Dec 12 2026): no area could
+ * make it a pickup we serve, so the page says so at once instead of asking,
+ * and the server's refusal names where the tour is booked
+ * (lib/checkout-pricing, a known pickup with no zone).
  */
 export function pickupNeedsArea(pickup: string | null | undefined): boolean {
   const name = norm(pickup ?? '')
   if (!name) return false
-  return !PICKUP_PLACES.some((p) => norm(p.name) === name) && !DESTINATIONS.some((d) => norm(d.name) === name)
+  return !PICKUP_PLACES.some((p) => norm(p.name) === name) && !DESTINATIONS.some((d) => norm(d.name) === name) && !inTownOffTheCard(name)
 }
