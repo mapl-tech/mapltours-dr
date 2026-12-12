@@ -3,10 +3,17 @@
 import { useState, useEffect, useRef, useId } from 'react'
 import { languages, useI18n, detectLanguageByIP } from '@/lib/i18n'
 import { requestConsentPrompt } from '@/lib/consent'
+import { Check } from 'lucide-react'
+
+/** The open menu's height: its heading, the list's 264px and the cookie row (measured 367px, Dec 12 2026). */
+const MENU_HEIGHT = 368
 
 export default function LanguageSwitcher({ variant = 'header', dark = false }: { variant?: 'header' | 'footer'; dark?: boolean }) {
   const { lang, setLang, t } = useI18n()
   const [open, setOpen] = useState(false)
+  // The footer's menu opens up from its button, unless the button is too near the top of the window for it (a phone
+  // scrolled just past the footer's start): then it drops down, so no row is ever off screen.
+  const [up, setUp] = useState(true)
   // The button that opens this menu: where the keyboard goes back to when the cookie question, opened from here, is put away.
   const toggle = useRef<HTMLButtonElement>(null)
   const wrap = useRef<HTMLDivElement>(null)
@@ -48,14 +55,23 @@ export default function LanguageSwitcher({ variant = 'header', dark = false }: {
     <div
       ref={wrap}
       data-dropdown
-      style={{ position: 'relative' }}
+      // The menu is placed from this box, so it hugs the button. In the footer it was a full-width block, and the
+      // menu, pinned to its right edge, opened at the far side of the page from its button (owner's screenshot,
+      // Dec 12 2026, a 2560px window).
+      style={{ position: 'relative', display: isFooter ? 'inline-block' : undefined }}
     >
       <button
         ref={toggle}
         type="button"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open && toggle.current) {
+            const r = toggle.current.getBoundingClientRect()
+            setUp(r.top >= MENU_HEIGHT + 16 || r.top > window.innerHeight - r.bottom)
+          }
+          setOpen(!open)
+        }}
         className={isFooter ? 'tap-target' : 'tap-target-down'}
         style={{
           display: 'flex', alignItems: 'center', gap: 6,
@@ -78,10 +94,12 @@ export default function LanguageSwitcher({ variant = 'header', dark = false }: {
       {open && (
         <div id={listId} style={{
           position: 'absolute',
-          [isFooter ? 'bottom' : 'top']: '100%',
-          right: 0,
-          marginTop: isFooter ? 0 : 8,
-          marginBottom: isFooter ? 8 : 0,
+          [isFooter && up ? 'bottom' : 'top']: '100%',
+          // The footer's button starts its row, so its menu opens from the button's left edge; the header's ends
+          // its row, so its menu drops from the right edge.
+          ...(isFooter ? { left: 0 } : { right: 0 }),
+          marginTop: isFooter && up ? 0 : 8,
+          marginBottom: isFooter && up ? 8 : 0,
           background: isFooter ? 'var(--bg-dark-warm)' : '#fff',
           border: isFooter ? '1px solid rgba(255,255,255,0.1)' : '1px solid var(--border)',
           borderRadius: 'var(--r-lg)',
@@ -94,7 +112,7 @@ export default function LanguageSwitcher({ variant = 'header', dark = false }: {
             padding: '8px 16px 6px',
             fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
             letterSpacing: '0.08em',
-            color: isFooter ? 'rgba(255,255,255,0.3)' : 'var(--text-tertiary)',
+            color: isFooter ? 'var(--text-on-dark-2)' : 'var(--text-tertiary)', // 10:1 on --bg-dark-warm (was white at 0.3, 2.6:1)
             fontFamily: 'var(--font-dm-sans)',
           }}>
             Language & Currency
@@ -128,16 +146,15 @@ export default function LanguageSwitcher({ variant = 'header', dark = false }: {
                 </p>
                 <p style={{
                   fontSize: 12, marginTop: 1,
-                  color: isFooter ? 'rgba(255,255,255,0.4)' : 'var(--text-tertiary)',
+                  color: isFooter ? 'var(--text-on-dark-2)' : 'var(--text-tertiary)', // was white at 0.4, 3.5:1
                 }}>
                   {l.currencySymbol} {l.currency}
                 </p>
               </div>
+              {/* The chosen one is ticked in the accent (aria-current says it to a screen reader). It was a 6px green
+                  dot, near invisible on the footer's navy, in the colour kept for success. */}
               {l.code === lang.code && (
-                <span style={{
-                  width: 6, height: 6, borderRadius: '50%',
-                  background: 'var(--emerald)',
-                }} />
+                <Check size={16} strokeWidth={2.5} aria-hidden style={{ flexShrink: 0, color: isFooter ? 'var(--accent-on-dark)' : 'var(--accent)' }} />
               )}
             </button>
           ))}

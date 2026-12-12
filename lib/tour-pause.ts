@@ -31,6 +31,21 @@ export const PAUSED_TOURS: Readonly<Record<number, string>> = {
   109: 'Owner, Dec 12 2026: the cable car is closed for rebuilding (reopening planned for early 2028); paused until Lasanc says what the tour does now',
 }
 
+/**
+ * Why a paused tour is off sale, as one sentence a guest, a search result or an AI assistant can be given, and the
+ * tour on sale to offer instead (a catalogue id: this module imports nothing, so callers look the tour up). Every
+ * surface that names a paused tour says the reason and the alternative, never only "not taking bookings".
+ */
+export const PAUSE_NOTICE: Readonly<Record<number, { reason: string; instead: number }>> = {
+  102: { reason: "Puerto Plata's cable car is closed for a rebuild, with reopening planned for early 2028.", instead: 106 },
+  109: { reason: "Puerto Plata's cable car is closed for a rebuild, with reopening planned for early 2028.", instead: 106 },
+}
+
+/** The reason and the alternative for a paused tour, or null for a tour on sale. */
+export function pauseNotice(id: number | null | undefined): { reason: string; instead: number } | null {
+  return isTourPaused(id) ? PAUSE_NOTICE[id as number] ?? null : null
+}
+
 export function isTourPaused(id: number | null | undefined): boolean {
   return typeof id === 'number' && Object.prototype.hasOwnProperty.call(PAUSED_TOURS, id)
 }

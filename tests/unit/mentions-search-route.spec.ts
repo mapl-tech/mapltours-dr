@@ -46,7 +46,7 @@ let signedIn = true
 vi.mock('@/lib/supabase/service', () => ({
   createServiceClient: () => ({
     from: (table: string) => {
-      let rows: Array<Record<string, unknown>> = table === 'users' ? users.map(({ email: _e, ...u }) => u) : threadUserIds.map((user_id, i) => ({ user_id, created_at: `2026-11-${10 + i}` }))
+      let rows: Array<Record<string, unknown>> = table === 'users' ? users.map((u) => { const { email, ...rest } = u; void email; return rest }) : threadUserIds.map((user_id, i) => ({ user_id, created_at: `2026-11-${10 + i}` }))
       const b = {
         select: () => b,
         eq: () => b,

@@ -175,3 +175,20 @@ describe('no email offers it', () => {
     expect(curateForStay(near, 2, [short], { youngest: null }).map((p) => p.id)).not.toContain(exp.id)
   })
 })
+
+describe('every paused tour says why and what to book instead (lib/tour-pause PAUSE_NOTICE)', () => {
+  test('each paused id has a reason sentence and an alternative that is on sale', async () => {
+    const { PAUSED_TOURS, PAUSE_NOTICE, pauseNotice, isTourPaused } = await import('@/lib/tour-pause')
+    const { experiences } = await import('@/lib/experiences')
+    for (const id of Object.keys(PAUSED_TOURS).map(Number)) {
+      const n = pauseNotice(id)
+      expect(n, `tour ${id}`).not.toBeNull()
+      expect(n!.reason).toMatch(/^[A-Z].*\.$/)
+      expect(n!.reason).not.toMatch(/[–—]/)
+      expect(isTourPaused(n!.instead), `tour ${id}'s alternative is on sale`).toBe(false)
+      expect(experiences.some((e) => e.id === n!.instead), `tour ${id}'s alternative exists`).toBe(true)
+    }
+    expect(Object.keys(PAUSE_NOTICE).sort()).toEqual(Object.keys(PAUSED_TOURS).sort())
+    expect(pauseNotice(106)).toBeNull()
+  })
+})
