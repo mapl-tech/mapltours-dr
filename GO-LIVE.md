@@ -99,10 +99,10 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
   5. The redirect list also allows `http://localhost:3000` and `:3200`, for development against this project; take them off at
      launch if nobody develops against it.
   Seed the welcome coupon (`WELCOME_CODE`, today the stand-in `DOMINICAN5`) if it is sold.
-- **Stripe** (the account shared with MAPL Tours Jamaica, owner, Dec 12 2026): this site's own webhook endpoint,
-  `https://mapltoursdr.com/api/webhooks/stripe`, with the events Jamaica's checklist lists, its signing secret as
-  `STRIPE_WEBHOOK_SECRET` on Netlify (production), and Apple Pay domain verification for mapltoursdr.com. Until the secret is
-  set, production takes no payment (`lib/payments-ready`): every checkout says to email us instead.
+- **Stripe (done Dec 12 2026, night)** (the account shared with MAPL Tours Jamaica): this site's own webhook endpoint,
+  `we_1UlzYb2MCGUtPfFNrPfYvbnQ` at `https://mapltoursdr.com/api/webhooks/stripe`, with the four events and API version of
+  Jamaica's, its signing secret as `STRIPE_WEBHOOK_SECRET` on Netlify (production, secret), and mapltoursdr.com registered as a
+  payment method domain (Apple Pay, Google Pay, Link and PayPal active). Payments are open (`lib/payments-ready`).
 - **Resend (done Dec 12 2026):** mapltoursdr.com verified in this site's own account, "mapltoursdr" (DKIM, the `send` and
   `rsend` CNAMEs, DMARC `p=none`, all in Netlify DNS); `RESEND_API_KEY` on Netlify (production, secret) is its mapltoursdr.com-only key; `EMAIL_FROM` = `MAPL Tours
   Dominican Republic <contact@mapltoursdr.com>`, `EMAIL_SUPPORT` and `OPERATIONS_EMAIL` = `contact@mapltoursdr.com` (or the
