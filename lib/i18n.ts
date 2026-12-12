@@ -148,7 +148,7 @@ const T: Record<string, Record<string, string>> = {
     // Footer
     'Recommended on': 'Recomendado en',
     'Excellent': 'Excelente',
-    'Company': 'Empresa', 'Resources': 'Recursos', 'Destinations': 'Destinos', 'Connect': 'Conectar',
+    'Airport transfers': 'Traslados del aeropuerto', 'All airport transfers': 'Todos los traslados', 'Book with your AI assistant': 'Reserva con tu asistente de IA', 'Company': 'Empresa', 'Resources': 'Recursos', 'Destinations': 'Destinos', 'Connect': 'Conectar',
     'About': 'Acerca de', 'Careers': 'Carreras', 'Press': 'Prensa', 'Blog': 'Blog',
     'Help Center': 'Centro de Ayuda', 'Safety': 'Seguridad', 'Accessibility': 'Accesibilidad', 'Gift Cards': 'Tarjetas de Regalo',
     // The cookie question (components/ConsentPrompt), asked first of visitors in the UK, the EU and the EEA.
@@ -285,7 +285,7 @@ const T: Record<string, Record<string, string>> = {
     'Ice Cream': 'Glace', 'History': 'Histoire', 'Rum Tasting': 'Degustation de Rhum',
     // Footer
     'Recommended on': 'Recommande sur', 'Excellent': 'Excellent',
-    'Company': 'Entreprise', 'Resources': 'Ressources', 'Destinations': 'Destinations', 'Connect': 'Suivez-nous',
+    'Airport transfers': 'Transferts aéroport', 'All airport transfers': 'Tous les transferts', 'Book with your AI assistant': 'Réservez avec votre assistant IA', 'Company': 'Entreprise', 'Resources': 'Ressources', 'Destinations': 'Destinations', 'Connect': 'Suivez-nous',
     'About': 'À propos', 'Careers': 'Carrières', 'Press': 'Presse', 'Blog': 'Blog',
     'Help Center': 'Centre d\'aide', 'Safety': 'Sécurité', 'Accessibility': 'Accessibilité', 'Gift Cards': 'Cartes Cadeaux',
     // The cookie question (components/ConsentPrompt), asked first of visitors in the UK, the EU and the EEA.
@@ -414,7 +414,7 @@ const T: Record<string, Record<string, string>> = {
     'Ice Cream': 'Eis', 'History': 'Geschichte', 'Rum Tasting': 'Rum-Verkostung',
     // Footer
     'Recommended on': 'Empfohlen auf', 'Excellent': 'Ausgezeichnet',
-    'Company': 'Unternehmen', 'Resources': 'Ressourcen', 'Destinations': 'Reiseziele', 'Connect': 'Verbinden',
+    'Airport transfers': 'Flughafentransfers', 'All airport transfers': 'Alle Transfers', 'Book with your AI assistant': 'Mit Ihrem KI-Assistenten buchen', 'Company': 'Unternehmen', 'Resources': 'Ressourcen', 'Destinations': 'Reiseziele', 'Connect': 'Verbinden',
     'About': 'Über uns', 'Careers': 'Karriere', 'Press': 'Presse', 'Blog': 'Blog',
     'Help Center': 'Hilfezentrum', 'Safety': 'Sicherheit', 'Accessibility': 'Barrierefreiheit', 'Gift Cards': 'Geschenkkarten',
     // The cookie question (components/ConsentPrompt), asked first of visitors in the UK, the EU and the EEA.
@@ -531,7 +531,7 @@ const T: Record<string, Record<string, string>> = {
     'Adventure': 'Aventura', 'Nature': 'Natureza', 'Music': 'Musica', 'Food': 'Gastronomia', 'Culture': 'Cultura', 'Water': 'Aquático',
     // Footer
     'Recommended on': 'Recomendado em', 'Excellent': 'Excelente',
-    'Company': 'Empresa', 'Resources': 'Recursos', 'Destinations': 'Destinos', 'Connect': 'Conectar',
+    'Airport transfers': 'Traslados do aeroporto', 'All airport transfers': 'Todos os traslados', 'Book with your AI assistant': 'Reserve com seu assistente de IA', 'Company': 'Empresa', 'Resources': 'Recursos', 'Destinations': 'Destinos', 'Connect': 'Conectar',
     'About': 'Sobre', 'Careers': 'Carreiras', 'Press': 'Imprensa', 'Blog': 'Blog',
     'Help Center': 'Central de Ajuda', 'Safety': 'Segurança', 'Accessibility': 'Acessibilidade', 'Gift Cards': 'Cartões-presente',
     // The cookie question (components/ConsentPrompt), asked first of visitors in the UK, the EU and the EEA.
@@ -648,7 +648,7 @@ const T: Record<string, Record<string, string>> = {
     'Adventure': 'アドベンチャー', 'Nature': '自然', 'Music': '音楽', 'Food': 'グルメ', 'Culture': '文化', 'Water': 'マリン',
     // Footer
     'Recommended on': '推薦', 'Excellent': '優秀',
-    'Company': '会社', 'Resources': 'リソース', 'Destinations': '目的地', 'Connect': 'つながる',
+    'Airport transfers': '空港送迎', 'All airport transfers': 'すべての空港送迎', 'Book with your AI assistant': 'AIアシスタントで予約', 'Company': '会社', 'Resources': 'リソース', 'Destinations': '目的地', 'Connect': 'つながる',
     'About': '会社概要', 'Careers': '採用情報', 'Press': 'プレス', 'Blog': 'ブログ',
     'Help Center': 'ヘルプセンター', 'Safety': '安全性', 'Accessibility': 'アクセシビリティ', 'Gift Cards': 'ギフトカード',
     'Privacy Policy': 'プライバシーポリシー', 'Terms of Service': '利用規約', 'Cookie Preferences': 'Cookie設定',
@@ -750,7 +750,7 @@ const T: Record<string, Record<string, string>> = {
     'Adventure': '冒险', 'Nature': '自然', 'Music': '音乐', 'Food': '美食', 'Culture': '文化', 'Water': '水上',
     // Footer
     'Recommended on': '推荐于', 'Excellent': '优秀',
-    'Company': '公司', 'Resources': '资源', 'Destinations': '目的地', 'Connect': '联系',
+    'Airport transfers': '机场接送', 'All airport transfers': '全部机场接送', 'Book with your AI assistant': '用 AI 助手预订', 'Company': '公司', 'Resources': '资源', 'Destinations': '目的地', 'Connect': '联系',
     'About': '关于', 'Careers': '招聘', 'Press': '新闻', 'Blog': '博客',
     'Help Center': '帮助中心', 'Safety': '安全', 'Accessibility': '无障碍', 'Gift Cards': '礼品卡',
     'Privacy Policy': '隐私政策', 'Terms of Service': '服务条款', 'Cookie Preferences': 'Cookie偏好',
@@ -851,7 +851,7 @@ const T: Record<string, Record<string, string>> = {
     'Adventure': '모험', 'Nature': '자연', 'Music': '음악', 'Food': '맛집', 'Culture': '문화', 'Water': '수상',
     // Footer
     'Recommended on': '추천', 'Excellent': '우수',
-    'Company': '회사', 'Resources': '리소스', 'Destinations': '여행지', 'Connect': '연결',
+    'Airport transfers': '공항 이동', 'All airport transfers': '모든 공항 이동', 'Book with your AI assistant': 'AI 어시스턴트로 예약', 'Company': '회사', 'Resources': '리소스', 'Destinations': '여행지', 'Connect': '연결',
     'About': '소개', 'Careers': '채용', 'Press': '보도자료', 'Blog': '블로그',
     'Help Center': '고객센터', 'Safety': '안전', 'Accessibility': '접근성', 'Gift Cards': '기프트카드',
     'Privacy Policy': '개인정보처리방침', 'Terms of Service': '이용약관', 'Cookie Preferences': '쿠키 설정',

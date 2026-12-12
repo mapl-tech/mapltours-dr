@@ -6,6 +6,7 @@ import { useI18n } from '@/lib/i18n'
 import { requestConsentPrompt } from '@/lib/consent'
 import { SOCIALS } from './Socials'
 import { POPULAR_CITIES } from '@/lib/popular-cities'
+import { TRANSFER_AREAS, areaPath } from '@/lib/transfer-area-list'
 
 /**
  * Follow links, shown as brand icons rather than a text list. Each `<a>` is a
@@ -83,9 +84,20 @@ export default function Footer() {
               { label: 'Safety', href: '/safety' },
               { label: 'Accessibility', href: '/accessibility' },
               { label: 'Gift Cards', href: '/gifts' },
+              // The page that sets up the MCP connector: linked from nowhere else until Dec 12 2026.
+              { label: 'Book with your AI assistant', href: '/connect' },
+            ]},
+            // The six area pages, west to east (lib/transfer-area-list): the pages that answer "Puerto Plata airport to
+            // Sosúa", which no page but /transfers linked until Dec 12 2026. Place names are not translated.
+            { title: 'Airport transfers', links: [
+              ...TRANSFER_AREAS.map((a) => ({ label: a.linkName ?? a.mapName, href: areaPath(a), name: true })),
+              { label: 'All airport transfers', href: '/transfers' },
             ]},
             // The home page's Popular destinations (lib/popular-cities), so a link here always finds tours.
-            { title: 'Destinations', links: POPULAR_CITIES.map((c) => ({ label: c.name, href: c.href })) },
+            { title: 'Destinations', links: [
+              ...POPULAR_CITIES.map((c) => ({ label: c.name, href: c.href, name: true })),
+              { label: 'All experiences', href: '/explore' },
+            ]},
           ].map((col) => (
             <div key={col.title}>
               {/* A heading over a list, as it looks (WCAG 1.3.1): the reset gives h2 and ul no margins, sizes or
@@ -116,7 +128,7 @@ export default function Footer() {
                     onMouseEnter={(e) => { e.currentTarget.style.color = 'white' }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-on-dark-2)' }}
                   >
-                    {t(l.label)}
+                    {'name' in l && l.name ? l.label : t(l.label)}
                   </a>
                   </li>
                 )
@@ -128,7 +140,7 @@ export default function Footer() {
           {/* Connect: brand icons, not a text list. Every platform shows (owner, Dec 12 2026); an icon links to the
               brand's own account once lib/region SOCIAL_LINKS names it, and to the platform's home page until then. */}
           {SOCIALS.length > 0 && (
-          <div>
+          <div className="footer-connect">
             <h2 style={{
               fontSize: 12, fontWeight: 600, fontFamily: 'var(--font-dm-sans)',
               color: 'white', marginBottom: 14, textTransform: 'uppercase',

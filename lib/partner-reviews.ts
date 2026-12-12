@@ -30,10 +30,16 @@ export interface PartnerReview {
 }
 
 /**
- * One line of proof under an area page's button, where the guest decides: a ride kept to time, in the guest's own
- * words (a run of Andrea C.'s review below, word for word).
+ * One line of proof under a page's booking button, where the guest decides: a pickup kept to time, in the guest's own
+ * words (a run of Andrea C.'s review below, word for word). Her review is of a tour, and the same team drives the
+ * rides, so the caption says where it came from (`note`), as MAPL Tours Jamaica's line under its Book button does.
  */
-export const PICKUP_QUOTE = { reviewer: 'Andrea Chavez', name: 'Andrea C.', quote: 'He picked us up at the hotel as agreed and brought us back right on time as needed!' } as const
+export const PICKUP_QUOTE = {
+  reviewer: 'Andrea Chavez',
+  name: 'Andrea C.',
+  quote: 'He picked us up at the hotel as agreed and brought us back right on time as needed!',
+  note: 'on Google, after a tour with our local team',
+} as const
 
 /** The listing that day: 5.0 from 41 reviews. */
 export const PARTNER_RATING = { score: '5.0', count: 41, readOn: '2026-12-12' } as const

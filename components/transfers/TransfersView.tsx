@@ -42,6 +42,7 @@ import {
   TRANSFER_FAQS as FAQS,
 } from '@/lib/airport-transfers-content'
 import ReviewCarousel from '@/components/ReviewCarousel'
+import PickupQuote from './PickupQuote'
 import type { AreaLink } from '@/lib/transfer-areas'
 
 /* High-intent shortcut routes, these are the searches that convert. Click
@@ -1008,7 +1009,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
                 commit as its text is never announced. */}
             <div role="status" aria-live="polite" className="visually-hidden">
               {quote
-                ? `${formatUsd(quote.priceUsd)} ${quote.tripType === 'round_trip' ? 'round trip' : 'one way'} to ${place ? `${endName}. ${pricedAsLine(place)}` : `${quote.destinationName}, zone ${quote.zone}, ${quote.zoneDuration}.`} ${quote.passengers > 4 ? `Price covers all ${quote.passengers} passengers.` : 'One fare covers 1 to 4 passengers.'}`
+                ? `${formatUsd(quote.priceUsd)} ${quote.tripType === 'round_trip' ? 'round trip' : 'one way'} to ${place ? `${endName}. ${pricedAsLine(place)}` : `${quote.destinationName}, ${quote.zoneLabel}, ${quote.zoneDuration}.`} ${quote.passengers > 4 ? `Price covers all ${quote.passengers} passengers.` : 'One fare covers 1 to 4 passengers.'}`
                 : ''}
             </div>
 
@@ -1086,6 +1087,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
               <Clock size={12} style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }} />
               Flexible cancellation within 48 hours of booking.
             </p>
+            <PickupQuote />
           </div>
         </div>
       </section>

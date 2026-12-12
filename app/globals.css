@@ -743,9 +743,18 @@ h5, h6 { letter-spacing: -0.01em; }
 }
 @media (min-width: 768px) {
   .grid-footer {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 32px;
   }
+}
+/* On a phone the icons take the whole row, so the four sit side by side rather than two over two. */
+@media (max-width: 767px) {
+  .grid-footer > .footer-connect { grid-column: 1 / -1; }
+}
+/* Five columns from 1024px (Company, Resources, Airport transfers, Destinations, Connect; Dec 12 2026). */
+@media (min-width: 1024px) {
+  /* The icons' column takes their one row (4 x 44px and three 12px gaps); the four link columns share the rest. */
+  .grid-footer { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
 }
 
 /* Footer social icons. 44px tiles (their own tap target, no .tap-target
@@ -7121,6 +7130,16 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 }
 .xfer-towns-list a:focus-visible { border-radius: 999px; }
 .xfer-towns-from { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+
+/* ── The quote under the quote card's Book button (components/transfers/PickupQuote, Dec 12 2026) ── */
+.pickup-quote {
+  margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--border);
+  text-align: center; font-family: var(--font-dm-sans);
+}
+.pickup-quote blockquote { margin: 0; }
+.pickup-quote blockquote p { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--text-primary); text-wrap: balance; }
+.pickup-quote figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-tertiary); text-wrap: balance; }
+.pickup-quote figcaption strong { color: var(--text-primary); font-weight: 700; }
 
 /* ── The cookie question (components/ConsentPrompt) ─────────────────────────
    Asked first of visitors in the UK, the EU and the EEA; opened by anyone

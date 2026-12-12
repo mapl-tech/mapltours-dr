@@ -21,29 +21,12 @@ import { AIRPORT_CODES, AIRPORTS, type AirportCode } from './airports'
 import { DESTINATIONS, ZONES, getTransferPrice, reopensAhead, type TransferDestination, type TransferZone, type ZoneInfo } from './airport-transfers'
 import { TRANSFER_FAQS } from './airport-transfers-content'
 
-export interface TransferArea {
-  /** The path segment, /transfers/to/<slug>, and the ride area's own key ("sosua", "playa-dorada"). */
-  slug: string
-  /** The page title before " | MAPL Tours Dominican Republic". */
-  title: string
-  /** The area's short name, on the map and in its caption ("Playa Dorada" for Playa Dorada & Costa Dorada). */
-  mapName: string
-}
+// The list itself lives in lib/transfer-area-list, light enough for the footer; it is the same list here.
+import { TRANSFER_AREAS, areaPath, type TransferArea } from './transfer-area-list'
+export { TRANSFER_AREAS, areaPath, type TransferArea }
 
 /** The airport every area is sold from first: its home, and the nearest (lib/ride-card.json `home`). */
 export const HOME_AIRPORT: AirportCode = 'POP'
-
-/** West to east along the coast. tests/unit/transfer-areas.spec.ts holds the list to the card's areas. */
-export const TRANSFER_AREAS: TransferArea[] = [
-  { slug: 'maimon', title: 'Puerto Plata Airport to Maimón & Amber Cove Transfers', mapName: 'Maimón' },
-  { slug: 'cofresi', title: 'Puerto Plata Airport to Cofresí & Costambar Transfers', mapName: 'Cofresí' },
-  { slug: 'puerto-plata', title: 'Puerto Plata Airport to Puerto Plata City Transfers', mapName: 'Puerto Plata' },
-  { slug: 'playa-dorada', title: 'Puerto Plata Airport to Playa Dorada Transfers', mapName: 'Playa Dorada' },
-  { slug: 'sosua', title: 'Puerto Plata Airport to Sosúa Transfers', mapName: 'Sosúa' },
-  { slug: 'cabarete', title: 'Puerto Plata Airport to Cabarete Transfers', mapName: 'Cabarete' },
-]
-
-export const areaPath = (area: Pick<TransferArea, 'slug'>) => `/transfers/to/${area.slug}`
 
 /** Exact, lower case: the canonical address. Any other casing is a different page, so it 404s. */
 export function areaBySlug(slug: string): TransferArea | undefined {
