@@ -105,7 +105,11 @@ export const GOOGLE_SIGN_IN_CLIENT_ID = '285974148979-a974qc7v90q984k67ktvpabpmc
 export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null; gtm: string | null } = {
   ga4: null,
   googleAds: null,
-  metaPixel: null,
+  // MAPL Tours Dominican Republic's own Meta pixel (dataset 1433056861974157, owned by the ad account "MAPL Tours
+  // Dominican Republic", act_2008992273395538, in the owner's business portfolio), created Dec 12 2026 at the owner's
+  // request ("Can you create and add a pixel for this site?"). Never MAPL Tours Jamaica's two pixels (region.spec refuses
+  // them). components/Trackers loads it on mapltoursdr.com only, behind the cookie question where the law asks for one.
+  metaPixel: '1433056861974157',
   // MAPL Tours Dominican Republic's own Google Tag Manager container (owner, Dec 12 2026: "This is the Google Tag"),
   // never Jamaica's. components/Trackers loads it as Google's snippet does, after the one consent line, on
   // mapltoursdr.com only and behind the cookie question where the law asks for one. Set GA4 and Google Ads up inside

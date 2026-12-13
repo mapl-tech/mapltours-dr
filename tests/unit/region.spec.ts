@@ -99,7 +99,8 @@ describe('nothing types the clock again', () => {
 describe("never MAPL Tours Jamaica's accounts", () => {
   // Its GA4 property, Google Ads account, Meta dataset and Hotjar site. Counting Dominican visitors
   // and bookings there would mix the two businesses' numbers and fill Jamaica's ad audiences.
-  const JAMAICA_IDS = ['G-2JVWPL4GBE', 'AW-18126709990', '1607953960710055', '6688839', '256162459122082']
+  // Jamaica's GA4 stream, Ads account, two Meta pixels (the site's and the bio's), Hotjar site and Meta ad account.
+  const JAMAICA_IDS = ['G-2JVWPL4GBE', 'AW-18126709990', '1607953960710055', '1060325803564034', '6688839', '256162459122082']
 
   test('no shipped file names one, and this site configures none of them', () => {
     const found: string[] = []

@@ -16,7 +16,7 @@
  * Pure: no I/O, no crypto, safe in the browser and on the server.
  */
 
-/** This site's Meta dataset, loaded by components/Trackers: none yet (lib/region ANALYTICS), so the pixel never loads. */
+/** This site's Meta dataset (lib/region ANALYTICS.metaPixel, Dec 12 2026), loaded by components/Trackers behind the consent gate. */
 import { ANALYTICS } from './region'
 
 export const META_PIXEL_ID = ANALYTICS.metaPixel ?? ''
