@@ -2,15 +2,16 @@
  * Draws a share card (lib/og/card-data) as a 1200x630 PNG with next/og (Satori lays it out, resvg paints it), for the
  * card routes (app/og) and the home page's file-convention image (app/opengraph-image.tsx).
  *
- * The system, the same on every card (Sentinel brief and three scored rounds, Dec 12 2026):
+ * The system, the same on every card (Sentinel brief and three scored rounds, Dec 12 2026; no prices since Dec 13):
  *   - two zones: the words on the brand's navy at the left (#002D62 to #001B3D, the logo's own), the picture at the
  *     right, full bleed: the tour's or guide's photo as a square, the north coast drawn from real coordinates for a
- *     ride (no vehicle: owner, Dec 5 2026), a fare table for the fares guide;
+ *     ride (no vehicle: owner, Dec 5 2026) with the drive from each airport under it;
  *   - one reading order: the logo's speed lines and a kicker (where, or what kind), the title (read first: 60px at
- *     most, the price 78px at most and a step lighter in role), the facts, then one closing hook at the foot (the price
- *     with what it buys and a second line, or a guide's read time) and the signature (logo, address, towns);
- *   - spacing on the 8px scale (48/56/48 around, 8, 16, 24, 32 between), with at least 32px before the price, twice
- *     the 16px inside the top group, so title and facts read as one group and the price as the next;
+ *     most), then at the foot the details (the facts, or a guide's read time) and the signature (logo, address,
+ *     towns). Owner, Dec 13 2026: "do not add prices to our social share card". The price that led the foot, 78px,
+ *     is gone, and the facts took its place, as a guide's read time always stood there;
+ *   - spacing on the 8px scale (48/56/48 around, 8, 16, 24, 32 between), with at least 32px between the title group
+ *     and the details, twice the 16px inside a group, so the two read as two groups;
  *   - every line is measured and set by lib/og/type before it is drawn, and every block's height is known, so the
  *     title takes what the panel has left and nothing wraps, overlaps or runs off unseen (a card that cannot fit its
  *     words throws, and the build fails);
@@ -18,7 +19,7 @@
  *     a photo except the gift card's face, which carries its own navy (6.2:1 measured from the pixels; the lowest on any
  *     card is 5.6:1);
  *   - large enough to read in a chat app's preview, about 400 pixels wide (a third of the card): the title is 13px or
- *     more there, the price 19px or more.
+ *     more there.
  *
  * Photos are the site's own WebP files, which the renderer cannot decode: sharp crops each to the exact box at the
  * card's crop point and hands it over as a JPEG data URI, so no new file is written. The PNG the renderer paints is
@@ -39,8 +40,8 @@ import { TRANSFER_AREAS } from '../transfer-areas'
 import { fitItems, fitText, fitTitle, measure, missingGlyphs, ogFonts, type OgWeight } from './type'
 import {
   FOOTER_PARTS, OG_HEIGHT, OG_WIDTH,
-  type AirportFare, type BlogCard, type ExploreCard, type FaresCard, type GiftsCard, type HomeCard, type OgCard, type Photo,
-  type Price, type RideCard, type TourCard, type TransfersCard,
+  type AirportDrive, type BlogCard, type ExploreCard, type GiftsCard, type HomeCard, type OgCard, type Photo,
+  type RideCard, type TourCard, type TransfersCard,
 } from './card-data'
 
 /** The logo's colours and the site's roles on dark and light ground (app/globals.css, tests/unit/brand-colors.spec.ts). */
@@ -71,8 +72,8 @@ const COLUMN = PANEL - PAD * 2
 const INNER = OG_HEIGHT - PAD_TOP - PAD_BOTTOM
 const VISUAL = OG_WIDTH - PANEL
 /**
- * The least room between the words at the top and the price at the foot: twice the 16px inside the top group, so the
- * title and its facts read as one group and the price as the next (proximity), however long the title.
+ * The least room between the title group at the top and the details at the foot: twice the 16px inside a group, so
+ * the two read as two groups (proximity), however long the title.
  */
 const MIN_GAP = 32
 
@@ -250,41 +251,14 @@ function facts(text: string, maxLines = 2, width = COLUMN): Block {
   return lines(list ? f.lines.map(capital) : f.lines, { size: f.size, weight: 500, color: C.mist, lineHeight: 1.32 })
 }
 
-/** The amount, as a card prints it: "$1,000". */
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`
-
 /**
- * The price: the amount large, "From" before it when it is the lowest of several, and beside it, stacked, what it
- * buys and a second line (the round trip, "For two or more guests"). As large as the column allows (88 down to 56).
+ * One line in the light blue under the facts: what a guest should know before choosing ("For two or more guests",
+ * "Hotel or cruise pickup"). Measured to the column, else smaller.
  */
-function price(p: Price, second?: { text: string; color: string; weight: OgWeight } | null, width = COLUMN): Block {
-  const amount = usd(p.amount)
-  const from = p.from ? 'From' : null
-  guard(`${amount} ${p.unit}`, 800)
-  const unitStyle = { size: 25, weight: 700 as const }
-  const secondStyle = { size: 22, weight: second?.weight ?? 500 }
-  const sideW = Math.max(measure(p.unit, unitStyle), second ? measure(second.text, secondStyle) : 0)
-  const fromW = from ? measure(from, { size: 25, weight: 500 }) + 12 : 0
-  // 78 at most: large enough to anchor, a step under the title's weight so the title is read first.
-  let size = 78
-  while (size > 56 && fromW + measure(amount, { size, weight: 800, tracking: -0.03 }) + 18 + sideW > width) size -= 2
-  if (fromW + measure(amount, { size, weight: 800, tracking: -0.03 }) + 18 + sideW > width) {
-    throw new Error(`The price "${from ?? ''} ${amount} ${p.unit}" with "${second?.text ?? ''}" does not fit ${width}px`)
-  }
-  const h = Math.round(size * 0.92)
-  return {
-    h,
-    el: (
-      <div style={{ display: 'flex', alignItems: 'flex-end', height: h }}>
-        {from && <div style={{ display: 'flex', fontSize: 25, fontWeight: 500, color: ink(C.mist), marginRight: 12, marginBottom: Math.round(size * 0.1) }}>{from}</div>}
-        <div style={{ display: 'flex', fontSize: size, fontWeight: 800, color: ink(C.white), letterSpacing: '-0.03em', lineHeight: 0.92 }}>{amount}</div>
-        <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 18, marginBottom: Math.round(size * 0.1) }}>
-          <div style={{ display: 'flex', fontSize: unitStyle.size, fontWeight: unitStyle.weight, color: ink(C.white), lineHeight: 1.15, whiteSpace: 'nowrap' }}>{p.unit}</div>
-          {second && <div style={{ display: 'flex', fontSize: secondStyle.size, fontWeight: secondStyle.weight, color: ink(second.color), lineHeight: 1.2, whiteSpace: 'nowrap' }}>{second.text}</div>}
-        </div>
-      </div>
-    ),
-  }
+function aside(text: string, width = COLUMN): Block {
+  let size = 23
+  while (size > 18 && measure(text, { size, weight: 500 }) > width) size -= 1
+  return lines([text], { size, weight: 500, color: C.onDark, lineHeight: 1.32 })
 }
 
 /** The foot of every navy panel: the logo, then the address over the towns. */
@@ -313,8 +287,8 @@ function signature(width = COLUMN): Block {
 }
 
 /**
- * The navy panel: the words from the top, the price and the signature held to the foot. `words` gets the height left
- * for its title once everything else is placed (the title is the one block that sizes to fit).
+ * The navy panel: the title group from the top, the details and the signature held to the foot. `top` gets the height
+ * left for its title once everything else is placed (the title is the one block that sizes to fit).
  */
 function panel(top: (titleRoom: (fixed: number) => number) => Block, bottom: Block, width = PANEL): ReactElement {
   const room = (fixed: number) => INNER - bottom.h - MIN_GAP - fixed
@@ -508,21 +482,17 @@ function labelEls(placed: Placed[], size: number): ReactElement[] {
   })
 }
 
-/** The fares under the map: one row per airport, its city and code, its one-way fare. */
 /**
- * The fares under the map: each airport's city, code and one-way fare. Three airports as rows; four as a grid of two
- * by two, so the map keeps its height.
+ * The drives under the map: each airport's city, code and the drive from it (Dec 13 2026: until then its one-way fare).
+ * Three airports as rows; four as a grid of two by two, so the map keeps its height.
  */
-function fareRows(caption: string, rows: AirportFare[]): Block {
+function driveRows(caption: string, rows: AirportDrive[]): Block {
   const cap = lines([caption.toUpperCase()], { size: 15, weight: 700, color: C.slate, tracking: 0.12, lineHeight: 1.2 })
-  rows.forEach((r) => guard(`${r.city} ${r.code}`, 500))
-  const fare = (r: AirportFare, size: number) => (
-    <div style={{ display: 'flex', alignItems: 'baseline' }}>
-      {r.from && <div style={{ display: 'flex', fontSize: 20, fontWeight: 500, color: ink(C.slate), marginRight: 8 }}>from</div>}
-      <div style={{ display: 'flex', fontSize: size, fontWeight: 800, color: ink(C.navy), letterSpacing: '-0.02em' }}>{usd(r.oneWay)}</div>
-    </div>
+  rows.forEach((r) => guard(`${r.city} ${r.code} ${r.drive}`, 700))
+  const drive = (r: AirportDrive, size: number) => (
+    <div style={{ display: 'flex', fontSize: size, fontWeight: 700, color: ink(C.navy), letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>{r.drive}</div>
   )
-  const place = (r: AirportFare) => (
+  const place = (r: AirportDrive) => (
     <div style={{ display: 'flex', alignItems: 'baseline' }}>
       <div style={{ display: 'flex', fontSize: 24, fontWeight: 500, color: ink(C.ink), whiteSpace: 'nowrap' }}>{r.city}</div>
       <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: ink(C.slate), marginLeft: 10, letterSpacing: '0.04em' }}>{r.code}</div>
@@ -537,7 +507,7 @@ function fareRows(caption: string, rows: AirportFare[]): Block {
             {rows.map((r, i) => (
               <div key={r.code} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: (VISUAL - 72) / 2, height: 72, paddingLeft: i % 2 ? 24 : 0, borderLeft: i % 2 ? `1px solid ${C.rule}` : '0px solid transparent', borderTop: i > 1 ? `1px solid ${C.rule}` : '0px solid transparent' }}>
                 {place(r)}
-                {fare(r, 30)}
+                {drive(r, 26)}
               </div>
             ))}
           </div>
@@ -550,7 +520,7 @@ function fareRows(caption: string, rows: AirportFare[]): Block {
             {rows.map((r, i) => (
               <div key={r.code} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: VISUAL - 72, height: 48, borderTop: i ? `1px solid ${C.rule}` : '0px solid transparent' }}>
                 {place(r)}
-                {fare(r, 32)}
+                {drive(r, 26)}
               </div>
             ))}
           </div>
@@ -569,9 +539,9 @@ function fareRows(caption: string, rows: AirportFare[]): Block {
   }
 }
 
-/** The map panel: the coast at the top, the fares under it. */
-function mapPanel(opts: { pins: string[]; dots: string[]; routes: string[]; labels: MapLabel[]; labelSize: number; maxScale: number; margin: number; caption: string; rows: AirportFare[] }): ReactElement {
-  const strip = fareRows(opts.caption, opts.rows)
+/** The map panel: the coast at the top, the drives under it. */
+function mapPanel(opts: { pins: string[]; dots: string[]; routes: string[]; labels: MapLabel[]; labelSize: number; maxScale: number; margin: number; caption: string; rows: AirportDrive[] }): ReactElement {
+  const strip = driveRows(opts.caption, opts.rows)
   const mapH = OG_HEIGHT - strip.h
   const points = [POP, ...opts.pins.map((s) => AREA_POINTS[s])]
   const view = frame(points, VISUAL, mapH, { maxScale: opts.maxScale, marginX: opts.margin, marginY: opts.margin })
@@ -601,38 +571,30 @@ function photoBox(src: string, w = VISUAL) {
   return <img src={src} width={w} height={OG_HEIGHT} />
 }
 
+/** The foot of a navy panel: the details (the facts, then any line in the light blue), the room, the signature. */
+function foot(details: Block[], width = COLUMN): Block {
+  return stack([...details, gap(32), signature(width)])
+}
+
 async function tour(card: TourCard): Promise<ReactElement> {
   const photo = await photoCrop(card.photo, VISUAL, OG_HEIGHT)
-  // "For two or more guests" under what the price buys, where it fits beside the price; else on its own line.
-  const note = card.note ? { text: card.note, color: C.onDark, weight: 500 as OgWeight } : null
-  let priceBlock: Block
-  try {
-    priceBlock = price(card.price, note)
-  } catch {
-    priceBlock = stack([price(card.price), gap(8), lines([card.note ?? ''], { size: 22, weight: 500, color: C.onDark })])
-  }
-  const bottom = stack([priceBlock, gap(32), signature()])
+  // "For two or more guests" under the facts, in the light blue: a guest should know it before choosing.
+  const bottom = foot([facts(card.facts), ...(card.note ? [gap(8), aside(card.note)] : [])])
   return (
     <Frame>
-      {panel((room) => words(room, card.kicker, card.title, [gap(16), facts(card.facts)]), bottom)}
+      {panel((room) => words(room, card.kicker, card.title, []), bottom)}
       {photoBox(photo)}
     </Frame>
   )
 }
 
-function rideBottom(oneWay: Price, roundTrip: Price | null): Block {
-  const second = roundTrip ? { text: `${roundTrip.from ? 'from ' : ''}${usd(roundTrip.amount)} round trip`, color: C.mist, weight: 500 as OgWeight } : null
-  return stack([price(oneWay, second), gap(32), signature()])
-}
-
 function ride(card: RideCard): ReactElement {
-  const after: Block[] = card.sub
-    ? [gap(16), lines([card.sub], { size: 25, weight: 700, color: C.white, lineHeight: 1.28 }), gap(8), facts(card.facts)]
-    : [gap(16), facts(card.facts)]
+  // A hotel's area and drive stay under its name, in the title group; the facts go to the foot.
+  const after: Block[] = card.sub ? [gap(16), lines([card.sub], { size: 25, weight: 700, color: C.white, lineHeight: 1.28 })] : []
   const others = TRANSFER_AREAS.map((a) => a.slug).filter((s) => s !== card.map.area)
   return (
     <Frame>
-      {panel((room) => words(room, card.kicker, card.title, after), rideBottom(card.oneWay, card.roundTrip))}
+      {panel((room) => words(room, card.kicker, card.title, after), foot([facts(card.facts)]))}
       {mapPanel({
         pins: [card.map.area], dots: others, routes: [card.map.area],
         labels: [
@@ -640,7 +602,7 @@ function ride(card: RideCard): ReactElement {
           { text: 'POP', point: POP, side: 'below', tone: 'airport' },
         ],
         labelSize: 24, maxScale: 1.0, margin: 100,
-        caption: 'One way from the other airports', rows: card.airports,
+        caption: 'The drive from the other airports', rows: card.airports,
       })}
     </Frame>
   )
@@ -650,7 +612,7 @@ function transfers(card: TransfersCard): ReactElement {
   const all = TRANSFER_AREAS.map((a) => a.slug)
   return (
     <Frame>
-      {panel((room) => words(room, card.kicker, card.title, [gap(16), facts(card.facts)]), rideBottom(card.price, null))}
+      {panel((room) => words(room, card.kicker, card.title, []), foot([facts(card.facts)]))}
       {mapPanel({
         pins: all, dots: [], routes: all,
         // West to east, the airport last; each tries the sea side first and gives way to the ones before it.
@@ -659,7 +621,7 @@ function transfers(card: TransfersCard): ReactElement {
           { text: 'POP', point: POP, side: 'below', tone: 'airport' },
         ],
         labelSize: 21, maxScale: 0.86, margin: 56,
-        caption: 'One way, whole vehicle, 1 to 4 guests', rows: card.airports,
+        caption: 'The drive from each airport', rows: card.airports,
       })}
     </Frame>
   )
@@ -692,43 +654,11 @@ async function blog(card: BlogCard): Promise<ReactElement> {
   )
 }
 
-function fares(card: FaresCard): ReactElement {
-  const cols = { city: 206, ow: 110, rt: 112 }
-  card.rows.forEach((r) => guard(`${r.city} ${r.code} ${r.drive}`, 500))
-  const head = (label: string, w: number | null) => (
-    <div key={label} style={{ display: 'flex', ...(w ? { width: w } : { flexGrow: 1 }), fontSize: 17, fontWeight: 700, color: ink(C.slate), letterSpacing: '0.04em' }}>{label}</div>
-  )
-  return (
-    <Frame>
-      {panel((room) => words(room, card.kicker, card.title, [], { maxLines: 4, max: 64 }), stack([readTime(card.readTime), gap(32), signature()]))}
-      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', width: VISUAL, height: OG_HEIGHT, padding: '0 40px', background: C.white }}>
-        {lines([card.caption.toUpperCase()], { size: 15, weight: 700, color: C.slate, tracking: 0.12 }).el}
-        <div style={{ display: 'flex', height: 16 }} />
-        <div style={{ display: 'flex', alignItems: 'flex-end', paddingBottom: 10, borderBottom: `2px solid ${C.navy}` }}>
-          {[head('From', cols.city), head('One way', cols.ow), head('Round trip', cols.rt), head('Drive', null)]}
-        </div>
-        {card.rows.map((r) => (
-          <div key={r.code} style={{ display: 'flex', alignItems: 'center', height: 96, borderBottom: `1px solid ${C.rule}` }}>
-            <div style={{ display: 'flex', flexDirection: 'column', width: cols.city }}>
-              <div style={{ display: 'flex', fontSize: 25, fontWeight: 700, color: ink(C.ink), whiteSpace: 'nowrap' }}>{r.city}</div>
-              <div style={{ display: 'flex', fontSize: 17, fontWeight: 700, color: ink(C.slate), letterSpacing: '0.08em' }}>{r.code}</div>
-            </div>
-            <div style={{ display: 'flex', width: cols.ow, fontSize: 34, fontWeight: 800, color: ink(C.navy), letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>{`${r.from ? 'from ' : ''}${usd(r.oneWay)}`}</div>
-            <div style={{ display: 'flex', width: cols.rt, fontSize: 27, fontWeight: 700, color: ink(C.ink), whiteSpace: 'nowrap' }}>{usd(r.roundTrip)}</div>
-            <div style={{ display: 'flex', flexGrow: 1, fontSize: 21, fontWeight: 500, color: ink(C.slate), whiteSpace: 'nowrap' }}>{r.drive}</div>
-          </div>
-        ))}
-      </div>
-    </Frame>
-  )
-}
-
 async function explore(card: ExploreCard): Promise<ReactElement> {
   const photo = await photoCrop(card.photo, VISUAL, OG_HEIGHT)
-  const bottom = stack([price(card.price, { text: card.second, color: C.onDark, weight: 500 }), gap(32), signature()])
   return (
     <Frame>
-      {panel((room) => words(room, card.kicker, card.title, [gap(16), facts(card.facts, 3)]), bottom)}
+      {panel((room) => words(room, card.kicker, card.title, []), foot([facts(card.facts, 3), gap(8), aside(card.second)]))}
       {photoBox(photo)}
     </Frame>
   )
@@ -740,9 +670,12 @@ async function gifts(card: GiftsCard): Promise<ReactElement> {
   const artH = Math.round(artW / 1.6)
   const art = await photoCrop(card.art, artW, artH)
   const logoH = 54
+  // The face says what the card buys where a gift card shows its value (Dec 13 2026: it showed "$100").
+  guard(card.face, 800)
+  const face = fitText(card.face, { width: artW - 56, maxLines: 1, min: 30, max: 46, weight: 800, tracking: -0.02 })
   return (
     <Frame>
-      {panel((room) => words(room, card.kicker, card.title, [gap(16), facts(card.facts)]), stack([price(card.price, { text: card.second, color: C.mist, weight: 500 }), gap(32), signature()]))}
+      {panel((room) => words(room, card.kicker, card.title, []), foot([facts(card.facts)]))}
       <div style={{ display: 'flex', position: 'relative', width: VISUAL, height: OG_HEIGHT }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img src={photo} width={VISUAL} height={OG_HEIGHT} style={{ position: 'absolute', left: 0, top: 0 }} />
@@ -762,7 +695,7 @@ async function gifts(card: GiftsCard): Promise<ReactElement> {
               <img src={logo()} width={Math.round(logoH * LOGO_RATIO)} height={logoH} />
               {lines(['GIFT CARD'], { size: 16, weight: 700, color: C.white, tracking: 0.14 }).el}
             </div>
-            {lines([usd(card.sample)], { size: 66, weight: 800, color: C.white, tracking: -0.03, lineHeight: 1 }).el}
+            {lines(face.lines, { size: face.size, weight: 800, color: C.white, tracking: -0.02, lineHeight: 1 }).el}
           </div>
         </div>
       </div>
@@ -778,37 +711,12 @@ async function home(card: HomeCard): Promise<ReactElement> {
   const { before, flag, after } = card.headline
   ;[before, flag, after].forEach((t) => guard(t, 700))
 
-  const priceCol = (label: string, p: Price): Block => {
-    const l = lines([label.toUpperCase()], { size: 17, weight: 700, color: C.onDark, tracking: 0.12, lineHeight: 1.2 })
-    const amountSize = 64
-    const u = lines([p.unit], { size: 20, weight: 500, color: C.mist, lineHeight: 1.2 })
-    const amountH = Math.round(amountSize * 0.95)
-    const h = l.h + 6 + amountH + 4 + u.h
-    return {
-      h,
-      el: (
-        <div style={{ display: 'flex', flexDirection: 'column', marginRight: 44 }}>
-          {l.el}
-          <div style={{ display: 'flex', height: 6 }} />
-          <div style={{ display: 'flex', alignItems: 'flex-end', height: amountH }}>
-            {p.from && <div style={{ display: 'flex', fontSize: 22, fontWeight: 500, color: ink(C.mist), marginRight: 8, marginBottom: 7 }}>from</div>}
-            <div style={{ display: 'flex', fontSize: amountSize, fontWeight: 800, color: ink(C.white), letterSpacing: '-0.03em', lineHeight: 0.95 }}>{usd(p.amount)}</div>
-          </div>
-          <div style={{ display: 'flex', height: 4 }} />
-          {u.el}
-        </div>
-      ),
-    }
-  }
-  const rides = priceCol('Airport rides', card.rides)
-  const tours = priceCol('Private tours', card.tours)
-  const prices: Block = { h: Math.max(rides.h, tours.h), el: <div style={{ display: 'flex' }}>{rides.el}{tours.el}</div> }
-  const bottom = stack([prices, gap(32), signature(width)])
+  // The lede at the foot over the signature, where the lowest ride and tour prices stood until Dec 13 2026.
+  const lede = fitText(card.lede, { width, maxLines: 2, min: 21, max: 25, weight: 500 })
+  const bottom = foot([lines(lede.lines, { size: lede.size, weight: 500, color: C.mist, lineHeight: 1.35 })], width)
 
   const top = (room: (fixed: number) => number): Block => {
-    const lede = fitText(card.lede, { width, maxLines: 2, min: 21, max: 24, weight: 500 })
-    const ledeB = lines(lede.lines, { size: lede.size, weight: 500, color: C.mist, lineHeight: 1.35 })
-    const fixed = 6 + 24 + 16 + ledeB.h
+    const fixed = 6 + 24
     // The headline in three lines as the home page sets it, as large as the room and the country's name allow.
     let size = 66
     const fits = (s: number) => Math.max(...[before, flag, after].map((t) => measure(t, { size: s, weight: 700, tracking: -0.03 }))) <= width && 3 * s * 1.02 <= room(fixed)
@@ -838,8 +746,6 @@ async function home(card: HomeCard): Promise<ReactElement> {
           </div>
         ),
       },
-      gap(16),
-      ledeB,
     ])
   }
   return (
@@ -858,7 +764,6 @@ export async function cardElement(card: OgCard): Promise<ReactElement> {
     case 'hotel': return ride(card)
     case 'transfers': return transfers(card)
     case 'blog': return blog(card)
-    case 'fares': return fares(card)
     case 'explore': return explore(card)
     case 'gifts': return gifts(card)
     case 'home': return home(card)

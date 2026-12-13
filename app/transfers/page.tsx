@@ -22,7 +22,7 @@ const AREA_NAMES = listAnd(Array.from(new Set(Object.values(ZONES).map((z) => z.
 // The searched words and the lowest one-way fare first (60 characters at most before the layout's brand suffix),
 // the airports, areas and fare in the description: every figure from the rate card (lib/seo-copy). The same title and
 // description on every card (the X card used to keep the home page's). The share image is the rides card (/og/transfers:
-// the six areas on a map of the coast and each airport's lowest fare, lib/og/card-data).
+// the six areas on a map of the coast and the drive from each airport, no fares: lib/og/card-data).
 export const metadata: Metadata = {
   ...pageMetadata({
     title: transfersTitle(),

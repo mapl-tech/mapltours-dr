@@ -6,7 +6,7 @@ import { EXPLORE_TITLE, exploreDescription } from '@/lib/seo-copy'
 
 // Its own title, description and canonical on every card (it used to carry the home page's og:title and
 // og:description, and no og:url), the count and the lowest price worked out from the catalogue (lib/seo-copy). The
-// share image is its own card (/og/explore: the count, the kinds of tour and the lowest price, lib/og/card-data). A
+// share image is its own card (/og/explore: the count and the kinds of tour, no price: lib/og/card-data). A
 // search (?q=) is the same page: the canonical is /explore.
 export function generateMetadata(): Metadata {
   return pageMetadata({

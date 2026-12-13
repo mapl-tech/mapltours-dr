@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: { resort: string } 
   // "Barceló Puerto Plata Airport Transfer from POP: $61" before the layout's brand suffix, and one sentence with the
   // airport, the hotel, its area and drive and both fares (lib/ride-pages). The share image is the hotel's own card
   // when the page is in search results (/og/hotel/<id>); else its area's (an area's "Other hotel or villa" from POP) or
-  // the rides card, whose fares cover every airport (lib/og/card-data hotelPageCard).
+  // the rides card, which covers every airport (lib/og/card-data hotelPageCard). No card shows a fare.
   return pageMetadata({
     title: ridePageTitle(dest),
     description: ridePageDescription(dest),

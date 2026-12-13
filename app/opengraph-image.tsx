@@ -6,7 +6,7 @@ import { renderCard } from '@/lib/og/render'
  * homeCard, drawn by lib/og/render), for anything that still asks for this address and for the few pages that set no
  * Open Graph of their own (sign-in, checkout). Every page that goes through lib/page-metadata names its own card, or
  * the home card at /og/home, whose address carries a version token: Next's own token here is a hash of this file
- * alone, so it would not change when a price does.
+ * alone, so it would not change when the card's words or photo do.
  *
  * Node, not the edge: the card reads its fonts and photos from the project (lib/og/type, lib/og/render). Drawn at
  * build time; until Dec 12 2026 this file loaded no font, so its bold came out as the renderer's default regular face.

@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   title: 'Dominican Republic Gift Cards for Tours and Transfers',
   description: `Give a ${BRAND} gift card from $${GIFT_MIN} to $${GIFT_MAX.toLocaleString('en-US')}, good for any private tour or airport ride on the north coast.`,
   path: '/gifts',
-  // Its own card (/og/gifts: from the lowest amount to the highest, a sample card face; lib/og/card-data).
+  // Its own card (/og/gifts: what a card buys and how long it lasts, a card face with no amount; lib/og/card-data).
   image: shareImage(giftsCard()),
 })
 

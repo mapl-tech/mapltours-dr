@@ -24,7 +24,7 @@ import { generateMetadata as postMetadata } from '../../app/blog/[slug]/page'
 import { generateMetadata as blogMetadata } from '../../app/blog/page'
 import { metadata as aboutMetadata } from '../../app/about/page'
 import {
-  allCards, areaCard, blogCard, cardAt, cardPath, cardVersion, exploreCard, FARES_GUIDE_SLUG, FOOTER_PARTS, giftsCard, homeCard,
+  allCards, areaCard, blogCard, cardAt, cardPath, cardVersion, exploreCard, FOOTER_PARTS, giftsCard, homeCard,
   hotelCard, hotelPageCard, OG_HEIGHT, OG_WIDTH, shareImage, tourCard, transfersCard, type OgCard,
 } from '../../lib/og/card-data'
 import { cardElement, MAX_CARD_BYTES, renderCardDetailed } from '../../lib/og/render'
@@ -32,18 +32,15 @@ import { breakLines, fitTitle, FONT_DIR, fontMetrics, measure, parseMetrics } fr
 import { experiences, singleExperiences, slugify } from '../../lib/experiences'
 import { isTourPaused } from '../../lib/tour-pause'
 import { TRANSFER_AREAS } from '../../lib/transfer-areas'
-import { cheapestFare, DESTINATIONS, getTransferPrice } from '../../lib/airport-transfers'
+import { DESTINATIONS } from '../../lib/airport-transfers'
 import { isIndexedRidePage } from '../../lib/ride-pages'
 import { BLOG_POSTS } from '../../lib/blog'
 import { BRAND, SITE_ORIGIN } from '../../lib/region'
-import { tourPriceFacts } from '../../lib/tour-facts'
-import { GIFT_MAX, GIFT_MIN } from '../../lib/gift-cards'
-import { lowestTourPrice } from '../../lib/seo-copy'
 
 /**
  * The share cards (Dec 12 2026; owner: "The social share cards need to be award winning"): one per page, drawn at
  * build time by app/og/[...card]/route.tsx from lib/og/card-data, named by each page's metadata on og:image and
- * twitter:image alike.
+ * twitter:image alike. No prices since Dec 13 2026 (owner: "do not add prices to our social share card").
  */
 
 type Img = { url: string; width?: number; height?: number; alt?: string }
@@ -76,9 +73,7 @@ describe('a card for every page type', () => {
     expect(kinds('tour')).toBe(singleExperiences.length)
     expect(kinds('area')).toBe(TRANSFER_AREAS.length)
     expect(kinds('hotel')).toBe(indexedHotels.length)
-    expect(kinds('blog') + kinds('fares')).toBe(BLOG_POSTS.length)
-    expect(kinds('fares')).toBe(1)
-    expect(cardAt(['blog', FARES_GUIDE_SLUG])?.kind).toBe('fares')
+    expect(kinds('blog')).toBe(BLOG_POSTS.length)
     // Each path once.
     expect(new Set(cards.map((c) => c.segments.join('/'))).size).toBe(cards.length)
   })
@@ -109,7 +104,7 @@ describe('a card for every page type', () => {
 
   test('each card kind resolves through the route as a 1200x630 PNG under 300 KB', async () => {
     const one = (kind: string) => cards.find((c) => c.kind === kind)!
-    for (const card of ['home', 'explore', 'gifts', 'transfers', 'tour', 'area', 'hotel', 'blog', 'fares'].map(one)) {
+    for (const card of ['home', 'explore', 'gifts', 'transfers', 'tour', 'area', 'hotel', 'blog'].map(one)) {
       const res = await route.GET(new Request(`${SITE_ORIGIN}${cardPath(card)}`), { params: { card: card.segments } })
       const id = card.segments.join('/')
       expect(res.status, id).toBe(200)
@@ -193,44 +188,44 @@ describe('what the cards say', () => {
     expect(FOOTER_PARTS[0]).toBe('mapltoursdr.com')
   })
 
-  test('prices, counts and drives come from the helpers', () => {
+  test('no card shows a price, in its words or its alt text (owner, Dec 13 2026: "do not add prices to our social share card")', () => {
+    for (const card of cards) {
+      for (const w of cardWords(card)) expect(w, card.segments.join('/')).not.toMatch(/\$|\bUSD\b|\bper (person|vehicle|couple|buggy)\b/i)
+    }
+    // Nor does the drawing print an amount of its own: no dollar sign set before a value, no amount formatted.
+    for (const file of ['lib/og/render.tsx', 'lib/og/card-data.ts']) {
+      expect(readFileSync(join(process.cwd(), file), 'utf8'), file).not.toMatch(/\$\$\{|toLocaleString\(/)
+    }
+  })
+
+  test('titles, counts and drives come from the helpers', () => {
+    // The card's own drive shapes: one range with "to" ("10 to 40 min", "about 75 min", "3 to 3½ hrs").
+    const DRIVE = /^(about )?\d+½?( to \d+½?)? (min|hrs?)$/
     for (const e of onSale) {
       const c = tourCard(e)!
-      const p = tourPriceFacts(e)
-      expect(c.price.amount).toBe(p.amount)
-      expect(c.price.unit).toBe(p.unit)
       expect(c.title).toBe(e.title)
       expect(c.note).toBe(e.minGuests && e.minGuests > 1 ? 'For two or more guests' : null)
       expect(c.alt).toContain(e.title)
-      expect(c.alt).toContain(`$${p.amount}`)
     }
     for (const a of TRANSFER_AREAS) {
       const c = areaCard(a)
-      const home = DESTINATIONS.filter((d) => d.zone === `POP:${a.slug}`).map((d) => getTransferPrice(d.id, 'one_way')!)
-      expect(c.oneWay.amount).toBe(Math.min(...home))
       expect(c.title.startsWith('Puerto Plata Airport to ')).toBe(true)
+      // The other airports, nearest first, each with its drive to the area.
       expect(c.airports.map((x) => x.code)).toEqual(['STI', 'SDQ', 'PUJ'])
+      for (const x of c.airports) expect(x.drive, `${a.slug} ${x.code}`).toMatch(DRIVE)
     }
-    expect(transfersCard().price.amount).toBe(cheapestFare('one_way'))
     expect(transfersCard().airports.map((a) => a.code)).toEqual(['POP', 'STI', 'SDQ', 'PUJ'])
-    expect(homeCard().rides.amount).toBe(cheapestFare('one_way'))
-    expect(homeCard().tours.amount).toBe(lowestTourPrice())
+    for (const r of transfersCard().airports) expect(r.drive, r.code).toMatch(DRIVE)
     expect(exploreCard().title).toBe(`${singleExperiences.length} private tours from Puerto Plata`)
-    expect(exploreCard().price.amount).toBe(lowestTourPrice())
-    expect(giftsCard().price.amount).toBe(GIFT_MIN)
-    expect(giftsCard().second).toBe(`up to $${GIFT_MAX.toLocaleString('en-US')}`)
-    const fares = cardAt(['blog', FARES_GUIDE_SLUG])
-    if (fares?.kind !== 'fares') throw new Error('the fares guide has no fare table card')
-    expect(fares.rows.map((r) => r.code)).toEqual(['POP', 'STI', 'SDQ', 'PUJ'])
-    // Each airport's drives as one range with "to", the card's own shapes ("10 to 40 min", "3 to 3½ hrs").
-    for (const r of fares.rows) expect(r.drive, r.code).toMatch(/^(about )?\d+½?( to \d+½?)? (min|hrs)$/)
-    expect(fares.rows.map((r) => r.oneWay)).toEqual(transfersCard().airports.map((a) => a.oneWay))
+    expect(giftsCard().face).toBe('Any tour or ride')
+    // Every guide's card is its photo and search title, the fares guide's too (a fare table until Dec 13 2026).
+    for (const p of BLOG_POSTS) expect(blogCard(p).kind, p.slug).toBe('blog')
   })
 
   test('a card\'s address changes with what it shows (cached cards refresh) and not otherwise', () => {
     const c = tourCard(onSale[0])!
     expect(cardVersion(c)).toBe(cardVersion(tourCard(onSale[0])!))
-    expect(cardVersion({ ...c, price: { ...c.price, amount: c.price.amount + 1 } })).not.toBe(cardVersion(c))
+    expect(cardVersion({ ...c, title: `${c.title} today` })).not.toBe(cardVersion(c))
     expect(cardVersion({ ...c, photo: { ...c.photo, src: '/media/other.webp' } })).not.toBe(cardVersion(c))
     expect(cardPath(c)).toMatch(/^\/og\/tour\/[a-z0-9-]+\?v=[a-z0-9]+$/)
   })

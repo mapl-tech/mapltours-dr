@@ -138,7 +138,7 @@ export async function generateMetadata({ params, searchParams }: {
   // a description that says what the tour is, that it is private, its hours and its price, all from the catalogue
   // (lib/tour-facts). A paused tour (lib/tour-pause) says why it is off sale and what to book instead, and stays out
   // of search results while its links are still followed.
-  // The share image is the tour's own card (/og/tour/<slug>: its photo, title, hours and price, lib/og/card-data); a
+  // The share image is the tour's own card (/og/tour/<slug>: its photo, title, hours and pickup, no price: lib/og/card-data); a
   // paused tour has none and shares the site's card, which offers nothing it cannot sell. A shared clip keeps its poster.
   const card = tourCard(exp)
   return pageMetadata({

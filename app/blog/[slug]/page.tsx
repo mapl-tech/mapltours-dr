@@ -127,7 +127,7 @@ export function generateMetadata({
   if (!post) return { title: 'Post not found' }
 
   // The same title and description on every card, with og:site_name and og:locale (lib/page-metadata). The share image
-  // is the guide's own card (/og/blog/<slug>: its photo and search title, the fares guide a fare table; lib/og/card-data).
+  // is the guide's own card (/og/blog/<slug>: its photo and search title, the fares guide's too; lib/og/card-data).
   return {
     ...pageMetadata({
       title: post.seoTitle ?? post.title,

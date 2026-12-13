@@ -9,7 +9,7 @@ import { ORGANIZATION_ID, WEBSITE_ID } from '@/lib/structured-data'
 
 // The brand first, then what it sells (title.absolute: no suffix after it), and a description whose every figure is
 // worked out from the rate card and the catalogue (lib/seo-copy). The share card is the site's own (/og/home: the
-// home page's headline and the lowest ride and tour prices, lib/og/card-data), the card every page without one of its
+// home page's headline and lede, no prices: lib/og/card-data), the card every page without one of its
 // own shares too.
 export const metadata: Metadata = pageMetadata({
   title: { absolute: HOME_TITLE },
