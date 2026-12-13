@@ -20,7 +20,7 @@ function walk(dir: string): string[] {
 }
 
 /** Gold, its ink and its washes, and the green of the old flag ring, as hex and as rgba. */
-const OLD_BRAND = /#(?:C9A94E|D6BB63|1A1508|5A4A16|6E5A1C|C4A44A|A58326|E2CB7E|322B1D|26231E|009B3A|FFB300|A68B3C|B7873A|B8942F|8A6224)\b|rgba\(\s*(?:201,\s*169,\s*78|214,\s*187,\s*99|196,\s*164,\s*74|166,\s*139,\s*60|255,\s*199,\s*90|255,\s*179,\s*0)\b/gi
+const OLD_BRAND = /#(?:C9A94E|D6BB63|1A1508|5A4A16|6E5A1C|C4A44A|A58326|E2CB7E|E8CB7A|322B1D|26231E|009B3A|FFB300|A68B3C|B7873A|B8942F|8A6224)\b|rgba\(\s*(?:201,\s*169,\s*78|214,\s*187,\s*99|196,\s*164,\s*74|166,\s*139,\s*60|255,\s*199,\s*90|255,\s*179,\s*0)\b/gi
 
 /** Not part of this pass, each for a reason. */
 const LEFT_AS_IS: Record<string, string> = {

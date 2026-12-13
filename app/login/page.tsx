@@ -141,7 +141,7 @@ function LoginContent() {
         <div className="login-aside-text">
           <span style={{
             fontFamily: 'var(--font-dm-sans)', fontWeight: 600, fontSize: 12,
-            letterSpacing: '0.22em', textTransform: 'uppercase', color: '#E8CB7A',
+            letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--accent-on-dark)',
             textShadow: '0 1px 10px rgba(0,0,0,0.55)',
           }}>
             MAPL Tours · Dominican Republic
