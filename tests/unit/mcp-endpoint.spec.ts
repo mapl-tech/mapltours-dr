@@ -12,6 +12,7 @@ import { getTransferPrice } from '@/lib/airport-transfers'
 import { parseHandoff } from '@/lib/agent/booking-link'
 import { CONNECTOR_VERSION } from '@/lib/agent/connector'
 import { GET as WELL_KNOWN } from '@/app/.well-known/mcp.json/route'
+import { GET as REGISTRY_AUTH } from '@/app/.well-known/mcp-registry-auth/route'
 import serverJson from '@/mcp/server.json'
 
 const NAMES = [
@@ -340,5 +341,17 @@ describe('who the server says it is (Dec 12 2026)', () => {
     const body = await res.json()
     expect(body).toEqual(serverJson)
     expect(body.remotes).toEqual([{ type: 'streamable-http', url: 'https://mapltoursdr.com/mcp' }])
+  })
+
+  test('/.well-known/mcp-registry-auth proves mapltoursdr.com for the registry name, with a public Ed25519 key only', async () => {
+    // The registry reads this to let com.mapltoursdr/* be published (HTTP authentication, Dec 13 2026).
+    expect(serverJson.name).toBe('com.mapltoursdr/booking')
+    const res = REGISTRY_AUTH()
+    expect(res.status).toBe(200)
+    expect(res.headers.get('content-type')).toContain('text/plain')
+    const body = await res.text()
+    const m = body.match(/^v=MCPv1; k=ed25519; p=([A-Za-z0-9+/]{43}=)\n$/)
+    expect(m, body).not.toBeNull()
+    expect(Buffer.from(m![1], 'base64')).toHaveLength(32) // a raw public key, never a private key or a PEM
   })
 })

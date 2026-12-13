@@ -5,14 +5,17 @@
  * PUBLIC half of an Ed25519 key, and the private half never enters this
  * repository.
  *
- * No key yet: MAPL Tours Jamaica's key proves mapltours.com only. When the
- * owner registers this site's connector, generate a new pair, keep the private
- * key off the repo (as Jamaica's lives in ~/.config/mapltours), and put its
- * public half in PUBLIC_KEY below.
+ * This site's own pair, made Dec 13 2026 when the connector was published
+ * (owner: "do this", of publishing the booking tools to the registry). The
+ * private half is ~/.config/mapltoursdr/mcp-registry-key.pem on the owner's
+ * Mac (mode 600), as Jamaica's lives in ~/.config/mapltours; MAPL Tours
+ * Jamaica's key proves mapltours.com only and is never used here. To publish
+ * a new version: `mcp-publisher login http --domain mapltoursdr.com` with that
+ * key's seed in hex (MCP_PRIVATE_KEY), then `mcp-publisher publish` in mcp/.
  */
 export const dynamic = 'force-static'
 
-const PUBLIC_KEY: string | null = null
+const PUBLIC_KEY: string | null = '9ptaYR+odNFhVmsBN4cLuZp3aQn2U8kjtF7d4gfnea4='
 
 export function GET(): Response {
   if (!PUBLIC_KEY) return new Response('Not found\n', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
