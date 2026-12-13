@@ -6544,6 +6544,12 @@ h2.ref-progress-label:focus { outline: none; }
 
 /* The line under a tour's price that names the area it is for, with Change
    (lib/stay-area): on the reel's dark overlay and on light cards alike. */
+/* Google's own sign-in button (components/GoogleSignInButton), Dec 12 2026: Google draws it in a frame of its own,
+   200 to 400px wide and 40px tall. The box holds its place while Google's script loads, so nothing below it moves. */
+.g-signin { width: 100%; }
+.g-signin-button { display: flex; justify-content: center; align-items: center; min-height: 44px; }
+.g-signin-status { margin: 8px 0 0; text-align: center; font-size: 14px; color: inherit; opacity: 0.85; }
+
 /* 20px above: the Change/See your price target is 44px tall (-12px margins), so it clears the 48px button above it by 8px instead of overlapping it. */
 .stay-line { margin: 20px 0 0; display: flex; align-items: center; flex-wrap: wrap; column-gap: 6px; font-family: var(--font-dm-sans); font-size: 13px; line-height: 1.4; }
 /* inline-flex: the "Staying elsewhere?" link (one area, lib/stay-area onlyZone) is an <a>, whose min-height an inline box ignores. */

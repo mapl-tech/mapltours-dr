@@ -2,8 +2,8 @@
 
 import { Suspense, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
-import { GOOGLE_OFF_MESSAGE, startGoogleSignIn } from '@/lib/google-sign-in'
+import { GOOGLE_FAILED_MESSAGE, GOOGLE_OFF_MESSAGE } from '@/lib/google-sign-in'
+import GoogleSignInButton from '@/components/GoogleSignInButton'
 import { SITE_IMAGES } from '@/lib/images'
 
 /**
@@ -31,24 +31,18 @@ function DriverLoginContent() {
   const searchParams = useSearchParams()
   const error = searchParams.get('error')
   const notAllowed = error === 'not_allowed'
-  // A Google sign-in that could not start (Google off in Supabase, lib/google-sign-in), else from
+  // A Google sign-in that could not finish (Google off in Supabase, lib/google-sign-in), else from
   // lib/driver-access (Nov 25 2026): a retired driver, or an access check that could not be made.
   const [started, setStarted] = useState<null | 'off' | 'failed'>(null)
   const message = started === 'off'
     ? GOOGLE_OFF_MESSAGE
     : started === 'failed'
-      ? 'Google sign-in did not start. Try again in a moment.'
+      ? GOOGLE_FAILED_MESSAGE
       : error === 'retired'
         ? 'Your driver access has been turned off. If that is a mistake, ask your fleet manager or write to contact@mapltoursdr.com.'
         : error === 'unavailable'
           ? 'The portal could not check your access just now. Wait a minute, then sign in again.'
           : null
-
-  async function signIn() {
-    setStarted(null)
-    const result = await startGoogleSignIn(createClient(), '/driver')
-    if (result !== 'started') setStarted(result)
-  }
 
   return (
     <div className="drv-login" style={{ minHeight: '100vh', fontFamily: dm, display: 'flex', flexDirection: 'column' }}>
@@ -95,27 +89,19 @@ function DriverLoginContent() {
                 fontSize: 13, lineHeight: 1.5, margin: '18px 0 0', padding: '11px 14px', borderRadius: 10,
                 background: '#FCEDEA', border: '1px solid rgba(176,28,12,0.25)', color: '#B01C0C',
               }}>
-                That Google account is not approved for the driver portal. Sign in with the Gmail address MAPL Tours Dominican Republic approved, or contact contact@mapltoursdr.com.
+                That Google account is not approved for the driver portal. Sign in with the address MAPL Tours Dominican Republic approved, or write to contact@mapltoursdr.com.
               </p>
             )}
 
-            <button
-              type="button" onClick={signIn} className="drv-login-btn"
-              style={{
-                width: '100%', minHeight: 52, borderRadius: 13, border: '1px solid #D8D2C6', background: '#fff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 11, marginTop: 22,
-                fontFamily: dm, fontSize: 15, fontWeight: 600, color: ink, cursor: 'pointer',
-                transition: 'border-color 0.15s ease, background 0.15s ease, transform 0.12s ease',
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
-                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-              </svg>
-              Continue with Google
-            </button>
+            {/* Google's own button (components/GoogleSignInButton): its window names mapltoursdr.com. */}
+            <div style={{ marginTop: 22 }}>
+              <GoogleSignInButton returnPath="/driver" onProblem={setStarted} />
+            </div>
+            {/* An approved address that is not a Google account signs in through the site's own sign-in, which comes
+                back here (lib/safe-redirect allows /driver; lib/driver-access reads the confirmed address, not how). */}
+            <p style={{ fontSize: 13, color: '#6E6A62', lineHeight: 1.5, margin: '12px 0 0', textAlign: 'center' }}>
+              Not a Google account? <a href="/login?redirect=%2Fdriver" style={{ color: ink, fontWeight: 600 }}>Sign in with email</a>.
+            </p>
 
             <div aria-hidden="true" style={{ height: 1, margin: '22px 0 14px', background: 'linear-gradient(90deg, transparent, #E7E1D6 50%, transparent)' }} />
             <p style={{ fontSize: 12, color: '#6E6A62', lineHeight: 1.55, margin: 0, textAlign: 'center' }}>

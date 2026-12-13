@@ -93,6 +93,15 @@ export const FEATURES = {
   toursInDriverPortal: true,
 }
 
+/**
+ * The site's own Google sign-in client (Google Cloud project mapl-tours-dominican-republic, account contact@mapltoursdr.com,
+ * Dec 12 2026). Public by nature: Google's button sends it from every browser. components/GoogleSignInButton renders
+ * Google's own button with it on mapltoursdr.com and hands the token to Supabase (signInWithIdToken), so Google names
+ * mapltoursdr.com, and once the brand is verified MAPL Tours Dominican Republic, never the Supabase project's address.
+ * Its secret lives only in Supabase and .env.local.
+ */
+export const GOOGLE_SIGN_IN_CLIENT_ID = '285974148979-a974qc7v90q984k67ktvpabpmcte39ke.apps.googleusercontent.com'
+
 export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null; gtm: string | null } = {
   ga4: null,
   googleAds: null,
