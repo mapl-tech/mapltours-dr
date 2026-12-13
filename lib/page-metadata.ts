@@ -1,5 +1,6 @@
-import type { Metadata, ResolvingMetadata } from 'next'
+import type { Metadata } from 'next'
 import { BRAND, SITE_ORIGIN } from './region'
+import { siteCardImage } from './og/card-data'
 
 /**
  * One page's head, said the same way on every surface that reads it: the <title>, the meta description, the
@@ -11,10 +12,12 @@ import { BRAND, SITE_ORIGIN } from './region'
  * set no `openGraph` at all kept the home page's og:title, og:description and no og:url (/explore). Every field here
  * is set every time, from one title and one description.
  *
- * `image`: leave it out to keep the share image the page's own folder provides by file convention (an
- * opengraph-image.tsx in the route's folder, or the root one for the home page). Next applies that file only while
- * the page's `openGraph` has no `images` key, so none is written then. A path is made absolute on this site's own
- * address: a social crawler has no page to resolve it against.
+ * `image`: the page's own share card (lib/og/card-data shareImage: a tour, an area, a hotel, a guide, /explore,
+ * /gifts, /transfers). Left out, the page shares the site's own card, the home page's (Dec 12 2026): Next applies a
+ * folder's opengraph-image file only to a page whose `openGraph` names no image, and a page that set its own
+ * `openGraph` without one (every page here) went out with no image at all, so About, Contact, Gifts and the other
+ * footer pages unfurled bare. Always written now, the same on og:image and twitter:image. A path is made absolute on
+ * this site's own address: a social crawler has no page to resolve it against.
  */
 export interface ShareImage {
   url: string
@@ -51,27 +54,6 @@ export function canonicalUrl(path: string): string {
   return path === '/' || path === '' ? SITE_ORIGIN : `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-/**
- * The site's own share image (app/opengraph-image.tsx) at its hashed address, read from the parent layout's resolved
- * metadata: a page that sets its own `openGraph` loses the file-convention image unless it names one, and the
- * unhashed /opengraph-image is served immutable for a year, so a changed image would never reach a cached card. On
- * this site's own address whatever host resolved it (the dev server resolves share images against itself).
- */
-export async function siteShareImage(parent: ResolvingMetadata): Promise<ShareImage | undefined> {
-  const images = (await parent).openGraph?.images
-  const first = Array.isArray(images) ? images[0] : images
-  if (!first) return undefined
-  const raw = typeof first === 'string' || first instanceof URL ? first : first.url
-  const u = new URL(raw.toString(), SITE_ORIGIN)
-  const meta = typeof first === 'object' && !(first instanceof URL) ? first : {}
-  return {
-    url: `${SITE_ORIGIN}${u.pathname}${u.search}`,
-    ...('width' in meta && meta.width ? { width: Number(meta.width) } : {}),
-    ...('height' in meta && meta.height ? { height: Number(meta.height) } : {}),
-    ...('alt' in meta && meta.alt ? { alt: String(meta.alt) } : {}),
-  }
-}
-
 /** The <title> as a browser shows it, the layout's suffix included. */
 export function fullTitle(title: PageMetadataInput['title']): string {
   return typeof title === 'string' ? `${title}${TITLE_SUFFIX}` : title.absolute
@@ -81,7 +63,8 @@ export function pageMetadata({ title, description, path, image, type = 'website'
   const url = canonicalUrl(path)
   // The card's title is the page's own words: the brand is og:site_name, and the X card names the site from it.
   const socialTitle = typeof title === 'string' ? title : title.absolute
-  const images = image ? [{ ...image, url: absoluteUrl(image.url) }] : undefined
+  const card = image ?? siteCardImage()
+  const images = [{ ...card, url: absoluteUrl(card.url) }]
   return {
     title,
     description,
@@ -94,16 +77,15 @@ export function pageMetadata({ title, description, path, image, type = 'website'
       description,
       siteName: BRAND,
       locale: 'en_US',
-      ...(images ? { images } : {}),
+      images,
       ...(type === 'article' && article ? article : {}),
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
       description,
-      // Without its own image the X card takes the Open Graph one (Next fills it in from openGraph.images, the
-      // file-convention image included).
-      ...(images ? { images: images.map((i) => ({ url: i.url, ...(i.alt ? { alt: i.alt } : {}) })) } : {}),
+      // The same card as Open Graph's, by the same address, with its size and words.
+      images: images.map((i) => ({ url: i.url, ...(i.width ? { width: i.width } : {}), ...(i.height ? { height: i.height } : {}), ...(i.alt ? { alt: i.alt } : {}) })),
     },
     // Only a page kept out of search says anything: the layout's robots (index, follow, large previews) stands otherwise.
     ...(noindex ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } } : {}),

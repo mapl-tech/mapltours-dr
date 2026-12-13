@@ -7,11 +7,11 @@ import AreaHotelList from '@/components/transfers/AreaHotelList'
 import AreaMap from '@/components/transfers/AreaMap'
 import AreaStickyBar from '@/components/transfers/AreaStickyBar'
 import Arrow from '@/components/ui/Arrow'
-import { HERO, HERO_ALT, HERO_SIZE } from '@/lib/images'
 import { PARTNER_RATING, PICKUP_QUOTE } from '@/lib/partner-reviews'
 import { ADMIN_CHARGE_RATE, CANCELLATION_WINDOW_HOURS } from '@/lib/refund-pricing'
 import { BRAND, SITE_ORIGIN } from '@/lib/region'
 import { pageMetadata } from '@/lib/page-metadata'
+import { areaCard, shareImage } from '@/lib/og/card-data'
 import { areaPageDescription, areaPageTitle } from '@/lib/seo-copy'
 import { ORGANIZATION_ID } from '@/lib/structured-data'
 import {
@@ -58,7 +58,8 @@ export function generateStaticParams() {
 }
 
 // "Puerto Plata Airport to Sosúa Transfer, $61 per Vehicle" before the layout's brand suffix, and the drive and both
-// fares in the description, all from the rate card (lib/seo-copy); the same on every card, with /transfers' photo.
+// fares in the description, all from the rate card (lib/seo-copy); the same on every card. The share image is the
+// area's own card (/og/area/<area>: the route on a map of the coast, both fares and the other airports' fares).
 export function generateMetadata({ params }: { params: { area: string } }): Metadata {
   const area = areaBySlug(params.area)
   if (!area) return { title: 'Transfer not found', robots: { index: false, follow: false } }
@@ -66,7 +67,7 @@ export function generateMetadata({ params }: { params: { area: string } }): Meta
     title: areaPageTitle(area),
     description: areaPageDescription(area),
     path: areaPath(area),
-    image: { url: HERO, ...HERO_SIZE, alt: HERO_ALT },
+    image: shareImage(areaCard(area)),
   })
 }
 

@@ -16,6 +16,7 @@ import { MIN_LEAD_TIME_HOURS } from '@/lib/booking-window'
 import { agentPaymentsEnabled } from '@/lib/agent/payments-flag'
 import { PAYMENT_METHODS } from '@/lib/payment-methods'
 import { BRAND, CONTACT_EMAIL, COUNTRY, SITE_ORIGIN } from '@/lib/region'
+import { siteCardImage } from '@/lib/og/card-data'
 
 /**
  * /connect: how a traveller adds the MAPL Tours Dominican Republic connector (the remote
@@ -37,9 +38,9 @@ const DESCRIPTION =
   `Add ${BRAND} to Muse, Claude, ChatGPT, Gemini or Perplexity. Your assistant prices your ${COUNTRY} ride or tour and sets up the booking for you to approve.`
 const PAGE_URL = `${SITE_ORIGIN}/connect`
 
-// A page that sets its own openGraph no longer inherits the image from
-// app/opengraph-image.tsx, so the site card is named here.
-const SHARE_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: `${BRAND}, Discover the ${COUNTRY} beyond the resort` }
+// A page that sets its own openGraph no longer inherits the image from app/opengraph-image.tsx, so the site card is
+// named here: the home page's card at its versioned address (lib/og/card-data), as every page without its own shares.
+const SHARE_IMAGE = siteCardImage()
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [SHARE_IMAGE],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE.url] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 }
 
 const TOOLS = [

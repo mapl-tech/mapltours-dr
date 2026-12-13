@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import TransfersView from '@/components/transfers/TransfersView'
 import { ZONES, DESTINATIONS, getTransferPrice, zoneFromPrice, reopensAhead } from '@/lib/airport-transfers'
 import { TRANSFER_FAQS } from '@/lib/airport-transfers-content'
-import { HERO, HERO_ALT, HERO_SIZE } from '@/lib/images'
+import { HERO } from '@/lib/images'
 import { AIRPORTS, AIRPORT_CODES } from '@/lib/airports'
 import { BRAND, COUNTRY, SITE_ORIGIN } from '@/lib/region'
 import { areaLinks } from '@/lib/transfer-areas'
 import { pageMetadata } from '@/lib/page-metadata'
+import { shareImage, transfersCard } from '@/lib/og/card-data'
 import { transfersDescription, transfersTitle } from '@/lib/seo-copy'
 import { ridePageName } from '@/lib/ride-pages'
 import { ORGANIZATION_ID } from '@/lib/structured-data'
@@ -20,13 +21,14 @@ const AIRPORT_TOWNS = listAnd(AIRPORT_CODES.map((c) => AIRPORTS[c].city))
 const AREA_NAMES = listAnd(Array.from(new Set(Object.values(ZONES).map((z) => z.label.split(' & ')[0]))))
 // The searched words and the lowest one-way fare first (60 characters at most before the layout's brand suffix),
 // the airports, areas and fare in the description: every figure from the rate card (lib/seo-copy). The same title and
-// description on every card (the X card used to keep the home page's), with the page's own share photo.
+// description on every card (the X card used to keep the home page's). The share image is the rides card (/og/transfers:
+// the six areas on a map of the coast and each airport's lowest fare, lib/og/card-data).
 export const metadata: Metadata = {
   ...pageMetadata({
     title: transfersTitle(),
     description: transfersDescription(),
     path: '/transfers',
-    image: { url: HERO, ...HERO_SIZE, alt: HERO_ALT },
+    image: shareImage(transfersCard()),
   }),
   keywords: [
     'Puerto Plata airport transfer',

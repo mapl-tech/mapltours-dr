@@ -49,9 +49,13 @@ const KINDS: Array<[tag: string, words: string]> = [
   ['Monkeys', 'a monkey park'],
 ]
 
+/** The kinds of tour on sale, in words ("the Damajagua waterfalls", "city tours", ...): /explore's description and its share card. */
+export function tourKinds(): string[] {
+  return KINDS.filter(([tag]) => singleExperiences.some((e) => e.tags.includes(tag))).map(([, w]) => w)
+}
+
 export function exploreDescription(): string {
-  const kinds = KINDS.filter(([tag]) => singleExperiences.some((e) => e.tags.includes(tag))).map(([, w]) => w)
-  return `${singleExperiences.length} private tours from Puerto Plata from $${lowestTourPrice()}: ${listAnd(kinds)}, with hotel or cruise pickup.`
+  return `${singleExperiences.length} private tours from Puerto Plata from $${lowestTourPrice()}: ${listAnd(tourKinds())}, with hotel or cruise pickup.`
 }
 
 export function transfersTitle(): string {

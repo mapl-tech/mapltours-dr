@@ -2,17 +2,20 @@ import type { Metadata } from 'next'
 import FeedView from '@/components/FeedView'
 import { cheapestFare } from '@/lib/airport-transfers'
 import { pageMetadata } from '@/lib/page-metadata'
+import { homeCard, shareImage } from '@/lib/og/card-data'
 import { HOME_TITLE, homeDescription } from '@/lib/seo-copy'
 import { BRAND, SITE_ORIGIN } from '@/lib/region'
 import { ORGANIZATION_ID, WEBSITE_ID } from '@/lib/structured-data'
 
 // The brand first, then what it sells (title.absolute: no suffix after it), and a description whose every figure is
-// worked out from the rate card and the catalogue (lib/seo-copy). The share image is the root's own
-// (app/opengraph-image.tsx), which Next applies to this page while its openGraph names none.
+// worked out from the rate card and the catalogue (lib/seo-copy). The share card is the site's own (/og/home: the
+// home page's headline and the lowest ride and tour prices, lib/og/card-data), the card every page without one of its
+// own shares too.
 export const metadata: Metadata = pageMetadata({
   title: { absolute: HOME_TITLE },
   description: homeDescription(),
   path: '/',
+  image: shareImage(homeCard()),
 })
 
 /**

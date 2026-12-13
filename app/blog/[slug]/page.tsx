@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Footer from '@/components/Footer'
 import { BRAND, COUNTRY, SITE_ORIGIN } from '@/lib/region'
 import { pageMetadata } from '@/lib/page-metadata'
+import { blogCard, shareImage } from '@/lib/og/card-data'
 import { ORGANIZATION_ID } from '@/lib/structured-data'
 import { getDestination, getTransferPrice, ZONES } from '@/lib/airport-transfers'
 import {
@@ -125,16 +126,14 @@ export function generateMetadata({
   const post = getPostBySlug(params.slug)
   if (!post) return { title: 'Post not found' }
 
-  // The photo's real size (lib/partner-media.json), never a made-up 1600x900.
-  const media = (partnerMedia as { files: Array<{ file: string; width?: number; height?: number }> }).files.find((f) => f.file === post.image)
-  const size = media?.width && media?.height ? { width: media.width, height: media.height } : {}
-  // The same title and description on every card, with og:site_name and og:locale (lib/page-metadata).
+  // The same title and description on every card, with og:site_name and og:locale (lib/page-metadata). The share image
+  // is the guide's own card (/og/blog/<slug>: its photo and search title, the fares guide a fare table; lib/og/card-data).
   return {
     ...pageMetadata({
       title: post.seoTitle ?? post.title,
       description: post.excerpt,
       path: `/blog/${post.slug}`,
-      image: { url: post.image, ...size, alt: post.title },
+      image: shareImage(blogCard(post)),
       type: 'article',
       article: {
         publishedTime: post.publishedAt,

@@ -1,8 +1,8 @@
-import type { Metadata, ResolvingMetadata } from 'next'
+import type { Metadata } from 'next'
 import BlogIndex from '@/components/BlogIndex'
 import { BLOG_POSTS, toBlogCard } from '@/lib/blog'
 import { BRAND, SITE_ORIGIN } from '@/lib/region'
-import { absoluteUrl, pageMetadata, siteShareImage } from '@/lib/page-metadata'
+import { absoluteUrl, pageMetadata } from '@/lib/page-metadata'
 import { BLOG_NAME, BLOG_SUBJECT, BLOG_TITLE, blogDescription } from '@/lib/seo-copy'
 import { breadcrumbList, ORGANIZATION_ID } from '@/lib/structured-data'
 
@@ -12,13 +12,12 @@ const BLOG_URL = `${SITE_URL}/blog`
 // The subject first in the title ("Puerto Plata Travel Guides: ..."), the journal's own name in its heading, its
 // structured data and its breadcrumb, and the same subject under the name (components/BlogIndex): one name and one
 // subject everywhere (the title said "The MAPL Journal" while the heading said "The MAPL Tours Journal"). The share
-// image stays the site's own, at its hashed address (it was the unhashed /opengraph-image, cached for a year).
-export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+// image is the site's own card (lib/page-metadata names it for a page without one of its own).
+export function generateMetadata(): Metadata {
   return pageMetadata({
     title: BLOG_TITLE,
     description: blogDescription(BLOG_POSTS.length),
     path: '/blog',
-    image: await siteShareImage(parent),
   })
 }
 

@@ -32,7 +32,7 @@ function allowed(userAgent: string, path: string): boolean {
 const CRAWLERS = ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'DuckAssistBot', 'YouBot', 'Meta-ExternalAgent', 'CCBot', 'cohere-ai']
 const FETCHERS = ['ChatGPT-User', 'Claude-User', 'Perplexity-User', 'MistralAI-User', 'Meta-ExternalFetcher']
 const PRIVATE = ['/admin', '/admin/bookings', '/api/checkout', '/auth/callback', '/login', '/login/reset', '/profile', '/driver', '/driver/login', '/saved', '/travel-party', '/referrals', '/referrals/login']
-const PUBLIC = ['/', '/transfers', '/transfers/pop-casa-marina-beach-and-reef', '/transfers/to/sosua', '/explore', '/experience/puerto-plata-city-tour', '/blog', '/connect', '/mcp', '/llms.txt', '/llms-full.txt', '/opengraph-image', '/sitemap.xml', '/.well-known/mcp.json']
+const PUBLIC = ['/', '/transfers', '/transfers/pop-casa-marina-beach-and-reef', '/transfers/to/sosua', '/explore', '/experience/puerto-plata-city-tour', '/blog', '/connect', '/mcp', '/llms.txt', '/llms-full.txt', '/opengraph-image', '/og/home', '/og/tour/puerto-plata-city-tour', '/og/area/sosua', '/sitemap.xml', '/.well-known/mcp.json']
 
 describe('robots.txt', () => {
   test('three groups: everyone, the crawlers by name, and the fetchers that act for one person', () => {

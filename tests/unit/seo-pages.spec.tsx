@@ -1,6 +1,5 @@
 import { describe, test, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import type { ResolvingMetadata } from 'next'
 import { readFileSync } from 'node:fs'
 
 // The pages' own views are large client components; these tests read what the routes say about themselves.
@@ -20,16 +19,12 @@ import { cheapestFare, DESTINATIONS, getTransferPrice } from '../../lib/airport-
 import { singleExperiences } from '../../lib/experiences'
 import { BLOG_POSTS, blockStrings } from '../../lib/blog'
 import { TRANSFER_AREAS, areaFares, areaPath, areaZone, driveWords } from '../../lib/transfer-areas'
-import { absoluteUrl, canonicalUrl, pageMetadata, siteShareImage, TITLE_SUFFIX } from '../../lib/page-metadata'
+import { absoluteUrl, canonicalUrl, pageMetadata, TITLE_SUFFIX } from '../../lib/page-metadata'
+import { exploreCard, homeCard, shareImage } from '../../lib/og/card-data'
 import { BLOG_NAME, BLOG_TITLE, DESCRIPTION_MAX, EXPLORE_TITLE, HOME_TITLE, TITLE_MAX, lowestTourPrice } from '../../lib/seo-copy'
 import { ORGANIZATION_ID, WEBSITE_ID } from '../../lib/structured-data'
 import { FEATURED_TOURS, organizationJsonLd, priceSpan } from '../../lib/organization-ld'
 import { tourPriceFacts } from '../../lib/tour-facts'
-
-/** The resolved parent metadata Next hands generateMetadata: the root's share image at its hashed address. */
-const parent = Promise.resolve({
-  openGraph: { images: [{ url: new URL('http://localhost:3200/opengraph-image?f5057d653c4501d7'), width: 1200, height: 630, alt: 'Share image' }] },
-}) as unknown as ResolvingMetadata
 
 const ldOf = (html: string) => Array.from(html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g), (m) => JSON.parse(m[1]))
 
@@ -44,18 +39,21 @@ describe('lib/page-metadata: one page\'s head, the same on every card', () => {
     expect(m.robots).toBeUndefined()
   })
 
-  test('without an image no images key is written (the folder\'s file-convention image applies); noindex keeps links followed', () => {
+  test('without an image the site\'s own card is written, on Open Graph and X alike; noindex keeps links followed', () => {
     const m = pageMetadata({ title: { absolute: 'Whole title' }, description: 'D.', path: '/', noindex: true })
-    expect(m.openGraph).not.toHaveProperty('images')
-    expect(m.twitter).not.toHaveProperty('images')
+    // A page that set its own openGraph without an image went out with none (Next applies a folder's opengraph-image
+    // only to a page that names no image): the footer pages unfurled bare until Dec 12 2026.
+    const site = shareImage(homeCard())
+    expect((m.openGraph as { images: unknown[] }).images).toEqual([site])
+    expect((m.twitter as { images: unknown[] }).images).toEqual([site])
     expect(m.openGraph?.title).toBe('Whole title')
     expect(m.alternates?.canonical).toBe(SITE_ORIGIN)
     expect(m.robots).toMatchObject({ index: false, follow: true })
   })
 
-  test('the site\'s share image comes from the parent at its hashed address, on this site\'s own host', async () => {
-    expect(await siteShareImage(parent)).toEqual({ url: `${SITE_ORIGIN}/opengraph-image?f5057d653c4501d7`, width: 1200, height: 630, alt: 'Share image' })
+  test('addresses are absolute on this site\'s own host', () => {
     expect(absoluteUrl('https://x.test/a')).toBe('https://x.test/a')
+    expect(absoluteUrl('/og/home?v=1')).toBe(`${SITE_ORIGIN}/og/home?v=1`)
     expect(canonicalUrl('')).toBe(SITE_ORIGIN)
     expect(TITLE_SUFFIX).toBe(` | ${BRAND}`)
   })
@@ -64,10 +62,10 @@ describe('lib/page-metadata: one page\'s head, the same on every card', () => {
 describe('the main pages\' titles and descriptions: searched words first, every number worked out', () => {
   const pages = async () => [
     { path: '/', meta: homeMetadata },
-    { path: '/explore', meta: await exploreMetadata({}, parent) },
+    { path: '/explore', meta: exploreMetadata() },
     { path: '/transfers', meta: transfersMetadata },
     ...TRANSFER_AREAS.map((a) => ({ path: areaPath(a), meta: areaMetadata({ params: { area: a.slug } }) })),
-    { path: '/blog', meta: await blogMetadata({}, parent) },
+    { path: '/blog', meta: blogMetadata() },
     ...BLOG_POSTS.map((p) => ({ path: `/blog/${p.slug}`, meta: postMetadata({ params: { slug: p.slug } }) })),
   ]
 
@@ -93,18 +91,17 @@ describe('the main pages\' titles and descriptions: searched words first, every 
       `Private airport transfers to Puerto Plata, Sosúa and Cabarete from $${cheapestFare('one_way')} per vehicle, and ${singleExperiences.length} private tours from $${lowestTourPrice()} with hotel or cruise pickup. Book online.`,
     )
     expect(lowestTourPrice()).toBe(Math.min(...singleExperiences.map((e) => tourPriceFacts(e).amount)))
-    // The root's share image applies to the home page by file convention: no images key of its own.
-    expect(homeMetadata.openGraph).not.toHaveProperty('images')
+    // The site's own card, named: the same address the pages without a card of their own share.
+    expect((homeMetadata.openGraph as { images: Array<{ url: string }> }).images[0].url).toBe(shareImage(homeCard()).url)
   })
 
-  test('/explore and /blog keep the site\'s share image, at its hashed address; /blog names its subject first', async () => {
-    const explore = await exploreMetadata({}, parent)
-    const blog = await blogMetadata({}, parent)
+  test('/explore has its own card and /blog the site\'s; /blog names its subject first', () => {
+    const explore = exploreMetadata()
+    const blog = blogMetadata()
     expect(explore.title).toBe(EXPLORE_TITLE)
     expect(blog.title).toBe(BLOG_TITLE)
-    for (const m of [explore, blog]) {
-      expect((m.openGraph as { images: Array<{ url: string }> }).images[0].url).toBe(`${SITE_ORIGIN}/opengraph-image?f5057d653c4501d7`)
-    }
+    expect((explore.openGraph as { images: Array<{ url: string }> }).images[0].url).toBe(shareImage(exploreCard()).url)
+    expect((blog.openGraph as { images: Array<{ url: string }> }).images[0].url).toBe(shareImage(homeCard()).url)
     expect(explore.description).toContain(`${singleExperiences.length} private tours from Puerto Plata from $${lowestTourPrice()}`)
   })
 

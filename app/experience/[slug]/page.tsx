@@ -11,6 +11,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import { isMaplAccount } from '@/lib/creator'
 import { pauseNotice } from '@/lib/tour-pause'
 import { pageMetadata } from '@/lib/page-metadata'
+import { shareImage, tourCard } from '@/lib/og/card-data'
 import { breadcrumbList, orgRef } from '@/lib/structured-data'
 import { SITE_ORIGIN } from '@/lib/region'
 import {
@@ -137,11 +138,14 @@ export async function generateMetadata({ params, searchParams }: {
   // a description that says what the tour is, that it is private, its hours and its price, all from the catalogue
   // (lib/tour-facts). A paused tour (lib/tour-pause) says why it is off sale and what to book instead, and stays out
   // of search results while its links are still followed.
+  // The share image is the tour's own card (/og/tour/<slug>: its photo, title, hours and price, lib/og/card-data); a
+  // paused tour has none and shares the site's card, which offers nothing it cannot sell. A shared clip keeps its poster.
+  const card = tourCard(exp)
   return pageMetadata({
     title: tourPageTitle(exp),
     description: tourMetaDescription(exp, experiences),
     path: tourPath(exp),
-    image: clipImage ? { url: clipImage, alt: clipAlt } : { url: exp.image, alt: exp.title },
+    image: clipImage ? { url: clipImage, alt: clipAlt } : card ? shareImage(card) : undefined,
     noindex: !!pauseNotice(exp.id),
   })
 }

@@ -1,4 +1,5 @@
 import { pageMetadata } from '@/lib/page-metadata'
+import { giftsCard, shareImage } from '@/lib/og/card-data'
 import { GIFT_MIN, GIFT_MAX } from '@/lib/gift-cards'
 import { BRAND } from '@/lib/region'
 import GiftCardsView from '@/components/GiftCardsView'
@@ -7,6 +8,8 @@ export const metadata = pageMetadata({
   title: 'Dominican Republic Gift Cards for Tours and Transfers',
   description: `Give a ${BRAND} gift card from $${GIFT_MIN} to $${GIFT_MAX.toLocaleString('en-US')}, good for any private tour or airport ride on the north coast.`,
   path: '/gifts',
+  // Its own card (/og/gifts: from the lowest amount to the highest, a sample card face; lib/og/card-data).
+  image: shareImage(giftsCard()),
 })
 
 export default function GiftsPage() {

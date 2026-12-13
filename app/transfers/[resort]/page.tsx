@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import TransfersView from '@/components/transfers/TransfersView'
 import { hotelIntroFor } from '@/lib/hotel-intro'
-import { HERO, HERO_ALT, HERO_SIZE } from '@/lib/images'
 import { AIRPORTS } from '@/lib/airports'
 import { SITE_ORIGIN } from '@/lib/region'
 import { pageMetadata } from '@/lib/page-metadata'
+import { hotelPageCard, shareImage } from '@/lib/og/card-data'
 import { breadcrumbList, orgRef } from '@/lib/structured-data'
 import { isIndexedRidePage, ridePageDescription, ridePageName, ridePageTitle } from '@/lib/ride-pages'
 import { areaName, areaOf, areaPath } from '@/lib/transfer-areas'
@@ -46,12 +46,14 @@ export async function generateMetadata({ params }: { params: { resort: string } 
   const dest = destinationFromSlug(params.resort)
   if (!dest) return { title: 'Transfer not found', robots: { index: false, follow: false } }
   // "Barceló Puerto Plata Airport Transfer from POP: $61" before the layout's brand suffix, and one sentence with the
-  // airport, the hotel, its area and drive and both fares (lib/ride-pages). The share image is the one /transfers uses.
+  // airport, the hotel, its area and drive and both fares (lib/ride-pages). The share image is the hotel's own card
+  // when the page is in search results (/og/hotel/<id>); else its area's (an area's "Other hotel or villa" from POP) or
+  // the rides card, whose fares cover every airport (lib/og/card-data hotelPageCard).
   return pageMetadata({
     title: ridePageTitle(dest),
     description: ridePageDescription(dest),
     path: `/transfers/${dest.id}`,
-    image: { url: HERO, ...HERO_SIZE, alt: HERO_ALT },
+    image: shareImage(hotelPageCard(dest)),
     noindex: !isIndexedRidePage(dest),
   })
 }

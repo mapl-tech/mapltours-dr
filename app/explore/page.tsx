@@ -1,17 +1,19 @@
-import type { Metadata, ResolvingMetadata } from 'next'
+import type { Metadata } from 'next'
 import ExploreView from '@/components/ExploreView'
-import { pageMetadata, siteShareImage } from '@/lib/page-metadata'
+import { pageMetadata } from '@/lib/page-metadata'
+import { exploreCard, shareImage } from '@/lib/og/card-data'
 import { EXPLORE_TITLE, exploreDescription } from '@/lib/seo-copy'
 
 // Its own title, description and canonical on every card (it used to carry the home page's og:title and
 // og:description, and no og:url), the count and the lowest price worked out from the catalogue (lib/seo-copy). The
-// share image stays the site's own, at its hashed address. A search (?q=) is the same page: the canonical is /explore.
-export async function generateMetadata(_: unknown, parent: ResolvingMetadata): Promise<Metadata> {
+// share image is its own card (/og/explore: the count, the kinds of tour and the lowest price, lib/og/card-data). A
+// search (?q=) is the same page: the canonical is /explore.
+export function generateMetadata(): Metadata {
   return pageMetadata({
     title: EXPLORE_TITLE,
     description: exploreDescription(),
     path: '/explore',
-    image: await siteShareImage(parent),
+    image: shareImage(exploreCard()),
   })
 }
 
