@@ -275,10 +275,11 @@ describe('checkout steps', () => {
 
 /**
  * Whose tags hear the site's events (Dec 13 2026). gtag hands an unaddressed
- * event to every Google tag on the page, and Tag Manager loads one of its own
- * (G-K3XEWWTGRQ), which received every purchase the browser sent while the
- * server's report reached the site's GA4 alone. Each event now names the
- * site's own tags.
+ * event to every Google tag on the page, and Tag Manager can load others: a
+ * second GA4 (G-K3XEWWTGRQ) received every purchase the browser sent while
+ * the server's report reached the site's own (G-0DMSB9LNLS) alone. Each event
+ * names the site's own tags; since the owner kept Tag Manager's only, that
+ * is G-K3XEWWTGRQ, which the container loads (lib/region ga4InContainer).
  */
 describe('the site\'s own Google tags', () => {
   test('every kind of event names the site\'s GA4 property and nothing else', async () => {

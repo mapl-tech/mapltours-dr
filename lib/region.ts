@@ -102,12 +102,18 @@ export const FEATURES = {
  */
 export const GOOGLE_SIGN_IN_CLIENT_ID = '285974148979-a974qc7v90q984k67ktvpabpmcte39ke.apps.googleusercontent.com'
 
-export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null; gtm: string | null } = {
-  // MAPL Tours Dominican Republic's own Google Analytics 4 property ("MAPL Tours Dominican Republic", web stream
-  // https://mapltoursdr.com, Dominican Republic time, US dollars), created Dec 12 2026 at the owner's request ("Do these:
-  // the analytics IDs"). Loaded here, not in the Tag Manager container, so it counts once. Server-side purchases also
-  // go to it (lib/ga4-server, GA4_API_SECRET on Netlify).
-  ga4: 'G-0DMSB9LNLS',
+export const ANALYTICS: { ga4: string | null; ga4InContainer: boolean; googleAds: string | null; metaPixel: string | null; hotjar: number | null; gtm: string | null } = {
+  // MAPL Tours Dominican Republic's Google Analytics 4: the Google tag inside the Tag Manager container below,
+  // G-K3XEWWTGRQ (property "MAPL Tours Dominican Republic", 569443395, in the owner's "MAPL Tours" account; web stream
+  // https://mapltoursdr.com, 16537723487). The site's own events name it (lib/analytics send_to), and the server
+  // reports purchases to it (lib/ga4-server, GA4_API_SECRET on Netlify).
+  // Owner, Dec 13 2026, asked which of two to keep, since the site's own tag and the container's counted every visit
+  // twice: "Tag Manager's only". Until then the site loaded its own property, G-0DMSB9LNLS (569453980, made Dec 12
+  // 2026), which now receives nothing.
+  ga4: 'G-K3XEWWTGRQ',
+  // The container loads and configures ga4 (page views, enhanced measurement), so this site loads no Google tag and
+  // sends no config for it (components/Trackers): a second config would count every page view twice.
+  ga4InContainer: true,
   googleAds: null,
   // MAPL Tours Dominican Republic's own Meta pixel (dataset 1433056861974157, owned by the ad account "MAPL Tours
   // Dominican Republic", act_2008992273395538, in the owner's business portfolio), created Dec 12 2026 at the owner's
@@ -116,8 +122,8 @@ export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixe
   metaPixel: '1433056861974157',
   // MAPL Tours Dominican Republic's own Google Tag Manager container (owner, Dec 12 2026: "This is the Google Tag"),
   // never Jamaica's. components/Trackers loads it as Google's snippet does, after the one consent line, on
-  // mapltoursdr.com only and behind the cookie question where the law asks for one. Set GA4 and Google Ads up inside
-  // the container or in ga4 and googleAds here, never both: both would count every visit twice.
+  // mapltoursdr.com only and behind the cookie question where the law asks for one. GA4 is set up inside it
+  // (ga4InContainer). Google Ads goes inside it too or in googleAds here, never both: both would count every visit twice.
   gtm: 'GTM-PNTLWTVJ',
   // MAPL Tours Dominican Republic's own Hotjar site (owner, Dec 12 2026: "This is the hotjar ... for this site, I need it
   // added"), never Jamaica's. components/Trackers loads it with hjsv 6, on mapltoursdr.com only, and behind the cookie

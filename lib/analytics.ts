@@ -43,12 +43,13 @@ type GtagFn = (command: string, ...args: unknown[]) => void
  * The site's own Google tags, by id: its GA4 property and, once there is one,
  * its Google Ads tag (lib/region ANALYTICS). Every event the site sends names
  * them (send_to), because gtag otherwise hands an event to every Google tag
- * on the page, and Tag Manager puts its own there: the container's Google tag
- * for G-K3XEWWTGRQ (GTM-PNTLWTVJ) received every purchase the browser sent,
- * while the server's purchase report (lib/ga4-server) reaches the site's GA4
- * alone, so that property would have held part of the revenue (found Dec 13
- * 2026). With no id of its own here (Tag Manager only), an event goes where
- * gtag sends it.
+ * on the page, and Tag Manager can put others there. Found Dec 13 2026, when
+ * the site loaded its own GA4 (G-0DMSB9LNLS) and the container fired a second
+ * (G-K3XEWWTGRQ): the second received every purchase the browser sent, while
+ * the server's purchase report (lib/ga4-server) reached the first alone. The
+ * same day the owner kept the container's only, so ga4 is G-K3XEWWTGRQ, which
+ * the container loads (lib/region ga4InContainer); the events still name it.
+ * With no id of its own here, an event goes where gtag sends it.
  */
 const OUR_GOOGLE_TAGS = [ANALYTICS.ga4, ANALYTICS.googleAds].filter((id): id is string => Boolean(id))
 

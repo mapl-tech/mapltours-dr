@@ -2,6 +2,7 @@ import { describe, test, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { consentPromptAllowedOn, NO_CONSENT_PROMPT_PATHS } from '../../lib/consent'
+import { ANALYTICS } from '../../lib/region'
 import { CONSENT_HOLD_MS, consentHoldsPopup } from '../../lib/coupon-popup'
 
 /**
@@ -70,12 +71,19 @@ describe('the tags wait for the answer', () => {
     // measurement id with its consent signal, and the pixel's.
     expect(trackers).toContain("w[`ga-disable-${GA4_ID}`] = !on")
     expect(trackers).toContain("const GA4_ID = ANALYTICS.ga4")
-    expect(trackers).toContain("gtag('config', '${GA4_ID}');")
-    // Each tag loads only once this site has its own account for it (lib/region ANALYTICS; none yet).
+    expect(trackers).toContain("gtag('config', '${SITE_GA4}');")
+    // Each tag loads only once this site has its own account for it (lib/region ANALYTICS).
     // GA4 and Google Tag Manager share one Google block (Dec 12 2026, the container GTM-PNTLWTVJ): one dataLayer,
     // one consent line, and the container loaded after it, so its Google tags read the answer before they fire.
-    expect(trackers).toContain('{(GA4_ID || GTM_ID) && <>')
-    expect(trackers).toContain('{GA4_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}')
+    expect(trackers).toContain('{(GTAG_ID || GTM_ID) && <>')
+    expect(trackers).toContain('{GTAG_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_ID}`}')
+    // Since Dec 13 2026 GA4 is the container's (owner: "Tag Manager's only"): the site loads no Google tag and sends
+    // no config for it while the container does, or every page view would count twice.
+    expect(trackers).toContain('const SITE_GA4 = ANALYTICS.ga4InContainer ? null : GA4_ID')
+    expect(trackers).toContain('const GTAG_ID = SITE_GA4 ?? ANALYTICS.googleAds')
+    expect(ANALYTICS.ga4InContainer).toBe(true)
+    expect(ANALYTICS.ga4).toBe('G-K3XEWWTGRQ')
+    expect(ANALYTICS.gtm).toBe('GTM-PNTLWTVJ')
     expect(trackers).toContain('const GTM_ID = ANALYTICS.gtm')
     const gtm = trackers.indexOf('{GTM_ID && <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}')
     expect(gtm).toBeGreaterThan(trackers.indexOf('<Script id="gtag-init"'))
@@ -113,7 +121,7 @@ describe('the tags wait for the answer', () => {
     // After gtag is defined, before anything is sent.
     expect(trackers.indexOf('function gtag(){dataLayer.push(arguments);}')).toBeLessThan(trackers.indexOf(line))
     expect(trackers.indexOf(line)).toBeLessThan(trackers.indexOf("gtag('js', new Date());"))
-    expect(trackers.indexOf(line)).toBeLessThan(trackers.indexOf("gtag('config', '${GA4_ID}');"))
+    expect(trackers.indexOf(line)).toBeLessThan(trackers.indexOf("gtag('config', '${SITE_GA4}');"))
     // The question covers what the four keys say: measuring the site, measuring ads, and ads shown because of a visit.
     expect(src('components/ConsentPrompt.tsx')).toContain('to see how people use the site, measure our ads, and show our ads to people who have visited?')
   })

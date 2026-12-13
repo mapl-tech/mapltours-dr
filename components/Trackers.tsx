@@ -65,12 +65,21 @@ function optedOut(): boolean {
   return dnt || gpc
 }
 
-/** GA4's measurement id, as the gtag block below configures it. */
+/** GA4's measurement id (lib/region): the site's own events name it, and Google's off switch below is keyed by it. */
 const GA4_ID = ANALYTICS.ga4
 /**
+ * GA4 when this site configures it itself, and none when the container does (lib/region ga4InContainer: since Dec 13
+ * 2026 the owner keeps Tag Manager's G-K3XEWWTGRQ only, so the site sends no config of its own, which would count
+ * every page view twice).
+ */
+const SITE_GA4 = ANALYTICS.ga4InContainer ? null : GA4_ID
+/** The id gtag.js is loaded with, when this site configures a Google tag of its own (GA4 or Google Ads). */
+const GTAG_ID = SITE_GA4 ?? ANALYTICS.googleAds
+/**
  * The Google Tag Manager container (lib/region), loaded as Google's own snippet loads it (gtm.js and
- * gtag('js')), on the same dataLayer and after the same one consent line as GA4, so every Google tag the
- * container fires reads the visitor's answer, and a later no reaches them through setTagsRunning.
+ * gtag('js')), on the same dataLayer and after the one consent line, so every Google tag the container fires
+ * (GA4 among them since Dec 13 2026, lib/region ga4InContainer) reads the visitor's answer, and a later no reaches
+ * them through setTagsRunning.
  */
 const GTM_ID = ANALYTICS.gtm
 
@@ -215,15 +224,15 @@ export default function Trackers() {
           question ever stops covering one of the four, that key must stop
           saying granted. */}
       {/* The team's own browsers never reach this block (lib/internal-traffic says why GA4's traffic_type could not do it). */}
-      {(GA4_ID || GTM_ID) && <>
-      {GA4_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />}
+      {(GTAG_ID || GTM_ID) && <>
+      {GTAG_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_ID}`} strategy="afterInteractive" />}
       <Script id="gtag-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-gtag('js', new Date());${GA4_ID ? `
-gtag('config', '${GA4_ID}');${ANALYTICS.googleAds ? `
-gtag('config', '${ANALYTICS.googleAds}');` : ''}` : ''}`}
+gtag('js', new Date());${SITE_GA4 ? `
+gtag('config', '${SITE_GA4}');` : ''}${ANALYTICS.googleAds ? `
+gtag('config', '${ANALYTICS.googleAds}');` : ''}`}
       </Script>
       {/* After the init above, so the consent line is on the dataLayer before the container reads it. */}
       {GTM_ID && <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />}
