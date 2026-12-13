@@ -1,4 +1,5 @@
 import { describe, test, expect, afterEach, vi } from 'vitest'
+import { ANALYTICS } from '../../lib/region'
 
 /**
  * GA4 ecommerce events.
@@ -57,6 +58,9 @@ const settle = () => new Promise((r) => setTimeout(r, 20))
 /** The events gtag would receive, whether queued or sent directly. */
 const sent = (dataLayer: unknown[]) =>
   dataLayer.map((a) => Array.from(a as ArrayLike<unknown>)).filter((a) => a[0] === 'event')
+
+/** Every event is addressed to the site's own GA4 property (lib/analytics OUR_GOOGLE_TAGS). */
+const OURS = { send_to: [ANALYTICS.ga4] }
 
 async function fresh() {
   vi.resetModules()
@@ -215,7 +219,7 @@ describe('checkout steps', () => {
     const { trackCheckoutStep } = await fresh()
     trackCheckoutStep('ride', 'flights_ready')
     await settle()
-    expect(sent(dataLayer)).toEqual([['event', 'checkout_flights_ready', { checkout: 'ride' }]])
+    expect(sent(dataLayer)).toEqual([['event', 'checkout_flights_ready', { checkout: 'ride', ...OURS }]])
   })
 
   test('each missing field is its own event, by key only', async () => {
@@ -224,9 +228,9 @@ describe('checkout steps', () => {
     trackCheckoutMissing('ride', ['arrivalFlight', 'departureFlight', 'email'])
     await settle()
     expect(sent(dataLayer)).toEqual([
-      ['event', 'checkout_missing_arrival_flight', { checkout: 'ride' }],
-      ['event', 'checkout_missing_departure_flight', { checkout: 'ride' }],
-      ['event', 'checkout_missing_email', { checkout: 'ride' }],
+      ['event', 'checkout_missing_arrival_flight', { checkout: 'ride', ...OURS }],
+      ['event', 'checkout_missing_departure_flight', { checkout: 'ride', ...OURS }],
+      ['event', 'checkout_missing_email', { checkout: 'ride', ...OURS }],
     ])
   })
 
@@ -266,5 +270,31 @@ describe('checkout steps', () => {
     expect(() => trackCheckoutStep('tour', 'pay_tap')).not.toThrow()
     await settle()
     expect(sent(dataLayer)).toHaveLength(0)
+  })
+})
+
+/**
+ * Whose tags hear the site's events (Dec 13 2026). gtag hands an unaddressed
+ * event to every Google tag on the page, and Tag Manager loads one of its own
+ * (G-K3XEWWTGRQ), which received every purchase the browser sent while the
+ * server's report reached the site's GA4 alone. Each event now names the
+ * site's own tags.
+ */
+describe('the site\'s own Google tags', () => {
+  test('every kind of event names the site\'s GA4 property and nothing else', async () => {
+    expect(ANALYTICS.ga4).toMatch(/^G-[A-Z0-9]+$/)
+    const { dataLayer } = installWindow()
+    const a = await fresh()
+    a.trackPurchase({ transactionId: 'MAPL-TAGS0001', value: 61, currency: 'USD', items: [] })
+    a.trackBeginCheckout({ key: 'tags-1', value: 61, currency: 'USD', items: [] })
+    a.trackAddToCart({ value: 61, currency: 'USD', items: [] })
+    a.trackViewItem({ value: 61, currency: 'USD', items: [] })
+    a.trackLead('contact_form')
+    a.trackContactClick('whatsapp', 'help')
+    a.trackCheckoutStep('ride', 'flights_ready')
+    await settle()
+    const events = sent(dataLayer)
+    expect(events.map((e) => e[1])).toEqual(['purchase', 'begin_checkout', 'add_to_cart', 'view_item', 'generate_lead', 'contact_click', 'checkout_flights_ready'])
+    for (const e of events) expect((e[2] as { send_to?: unknown }).send_to, String(e[1])).toEqual([ANALYTICS.ga4])
   })
 })

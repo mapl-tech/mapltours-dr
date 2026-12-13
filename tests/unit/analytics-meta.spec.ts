@@ -254,7 +254,7 @@ describe('pixel advanced matching for the Purchase', () => {
     await settle()
     // Exactly the purchase event, nothing else: no plain or hashed detail,
     // no gtag('set', 'user_data', ...).
-    expect(w.gtagCalls).toEqual([['event', 'purchase', { transaction_id: REF, value: 75, currency: 'USD', items: [] }]])
+    expect(w.gtagCalls).toEqual([['event', 'purchase', { transaction_id: REF, value: 75, currency: 'USD', items: [], send_to: ['G-TEST0STREAM'] }]])
   })
 
   test('a payment that did not go through forgets them, and forgetting never throws', async () => {

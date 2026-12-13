@@ -35,8 +35,38 @@
 
 import { trackingOptedOut } from './attribution'
 import { META_PIXEL_ID, MATCH_KEYS, bookingRefOf, matchFields, type MatchFields, type MatchInput } from './meta-match'
+import { ANALYTICS } from './region'
 
 type GtagFn = (command: string, ...args: unknown[]) => void
+
+/**
+ * The site's own Google tags, by id: its GA4 property and, once there is one,
+ * its Google Ads tag (lib/region ANALYTICS). Every event the site sends names
+ * them (send_to), because gtag otherwise hands an event to every Google tag
+ * on the page, and Tag Manager puts its own there: the container's Google tag
+ * for G-K3XEWWTGRQ (GTM-PNTLWTVJ) received every purchase the browser sent,
+ * while the server's purchase report (lib/ga4-server) reaches the site's GA4
+ * alone, so that property would have held part of the revenue (found Dec 13
+ * 2026). With no id of its own here (Tag Manager only), an event goes where
+ * gtag sends it.
+ */
+const OUR_GOOGLE_TAGS = [ANALYTICS.ga4, ANALYTICS.googleAds].filter((id): id is string => Boolean(id))
+
+/** gtag, with every event addressed to the site's own tags unless the caller already addressed it. */
+function toOurTags(gtag: GtagFn): GtagFn {
+  if (!OUR_GOOGLE_TAGS.length) return gtag
+  return (command, ...args) => {
+    if (command === 'event') {
+      const [name, params] = args
+      const p = params && typeof params === 'object' ? (params as Record<string, unknown>) : {}
+      if (!('send_to' in p)) {
+        gtag('event', name, { ...p, send_to: OUR_GOOGLE_TAGS })
+        return
+      }
+    }
+    gtag(command, ...args)
+  }
+}
 
 /**
  * Run something once gtag is genuinely ready, or not at all.
@@ -67,7 +97,7 @@ function whenGtagReady(run: (gtag: GtagFn) => void, attempts = 40): void {
     // stays until the page is loaded again. Asked here, when it is ready,
     // and not before: a visitor not yet placed is still waited for.
     if (trackingOptedOut()) return
-    run(w.gtag)
+    run(toOurTags(w.gtag))
     return
   }
   if (attempts <= 0) return
