@@ -10,6 +10,7 @@ import {
   type TransferDestination,
 } from '@/lib/airport-transfers'
 import { AIRPORTS, AIRPORT_CODES, isAirportCode, type AirportCode } from '@/lib/airports'
+import { useMovedPointer } from '@/lib/use-moved-pointer'
 
 /**
  * Pickup / drop-off picker for the transfer quote.
@@ -137,6 +138,8 @@ export default function PlacePicker({
   const wrapRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  // Only a mouse that moved takes the highlight: the list scrolls rows under a still one (lib/use-moved-pointer).
+  const pointer = useMovedPointer()
 
   useEffect(() => {
     if (!browse) return
@@ -194,7 +197,36 @@ export default function PlacePicker({
     [offer, airportRows, results],
   )
 
-  useEffect(() => { setActive(0) }, [query])
+  // New words, a new list, highlighted from its first row: shown from its top too, or a list opened on a hotel thirty
+  // rows down (below) kept that scroll and hid the row Enter would take.
+  useEffect(() => {
+    setActive(0)
+    if (listRef.current) listRef.current.scrollTop = 0
+  }, [query])
+
+  // The list opens on the row the box holds, so the highlight, aria-activedescendant and Enter all name what the box
+  // shows. It used to open on whatever row was highlighted last (POP with SDQ lit, Dec 12 2026). Every way of closing
+  // the list clears what was typed, so when this runs `rows` is the unfiltered list.
+  const openList = () => {
+    if (open) return
+    const at = rows.findIndex((r) => r.id === value)
+    setActive(at >= 0 ? at : 0)
+    setOpen(true)
+  }
+  // ...and brings that row into view inside the list (a hotel can sit thirty rows down), moving only the list, never
+  // the page: the page's own scroll is fit()'s below. Not when typing opened it: that list starts at its top (above).
+  useEffect(() => {
+    if (!open || query) return
+    const list = listRef.current
+    const row = list?.querySelector<HTMLElement>(`[id="${listId}-opt-${active}"]`)
+    if (!list || !row) return
+    const l = list.getBoundingClientRect()
+    const r = row.getBoundingClientRect()
+    if (r.top < l.top) list.scrollTop -= l.top - r.top
+    else if (r.bottom > l.bottom) list.scrollTop += r.bottom - l.bottom
+    // Once per opening: the arrows bring their own row into view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
 
   // The list opens under the box, and on a phone the box can sit low on the
   // first screen (or the keyboard rises over the lower half): the hotel list
@@ -252,7 +284,7 @@ export default function PlacePicker({
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault()
-      if (!open) { setOpen(true); return }
+      if (!open) { openList(); return }
       setActive((i) => {
         const next = e.key === 'ArrowDown' ? i + 1 : i - 1
         const clamped = Math.max(0, Math.min(rows.length - 1, next))
@@ -299,6 +331,7 @@ export default function PlacePicker({
           setQuery('')
         }
       }}
+      {...pointer.boxProps}
       style={{ position: 'relative' }}
     >
       <div style={{ position: 'relative' }}>
@@ -323,11 +356,12 @@ export default function PlacePicker({
           aria-activedescendant={open && rows[active] ? `${listId}-opt-${active}` : undefined}
           autoComplete="off"
           value={open ? query : chosenLabel}
-          placeholder={placeholderText}
-          onFocus={() => setOpen(true)}
+          // Open, the box clears for typing and keeps showing what it holds, greyed, until something is typed.
+          placeholder={open && chosenLabel ? chosenLabel : placeholderText}
+          onFocus={openList}
           // A box that already has focus gets no focus event, so a guest who
           // picked a hotel and clicks the box again to change it saw nothing.
-          onClick={() => setOpen(true)}
+          onClick={openList}
           onChange={(e) => { setQuery(e.target.value); onQueryChange?.(e.target.value); setOpen(true) }}
           onKeyDown={onKeyDown}
           style={{
@@ -338,7 +372,7 @@ export default function PlacePicker({
           <button
             type="button"
             className="pp-clear"
-            onClick={() => { onChange(''); setQuery(''); setOpen(true) }}
+            onClick={() => { onChange(''); setQuery(''); setActive(0); setOpen(true) }}
             aria-label={`Clear ${label.toLowerCase()}`}
           >
             <X size={15} />
@@ -408,7 +442,10 @@ export default function PlacePicker({
                 id={`${listId}-opt-${i}`}
                 role="option"
                 aria-selected={i === active}
-                onMouseEnter={() => setActive(i)}
+                // A mousemove, never mouseenter: the list scrolls into view as it opens (fit() above) and as the
+                // arrows walk it, and a row sliding under a still mouse counts as entered. On a phone the pickup
+                // opened with Las Américas (SDQ) lit under the tap while the box held POP, and Enter took SDQ.
+                onMouseMove={(e) => { if (pointer.moved(e) && i !== active) setActive(i) }}
                 onMouseDown={(e) => { e.preventDefault(); pick(row.id) }}
                 className={`pp-option${i === active ? ' is-active' : ''}${row.id === value ? ' is-chosen' : ''}`}
               >

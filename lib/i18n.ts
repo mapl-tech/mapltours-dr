@@ -194,7 +194,7 @@ const T: Record<string, Record<string, string>> = {
     'New': 'Nuevo', 'Not booked online from': 'Sin reserva en línea desde', 'Added': 'Agregado', 'Get a price': 'Pedir precio',
     'Book this instead': 'Cambiar por este', 'In your trip': 'En tu viaje', 'Not taking bookings right now.': 'Por ahora no acepta reservas.',
     'See other tours': 'Ver otros tours', 'Price by where you stay': 'Precio según tu alojamiento', 'Full policy': 'Política completa',
-    'All details, ages and what to bring': 'Todos los detalles, edades y qué llevar',
+    'All details, ages and what to bring': 'Todos los detalles, edades y qué llevar', 'All details and ages': 'Todos los detalles y edades', 'All details and what to bring': 'Todos los detalles y qué llevar', 'All details': 'Todos los detalles',
     'No comments yet. Be the first below.': 'Aún no hay comentarios. Deja el primero abajo.', 'Replaces your day': 'Reemplaza tu día',
     'Another day': 'Otro día',
     // Where the guest is staying (the price line and the area sheet)
@@ -333,7 +333,7 @@ const T: Record<string, Record<string, string>> = {
     'Book this instead': 'Remplacer par celle-ci', 'In your trip': 'Dans votre voyage',
     'Not taking bookings right now.': 'Réservations suspendues pour le moment.', 'See other tours': 'Voir d’autres excursions',
     'Price by where you stay': 'Prix selon votre lieu de séjour', 'Full policy': 'Conditions complètes',
-    'All details, ages and what to bring': 'Tous les détails, âges et quoi apporter',
+    'All details, ages and what to bring': 'Tous les détails, âges et quoi apporter', 'All details and ages': 'Tous les détails et âges', 'All details and what to bring': 'Tous les détails et quoi apporter', 'All details': 'Tous les détails',
     'No comments yet. Be the first below.': 'Aucun commentaire pour l’instant. Laissez le premier ci-dessous.',
     'Replaces your day': 'Remplace votre journée', 'Another day': 'Un autre jour',
     // Where the guest is staying (the price line and the area sheet)
@@ -464,7 +464,7 @@ const T: Record<string, Record<string, string>> = {
     'New': 'Neu', 'Not booked online from': 'Nicht online buchbar ab', 'Added': 'Hinzugefügt', 'Get a price': 'Preis anfragen',
     'Book this instead': 'Stattdessen buchen', 'In your trip': 'In Ihrer Reise', 'Not taking bookings right now.': 'Derzeit nicht buchbar.',
     'See other tours': 'Andere Touren ansehen', 'Price by where you stay': 'Preis je nach Unterkunft', 'Full policy': 'Vollständige Bedingungen',
-    'All details, ages and what to bring': 'Alle Details, Alter und was Sie mitbringen',
+    'All details, ages and what to bring': 'Alle Details, Alter und was Sie mitbringen', 'All details and ages': 'Alle Details und Alter', 'All details and what to bring': 'Alle Details und was Sie mitbringen', 'All details': 'Alle Details',
     'No comments yet. Be the first below.': 'Noch keine Kommentare. Schreiben Sie unten den ersten.',
     'Reply': 'Antworten', 'Replaces your day': 'Ersetzt Ihren Tag', 'Another day': 'Anderer Tag',
     // Where the guest is staying (the price line and the area sheet)
@@ -582,7 +582,7 @@ const T: Record<string, Record<string, string>> = {
     'New': 'Novo', 'Not booked online from': 'Sem reserva on-line saindo de', 'Added': 'Adicionado', 'Get a price': 'Pedir preço',
     'Book this instead': 'Trocar por este', 'In your trip': 'Na sua viagem', 'Not taking bookings right now.': 'Reservas suspensas no momento.',
     'See other tours': 'Ver outros passeios', 'Price by where you stay': 'Preço conforme sua hospedagem', 'Full policy': 'Política completa',
-    'All details, ages and what to bring': 'Todos os detalhes, idades e o que levar',
+    'All details, ages and what to bring': 'Todos os detalhes, idades e o que levar', 'All details and ages': 'Todos os detalhes e idades', 'All details and what to bring': 'Todos os detalhes e o que levar', 'All details': 'Todos os detalhes',
     'No comments yet. Be the first below.': 'Ainda não há comentários. Deixe o primeiro abaixo.',
     'Reply': 'Responder', 'Replaces your day': 'Substitui seu dia', 'Another day': 'Outro dia',
     // Where the guest is staying (the price line and the area sheet)
@@ -688,7 +688,7 @@ const T: Record<string, Record<string, string>> = {
     // Tour pages and cards
     'New': '新着', 'Not booked online from': 'オンライン予約対象外の地域：', 'Added': '追加済み', 'Get a price': '料金を問い合わせる', 'Book this instead': 'こちらに変更',
     'In your trip': '旅程に追加済み', 'Not taking bookings right now.': '現在、予約の受付を停止しています。', 'See other tours': 'ほかのツアーを見る',
-    'Price by where you stay': '滞在先ごとの料金', 'Full policy': '規定の全文', 'All details, ages and what to bring': '詳細・年齢・持ち物をすべて見る',
+    'Price by where you stay': '滞在先ごとの料金', 'Full policy': '規定の全文', 'All details, ages and what to bring': '詳細・年齢・持ち物をすべて見る', 'All details and ages': '詳細・年齢をすべて見る', 'All details and what to bring': '詳細・持ち物をすべて見る', 'All details': '詳細をすべて見る',
     'No comments yet. Be the first below.': 'まだコメントはありません。下から最初のひとことをどうぞ。', 'Reply': '返信', 'Replaces your day': 'この日の予定と入れ替え', 'Another day': '別の日に',
     // Where the guest is staying (the price line and the area sheet)
     'Change': '変更', 'where you are staying': '滞在先', 'to': '〜', 'by where you stay': '（滞在先により異なります）', 'See your price': '料金を確認',
@@ -789,7 +789,7 @@ const T: Record<string, Record<string, string>> = {
     // Tour pages and cards
     'New': '新上线', 'Not booked online from': '该地区不可在线预订：', 'Added': '已添加', 'Get a price': '询价', 'Book this instead': '改订这个', 'In your trip': '已在行程中',
     'Not taking bookings right now.': '目前暂停接受预订。', 'See other tours': '查看其他游览项目', 'Price by where you stay': '按住宿地点计价', 'Full policy': '完整政策',
-    'All details, ages and what to bring': '全部详情、年龄要求和携带物品', 'No comments yet. Be the first below.': '还没有评论，在下方写下第一条吧。', 'Reply': '回复',
+    'All details, ages and what to bring': '全部详情、年龄要求和携带物品', 'All details and ages': '全部详情和年龄要求', 'All details and what to bring': '全部详情和携带物品', 'All details': '全部详情', 'No comments yet. Be the first below.': '还没有评论，在下方写下第一条吧。', 'Reply': '回复',
     'Replaces your day': '将替换当天行程', 'Another day': '换一天',
     // Where the guest is staying (the price line and the area sheet)
     'Change': '更改', 'where you are staying': '住宿地点', 'to': '至', 'by where you stay': '（视住宿地点而定）', 'See your price': '查看您的价格',
@@ -891,7 +891,7 @@ const T: Record<string, Record<string, string>> = {
     // Tour pages and cards
     'New': '신규', 'Not booked online from': '온라인 예약 불가 지역:', 'Added': '추가됨', 'Get a price': '가격 문의', 'Book this instead': '이 투어로 변경',
     'In your trip': '여행에 담김', 'Not taking bookings right now.': '현재 예약을 받지 않습니다.', 'See other tours': '다른 투어 보기', 'Price by where you stay': '숙소 위치별 가격',
-    'Full policy': '전체 정책', 'All details, ages and what to bring': '상세 정보, 연령, 준비물 모두 보기',
+    'Full policy': '전체 정책', 'All details, ages and what to bring': '상세 정보, 연령, 준비물 모두 보기', 'All details and ages': '상세 정보, 연령 모두 보기', 'All details and what to bring': '상세 정보, 준비물 모두 보기', 'All details': '상세 정보 모두 보기',
     'No comments yet. Be the first below.': '아직 댓글이 없습니다. 아래에 첫 댓글을 남겨 주세요.', 'Reply': '답글', 'Replaces your day': '하루 일정 대체', 'Another day': '다른 날',
     // Where the guest is staying (the price line and the area sheet)
     'Change': '변경', 'where you are staying': '숙소 위치', 'to': '~', 'by where you stay': '(숙소 위치별)', 'See your price': '내 가격 보기',

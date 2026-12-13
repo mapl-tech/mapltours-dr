@@ -19,6 +19,7 @@ import { useHydrated } from '@/lib/use-hydrated'
 import { useTourFit } from '@/lib/use-tour-fit'
 import { useCtaSwap } from '@/lib/use-cta-swap'
 import { isTourPaused } from '@/lib/tour-pause'
+import { factsOpenerLabel } from '@/lib/tour-facts'
 import Link from 'next/link'
 import Arrow from '@/components/ui/Arrow'
 import dynamic from 'next/dynamic'
@@ -363,6 +364,8 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
   // heading; off-screen reels keep <h2> so we never render multiple h1s.
   const TitleTag = isActive ? 'h1' : 'h2'
   const facts = reelFacts(exp.included)
+  // What the details dialog holds, and no more: "ages" and "what to bring" only where this tour has them.
+  const factsLabel = factsOpenerLabel(exp)
   // The "What's included" lines: a button on every card, the <details> summary's two spans on the tour's own.
   const metaLineStyle: React.CSSProperties = {
     // Each fact keeps its icon and its words together, with space rather than
@@ -1413,7 +1416,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); openDetails() }}
             >
               <span className="reel-meta-line" style={metaLineStyle}>{metaLineFacts}</span>
-              <span className="reel-included" style={includedStyle}>What&apos;s included, ages and what to bring</span>
+              <span className="reel-included" style={includedStyle}>{factsLabel}</span>
             </summary>
             {about}
           </details>
@@ -1422,7 +1425,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
             type="button"
             className="reel-meta-line"
             onClick={(e) => { e.stopPropagation(); openDetails() }}
-            aria-label={`${exp.destination}, ${exp.duration}. What's included, ages and what to bring`}
+            aria-label={`${exp.destination}, ${exp.duration}. ${factsLabel}`}
             style={{
               ...metaLineStyle,
               // On a clip it sits with the title it belongs to, below the
@@ -1456,7 +1459,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
           onClick={(e) => { e.stopPropagation(); openDetails() }}
           style={{ ...includedStyle, background: 'none', border: 'none', cursor: 'pointer' }}
         >
-          What&apos;s included, ages and what to bring
+          {factsLabel}
         </button>}
 
         {/* Info chips row */}
@@ -1845,7 +1848,7 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
           color: 'white', fontSize: 14, fontWeight: 600, fontFamily: 'var(--font-dm-sans)', cursor: 'pointer',
         }}
       >
-        {t('All details, ages and what to bring')}
+        {t(factsOpenerLabel(exp, 'All details'))}
       </button>
       <p style={{ marginTop: 26, fontSize: 13, color: '#a9a9a9' }}>{t('No comments yet. Be the first below.')}</p>
       {details && (

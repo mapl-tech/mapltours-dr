@@ -903,9 +903,13 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
 
             <Field label="Passengers">
               <div className="xfer-pax-row" role="group" aria-label="Passengers">
+                {/* Each button says so at its end (1, and MAX_TRANSFER_PASSENGERS): aria-disabled rather than
+                    disabled, because a disabled button throws the keyboard focus to the page the moment the count
+                    reaches its end, and this one keeps it, reads as unavailable and does nothing. */}
                 <button
                   type="button"
                   className="btn-outline"
+                  aria-disabled={passengers <= 1 || undefined}
                   onClick={() => setPassengers((p) => Math.max(1, p - 1))}
                   style={{
                     width: 44,
@@ -939,6 +943,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
                 <button
                   type="button"
                   className="btn-outline"
+                  aria-disabled={passengers >= MAX_TRANSFER_PASSENGERS || undefined}
                   onClick={() => setPassengers((p) => Math.min(MAX_TRANSFER_PASSENGERS, p + 1))}
                   style={{
                     width: 44,
@@ -1516,6 +1521,9 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
           .xfer-route-note { margin-top: -4px; }
         }
         .xfer-pax-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        /* A stepper button at its end. Faded by colour, not opacity, so its focus ring keeps full strength. */
+        .xfer-pax-row .btn-outline[aria-disabled='true'] { color: rgba(23, 22, 20, 0.35); border-color: var(--border); cursor: not-allowed; }
+        .xfer-pax-row .btn-outline[aria-disabled='true']:hover { background: transparent; }
         .xfer-pax-note {
           font-family: var(--font-dm-sans);
           font-size: 13px;

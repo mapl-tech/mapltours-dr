@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { MapPin, Search } from 'lucide-react'
 import { PLACE_MAX_DISTANCE_TEXT, distanceText, type PlaceOnRide } from '@/lib/unlisted-place'
+import { useMovedPointer } from '@/lib/use-moved-pointer'
 
 /**
  * "Find where you're staying": for the guest whose hotel is not on the rate
@@ -63,6 +64,8 @@ export default function PlaceFinder({
   const latest = useRef('')
   const wrapRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  // Only a mouse that moved takes the highlight: the list scrolls rows under a still one (lib/use-moved-pointer).
+  const pointer = useMovedPointer()
 
   useEffect(() => { inputRef.current?.focus({ preventScroll: true }) }, [])
 
@@ -202,6 +205,7 @@ export default function PlaceFinder({
         className="pp-wrap"
         style={{ position: 'relative' }}
         onBlur={(e) => { if (!wrapRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false) }}
+        {...pointer.boxProps}
       >
         <div style={{ position: 'relative' }}>
           <Search size={17} aria-hidden className="pp-lead pp-lead-search" />
@@ -237,7 +241,9 @@ export default function PlaceFinder({
                   id={`${listId}-opt-${i}`}
                   role="option"
                   aria-selected={i === active}
-                  onMouseEnter={() => setActive(i)}
+                  // A mousemove, never mouseenter: the list scrolls the page as it appears (fit() above), and a
+                  // row sliding under a still mouse counts as entered, which took the highlight from the first.
+                  onMouseMove={(e) => { if (pointer.moved(e) && i !== active) setActive(i) }}
                   onMouseDown={(e) => { e.preventDefault(); void pick(s) }}
                   className={`pp-option${i === active ? ' is-active' : ''}`}
                 >

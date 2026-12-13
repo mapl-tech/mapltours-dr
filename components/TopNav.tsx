@@ -9,7 +9,7 @@ import { Search, Lock, MapPin, ShoppingBag, Car, Menu, X, Heart, Compass } from 
 import { DESTINATIONS as TRANSFER_DESTINATIONS } from '@/lib/airport-transfers'
 import { singleExperiences, slugify, placeLabel } from '@/lib/experiences'
 import { CITY_PLACES, SEARCH_PLACES } from '@/lib/popular-cities'
-import { experienceMatchesSearch } from '@/lib/explore-search'
+import { filterExperiences } from '@/lib/explore-search'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useI18n } from '@/lib/i18n'
 import { useSaved } from '@/lib/supabase/saved'
@@ -37,10 +37,12 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
   // Tours the typed words find (lib/explore-search). Offered only where the
   // list would otherwise say "No destinations found": a tour typed by name
   // ("bamboo rafting Martha Brae") met that line, and a browsing agent read
-  // it as the tour not existing.
+  // it as the tour not existing. All of them, by the explore page's own
+  // filter, so the list and the results its Search opens agree: it stopped
+  // at four, and "city tour" listed four tours over a page of "5 of 11".
   const whereMatchesPlace = !!where && destinations.some((d) => d.name.toLowerCase().includes(where.toLowerCase()) || d.parish.toLowerCase().includes(where.toLowerCase()))
   const tourHits = useMemo(
-    () => (where.trim() && !whereMatchesPlace ? singleExperiences.filter((e) => experienceMatchesSearch(e, where)).slice(0, 4) : []),
+    () => (where.trim() && !whereMatchesPlace ? filterExperiences(singleExperiences, { search: where }) : []),
     [where, whereMatchesPlace],
   )
   const [showWhere, setShowWhere] = useState(false)
@@ -95,15 +97,16 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
 
   // Close dropdowns on an outside click, and when keyboard focus moves
   // outside them: tabbing on past "Where" left its list open over the page,
-  // covering the cards being focused (WCAG 2.4.11).
+  // covering the cards being focused (WCAG 2.4.11). "Outside" is outside that
+  // dropdown, not outside every dropdown, so opening one puts the others away:
+  // typing in Where and then opening Who left the results under the guests panel.
   useEffect(() => {
     if (!showGuests && !showWhere && !showProfileMenu) return
     const close = (e: Event) => {
-      const target = e.target as HTMLElement
-      if (target.closest?.('[data-dropdown]')) return
-      setShowGuests(false)
-      setShowWhere(false)
-      setShowProfileMenu(false)
+      const own = (e.target as HTMLElement).closest?.('[data-dropdown]')?.getAttribute('data-dropdown')
+      if (own !== 'who') setShowGuests(false)
+      if (own !== 'where') setShowWhere(false)
+      if (own !== 'profile') setShowProfileMenu(false)
     }
     document.addEventListener('mousedown', close)
     document.addEventListener('focusin', close)
@@ -291,7 +294,7 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
           {/* Where. A tap anywhere on the field focuses the input, which on
               its own was a 24px-tall target under the label. */}
           <div
-            data-dropdown
+            data-dropdown="where"
             onClick={(e) => {
               if ((e.target as HTMLElement).closest('button, a, input')) return
               e.currentTarget.querySelector('input')?.focus()
@@ -477,7 +480,7 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
 
           {/* Who */}
           <div
-            data-dropdown
+            data-dropdown="who"
             onClick={() => setShowGuests(!showGuests)}
             style={{
               flex: 0.8, padding: '0 14px', cursor: 'pointer',
@@ -721,7 +724,7 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
           )}
 
           {/* Profile icon, always visible on desktop */}
-          <div data-dropdown className="hide-mobile" style={{ position: 'relative' }}>
+          <div data-dropdown="profile" className="hide-mobile" style={{ position: 'relative' }}>
             {user ? (
               <button
                 onClick={() => setShowProfileMenu(!showProfileMenu)}

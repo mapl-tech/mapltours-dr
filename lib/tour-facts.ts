@@ -49,6 +49,22 @@ export function cruiseLine(exp: Pick<Experience, 'additionalInfo'>): string | nu
   return (exp.additionalInfo ?? []).find((l) => /cruise ship/i.test(l)) ?? null
 }
 
+/**
+ * The words on what opens a tour's facts (components/TourFacts, in the details dialog): what that dialog holds, and no
+ * more. Every tour's line read "What's included, ages and what to bring", and the Puerto Plata City Tour's dialog has no
+ * bring list (Dec 12 2026). `lead` is the reel's "What's included" or the side panel's "All details"; ages (else
+ * fitness) and what to bring follow only where the catalogue has them: "What's included and ages" for the City Tour.
+ * The side panel's words are translated (lib/i18n), one key for each label the catalogue gives.
+ */
+export function factsOpenerLabel(
+  exp: Pick<Experience, 'included' | 'ages' | 'fitness' | 'bring'>,
+  lead: "What's included" | 'All details' = "What's included",
+): string {
+  const head = lead === "What's included" && !exp.included?.length ? 'Details' : lead
+  const more = [exp.ages ? 'ages' : exp.fitness ? 'fitness' : null, exp.bring?.length ? 'what to bring' : null]
+  return listAnd([head, ...more.filter((x): x is string => x !== null)])
+}
+
 /** "For two or more guests." when the tour has a smallest party, else null. Shown, not enforced (lib/experiences minGuests). */
 export function minGuestsLine(exp: Pick<Experience, 'minGuests'>): string | null {
   return exp.minGuests && exp.minGuests > 1 ? `For ${numberWord(exp.minGuests)} or more guests.` : null
