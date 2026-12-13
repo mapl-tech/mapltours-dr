@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Script from 'next/script'
 import { isTrackedHost, trackersAllowedOn } from '@/lib/tracker-gate'
+import { applyInternalMarkFromAddress, isInternalBrowser } from '@/lib/internal-traffic'
 import { META_PIXEL_ID } from '@/lib/meta-match'
 import { ANALYTICS } from '@/lib/region'
 import { isPaymentInFlight } from '@/lib/payment-lock'
@@ -99,6 +100,8 @@ export default function Trackers() {
   // client render agree on it, and nothing loads while it stands.
   const [decision, setDecision] = useState<ConsentDecision>('wait')
   const [tracked, setTracked] = useState(false)
+  // One of the team's own browsers (lib/internal-traffic): no tags at all.
+  const [internal, setInternal] = useState(false)
   // Opened by the guest from "Cookie Preferences": 0 when it was not, and one
   // more each time it is, so a second press brings the keyboard to it again.
   const [request, setRequest] = useState(0)
@@ -116,6 +119,9 @@ export default function Trackers() {
     // question itself is worked out wherever the page runs, so it can be seen
     // on a dev server, where an answer turns nothing on.
     setTracked(isTrackedHost(window.location.hostname))
+    // ?mapl_internal=1 marks this browser as the team's, =0 unmarks it, before anything can load.
+    applyInternalMarkFromAddress()
+    setInternal(isInternalBrowser())
     // lib/consent keeps the decision current: at load, on an answer, when the
     // tab is looked at again, and it is the one that looks the country up.
     const watch = watchConsent(setDecision, optedOut)
@@ -131,12 +137,15 @@ export default function Trackers() {
   // change it. A card the guest opened does not follow them to the next page.
   useEffect(() => {
     watcher.current?.read()
+    applyInternalMarkFromAddress()
+    setInternal(isInternalBrowser())
     setRequest(0)
     opener.current = null
   }, [pathname])
 
-  // Never on a page that carries no tags at all (lib/tracker-gate: where referrers type bank details).
-  const allowed = tracked && decision === 'allow' && trackersAllowedOn(pathname)
+  // Never on a page that carries no tags at all (lib/tracker-gate: where referrers type bank details),
+  // and never in one of the team's own browsers (lib/internal-traffic).
+  const allowed = tracked && decision === 'allow' && !internal && trackersAllowedOn(pathname)
 
   // A tag cannot be taken off a page that has it. When the answer stops being
   // yes (here, in another tab, on the bio page, or because it lapsed), switch
@@ -205,24 +214,14 @@ export default function Trackers() {
           the tags on and Google would still set their visit aside. If the
           question ever stops covering one of the four, that key must stop
           saying granted. */}
-      {/* Internal traffic: open any page once with ?mapl_internal=1 and a
-          cookie (a year, not localStorage) marks every later hit with
-          traffic_type=internal, before the config calls so the first
-          page_view carries it too. The GA4 property's "Define internal
-          traffic" rule matches traffic_type equals internal, and the owner
-          activates the Internal Traffic data filter in the GA4 admin. */}
+      {/* The team's own browsers never reach this block (lib/internal-traffic says why GA4's traffic_type could not do it). */}
       {(GA4_ID || GTM_ID) && <>
       {GA4_ID && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="afterInteractive" />}
       <Script id="gtag-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-gtag('js', new Date());
-(function(){
-var internal=/(^|; )mapl_internal=1(;|$)/.test(document.cookie);
-if(/[?&]mapl_internal=1(&|$)/.test(location.search)){document.cookie='mapl_internal=1; Max-Age=31536000; Path=/; SameSite=Lax';internal=true;}
-if(internal)gtag('set',{traffic_type:'internal'});
-})();${GA4_ID ? `
+gtag('js', new Date());${GA4_ID ? `
 gtag('config', '${GA4_ID}');${ANALYTICS.googleAds ? `
 gtag('config', '${ANALYTICS.googleAds}');` : ''}` : ''}`}
       </Script>

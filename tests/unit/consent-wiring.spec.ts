@@ -59,7 +59,7 @@ describe('the tags wait for the answer', () => {
     // looked at again) is tested where it lives, in consent.spec.ts. Here: that this component uses it and nothing else.
     expect(trackers).toContain('const watch = watchConsent(setDecision, optedOut)')
     expect(trackers).toContain('return () => { watch.stop(); offOpen(); watcher.current = null }')
-    expect(trackers).toMatch(/useEffect\(\(\) => \{\s*watcher\.current\?\.read\(\)\s*setRequest\(0\)\s*opener\.current = null\s*\}, \[pathname\]\)/)
+    expect(trackers).toMatch(/useEffect\(\(\) => \{\s*watcher\.current\?\.read\(\)\s*applyInternalMarkFromAddress\(\)\s*setInternal\(isInternalBrowser\(\)\)\s*setRequest\(0\)\s*opener\.current = null\s*\}, \[pathname\]\)/)
     // No second way to the decision, and no lookup of its own.
     expect(trackers).not.toMatch(/consentDecision\(|resolveRegion\(|countryFromGeoEndpoint|onConsentChange\(/)
   })
@@ -93,7 +93,7 @@ describe('the tags wait for the answer', () => {
     expect(trackers).toContain('if (!tagsMounted.current || decision === \'wait\') return')
     // ...and (Nov 26 2026) on arriving with the tags at a page that may never carry them (lib/tracker-gate NO_TRACKER_PATHS: /referrals).
     expect(trackers).toContain('if ((consentPromptAllowedOn(pathname) || !trackersAllowedOn(pathname)) && !isPaymentInFlight()) window.location.reload()')
-    expect(trackers).toContain("const allowed = tracked && decision === 'allow' && trackersAllowedOn(pathname)")
+    expect(trackers).toContain("const allowed = tracked && decision === 'allow' && !internal && trackersAllowedOn(pathname)")
     expect(trackers).toContain('}, [allowed, decision, pathname])')
     expect((trackers.match(/window\.location\.reload\(\)/g) ?? []).length).toBe(1)
     expect(trackers).toContain("import { isPaymentInFlight } from '@/lib/payment-lock'")

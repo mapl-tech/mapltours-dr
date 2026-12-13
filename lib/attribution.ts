@@ -36,9 +36,10 @@
  * time), what was written is taken back out and the copy is held instead.
  */
 
-// The only import: the consent rule, which is itself free of browser-only code at load.
+// The imports (the site's ids, the consent rule, the team's own mark) are all free of browser-only code at load.
 import { ANALYTICS, SITE_HOST } from './region'
 import { consentBlocksTracking, consentUndecided, onConsentChange, storedConsent } from './consent'
+import { isInternalBrowser } from './internal-traffic'
 
 const KEY = 'mapl-attribution'
 const MAX_AGE_DAYS = 90
@@ -115,7 +116,8 @@ export function readGaIds(cookie: string, measurementId: string = GA4_MEASUREMEN
  * May this visitor not be tracked? True when the browser asks not to be (Do
  * Not Track or Global Privacy Control), and true for a visitor in the UK, the
  * EU or the EEA who has not said yes to the cookie prompt, or anyone who has
- * said no (lib/consent).
+ * said no (lib/consent). True as well in one of the team's own browsers,
+ * marked with `?mapl_internal=1` (lib/internal-traffic).
  *
  * The browser-signal half is deliberately duplicated from components/Trackers
  * rather than imported: that is a client component, and this module is also
@@ -131,7 +133,7 @@ export function trackingOptedOut(): boolean {
     const gpc =
       (window as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true ||
       (navigator as unknown as { globalPrivacyControl?: boolean }).globalPrivacyControl === true
-    return dnt || gpc || consentBlocksTracking()
+    return dnt || gpc || consentBlocksTracking() || isInternalBrowser()
   } catch {
     return false
   }
