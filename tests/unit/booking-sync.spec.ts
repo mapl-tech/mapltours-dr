@@ -91,7 +91,7 @@ describe('addresses', () => {
     expect(normalizeEmail('a b@c.com')).toBeNull()
   })
   test('test addresses: the same rule as the bio', () => {
-    for (const e of ['x@example.com', 'delivered@resend.dev', 'tech@mapltech.com', 'leshanpatterson@gmail.com', 'leshan_patterson@yahoo.com']) {
+    for (const e of ['x@example.com', 'delivered@resend.dev', 'qa@mapltech.com', 'leshanpatterson.qa@example.net', 'leshan_patterson.qa@example.net']) {
       expect(isTestAddress(e)).toBe(true)
     }
     for (const e of ['guest@gmail.com', 'example.com.guest@gmail.com', 'someone@examples.com']) {
@@ -437,7 +437,7 @@ describe('a run', () => {
     const rows = [
       booking({ email: 'someone@example.com' }),
       booking({ email: 'delivered@resend.dev' }),
-      booking({ email: 'tech@mapltech.com', status: 'refunded' }),
+      booking({ email: 'qa@mapltech.com', status: 'refunded' }),
     ]
     const world = makeWorld(rows)
     const r = await run(world)

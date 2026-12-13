@@ -91,14 +91,18 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
      `mapl-tours-dominican-republic` (account contact@mapltoursdr.com; consent screen "MAPL Tours Dominican Republic",
      External, in production), redirect `https://vtpbjgguqlwhypayklkr.supabase.co/auth/v1/callback`, its ID and secret in
      Supabase and in `.env.local`. Tested live. Never Jamaica's client: its consent screen names Jamaica.
-  3. **The two database webhooks** (mapltoursdr.com serves this site since Dec 12 2026; each call carries the whole row):
-     `reward_unlocked`, after update on `user_rewards`, POST `https://mapltoursdr.com/api/hooks/reward-unlocked`; `video_status`,
-     after insert or update on `user_tour_videos`, POST `https://mapltoursdr.com/api/hooks/video-status`. Both with the headers
-     `Content-Type: application/json` and `x-supabase-secret` set to `SUPABASE_WEBHOOK_SECRET` (in `.env.local`; the same value
-     on Netlify), timeout 5000 ms, made in Database, then Webhooks, as Jamaica's were.
+  3. **The two database webhooks (done Dec 12 2026, night):** Database Webhooks enabled through the Management API (pg_net and
+     `supabase_functions`), then two triggers calling `supabase_functions.http_request`, as the dashboard makes them:
+     `reward_unlocked`, after **insert** on `user_rewards` (the route acts on an insert: migration 003 inserts the reward when a
+     guest's fifth approved clip lands; this step used to say after update, which the route would always skip), POST
+     `https://mapltoursdr.com/api/hooks/reward-unlocked`; `video_status`, after insert or update on `user_tour_videos`, POST
+     `https://mapltoursdr.com/api/hooks/video-status`. Headers `Content-Type: application/json` and `x-supabase-secret` set to
+     `SUPABASE_WEBHOOK_SECRET` (`.env.local`, the same value on Netlify), timeout 5000 ms. Checked live: each route answers a
+     signed event it does not act on with 200 "skipped" and a wrong secret with 401. Not a migration: the secret is in the
+     trigger, and the repository is public.
   4. **Admins:** sign in once on the site, then add that user to `public.admins`.
-  5. The redirect list also allows `http://localhost:3000` and `:3200`, for development against this project; take them off at
-     launch if nobody develops against it.
+  5. **Localhost out of the redirect list (done Dec 12 2026, night):** the list holds only mapltoursdr.com, www, the Netlify
+     site and its previews, live and in `scripts/setup-supabase.mjs`.
   Seed the welcome coupon (`WELCOME_CODE`, today the stand-in `DOMINICAN5`) if it is sold.
 - **Stripe (done Dec 12 2026, night)** (the account shared with MAPL Tours Jamaica): this site's own webhook endpoint,
   `we_1UlzYb2MCGUtPfFNrPfYvbnQ` at `https://mapltoursdr.com/api/webhooks/stripe`, with the four events and API version of
@@ -147,7 +151,6 @@ emails (guest, operations, the right partner and only that partner) and the admi
 after a dry run (`?dry=1`), as Jamaica's checklist describes.
 
 - **The clip copies job** (`.github/workflows/clip-copies.yml`, GitHub Actions in `mapl-tech/mapltours-dr`): its 15-minute
-  schedule is commented out, because every run would fail until the domain served this site. mapltoursdr.com does since
-  Dec 12 2026, so this step is open: restore the two
-  `schedule:` lines, then run it once by hand (Run workflow) and read its log. It asks this site's `/api/clip-copies` with
+  schedule is on again since the night of Dec 12 2026 (off until the domain served this site, when every run would have
+  failed); its runs can be read on the repository's Actions tab, or without signing in from GitHub's public API. It asks this site's `/api/clip-copies` with
   GitHub's OIDC token, and the route trusts only this repository's workflow on main (`lib/clip-copies.ts`).

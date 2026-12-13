@@ -142,7 +142,9 @@ await api('PATCH', `/projects/${ref}/config/auth`, {
   // The live domain and its www, the Netlify site and its previews, and the two local dev ports. Only domains we
   // hold: a return address on a domain anyone could register would hand them sign-in codes (mapltours.do came
   // out on Dec 12 2026 for that reason: it is not registered).
-  uri_allow_list: [`${SITE}/**`, 'https://www.mapltoursdr.com/**', 'https://mapltours-dr.netlify.app/**', 'https://*--mapltours-dr.netlify.app/**', 'http://localhost:3000/**', 'http://localhost:3200/**'].join(','),
+  // No localhost since launch (Dec 12 2026, GO-LIVE.md): this project is the live database, and a return address on a
+  // machine's own port is not one this site holds.
+  uri_allow_list: [`${SITE}/**`, 'https://www.mapltoursdr.com/**', 'https://mapltours-dr.netlify.app/**', 'https://*--mapltours-dr.netlify.app/**'].join(','),
   mailer_autoconfirm: false,
   external_email_enabled: true,
 })

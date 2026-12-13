@@ -3,18 +3,17 @@
 # run finds none and ends in seconds. The site trusts this job by GitHub's OIDC
 # token (id-token: write), so there is no secret to keep here.
 #
-# The schedule is OFF until mapltoursdr.com serves this site (GO-LIVE.md): before
-# that every run would fail. Turn it on at launch by restoring the two lines
-# under `schedule:`. Until Dec 12 2026 this fork's copy asked MAPL Tours
-# Jamaica's site.
+# The schedule is on since Dec 12 2026, when mapltoursdr.com came to serve this
+# site (GO-LIVE.md); until then it was off, because every run would have failed,
+# and until that day this fork's copy asked MAPL Tours Jamaica's site.
 #
 # Run workflow, with a clip id, re-encodes that clip even if it has copies or
 # a failure marker.
 name: Clip phone copies
 
 on:
-  # schedule:
-  #   - cron: '4,19,34,49 * * * *'
+  schedule:
+    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
     inputs:
       clip:

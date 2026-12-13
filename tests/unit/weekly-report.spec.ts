@@ -32,9 +32,9 @@ describe('aggregateBookings', () => {
     const rows = [
       row({ email: 'walk@example.com' }),
       row({ email: 'x@RESEND.dev' }),
-      row({ email: 'tech@mapltech.com' }),
-      row({ email: 'leshanpatterson@gmail.com' }),
-      row({ email: 'leshan_patterson@yahoo.com' }),
+      row({ email: 'qa@mapltech.com' }),
+      row({ email: 'leshanpatterson.qa@example.net' }),
+      row({ email: 'leshan_patterson.qa@example.net' }),
       row({ email: 'real@gmail.com' }),
       row({ email: null }),
     ]
