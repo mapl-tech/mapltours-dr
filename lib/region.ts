@@ -103,7 +103,11 @@ export const FEATURES = {
 export const GOOGLE_SIGN_IN_CLIENT_ID = '285974148979-a974qc7v90q984k67ktvpabpmcte39ke.apps.googleusercontent.com'
 
 export const ANALYTICS: { ga4: string | null; googleAds: string | null; metaPixel: string | null; hotjar: number | null; gtm: string | null } = {
-  ga4: null,
+  // MAPL Tours Dominican Republic's own Google Analytics 4 property ("MAPL Tours Dominican Republic", web stream
+  // https://mapltoursdr.com, Dominican Republic time, US dollars), created Dec 12 2026 at the owner's request ("Do these:
+  // the analytics IDs"). Loaded here, not in the Tag Manager container, so it counts once. Server-side purchases also
+  // go to it (lib/ga4-server, GA4_API_SECRET on Netlify).
+  ga4: 'G-0DMSB9LNLS',
   googleAds: null,
   // MAPL Tours Dominican Republic's own Meta pixel (dataset 1433056861974157, owned by the ad account "MAPL Tours
   // Dominican Republic", act_2008992273395538, in the owner's business portfolio), created Dec 12 2026 at the owner's
