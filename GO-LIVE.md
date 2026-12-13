@@ -87,9 +87,10 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
      sender `contact@mapltoursdr.com`, name "MAPL Tours Dominican Republic", 60 emails an hour. `node scripts/setup-supabase.mjs`
      sets it from that key and uploaded the three branded emails. Checked: a sign-up confirmation sent to Resend's test inbox
      was delivered, from the brand at mapltoursdr.com.
-  2. **Google sign-in:** this site's own OAuth client (Google Cloud, consent screen "MAPL Tours Dominican Republic", redirect
-     `https://vtpbjgguqlwhypayklkr.supabase.co/auth/v1/callback`), its id and secret in Authentication, then Providers, then
-     Google. Never Jamaica's client: its consent screen names Jamaica.
+  2. **Google sign-in (done Dec 12 2026, night):** this site's own OAuth client in Google Cloud project
+     `mapl-tours-dominican-republic` (account contact@mapltoursdr.com; consent screen "MAPL Tours Dominican Republic",
+     External, in production), redirect `https://vtpbjgguqlwhypayklkr.supabase.co/auth/v1/callback`, its ID and secret in
+     Supabase and in `.env.local`. Tested live. Never Jamaica's client: its consent screen names Jamaica.
   3. **The two database webhooks** (mapltoursdr.com serves this site since Dec 12 2026; each call carries the whole row):
      `reward_unlocked`, after update on `user_rewards`, POST `https://mapltoursdr.com/api/hooks/reward-unlocked`; `video_status`,
      after insert or update on `user_tour_videos`, POST `https://mapltoursdr.com/api/hooks/video-status`. Both with the headers
