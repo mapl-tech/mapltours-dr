@@ -515,7 +515,7 @@ async function handle(request: NextRequest) {
       const link = h ? followUpLink(siteBase, h, step.step) : null
       if (!stillBookable(b, link, now)) { skip('not_bookable'); continue }
 
-      // Step 3 is the code: JAMAICA5, judged by the same rules checkout
+      // Step 3 is the code: the welcome code (lib/region WELCOME_CODE), judged by the same rules checkout
       // applies to this cart (once per guest, active, capped at MAPL's
       // margin). Without a usable code it has nothing new to say, so it does
       // not go. Asked before Stripe, so a codeless cart costs no Stripe call.

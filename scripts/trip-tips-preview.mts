@@ -125,7 +125,7 @@ const bothHome: TipContext = {
   ...base,
   track: 'BOTH',
   firstName: 'Sam',
-  hotel: 'Riu Bachata',
+  hotel: 'Senator Puerto Plata Spa Resort',
   zone: 'POP:maimon',
   arrival: null,
   departure: { date: '2026-11-12', time: '09:15', flight: 'AA 456' },
@@ -138,7 +138,7 @@ const party = (n: number): TipContext => ({
   ...base,
   track: 'TOUR',
   firstName: 'Dana',
-  hotel: 'Riu Bachata',
+  hotel: 'Senator Puerto Plata Spa Resort',
   passengers: n,
   tours: [{ title: 'Damajagua Falls + Puerto Plata City Tour', date: '2026-12-12', experienceId: 113, travelers: n }],
 })
