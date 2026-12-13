@@ -6,10 +6,10 @@ import { describe, test, expect, vi, beforeEach } from 'vitest'
  * whenever that cannot be read cleanly. The paid path never waits long or
  * fails because of it. Made-up details.
  *
- * This site has no default driver (lib/dispatch DEFAULT_DRIVER is null): our
- * ride partner names the driver for each ride, so nothing is stamped and
- * nothing is read. The rules for a site that has one are still held, with a
- * made-up default driver in place of the constant (never MAPL Tours Jamaica's).
+ * This site's default driver is Alfredo, who runs the ride partner's fleet
+ * (lib/dispatch DEFAULT_DRIVER, Dec 12 2026). The rules are held with a
+ * made-up default driver in place of the constant (never MAPL Tours
+ * Jamaica's), and the last block holds the real one.
  */
 const dd = vi.hoisted(() => ({
   synthetic: { driver_name: 'Rafael Peña', driver_phone: '+1 809 555 0123', driver_vehicle: 'Hyundai H-1 van, silver', driver_plate: 'A 000123' },
@@ -77,15 +77,23 @@ describe('defaultDriverColumns', () => {
   })
 })
 
-describe('this site: no default driver', () => {
-  test('DEFAULT_DRIVER is null: nothing is stamped and nothing is read, even with a working driver saved', async () => {
+describe('this site: Alfredo, the fleet manager, is the default driver (owner, Dec 12 2026)', () => {
+  test('the constant names him, with the partner\'s WhatsApp, a van every party rides in, and the plate still to come', async () => {
     const real = await vi.importActual<typeof import('@/lib/dispatch')>('@/lib/dispatch')
-    expect(real.DEFAULT_DRIVER).toBeNull()
+    expect(real.DEFAULT_DRIVER).toEqual({ driver_name: 'Alfredo', driver_phone: '+1 829 964 2322', driver_vehicle: 'Air-conditioned minivan', driver_plate: '' })
+  })
+
+  test('his van and plate, once saved in the roster, are what a paid ride is stamped with', async () => {
     dd.useSynthetic = false
-    const saved = svc({ data: [row()], error: null })
-    expect(await defaultDriverColumns(saved)).toBeNull()
-    expect(saved.seen).toEqual([])
-    // A database that would throw is never touched either.
-    expect(await defaultDriverColumns(svc(null, { throwOnFrom: true }))).toBeNull()
+    const saved = svc({ data: [row({ name: 'Alfredo', whatsapp: '+1 829 964 2322', vehicle: 'Toyota Sienna', colour: 'white', plate: 'A 123456' })], error: null })
+    expect(await defaultDriverColumns(saved)).toEqual({ driver_name: 'Alfredo', driver_phone: '+1 829 964 2322', driver_vehicle: 'Toyota Sienna, white', driver_plate: 'A 123456' })
+    expect(saved.seen).toContainEqual(['eq:name', 'Alfredo'])
+  })
+
+  test('until then the constant, whose empty plate the day-of email reads as being confirmed', async () => {
+    dd.useSynthetic = false
+    const real = await vi.importActual<typeof import('@/lib/dispatch')>('@/lib/dispatch')
+    expect(await defaultDriverColumns(svc({ data: [], error: null }))).toEqual({ ...real.DEFAULT_DRIVER })
+    expect(await defaultDriverColumns(svc(null, { throwOnFrom: true }))).toEqual({ ...real.DEFAULT_DRIVER })
   })
 })

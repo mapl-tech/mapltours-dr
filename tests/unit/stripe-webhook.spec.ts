@@ -339,9 +339,9 @@ describe('stripe webhook: payment_intent.succeeded', () => {
     // Everything that must happen once, happened once.
     expect(state.timeline.filter((t) => t.endsWith(':start'))).toEqual(expect.arrayContaining(['ga4:start', 'meta:start']))
     expect(state.timeline.filter((t) => t.endsWith(':start'))).toHaveLength(2)
-    // No default driver on this site: neither delivery stamps one (stamped once on a site that has one: below).
-    expect(db.writes.filter((w) => w.table === 'bookings' && 'driver_name' in w.patch)).toHaveLength(0)
-    expect(booking().driver_name).toBeNull()
+    // The default driver (Alfredo, lib/dispatch) is stamped once: the loser's conditional update matches nothing.
+    expect(db.writes.filter((w) => w.table === 'bookings' && 'driver_name' in w.patch && w.matched.length > 0)).toHaveLength(1)
+    expect(booking().driver_name).toBe('Alfredo')
     expect(guestConfirmations()).toHaveLength(1)
     expect(operatorAlerts()).toHaveLength(1)
     expect(opsAlerts()).toHaveLength(0)
@@ -642,18 +642,17 @@ describe('stripe webhook: the default driver', () => {
     expect(booking()).toMatchObject({ status: 'paid', ...dd.synthetic })
   })
 
-  it('this site has no default driver: a paid ride is stamped with nothing, and no driver is read', async () => {
+  it('this site stamps Alfredo on a paid ride: the constant until the roster holds a working driver of that name', async () => {
     dd.useSynthetic = false
     const real = await vi.importActual<typeof import('@/lib/dispatch')>('@/lib/dispatch')
-    expect(real.DEFAULT_DRIVER).toBeNull()
+    expect(real.DEFAULT_DRIVER?.driver_name).toBe('Alfredo')
     seedBooking({ booking_type: 'transfer' })
     db.tables.drivers = [{ id: 'd1', name: 'Rafael Peña', whatsapp: '+1 809 555 0177', vehicle: 'Toyota Voxy', colour: 'white', plate: 'PX 0001', active: true }]
     const res = await POST(delivery('payment_intent.succeeded', intent('pi_current')))
     expect(res.status).toBe(200)
-    expect(booking()).toMatchObject({ status: 'paid', driver_name: null, driver_phone: null })
-    expect(db.writes.filter((w) => w.table === 'bookings' && 'driver_name' in w.patch)).toHaveLength(0)
-    expect(db.froms).not.toContain('drivers')
-    // The ride is still confirmed to the guest and to the operator; dispatch names the driver later.
+    // No Alfredo in the roster yet: his constant, so the day-of email says the plate is being confirmed.
+    expect(booking()).toMatchObject({ status: 'paid', ...real.DEFAULT_DRIVER })
+    expect(db.froms).toContain('drivers')
     expect(guestConfirmations()).toHaveLength(1)
     expect(operatorAlerts()).toHaveLength(1)
   })

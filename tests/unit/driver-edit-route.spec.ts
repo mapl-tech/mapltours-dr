@@ -608,14 +608,14 @@ describe('new rides after an edit', () => {
     })
   })
 
-  test('this site has no default driver: after an edit the next paid ride is stamped with nothing, and no driver is read', async () => {
+  test('this site\'s default driver is Alfredo: an edit to another driver leaves the next paid ride stamped with his details', async () => {
     const real = await vi.importActual<typeof import('@/lib/dispatch')>('@/lib/dispatch')
-    expect(real.DEFAULT_DRIVER).toBeNull()
+    expect(real.DEFAULT_DRIVER?.driver_name).toBe('Alfredo')
     const { commit } = await planThenCommit(fleetPATCH, { id: LEE, ...fields(lee()), plate: 'A 000001' })
     expect(commit.status).toBe(200)
     const svc = (await import('@/lib/supabase/service')).createServiceClient()
-    const from = vi.spyOn(svc, 'from')
-    expect(await defaultDriverColumns(svc)).toBeNull()
-    expect(from).not.toHaveBeenCalled()
+    const cols = await defaultDriverColumns(svc)
+    expect(cols?.driver_name).toBe('Alfredo')
+    expect(cols?.driver_plate).not.toBe('A 000001')
   })
 })

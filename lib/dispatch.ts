@@ -80,13 +80,23 @@ function isDepartureOnly(leg: TransferLeg): boolean {
 }
 
 /**
- * The default driver a paid ride is stamped with. None here: our ride partner
- * (Dominican Airport Transfers) names the driver for each ride, and dispatch
- * enters it on the booking (the day-of email waits for a driver, as it does
- * for any ride without one). MAPL Tours Jamaica stamps Collin; his name,
- * number and plate must never reach a Dominican guest.
+ * The default driver a paid ride is stamped with: Alfredo, who runs our ride
+ * partner's fleet (owner, Dec 12 2026: he "is fleet manager and default
+ * driver"; his sign-in address is DRIVER_ALLOWED_EMAILS, kept out of the code
+ * because the repository is public). The details saved for a working driver
+ * of this name in the roster win (lib/default-driver); until his van and plate
+ * are saved there, guests read the partner's published WhatsApp number, an
+ * "Air-conditioned minivan" (both of its vans are), and "Being confirmed" for
+ * the plate (emails/TransferDayOf). Dispatch can still name another driver on
+ * any ride. MAPL Tours Jamaica stamps Collin; his name, number and plate must
+ * never reach a Dominican guest.
  */
-export const DEFAULT_DRIVER: { driver_name: string; driver_phone: string; driver_vehicle: string; driver_plate: string } | null = null
+export const DEFAULT_DRIVER: { driver_name: string; driver_phone: string; driver_vehicle: string; driver_plate: string } | null = {
+  driver_name: 'Alfredo',
+  driver_phone: '+1 829 964 2322',
+  driver_vehicle: 'Air-conditioned minivan',
+  driver_plate: '',
+}
 
 export function bookingRef(id: string): string {
   return 'MAPL-' + id.slice(0, 8).toUpperCase()
