@@ -7237,7 +7237,14 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 }
 @media (prefers-reduced-motion: reduce) { .areas-card, .areas-card:hover { transition: none; transform: none; } }
 .areas-card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
-.areas-photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #DCE8F6; }
+/*
+ * The photo's 4:3 box is drawn by its padding (75% of the card's width), which every browser sizes the same, not by
+ * aspect-ratio; flex: none keeps the card's column from squeezing it. Owner, Dec 13 2026, with a screenshot of the row
+ * with every photo missing ("These are missing pictures"): each card drew at its usual size less the photo, the box at
+ * no height, as a browser does that keeps the box's other rules but not its aspect-ratio. Chrome, Safari's engine and
+ * Firefox all drew the photos; the browser was not found.
+ */
+.areas-photo { position: relative; display: block; flex: none; height: 0; padding-bottom: 75%; overflow: hidden; background: #DCE8F6; }
 .areas-photo img { transition: transform 0.6s var(--ease-out); }
 @media (hover: hover) { .areas-card:hover .areas-photo img { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .areas-photo img, .areas-card:hover .areas-photo img { transition: none; transform: none; } }
