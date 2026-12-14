@@ -10,7 +10,7 @@
  */
 import { experiences, isZonePriced, singleExperiences, slugify, zonePrices, type Experience } from './experiences'
 import { DESTINATIONS, getTransferPrice } from './airport-transfers'
-import { BRAND, CONTACT_EMAIL, COUNTRY, COUNTRY_CODE, SITE_ORIGIN } from './region'
+import { BRAND, CONTACT_EMAIL, COUNTRY, COUNTRY_CODE, SITE_ORIGIN, brandProfiles } from './region'
 import { isTourPaused } from './tour-pause'
 import { ORGANIZATION_ID } from './structured-data'
 
@@ -88,6 +88,9 @@ export function organizationJsonLd(description: string) {
       ...Array.from(new Set(DESTINATIONS.map((d) => d.parish))).sort().map((name) => ({ '@type': 'AdministrativeArea', name })),
     ],
     priceRange: `$${low} to $${high}`,
+    // The brand's own profiles (lib/region brandProfiles): its social accounts that exist and its Google listing, so
+    // search and answer engines tie them to this business. Never a platform's home page, never MAPL Tours Jamaica's.
+    sameAs: brandProfiles().map((p) => p.url),
     // aggregateRating intentionally omitted: there are no reviews of this site yet, and Google rejects "self-serving"
     // ratings on the business itself.
     hasOfferCatalog: {

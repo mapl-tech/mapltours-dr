@@ -9,7 +9,7 @@ import {
   Text,
 } from '@react-email/components'
 import { MaplLayout, maplStyles as s } from './_Layout'
-import type { TransferLegs } from '../lib/review-request'
+import { reviewSiteOf, type ReviewSite, type TransferLegs } from '../lib/review-request'
 import { partyFooter } from '../lib/travel-party'
 
 export interface ReviewRequestProps {
@@ -24,7 +24,8 @@ export interface ReviewRequestProps {
   tripLabel: string
   /** Already formatted by the caller. e.g. "15 to 25 August" */
   tripDates: string
-  /** Tripadvisor write-a-review deep link. */
+  /** The write-a-review link (REVIEW_URL). The email names the site it is on
+   *  (reviewSiteOf): Tripadvisor, Google, or no site for any other. */
   reviewUrl: string
   supportEmail: string
   /**
@@ -84,8 +85,32 @@ function transferWords(label: string, dates: string, legs: TransferLegs) {
   }
 }
 
+/* What the email says about the review site, by the site its link is on, so a
+   guest is never told one site and sent to another. REVIEW_URL is this site's
+   Tripadvisor listing (Dec 14 2026); its Google listing is the other site the
+   owner has, and a link to any other site is named by neither. */
+const SITE_WORDS: Record<ReviewSite | 'any', { preheader: string; button: string; signIn: string }> = {
+  Tripadvisor: {
+    preheader: 'Two minutes on Tripadvisor, if you have them. And a real reply line if anything fell short.',
+    button: 'Write a review on Tripadvisor',
+    signIn: 'Tripadvisor will ask you to sign in or make an account first, which is the slow part, not the writing.',
+  },
+  Google: {
+    preheader: 'Two minutes on Google, if you have them. And a real reply line if anything fell short.',
+    button: 'Write a review on Google',
+    signIn: 'The button opens the review box on our Google listing, and Google asks you to sign in first if you aren’t already.',
+  },
+  any: {
+    preheader: 'Two minutes for a review, if you have them. And a real reply line if anything fell short.',
+    button: 'Write a review',
+    signIn: '',
+  },
+}
+
 /**
- * Sent once, the day after a trip finishes, asking for a Tripadvisor review.
+ * Sent once, the day after a trip finishes, asking for a review on the site
+ * its link is on: Tripadvisor (REVIEW_URL, this site's listing since Dec 14
+ * 2026), or Google if the link is changed to the Google listing's.
  *
  * SHAPE: a quiet letter. One headline, three short paragraphs, one button, and
  * a single tinted block for the private route. No recap card, because a
@@ -96,19 +121,19 @@ function transferWords(label: string, dates: string, legs: TransferLegs) {
  *
  * COMPLIANCE, built into the copy rather than bolted on:
  *
- * 1. Tripadvisor prohibits incentivised reviews. Nothing is offered in return,
- *    and the email says so out loud ("nothing in it for you, no discount and
- *    no prize draw"), which is also the artefact to show if the listing is
- *    ever queried. No deadline, no reminder sequence, no second ask.
+ * 1. Tripadvisor and Google both prohibit incentivised reviews. Nothing is
+ *    offered in return (no discount, no prize draw, and the tests refuse those
+ *    words). No deadline, no reminder sequence, no second ask.
  *
  * 2. The ask is UNCONDITIONAL. It never says "if you enjoyed it, review us",
- *    which is review gating wearing a polite face, and it never routes people
- *    by sentiment. Everyone is asked, and the text invites the honest middling
+ *    which is review gating wearing a polite face (both sites forbid
+ *    soliciting only the positive reviews), and it never routes people by
+ *    sentiment. Everyone is asked, and the text invites the honest middling
  *    review by name.
  *
  * 3. The private route is offered ON TOP of the review, never instead of it,
  *    and says so explicitly. It gets real weight (16px copy, one step above
- *    body, plus a tinted block and a gold edge) because the listing has almost
+ *    body, plus a tinted block and a red edge) because the listing has almost
  *    no reviews yet: until there is a body of them, one bad review IS the
  *    public rating, so an unhappy guest needs a human door they can actually
  *    see. The mailto is prefilled with the booking reference so a complaint
@@ -116,16 +141,16 @@ function transferWords(label: string, dates: string, legs: TransferLegs) {
  *
  * HOUSE RULES OBSERVED:
  *  - No em dashes anywhere in the copy. Comma, full stop, or restructure.
- *  - Gold is spent ONCE in the body, on the edge of the escape block. The
+ *  - Red is spent ONCE in the body, on the edge of the escape block. The
  *    shell's letterhead already carries the 34x2 brandRule, so repeating that
  *    rule here reads as a stutter and doubles the ornament budget.
  *  - The escape block deliberately does NOT carry className="mapl-card": the
  *    shell's own media query sets border-left-width: 0 !important under 480px,
  *    which would delete the one piece of colour in the body on phones, where
  *    most of this mail is opened.
- *  - The Tripadvisor deep link is never printed as visible link text. Those
- *    URLs run 80 to 120 characters and will either wrap over three lines or,
- *    in the Outlook Word engine (no word-break support), force horizontal
+ *  - The review link is never printed as visible link text. Tripadvisor's
+ *    run 80 to 150 characters and will either wrap over three lines or, in
+ *    the Outlook Word engine (no word-break support), force horizontal
  *    overflow.
  *  - No images beyond the shell logo, so the email is 100 percent readable
  *    with images blocked.
@@ -142,6 +167,7 @@ export default function ReviewRequest({
   party,
 }: ReviewRequestProps) {
   const name = firstName?.trim()
+  const site = SITE_WORDS[reviewSiteOf(reviewUrl) ?? 'any']
 
   // Built as one string, not adjacent JSX nodes: a newline between nodes
   // renders as a space, which would print "with us , Sanjay."
@@ -171,7 +197,7 @@ export default function ReviewRequest({
   )}`
 
   return (
-    <MaplLayout preheader="Two minutes on Tripadvisor, if you have them. And a real reply line if anything fell short.">
+    <MaplLayout preheader={site.preheader}>
       <Text style={s.sectionLabel}>One thing</Text>
 
       <Heading as="h1" style={heroTight} className="mapl-h1">
@@ -190,14 +216,13 @@ export default function ReviewRequest({
 
       <Section style={s.ctaWrap}>
         <Button href={reviewUrl} style={reviewCta}>
-          Write a review on Tripadvisor
+          {site.button}
         </Button>
       </Section>
 
       <Text style={micro}>
-        About two minutes to write. Tripadvisor will ask you to sign in or make
-        an account first, which is the slow part, not the writing. If the button
-        doesn&rsquo;t work,{' '}
+        {`About two minutes to write.${site.signIn ? ` ${site.signIn}` : ''}`} If the
+        button doesn&rsquo;t work,{' '}
         <Link href={reviewUrl} style={inlineLink}>
           this link
         </Link>{' '}
@@ -209,7 +234,7 @@ export default function ReviewRequest({
       <Text style={s.sectionLabel}>If anything fell short</Text>
 
       {/* The one place colour is spent in the body. No mapl-card class, or the
-          shell's mobile rule would strip the gold edge on phones. */}
+          shell's mobile rule would strip the red edge on phones. */}
       <Section style={escapeBlock}>
         <Text style={escapeCopy}>
           Reply to this email and tell us. It lands in our inbox,

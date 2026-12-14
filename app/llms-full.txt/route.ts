@@ -23,6 +23,7 @@ import {
   partyPriceWords,
   pausedSentences,
   pickupLeadsWords,
+  profileLinks,
   savingsSentence,
   tourBlock,
   usd,
@@ -93,6 +94,7 @@ ${pausedSentences(baseUrl).map((s) => `- ${s}`).join('\n')}
 - Cancellation: ${CANCELLATION_SUMMARY.lead} ${CANCELLATION_SUMMARY.detail} No-shows are charged in full.
 - Payment: in US dollars when booking, ${PAYMENT_METHODS}, through Stripe. No account is needed.
 - Contact: ${CONTACT_EMAIL}
+- Find us on: ${profileLinks()}
 - [Terms](${baseUrl}/terms) and [Privacy](${baseUrl}/privacy)
 
 ## Airport transfer answers (from ${baseUrl}/transfers)

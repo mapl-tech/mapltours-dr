@@ -3,6 +3,7 @@ import { createServiceClient } from '@/lib/supabase/service'
 import {
   sendReviewRequest,
   REVIEW_BOOKING_SELECT,
+  REVIEW_PAGE_URL,
   type ReviewRequestResult,
 } from '@/lib/email/review-request'
 import {
@@ -144,6 +145,9 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     ok: true,
     dry,
+    // Whether REVIEW_URL reached this deploy: without it every send is skipped as no_review_page, which a dry run,
+    // never calling the sender, would not show.
+    reviewPage: REVIEW_PAGE_URL !== null,
     scanned: (rows ?? []).length,
     sent,
     deferred,

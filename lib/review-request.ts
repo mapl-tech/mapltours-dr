@@ -144,7 +144,7 @@ export type ReviewSkipReason =
   | 'no_service_time'
   | 'trip_not_finished'
   | 'too_long_ago'
-  /** This site has no review page yet (lib/email/review-request REVIEW_URL). */
+  /** REVIEW_URL is not set (lib/email/review-request REVIEW_PAGE_URL): by design on this machine, by mistake on Netlify. */
   | 'no_review_page'
 
 /**
@@ -178,6 +178,22 @@ export function reviewRequestBlockedReason(
 /** Which way a transfer ran, from the legs it has (a leg exists when its
  *  timestamp is set): flew in only, flew out only, or both. */
 export type TransferLegs = 'arrival' | 'departure' | 'both'
+
+/** The review sites the review request can name (emails/ReviewRequest): this site's two listings. */
+export type ReviewSite = 'Tripadvisor' | 'Google'
+
+/**
+ * The site a review link is on, by its host: Tripadvisor (any of its country domains), Google (its g.page short
+ * links, Maps and search), or null for any other, which the email names no site for. REVIEW_URL is this site's
+ * Tripadvisor listing (Dec 14 2026); its Google listing's link is the one other the owner has.
+ */
+export function reviewSiteOf(url: string): ReviewSite | null {
+  let host: string
+  try { host = new URL(url).hostname.toLowerCase() } catch { return null }
+  if (/(^|\.)tripadvisor\.[a-z.]+$/.test(host)) return 'Tripadvisor'
+  if (host === 'g.page' || /(^|\.)google\.[a-z.]+$/.test(host)) return 'Google'
+  return null
+}
 
 export interface ReviewSubject {
   isTransfer: boolean

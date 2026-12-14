@@ -14,7 +14,7 @@ import TransfersPage, { metadata as transfersMetadata } from '../../app/transfer
 import { generateMetadata as areaMetadata } from '../../app/transfers/to/[area]/page'
 import BlogPage, { generateMetadata as blogMetadata } from '../../app/blog/page'
 import { generateMetadata as postMetadata } from '../../app/blog/[slug]/page'
-import { BRAND, SITE_ORIGIN } from '../../lib/region'
+import { BRAND, GOOGLE_BUSINESS_PROFILE, SITE_ORIGIN, SOCIAL_PLATFORM_HOMES, TRIPADVISOR_LISTING } from '../../lib/region'
 import { cheapestFare, DESTINATIONS, getTransferPrice } from '../../lib/airport-transfers'
 import { singleExperiences } from '../../lib/experiences'
 import { BLOG_POSTS, blockStrings } from '../../lib/blog'
@@ -148,6 +148,15 @@ describe('structured data', () => {
     })
     expect(org.slogan).toBeTruthy()
     expect(org).not.toHaveProperty('geo')
+    // The same as: the brand's own Instagram, Tripadvisor and Google listings (Dec 14 2026), never a platform's home
+    // page or Jamaica's.
+    expect(org.sameAs).toContain('https://www.instagram.com/mapltoursdr/')
+    expect(org.sameAs).toContain(TRIPADVISOR_LISTING)
+    expect(org.sameAs).toContain(GOOGLE_BUSINESS_PROFILE)
+    for (const url of org.sameAs) {
+      expect(Object.values(SOCIAL_PLATFORM_HOMES)).not.toContain(url)
+      expect(url).not.toMatch(/jamaica/i)
+    }
     const items = org.hasOfferCatalog.itemListElement
     expect(items).toHaveLength(FEATURED_TOURS.length)
     for (const o of items) {

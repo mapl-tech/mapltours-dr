@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest'
 import { render } from '@react-email/render'
 import ReviewRequest from '../../emails/ReviewRequest'
+import { reviewSiteOf } from '../../lib/review-request'
 
 /**
  * The post-trip review request.
@@ -8,17 +9,17 @@ import ReviewRequest from '../../emails/ReviewRequest'
  * Two things these lock down. The wording must match what the guest actually
  * bought, because asking a transfer customer about a tour they never took
  * tells them we do not know who they are. And the compliance posture must
- * hold: Tripadvisor prohibits incentivised reviews, and routing people by
- * sentiment ("if you enjoyed it, review us") is review gating, which is the
- * same violation with better manners.
+ * hold: Tripadvisor and Google both prohibit incentivised reviews, and routing
+ * people by sentiment ("if you enjoyed it, review us") is review gating, which
+ * both forbid too: the same violation with better manners.
  */
 
 const base = {
   bookingRef: 'MAPL-7F3A21C4',
   firstName: 'Sanjay',
-  // Made up: this site's own Tripadvisor listing does not exist yet (REVIEW_URL). The one this
-  // test used to carry is MAPL Tours Jamaica's.
-  reviewUrl: 'https://www.tripadvisor.ca/UserReviewEdit-g147288-d00000000',
+  // This site's own Tripadvisor review page, REVIEW_URL on Netlify (owner, Dec 14 2026). The one this test once
+  // carried was MAPL Tours Jamaica's.
+  reviewUrl: 'https://www.tripadvisor.ca/UserReviewEdit-g147290-d34874844-MAPL_Tours_Dominican_Republic-Puerto_Plata_Puerto_Plata_Province_Dominican_Republic.html',
   supportEmail: 'contact@mapltoursdr.com',
 }
 
@@ -197,9 +198,41 @@ describe('compliance holds', () => {
     }
   })
 
-  test('links to Tripadvisor and prefills the complaint subject with the booking ref', async () => {
-    const html = await transfer()
-    expect(html).toContain('tripadvisor.ca')
+  test('links this site\'s Tripadvisor review page, says Tripadvisor, and prefills the complaint subject with the booking ref', async () => {
+    const html = decode(await transfer())
+    expect(html).toContain('href="https://www.tripadvisor.ca/UserReviewEdit-g147290-d34874844-')
+    expect(html).toContain('Write a review on Tripadvisor')
+    expect(html).toContain('Two minutes on Tripadvisor, if you have them.')
+    expect(html).toContain('Tripadvisor will ask you to sign in or make an account first')
+    expect(html).not.toMatch(/google/i)
     expect(html).toContain('MAPL-7F3A21C4%3A%20something%20fell%20short')
+  })
+
+  test('names the site its link is on: Google for the Google listing\'s link, no site for any other', async () => {
+    const google = decode(await render(ReviewRequest({ ...base, reviewUrl: 'https://g.page/r/Cdcg1nR5DIePECE/review', isTransfer: false, tripLabel: 'Damajagua Falls', tripDates: '20 December' })))
+    expect(google).toContain('href="https://g.page/r/Cdcg1nR5DIePECE/review"')
+    expect(google).toContain('Write a review on Google')
+    expect(google).toContain('Two minutes on Google, if you have them.')
+    expect(google).toMatch(/review box on our\s+Google listing/)
+    expect(google).not.toMatch(/tripadvisor/i)
+    const other = decode(await render(ReviewRequest({ ...base, reviewUrl: 'https://example.test/review', isTransfer: false, tripLabel: 'Damajagua Falls', tripDates: '20 December' })))
+    expect(other).toContain('Write a review')
+    expect(other).not.toMatch(/tripadvisor|google/i)
+  })
+})
+
+describe('reviewSiteOf', () => {
+  test('knows Tripadvisor on any of its domains and Google by its short links, Maps and search', () => {
+    expect(reviewSiteOf(base.reviewUrl)).toBe('Tripadvisor')
+    expect(reviewSiteOf('https://www.tripadvisor.com/UserReviewEdit-g147290-d34874844')).toBe('Tripadvisor')
+    expect(reviewSiteOf('https://g.page/r/Cdcg1nR5DIePECE/review')).toBe('Google')
+    expect(reviewSiteOf('https://search.google.com/local/writereview?placeid=ChIJ-XOxM7JDKWUR1yDWdHkMh48')).toBe('Google')
+    expect(reviewSiteOf('https://www.google.com/maps?cid=10342248785070399703')).toBe('Google')
+  })
+
+  test('names no site for any other link or for what is not a link', () => {
+    expect(reviewSiteOf('https://example.test/review')).toBeNull()
+    expect(reviewSiteOf('https://www.trustpilot.com/review/mapltoursdr.com')).toBeNull()
+    expect(reviewSiteOf('not a link')).toBeNull()
   })
 })

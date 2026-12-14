@@ -9,6 +9,7 @@ import { HELP_CATEGORIES } from '../../lib/help-faqs'
 import { noDashes } from '../../lib/llms-text'
 import { PAYMENT_METHODS } from '../../lib/payment-methods'
 import { CANCELLATION_SUMMARY } from '../../lib/refund-pricing'
+import { GOOGLE_BUSINESS_PROFILE, SOCIAL_PLATFORM_HOMES, TRIPADVISOR_LISTING, brandProfiles } from '../../lib/region'
 import { isTourPaused } from '../../lib/tour-pause'
 
 /**
@@ -143,12 +144,26 @@ describe('both files', () => {
     }
   })
 
-  test('name the domain from lib/region, never Jamaica\'s', () => {
+  test('name the domain from lib/region, never Jamaica\'s; off the site, only the brand\'s own profiles', () => {
+    const own = new Set(brandProfiles().map((p) => p.url))
     for (const text of [body, full]) {
       for (const m of Array.from(text.matchAll(/https?:\/\/[^\s)]+/g))) {
         const url = m[0].replace(/[.,;:]+$/, '')
+        if (own.has(url)) continue
         expect(url, url).toMatch(/^https:\/\/mapltoursdr\.com(\/|$)/)
       }
+    }
+  })
+
+  test('say where else the brand is: its own Instagram, Tripadvisor and Google listings (Dec 14 2026), never a platform\'s home page', () => {
+    for (const text of [body, full]) {
+      const lines = text.split('\n').filter((l) => l.startsWith('- Find us on: '))
+      expect(lines).toHaveLength(1)
+      expect(lines[0]).toContain('[Instagram](https://www.instagram.com/mapltoursdr/)')
+      expect(lines[0]).toContain(`[Tripadvisor](${TRIPADVISOR_LISTING})`)
+      expect(lines[0]).toContain(`[Google Maps](${GOOGLE_BUSINESS_PROFILE})`)
+      for (const home of Object.values(SOCIAL_PLATFORM_HOMES)) expect(lines[0]).not.toContain(`(${home})`)
+      expect(lines[0]).not.toMatch(/jamaica/i)
     }
   })
 })

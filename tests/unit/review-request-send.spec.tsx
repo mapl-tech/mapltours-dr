@@ -16,7 +16,7 @@ vi.mock('@/lib/email/send', () => ({
   },
 }))
 
-import { sendReviewRequest, TRIPADVISOR_REVIEW_URL } from '../../lib/email/review-request'
+import { sendReviewRequest, REVIEW_PAGE_URL } from '../../lib/email/review-request'
 import type { ReviewableItem } from '../../lib/review-request'
 
 /**
@@ -95,20 +95,20 @@ describe('the review request follows the ride', () => {
   })
 
   test('the review page it links is the one set for this site', async () => {
-    expect(TRIPADVISOR_REVIEW_URL).toBe('https://example.test/review')
+    expect(REVIEW_PAGE_URL).toBe('https://example.test/review')
     await sendReviewRequest(svc, booking([{ trip_type: 'one_way', arrival_at: '2026-10-18T11:45:00+00:00' }]))
     expect(await render(sent.emails[0].react as never)).toContain('href="https://example.test/review"')
   })
 })
 
-describe('with no review page set (this site has none yet)', () => {
+describe('with no review page set (this machine, by design: REVIEW_URL is on Netlify only)', () => {
   test('nothing is claimed and nothing is sent: skipped as no_review_page', async () => {
     const saved = process.env.REVIEW_URL
     delete process.env.REVIEW_URL
     vi.resetModules()
     try {
       const fresh = await import('../../lib/email/review-request')
-      expect(fresh.TRIPADVISOR_REVIEW_URL).toBeNull()
+      expect(fresh.REVIEW_PAGE_URL).toBeNull()
       const rpc = vi.fn(svc.rpc)
       const res = await fresh.sendReviewRequest({ rpc }, booking([{ trip_type: 'one_way', departure_at: '2026-10-18T14:30:00+00:00' }]))
       expect(res).toEqual({ bookingId: '1a2b3c4d-0000-0000-0000-000000000000', ok: false, skipped: 'no_review_page' })

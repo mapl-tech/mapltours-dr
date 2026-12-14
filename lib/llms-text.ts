@@ -21,6 +21,7 @@ import { leadHoursText } from './booking-window'
 import { experiences, getSlug, isZonePriced, placeLabel, priceUnitLabel, tourPrice, zonesSold, type Experience } from './experiences'
 import { isTourPaused, pauseNotice, pausedLine } from './tour-pause'
 import { HOME_AIRPORT, TRANSFER_AREAS, areaName, areaPath, areaZone, type TransferArea } from './transfer-areas'
+import { brandProfiles } from './region'
 
 /**
  * Three Riu names at Maimón that are out of date (CLAUDE.md, "Rides"): Senator Hotels & Resorts bought Riu Merengue,
@@ -40,6 +41,9 @@ export const usd = (n: number) => `$${n.toLocaleString('en-US')}`
 
 /** "a, b and c". */
 export const listAnd = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+
+/** The brand's own profiles as links, "[Instagram](...) and [Google Maps](...)" (lib/region brandProfiles): the social accounts that exist and the Google listing. */
+export const profileLinks = () => listAnd(brandProfiles().map((p) => `[${p.name}](${p.url})`))
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 /** "two" for 2; the digits past twelve. */

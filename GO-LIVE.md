@@ -118,7 +118,8 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
 - **Analytics** (optional, each off until its id is set in `lib/region.ts` `ANALYTICS`): GA4, Google Ads, a Meta pixel and dataset,
   Hotjar. Never Jamaica's ids (`tests/unit/region.spec.ts` refuses them). The consent prompt covers them.
 - **GitHub** repo (the clip-copies job reads `CLIP_COPIES_JOB`), **Netlify** site (production context only for the money switches).
-- **Review page** for review requests (`REVIEW_URL`): this site's own Tripadvisor write-a-review link, because the email names Tripadvisor in its button, its preheader and its sign-in note (`emails/ReviewRequest.tsx`); a Google or other link needs those words changed first, or the guest is told the wrong site. Then social accounts (`lib/region.ts` `SOCIAL_LINKS`), the MCP registry key.
+- **Review page** for review requests (`REVIEW_URL`), done Dec 14 2026: this site's Tripadvisor review page (https://www.tripadvisor.ca/UserReviewEdit-g147290-d34874844-MAPL_Tours_Dominican_Republic-Puerto_Plata_Puerto_Plata_Province_Dominican_Republic.html), on Netlify for production only. The email names the site its link is on (Tripadvisor or Google; no site for any other), so the Google listing's link, https://g.page/r/Cdcg1nR5DIePECE/review, can replace it with no code change.
+- **Social accounts** (`lib/region.ts` `SOCIAL_LINKS`): Instagram done Dec 14 2026 (@mapltoursdr). TikTok, Facebook and YouTube take the same handle; add each once it exists. The MCP registry key is done (Dec 13 2026).
 
 ## 4. Environment variables (Netlify, production context)
 

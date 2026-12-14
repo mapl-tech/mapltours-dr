@@ -55,12 +55,44 @@ export const OWN_ACCOUNT_IDS: readonly string[] = []
  * just make them link to the social media platforms"): an account linked here replaces its platform's home page
  * (components/Socials). Only an account here is the brand's own, so nothing else (structured data, llms.txt) may
  * treat a platform's home page as one.
+ *
+ * Instagram opened Dec 14 2026 (the owner sent its link). TikTok, Facebook and YouTube will take the same handle,
+ * SOCIAL_HANDLE (owner: "the other social media platform will have mapltoursdr"); each goes in here once it exists,
+ * never before: a link to a handle nobody holds yet is a dead page, or a stranger's if someone else takes it.
  */
 export const SOCIAL_LINKS: { instagram: string | null; tiktok: string | null; facebook: string | null; youtube: string | null } = {
-  instagram: null,
+  instagram: 'https://www.instagram.com/mapltoursdr/',
   tiktok: null,
   facebook: null,
   youtube: null,
+}
+
+/**
+ * The brand's Tripadvisor listing (owner, Dec 14 2026), as the owner sent it: Tripadvisor cuts a listing address's
+ * place words at 50 characters ("..._Dominican_Repub"). Its write-a-review page is REVIEW_URL on Netlify
+ * (lib/email/review-request). The footer's "Find us on" links it, with no rating until Tripadvisor shows one.
+ */
+export const TRIPADVISOR_LISTING =
+  'https://www.tripadvisor.ca/Attraction_Review-g147290-d34874844-Reviews-MAPL_Tours_Dominican_Republic-Puerto_Plata_Puerto_Plata_Province_Dominican_Repub.html'
+
+/**
+ * The brand's Google Business Profile on Google Maps (owner, Dec 14 2026): the listing whose review link the owner
+ * sent, https://g.page/r/Cdcg1nR5DIePECE/review, which opens Google's review box for place
+ * ChIJ-XOxM7JDKWUR1yDWdHkMh48. This is the same place by its Maps id (cid), the address Google gives a listing.
+ */
+export const GOOGLE_BUSINESS_PROFILE = 'https://www.google.com/maps?cid=10342248785070399703'
+
+const SOCIAL_NAMES: Record<keyof typeof SOCIAL_LINKS, string> = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube' }
+
+/**
+ * Every profile that is the brand's own, by name: its social accounts that exist, then its Tripadvisor and Google
+ * listings. What the structured data says the business is the same as (lib/organization-ld sameAs), and where
+ * llms.txt says to find it.
+ */
+export function brandProfiles(): { name: string; url: string }[] {
+  const socials = (Object.keys(SOCIAL_LINKS) as (keyof typeof SOCIAL_LINKS)[])
+    .flatMap((k) => { const url = SOCIAL_LINKS[k]; return url ? [{ name: SOCIAL_NAMES[k], url }] : [] })
+  return [...socials, { name: 'Tripadvisor', url: TRIPADVISOR_LISTING }, { name: 'Google Maps', url: GOOGLE_BUSINESS_PROFILE }]
 }
 
 /** Each platform's own home page: where its icon links until the brand's account is in SOCIAL_LINKS. */
@@ -71,7 +103,7 @@ export const SOCIAL_PLATFORM_HOMES: Record<keyof typeof SOCIAL_LINKS, string> = 
   youtube: 'https://www.youtube.com/',
 }
 
-/** The brand's social handle, shown on its own clips. A stand-in until the owner opens the accounts. */
+/** The brand's social handle, shown on its own clips: @mapltoursdr on Instagram, and on every other platform as it opens. */
 export const SOCIAL_HANDLE = 'mapltoursdr'
 
 /**

@@ -21,6 +21,7 @@ import {
   partyPriceWords,
   pausedSentences,
   pickupLeadsWords,
+  profileLinks,
   savingsSentence,
   sharedPickup,
   tourLine,
@@ -69,6 +70,7 @@ It is the sister of MAPL Tours Jamaica (mapltours.com).
 - Cancellation: ${CANCELLATION_SUMMARY.lead} ${CANCELLATION_SUMMARY.detail} No-shows are charged in full.
 - Payment: in US dollars when booking, ${PAYMENT_METHODS}, through Stripe. No account needed.
 - Contact: ${CONTACT_EMAIL}
+- Find us on: ${profileLinks()}
 
 ## Not sold online
 

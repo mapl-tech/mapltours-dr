@@ -37,11 +37,16 @@ import {
  */
 
 /**
- * Where the guest is sent to write the review: this site's own listing, set as
- * REVIEW_URL once it exists. None yet (MAPL Tours Jamaica's Tripadvisor page is
- * Jamaica's), so no review request goes until it is set.
+ * Where the guest is sent to write the review: REVIEW_URL, this site's
+ * Tripadvisor write-a-review link (owner, Dec 14 2026; the listing is lib/region
+ * TRIPADVISOR_LISTING). The other the owner sent is its Google listing's,
+ * https://g.page/r/Cdcg1nR5DIePECE/review: either works, because the email
+ * names the site its link is on (lib/review-request reviewSiteOf). Set on
+ * Netlify for production only, never in .env.local: this machine reads the live
+ * database, so a review run started here skips every guest (no_review_page)
+ * instead of mailing them.
  */
-export const TRIPADVISOR_REVIEW_URL: string | null = process.env.REVIEW_URL?.trim() || null
+export const REVIEW_PAGE_URL: string | null = process.env.REVIEW_URL?.trim() || null
 
 const SUPPORT_EMAIL = process.env.EMAIL_SUPPORT ?? 'contact@mapltoursdr.com'
 
@@ -70,7 +75,7 @@ export async function sendReviewRequest(
   if (blocked && !(opts.force && blocked === 'already_asked')) {
     return { ...base, ok: false, skipped: blocked }
   }
-  const reviewUrl = TRIPADVISOR_REVIEW_URL
+  const reviewUrl = REVIEW_PAGE_URL
   if (!reviewUrl) return { ...base, ok: false, skipped: 'no_review_page' }
 
   const { isTransfer, legs, tripLabel, tripDates } = describeForReview(booking)

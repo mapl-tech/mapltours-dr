@@ -5,6 +5,7 @@ import LanguageSwitcher from './LanguageSwitcher'
 import { useI18n } from '@/lib/i18n'
 import { requestConsentPrompt } from '@/lib/consent'
 import { SOCIALS } from './Socials'
+import { BRAND, TRIPADVISOR_LISTING } from '@/lib/region'
 import { POPULAR_CITIES } from '@/lib/popular-cities'
 import { TRANSFER_AREAS, areaPath } from '@/lib/transfer-area-list'
 
@@ -64,7 +65,27 @@ export default function Footer() {
             What remains is a plain link to the real listing, with no rating
             claimed. Add a rating here only when Tripadvisor shows one, and
             only the number they actually show. */}
-        {/* "Find us on" Tripadvisor goes here once this site has a listing (MAPL Tours Jamaica's is its own). */}
+        {/* This site's own listing (owner, Dec 14 2026), as on MAPL Tours Jamaica, whose listing is its own. */}
+        <div className="footer-trust" style={{
+          paddingBottom: 36, marginBottom: 36,
+          borderBottom: '1px solid var(--border-on-dark)',
+          display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap',
+        }}>
+          <span style={{ fontSize: 12, color: 'var(--text-on-dark-3)', fontFamily: 'var(--font-dm-sans)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            {t('Find us on')}
+          </span>
+          <a href={TRIPADVISOR_LISTING} target="_blank" rel="noopener noreferrer" aria-label={`${BRAND} on Tripadvisor`} style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44, opacity: 0.8 }}>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#34E0A1" />
+              <circle cx="8.5" cy="13" r="2.5" stroke="white" strokeWidth="1.5" fill="none" />
+              <circle cx="15.5" cy="13" r="2.5" stroke="white" strokeWidth="1.5" fill="none" />
+              <path d="M12 7C9.5 7 7.5 8 6 9.5M12 7C14.5 7 16.5 8 18 9.5M12 7V5" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+              <circle cx="8.5" cy="13" r="0.8" fill="white" />
+              <circle cx="15.5" cy="13" r="0.8" fill="white" />
+            </svg>
+            <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 15, color: 'white' }}>Tripadvisor</span>
+          </a>
+        </div>
 
         {/* Link columns */}
         <div className="grid-footer" style={{
