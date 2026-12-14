@@ -56,15 +56,16 @@ export const OWN_ACCOUNT_IDS: readonly string[] = []
  * (components/Socials). Only an account here is the brand's own, so nothing else (structured data, llms.txt) may
  * treat a platform's home page as one.
  *
- * Every platform is the brand's handle, SOCIAL_HANDLE (Dec 14 2026): Instagram from the link the owner sent, and
- * TikTok, Facebook and YouTube at the same handle on the owner's word ("set the other social media links to use
- * @mapltoursdr as the handle as well"), each at its platform's own address for a handle. Each account must hold
- * exactly that handle: a link to a handle nobody holds is a dead page, or a stranger's if someone else takes it.
+ * The brand's accounts (Dec 14 2026): Instagram from the link the owner sent; TikTok and YouTube at the brand's
+ * handle, SOCIAL_HANDLE, on the owner's word ("set the other social media links to use @mapltoursdr as the handle as
+ * well"), each at its platform's own address for a handle, so each account must hold exactly that handle (a link to a
+ * handle nobody holds is a dead page, or a stranger's if someone else takes it); Facebook at the Page's own address,
+ * as the owner sent it: the Page has no username yet, so facebook.com/mapltoursdr does not reach it.
  */
 export const SOCIAL_LINKS: { instagram: string | null; tiktok: string | null; facebook: string | null; youtube: string | null } = {
   instagram: 'https://www.instagram.com/mapltoursdr/',
   tiktok: 'https://www.tiktok.com/@mapltoursdr',
-  facebook: 'https://www.facebook.com/mapltoursdr',
+  facebook: 'https://www.facebook.com/people/MAPL-Tours-Dominican-Republic/61597721995058/',
   youtube: 'https://www.youtube.com/@mapltoursdr',
 }
 

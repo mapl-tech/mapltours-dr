@@ -119,7 +119,7 @@ monkey park). "Private door-to-door transport" on tours is true again with Lasan
   Hotjar. Never Jamaica's ids (`tests/unit/region.spec.ts` refuses them). The consent prompt covers them.
 - **GitHub** repo (the clip-copies job reads `CLIP_COPIES_JOB`), **Netlify** site (production context only for the money switches).
 - **Review page** for review requests (`REVIEW_URL`), done Dec 14 2026: this site's Tripadvisor review page (https://www.tripadvisor.ca/UserReviewEdit-g147290-d34874844-MAPL_Tours_Dominican_Republic-Puerto_Plata_Puerto_Plata_Province_Dominican_Republic.html), on Netlify for production only. The email names the site its link is on (Tripadvisor or Google; no site for any other), so the Google listing's link, https://g.page/r/Cdcg1nR5DIePECE/review, can replace it with no code change.
-- **Social accounts** (`lib/region.ts` `SOCIAL_LINKS`), linked Dec 14 2026: @mapltoursdr on Instagram, TikTok, Facebook (the Page's username) and YouTube. Each account must hold exactly that handle. The MCP registry key is done (Dec 13 2026).
+- **Social accounts** (`lib/region.ts` `SOCIAL_LINKS`), linked Dec 14 2026: @mapltoursdr on Instagram, TikTok and YouTube (each account must hold exactly that handle), and the Facebook Page at its own address, https://www.facebook.com/people/MAPL-Tours-Dominican-Republic/61597721995058/ (no username yet). The MCP registry key is done (Dec 13 2026).
 
 ## 4. Environment variables (Netlify, production context)
 

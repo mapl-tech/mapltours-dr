@@ -161,7 +161,7 @@ describe('both files', () => {
       expect(lines).toHaveLength(1)
       expect(lines[0]).toContain('[Instagram](https://www.instagram.com/mapltoursdr/)')
       expect(lines[0]).toContain('[TikTok](https://www.tiktok.com/@mapltoursdr)')
-      expect(lines[0]).toContain('[Facebook](https://www.facebook.com/mapltoursdr)')
+      expect(lines[0]).toContain('[Facebook](https://www.facebook.com/people/MAPL-Tours-Dominican-Republic/61597721995058/)')
       expect(lines[0]).toContain('[YouTube](https://www.youtube.com/@mapltoursdr)')
       expect(lines[0]).toContain(`[Tripadvisor](${TRIPADVISOR_LISTING})`)
       expect(lines[0]).toContain(`[Google Maps](${GOOGLE_BUSINESS_PROFILE})`)

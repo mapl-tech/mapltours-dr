@@ -152,7 +152,7 @@ describe('structured data', () => {
     // page or Jamaica's.
     expect(org.sameAs).toContain('https://www.instagram.com/mapltoursdr/')
     expect(org.sameAs).toContain('https://www.tiktok.com/@mapltoursdr')
-    expect(org.sameAs).toContain('https://www.facebook.com/mapltoursdr')
+    expect(org.sameAs).toContain('https://www.facebook.com/people/MAPL-Tours-Dominican-Republic/61597721995058/')
     expect(org.sameAs).toContain('https://www.youtube.com/@mapltoursdr')
     expect(org.sameAs).toContain(TRIPADVISOR_LISTING)
     expect(org.sameAs).toContain(GOOGLE_BUSINESS_PROFILE)

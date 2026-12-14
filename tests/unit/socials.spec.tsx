@@ -6,15 +6,15 @@ import { SOCIAL_HANDLE, SOCIAL_LINKS, SOCIAL_PLATFORM_HOMES, TRIPADVISOR_LISTING
 /**
  * The footer's and the contact page's social icons (components/Socials). Every platform shows (owner, Dec 12 2026);
  * an icon opens the brand's own account once lib/region SOCIAL_LINKS names it, and the platform's home page until
- * then. Since Dec 14 2026 every platform is the brand's @mapltoursdr (the owner sent Instagram's link and set the
- * others to the same handle).
+ * then. Since Dec 14 2026 every platform is the brand's own: @mapltoursdr on Instagram, TikTok and YouTube, and the
+ * Facebook Page at its own address (it has no username yet).
  */
 describe('social icons', () => {
-  test('every platform opens the brand\'s own @mapltoursdr, named as the brand\'s', () => {
+  test('every platform opens the brand\'s own account, named as the brand\'s', () => {
     const byLabel = Object.fromEntries(SOCIALS.map((s) => [s.label, s]))
     expect(byLabel.Instagram).toMatchObject({ href: 'https://www.instagram.com/mapltoursdr/', own: true })
     expect(byLabel.TikTok).toMatchObject({ href: 'https://www.tiktok.com/@mapltoursdr', own: true })
-    expect(byLabel.Facebook).toMatchObject({ href: 'https://www.facebook.com/mapltoursdr', own: true })
+    expect(byLabel.Facebook).toMatchObject({ href: 'https://www.facebook.com/people/MAPL-Tours-Dominican-Republic/61597721995058/', own: true })
     expect(byLabel.YouTube).toMatchObject({ href: 'https://www.youtube.com/@mapltoursdr', own: true })
   })
 
@@ -26,11 +26,13 @@ describe('social icons', () => {
     }
   })
 
-  test('every account linked is the brand\'s handle on that platform, never MAPL Tours Jamaica\'s', () => {
-    for (const url of Object.values(SOCIAL_LINKS)) {
+  test('every account linked is the brand\'s handle on that platform, or its Facebook Page by id; never MAPL Tours Jamaica\'s', () => {
+    for (const [platform, url] of Object.entries(SOCIAL_LINKS)) {
       if (!url) continue
       expect(url).not.toMatch(/jamaica/i)
-      expect(new URL(url).pathname.replace(/^\/@?|\/$/g, '')).toBe(SOCIAL_HANDLE)
+      // The Facebook Page has no username yet: its address is its name and id (Dec 14 2026).
+      if (platform === 'facebook') expect(url).toMatch(/^https:\/\/www\.facebook\.com\/people\/MAPL-Tours-Dominican-Republic\/61597721995058\/$/)
+      else expect(new URL(url).pathname.replace(/^\/@?|\/$/g, '')).toBe(SOCIAL_HANDLE)
     }
   })
 })
