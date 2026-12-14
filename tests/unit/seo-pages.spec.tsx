@@ -148,9 +148,12 @@ describe('structured data', () => {
     })
     expect(org.slogan).toBeTruthy()
     expect(org).not.toHaveProperty('geo')
-    // The same as: the brand's own Instagram, Tripadvisor and Google listings (Dec 14 2026), never a platform's home
+    // The same as: the brand's own accounts, Tripadvisor and Google listings (Dec 14 2026), never a platform's home
     // page or Jamaica's.
     expect(org.sameAs).toContain('https://www.instagram.com/mapltoursdr/')
+    expect(org.sameAs).toContain('https://www.tiktok.com/@mapltoursdr')
+    expect(org.sameAs).toContain('https://www.facebook.com/mapltoursdr')
+    expect(org.sameAs).toContain('https://www.youtube.com/@mapltoursdr')
     expect(org.sameAs).toContain(TRIPADVISOR_LISTING)
     expect(org.sameAs).toContain(GOOGLE_BUSINESS_PROFILE)
     for (const url of org.sameAs) {

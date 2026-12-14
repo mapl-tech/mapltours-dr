@@ -155,11 +155,14 @@ describe('both files', () => {
     }
   })
 
-  test('say where else the brand is: its own Instagram, Tripadvisor and Google listings (Dec 14 2026), never a platform\'s home page', () => {
+  test('say where else the brand is: its own accounts, Tripadvisor and Google listings (Dec 14 2026), never a platform\'s home page', () => {
     for (const text of [body, full]) {
       const lines = text.split('\n').filter((l) => l.startsWith('- Find us on: '))
       expect(lines).toHaveLength(1)
       expect(lines[0]).toContain('[Instagram](https://www.instagram.com/mapltoursdr/)')
+      expect(lines[0]).toContain('[TikTok](https://www.tiktok.com/@mapltoursdr)')
+      expect(lines[0]).toContain('[Facebook](https://www.facebook.com/mapltoursdr)')
+      expect(lines[0]).toContain('[YouTube](https://www.youtube.com/@mapltoursdr)')
       expect(lines[0]).toContain(`[Tripadvisor](${TRIPADVISOR_LISTING})`)
       expect(lines[0]).toContain(`[Google Maps](${GOOGLE_BUSINESS_PROFILE})`)
       for (const home of Object.values(SOCIAL_PLATFORM_HOMES)) expect(lines[0]).not.toContain(`(${home})`)

@@ -6,12 +6,16 @@ import { SOCIAL_HANDLE, SOCIAL_LINKS, SOCIAL_PLATFORM_HOMES, TRIPADVISOR_LISTING
 /**
  * The footer's and the contact page's social icons (components/Socials). Every platform shows (owner, Dec 12 2026);
  * an icon opens the brand's own account once lib/region SOCIAL_LINKS names it, and the platform's home page until
- * then. Instagram opened Dec 14 2026 as @mapltoursdr; TikTok, Facebook and YouTube take the same handle when they open.
+ * then. Since Dec 14 2026 every platform is the brand's @mapltoursdr (the owner sent Instagram's link and set the
+ * others to the same handle).
  */
 describe('social icons', () => {
-  test('Instagram opens the brand\'s own account, named as the brand\'s', () => {
-    const ig = SOCIALS.find((s) => s.label === 'Instagram')!
-    expect(ig).toMatchObject({ href: 'https://www.instagram.com/mapltoursdr/', own: true })
+  test('every platform opens the brand\'s own @mapltoursdr, named as the brand\'s', () => {
+    const byLabel = Object.fromEntries(SOCIALS.map((s) => [s.label, s]))
+    expect(byLabel.Instagram).toMatchObject({ href: 'https://www.instagram.com/mapltoursdr/', own: true })
+    expect(byLabel.TikTok).toMatchObject({ href: 'https://www.tiktok.com/@mapltoursdr', own: true })
+    expect(byLabel.Facebook).toMatchObject({ href: 'https://www.facebook.com/mapltoursdr', own: true })
+    expect(byLabel.YouTube).toMatchObject({ href: 'https://www.youtube.com/@mapltoursdr', own: true })
   })
 
   test('a platform with no account yet opens its home page and is named by the platform alone', () => {

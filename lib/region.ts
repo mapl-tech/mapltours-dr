@@ -56,15 +56,16 @@ export const OWN_ACCOUNT_IDS: readonly string[] = []
  * (components/Socials). Only an account here is the brand's own, so nothing else (structured data, llms.txt) may
  * treat a platform's home page as one.
  *
- * Instagram opened Dec 14 2026 (the owner sent its link). TikTok, Facebook and YouTube will take the same handle,
- * SOCIAL_HANDLE (owner: "the other social media platform will have mapltoursdr"); each goes in here once it exists,
- * never before: a link to a handle nobody holds yet is a dead page, or a stranger's if someone else takes it.
+ * Every platform is the brand's handle, SOCIAL_HANDLE (Dec 14 2026): Instagram from the link the owner sent, and
+ * TikTok, Facebook and YouTube at the same handle on the owner's word ("set the other social media links to use
+ * @mapltoursdr as the handle as well"), each at its platform's own address for a handle. Each account must hold
+ * exactly that handle: a link to a handle nobody holds is a dead page, or a stranger's if someone else takes it.
  */
 export const SOCIAL_LINKS: { instagram: string | null; tiktok: string | null; facebook: string | null; youtube: string | null } = {
   instagram: 'https://www.instagram.com/mapltoursdr/',
-  tiktok: null,
-  facebook: null,
-  youtube: null,
+  tiktok: 'https://www.tiktok.com/@mapltoursdr',
+  facebook: 'https://www.facebook.com/mapltoursdr',
+  youtube: 'https://www.youtube.com/@mapltoursdr',
 }
 
 /**
@@ -103,7 +104,7 @@ export const SOCIAL_PLATFORM_HOMES: Record<keyof typeof SOCIAL_LINKS, string> = 
   youtube: 'https://www.youtube.com/',
 }
 
-/** The brand's social handle, shown on its own clips: @mapltoursdr on Instagram, and on every other platform as it opens. */
+/** The brand's social handle on every platform (Instagram, TikTok, Facebook, YouTube), shown on its own clips. */
 export const SOCIAL_HANDLE = 'mapltoursdr'
 
 /**
