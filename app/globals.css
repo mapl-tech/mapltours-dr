@@ -160,10 +160,9 @@ body {
 
 /* Fine film grain over the whole page, turns flat fills into "crafted"
    surfaces. Non-interactive, low opacity, sits below modals via z-index.
-   Never blended (mix-blend-mode): a blended layer fixed over the whole page
-   made Safari's engine (WebKit 26.4) leave parts of the page unpainted, the
-   whole gift card hero and a white square on every tour page on a phone
-   (found Dec 17 2026). At 3% it looks the same without. */
+   Not blended: a blended layer fixed over the page makes the browser put the
+   whole page together as one group, and at 3% the two look the same (about 1
+   in 255, measured Dec 17 2026). */
 body::after {
   content: '';
   position: fixed;

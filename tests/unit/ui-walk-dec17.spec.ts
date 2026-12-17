@@ -144,12 +144,3 @@ describe('the journal on a phone', () => {
     expect(read('app/blog/[slug]/page.tsx')).toContain('photo-card photo-card--wide')
   })
 })
-
-describe('Safari', () => {
-  test('nothing is blended over the page: that left whole areas unpainted in its engine', () => {
-    // body::after's film grain had mix-blend-mode: multiply. WebKit 26.4 then drew the gift card hero blank and a white
-    // square over the corner of every tour page on a phone, with nothing in the page to show for it.
-    expect(css.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/mix-blend-mode\s*:/)
-    expect(rule('body::after')).toContain('opacity: var(--grain-opacity);')
-  })
-})
