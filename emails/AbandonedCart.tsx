@@ -92,10 +92,10 @@ export default function AbandonedCart(props: AbandonedCartProps) {
           </Section>
         ))}
         <Section style={s.cardBody}>
-          <div style={s.totalRow}>
-            <Text style={s.totalLabel}>Your total</Text>
-            <Text style={s.totalValue}>{fmtMoney(total, currency)}</Text>
-          </div>
+          <Row style={s.totalTableRow}>
+            <Column><Text style={s.totalLabel}>Your total</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(total, currency)}</Text></Column>
+          </Row>
         </Section>
       </Section>
 

@@ -127,6 +127,14 @@ export function earliestBookableExperienceDate(now: Date = new Date()): string {
 }
 
 /**
+ * A leg's landing or pickup as typed ("2027-01-06T14:30", Dominican Republic wall clock), with the Z the leg columns
+ * carry, so no server or browser reads it in a zone of its own. A value that already names its zone is left as it is.
+ */
+export function wallClockZ(v: string): string {
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?$/.test(v) ? `${v}Z` : v
+}
+
+/**
  * Can a transfer with this pickup timestamp still be booked?
  *
  * `pickup` is an ISO datetime (the flight arrival, or the departure pickup).
@@ -141,7 +149,7 @@ export function earliestBookableExperienceDate(now: Date = new Date()): string {
  * exactly as legInstantMs does in lib/dispatch.
  */
 export function isPickupBookable(pickup: string, now: Date = new Date()): boolean {
-  const wallClockMs = Date.parse(pickup)
+  const wallClockMs = Date.parse(wallClockZ(pickup))
   if (Number.isNaN(wallClockMs)) return false
   const instantMs = wallClockMs - LOCAL_UTC_OFFSET_HOURS * MS_PER_HOUR
   return instantMs >= leadTimeCutoff(now).getTime()

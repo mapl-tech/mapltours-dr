@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useMemo, useState, useId, isValidElement, cloneElement, useEffect, useRef, useCallback } from 'react'
+import { useMemo, useState, useId, isValidElement, cloneElement, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { getImageProps } from 'next/image'
@@ -29,6 +29,7 @@ import {
   MAX_TRANSFER_PASSENGERS,
 } from '@/lib/airport-transfers'
 import { useTransfersCart } from '@/lib/transfers-cart'
+import { usePartyStore } from '@/lib/party'
 import { trackViewItem, trackLead } from '@/lib/analytics'
 import { useI18n } from '@/lib/i18n'
 import PlacePicker, { airportCodeOf, airportId, type PlaceOffer } from './PlacePicker'
@@ -381,8 +382,19 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
     if (trip === 'one-way' || trip === 'one_way') setTripType('one_way')
     else if (trip === 'round-trip' || trip === 'round_trip') setTripType('round_trip')
     const pax = Number(p.get('pax'))
-    if (Number.isInteger(pax) && pax >= 1 && pax <= 7) setPassengers(pax)
+    if (Number.isInteger(pax) && pax >= 1 && pax <= 7) {
+      setPassengers(pax)
+      // The link says the party as the header's "Who" would, so it is the number kept for this visit (lib/party), and
+      // the one below cannot put an older number back over it.
+      usePartyStore.getState().setSize(pax)
+    }
   }, [])
+  // The party the guest named in the header's "Who" (lib/party): this card starts from it, and follows it when they
+  // change it there. A ride seats 7: a bigger party stops at 7, above the line about groups of 8 or more.
+  const party = usePartyStore((s) => s.size)
+  useEffect(() => {
+    if (party) setPassengers(Math.min(MAX_TRANSFER_PASSENGERS, party))
+  }, [party])
 
   const quote = useMemo(
     () => (destinationId ? buildQuote(destinationId, tripType, passengers) : null),
@@ -613,10 +625,9 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
     resetAsk()
     setTripType(trip)
     setFromAirport(true)
-    // Reset to the site default alongside the trip type. This read
-    // `setPassengers((p) => p)`, a no-op that looked like a reset and left the
-    // previous tile's passenger count attached to the newly picked route.
-    setPassengers(1)
+    // The passengers stay as they are: how many are travelling is the guest's own, and a hotel does not change it. This
+    // put them back to 1, so a party of 6 that then tapped its hotel in the rate card was quoted, and could have
+    // booked, for one (Dec 17 2026).
     setTimeout(() => scrollToQuote(), 60)
   }
 
@@ -678,14 +689,10 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
                 rate table rather than pinned to one hotel, so a rate change
                 can never leave the hero advertising a price we don't offer.
                 "From" governs all three. */}
-            <p className="xfer-hero-price-strip">
+            <p className="xfer-hero-price-strip dot-row">
               {HERO_FARES.map((h, i) => (
-                <Fragment key={h.fare}>
-                  {i > 0 && <span aria-hidden>·</span>}
-                  <span>{i === 0 ? 'From ' : ''}<strong>{formatPrice(h.fare)}</strong> to {listAnd(h.labels)}</span>
-                </Fragment>
+                <span key={h.fare}>{i === 0 ? 'From ' : ''}<strong>{formatPrice(h.fare)}</strong> to {listAnd(h.labels)}</span>
               ))}
-              <span aria-hidden>·</span>
               <span style={{ color: 'var(--text-tertiary)' }}>from {AIRPORTS[HERO_AIRPORT].short}, flat per vehicle, one-way</span>
             </p>
 
@@ -837,7 +844,8 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
                 onClick={() => openNotListed()}
                 style={{
                   alignSelf: 'flex-start', background: 'none', border: 'none',
-                  padding: '10px 0', minHeight: 44, cursor: 'pointer',
+                  // Belongs to the hotel box above it, so it sits nearer to it than to "Trip type" below.
+                  padding: 0, minHeight: 44, margin: '-8px 0 8px', cursor: 'pointer',
                   fontFamily: 'var(--font-dm-sans)', fontSize: 14, fontWeight: 600,
                   color: 'var(--text-secondary)', textDecoration: 'underline',
                   textUnderlineOffset: 3,
@@ -1279,7 +1287,8 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
           <>
             <div>
               <p className="xfer-sticky-dest">Airport transfer · {airport}</p>
-              <p className="xfer-sticky-meta">From {formatPrice(airportFrom(airport))} · seats up to 7 · flight tracked</p>
+              {/* Short enough to read whole at 320px: the line that listed the seats and the flight tracking too ended in an ellipsis on every phone. */}
+              <p className="xfer-sticky-meta">{`From ${formatPrice(airportFrom(airport))} one way`}</p>
             </div>
             <button
               type="button"
@@ -1317,7 +1326,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
         .xfer-hotel-note { display: inline-block; margin: 12px 0 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-strong); font-family: var(--font-dm-sans); font-size: 14px; font-weight: 600; color: var(--text-primary); }
         .xfer-hotel-details { padding: 40px 0 16px; }
         .xfer-hotel-details-h2 { font-family: var(--font-dm-sans); font-size: 20px; font-weight: 700; color: var(--text-primary); margin: 0 0 12px; }
-        .xfer-hotel-facts { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-family: var(--font-dm-sans); font-size: 16px; line-height: 1.55; color: var(--text-secondary); max-width: 720px; }
+        .xfer-hotel-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-family: var(--font-dm-sans); font-size: 16px; line-height: 1.55; color: var(--text-secondary); max-width: 720px; }
         .xfer-hotel-facts a { display: inline-block; padding: 10px 0; color: var(--text-primary); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
         .xfer-trust-strip--hotel { margin-top: 32px; }
         .xfer-hero-h1 {
@@ -1409,7 +1418,7 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
         .xfer-hero-price-strip {
           display: flex;
           flex-wrap: wrap;
-          gap: 10px;
+          row-gap: 4px; /* the gap across, and its dot, are .dot-row's */
           font-family: var(--font-dm-sans);
           font-size: 14px;
           color: var(--text-secondary);
@@ -1591,10 +1600,16 @@ export default function TransfersView({ initialDestinationId, hotelDirectory = f
           font-family: var(--font-dm-sans);
           font-weight: 700;
           font-size: clamp(1.75rem, 3vw, 2.4rem);
+          line-height: 1.2;
           letter-spacing: -0.02em;
           color: var(--text-primary);
           margin-top: 10px;
         }
+        /* The second thought of a headline, in italics, moves to the next line whole: "The same road. A" and "Book in
+           two minutes. Cancel" ended a line on its first word (Dec 17 2026). The page's own title gives it a line of
+           its own at every width. */
+        .xfer-hero-h1 > span { display: block; }
+        .xfer-section-h2 > span { display: inline-block; text-wrap: balance; }
         .xfer-compare-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2075,8 +2090,8 @@ function UnlistedHotelPanel({
         fontFamily: 'var(--font-dm-sans)', fontSize: 14, lineHeight: 1.55,
         color: 'var(--text-secondary)', marginBottom: 14,
       }}>
-        We drive the whole island. If it&rsquo;s not in the list we&rsquo;ll price it by
-        hand and email you a flat rate, usually the same day.
+        If it&rsquo;s not in the list, we&rsquo;ll price the ride by hand and email you a
+        flat rate within 24 hours.
       </p>
 
       <label htmlFor={hotelId} style={labelStyle}>Hotel, villa or address</label>
@@ -2088,7 +2103,7 @@ function UnlistedHotelPanel({
         autoComplete="off"
         value={form.hotel}
         onChange={(e) => setForm({ ...form, hotel: e.target.value })}
-        placeholder="e.g. Samsara Cliff Resort, West End Road"
+        placeholder="e.g. Villa Serena, Calle Principal, Cabarete"
         style={askInputStyle}
       />
 

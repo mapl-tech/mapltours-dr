@@ -1,4 +1,4 @@
-import { Heading, Section, Text } from '@react-email/components'
+import { Heading, Section, Text, Row, Column } from '@react-email/components'
 import { MaplLayout, maplStyles as s } from './_Layout'
 
 export interface ContactMessageProps {
@@ -52,23 +52,23 @@ export default function ContactMessage({
           <Text style={s.cardHeaderText}>From</Text>
         </Section>
         <Section style={s.cardBody}>
-          <Section style={s.rowFlex}>
-            <Text style={s.rowLabel}>Name</Text>
-            <Text style={s.rowValue}>{name}</Text>
-          </Section>
-          <Section style={s.rowFlex}>
-            <Text style={s.rowLabel}>Email</Text>
-            <Text style={s.rowValue}>{email}</Text>
-          </Section>
-          <Section style={s.rowFlex}>
-            <Text style={s.rowLabel}>Submitted</Text>
-            <Text style={s.rowValue}>{submittedPretty}</Text>
-          </Section>
+          <Row style={s.tableRow}>
+            <Column><Text style={s.rowLabel}>Name</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValueLong}>{name}</Text></Column>
+          </Row>
+          <Row style={s.tableRow}>
+            <Column><Text style={s.rowLabel}>Email</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValueLong}>{email}</Text></Column>
+          </Row>
+          <Row style={s.tableRow}>
+            <Column><Text style={s.rowLabel}>Submitted</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{submittedPretty}</Text></Column>
+          </Row>
           {origin ? (
-            <Section style={s.rowFlex}>
-              <Text style={s.rowLabel}>Origin</Text>
-              <Text style={s.rowValue}>{origin}</Text>
-            </Section>
+            <Row style={s.tableRow}>
+              <Column><Text style={s.rowLabel}>Origin</Text></Column>
+              <Column align="right" style={s.valueCell}><Text style={s.rowValueLong}>{origin}</Text></Column>
+            </Row>
           ) : null}
         </Section>
       </Section>

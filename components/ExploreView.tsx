@@ -6,6 +6,8 @@ import Link from 'next/link'
 import { singleExperiences, packageExperiences, getSlug, isZonePriced, priceUnitLabel } from '@/lib/experiences'
 import Arrow from '@/components/ui/Arrow'
 import { filterExperiences } from '@/lib/explore-search'
+import { areaLabel, headerSearch } from '@/lib/header-search'
+import { areaPath } from '@/lib/transfer-area-list'
 import { useI18n } from '@/lib/i18n'
 import { useCartStore } from '@/lib/cart'
 import { useStayZone } from '@/lib/use-stay-zone'
@@ -142,6 +144,15 @@ export default function ExploreView({ initialQuery = '' }: { initialQuery?: stri
     return filterExperiences(packageExperiences, { search: q })
   }, [search])
 
+  // The words name where the guest is staying, not a tour: an area or a hotel we pick up from (lib/header-search).
+  const stay = useMemo(() => {
+    const hits = headerSearch(search)
+    if (hits.browsing || hits.places.length || hits.tours.length) return null
+    if (hits.area) return { name: areaLabel(hits.area), href: areaPath(hits.area), hotel: false }
+    const hotel = hits.hotels.find((d) => !d.id.endsWith('-other'))
+    return hotel ? { name: hotel.name, href: `/transfers?to=${hotel.id}`, hotel: true } : null
+  }, [search])
+
   // A filter changed deep in the list: the results start again just below
   // the header and the bar. Tapping "Culture" at the foot of the page left
   // the guest looking at the footer, its first result far above the screen.
@@ -196,7 +207,10 @@ export default function ExploreView({ initialQuery = '' }: { initialQuery?: stri
           fontFamily: 'var(--font-dm-sans)', fontSize: 15, lineHeight: 1.6,
           color: 'var(--text-secondary)', marginTop: 10, maxWidth: '52ch',
         }}>
-          {t('Every tour we sell, private for your group, with pickup at your hotel or cruise terminal included in the price. Filter by what you feel like doing or by where you are staying.')}
+          {/* The second half only while the page has an area menu to filter with (below): with one area it has none. */}
+          {t(onlyZone()
+            ? 'Every tour we sell, private for your group, with pickup at your hotel or cruise terminal included in the price. Filter by what you feel like doing.'
+            : 'Every tour we sell, private for your group, with pickup at your hotel or cruise terminal included in the price. Filter by what you feel like doing or by where you are staying.')}
         </p>
       </div>
 
@@ -368,22 +382,31 @@ export default function ExploreView({ initialQuery = '' }: { initialQuery?: stri
 
         {filtered.length === 0 && packageHits.length > 0 ? null : filtered.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '72px 0' }}>
-            <p style={{ fontSize: 22, fontFamily: 'var(--font-dm-sans)', fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 8 }}>
-              Nothing matches that yet
+            {/* The name of where a guest is staying ("sosua", "casa marina") finds no tour, yet every tour picks up
+                there: told "Nothing matches", a guest in Sosúa read that we do not serve it (Dec 17 2026). */}
+            <p style={{ fontSize: 22, fontFamily: 'var(--font-dm-sans)', fontWeight: 500, letterSpacing: '-0.02em', marginBottom: 8, textWrap: 'balance' }}>
+              {stay ? `Every tour picks you up ${stay.hotel ? 'at' : 'in'} ${stay.name}` : 'Nothing matches that yet'}
             </p>
-            <p style={{ fontSize: 15, color: 'var(--text-secondary)', fontFamily: 'var(--font-dm-sans)', marginBottom: 20 }}>
-              Try another kind of tour, or clear the filters to see them all.
+            <p style={{ fontSize: 15, color: 'var(--text-secondary)', fontFamily: 'var(--font-dm-sans)', marginBottom: 20, textWrap: 'balance' }}>
+              {stay
+                ? 'No tour goes by that name. Pick what you feel like doing: the ride there and back is in the price.'
+                : 'Try another kind of tour, or clear the filters to see them all.'}
             </p>
-            <button
-              onClick={clearAll}
-              style={{
-                minHeight: 46, padding: '0 24px', borderRadius: 9999,
-                background: 'var(--accent)', color: '#fff', border: 'none', cursor: 'pointer',
-                fontFamily: 'var(--font-dm-sans)', fontSize: 15, fontWeight: 600,
-              }}
-            >
-              {t('Clear filters')}
-            </button>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={clearAll}
+                className="btn-primary"
+                style={{ height: 46, padding: '0 24px', fontSize: 15, fontWeight: 600 }}
+              >
+                {stay ? 'See every tour' : t('Clear filters')}
+              </button>
+              {stay && (
+                <Link href={stay.href} className="btn-outline" style={{ height: 46, padding: '0 24px', fontSize: 15 }}>
+                  Airport transfer there
+                </Link>
+              )}
+            </div>
           </div>
         ) : (
           <>

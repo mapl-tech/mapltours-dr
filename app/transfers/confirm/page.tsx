@@ -8,11 +8,14 @@ import { ADMIN_CHARGE_PERCENT } from '@/lib/refund-pricing'
 import ConfirmClient from './ConfirmClient'
 import ClaimAccountCard from '@/components/ClaimAccountCard'
 import PrivateConfirmation from '@/components/checkout/PrivateConfirmation'
+import CancelledConfirmation from '@/components/checkout/CancelledConfirmation'
+import { paymentSplit, splitOfBooking, type PaymentSplit } from '@/lib/payment-split'
 import { canSeeConfirmation } from '@/lib/confirm-proof-server'
 import { partyForConfirmation, type ConfirmParty } from '@/lib/travel-party-server'
 import TravelPartyCard from '@/components/checkout/TravelPartyCard'
 import Arrow from '@/components/ui/Arrow'
 import { isUuid } from '@/lib/uuid'
+import { BRAND, TIME_ZONE } from '@/lib/region'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,7 +45,8 @@ interface ConfirmedTransfer {
 }
 
 interface ConfirmData {
-  status: 'succeeded' | 'processing' | 'failed' | 'unknown'
+  /** 'cancelled' once the booking has been refunded, whatever its payment says: the link outlives the trip. */
+  status: 'succeeded' | 'processing' | 'failed' | 'cancelled' | 'unknown'
   /** 'full' only for the browser that booked or the signed-in owner (lib/confirm-proof). */
   access: 'full' | 'private'
   bookingRef: string | null
@@ -57,6 +61,8 @@ interface ConfirmData {
   couponCode: string | null
   couponDiscount: number | null
   totalPaid: number | null
+  /** The gift card's part and the card's, when a gift card paid some of it. */
+  split: PaymentSplit | null
   currency: string
   transfers: ConfirmedTransfer[]
   /** The booker's travel party card (lib/travel-party), or null when it is not shown. */
@@ -79,6 +85,7 @@ function emptyData(): ConfirmData {
     couponCode: null,
     couponDiscount: null,
     totalPaid: null,
+    split: null,
     currency: 'USD',
     transfers: [],
     party: null,
@@ -125,7 +132,7 @@ async function resolveConfirm(
   let { data: booking } = await supabase
     .from('bookings')
     .select(
-      'id, email, user_id, first_name, last_name, phone, country, special_requests, subtotal, booking_fee, coupon_code, coupon_discount, total_paid, currency, paid_at, booking_type, status',
+      'id, email, user_id, first_name, last_name, phone, country, special_requests, subtotal, booking_fee, coupon_code, coupon_discount, total_paid, currency, paid_at, booking_type, status, gift_card_amount, stripe_payment_id',
     )
     .eq('stripe_payment_id', piId)
     .eq('booking_type', 'transfer')
@@ -139,13 +146,16 @@ async function resolveConfirm(
     const { data: byMeta } = await supabase
       .from('bookings')
       .select(
-        'id, email, user_id, first_name, last_name, phone, country, special_requests, subtotal, booking_fee, coupon_code, coupon_discount, total_paid, currency, paid_at, booking_type, status',
+        'id, email, user_id, first_name, last_name, phone, country, special_requests, subtotal, booking_fee, coupon_code, coupon_discount, total_paid, currency, paid_at, booking_type, status, gift_card_amount, stripe_payment_id',
       )
       .eq('id', pi.metadata.booking_id)
       .eq('booking_type', 'transfer')
       .maybeSingle()
     booking = byMeta
   }
+
+  // The payment still says it succeeded once it has been refunded; the booking knows better.
+  if (booking?.status === 'refunded') return { ...empty, status: 'cancelled', bookingRef: humanizeId(booking.id) }
 
   // PRIVACY: anyone holding the link reaches this page (the payment_intent id
   // sits in analytics, history and forwarded emails), so the trip shows only
@@ -190,6 +200,8 @@ async function resolveConfirm(
     couponCode: (booking as { coupon_code?: string | null } | null)?.coupon_code ?? null,
     couponDiscount: (booking as { coupon_discount?: number | string | null } | null)?.coupon_discount != null ? Number((booking as { coupon_discount?: number | string | null }).coupon_discount) : null,
     totalPaid: booking?.total_paid != null ? Number(booking.total_paid) : pi.amount / 100,
+    // Stripe's own figure for the card's part: the row may be a webhook behind.
+    split: booking ? paymentSplit(Number(booking.total_paid ?? 0), booking.gift_card_amount != null ? Number(booking.gift_card_amount) : null, pi.amount / 100) : null,
     currency: (booking?.currency ?? pi.currency ?? 'usd').toUpperCase(),
     transfers: (items ?? []).map((i) => ({
       destination: i.hotel ?? i.destination,
@@ -217,13 +229,14 @@ async function resolveConfirmFromBooking(bookingId: string): Promise<ConfirmData
   const supabase = createServiceClient()
   const { data: booking } = await supabase
     .from('bookings')
-    .select('id, email, user_id, first_name, subtotal, booking_fee, coupon_code, coupon_discount, total_paid, currency, paid_at, status, booking_type')
+    .select('id, email, user_id, first_name, subtotal, booking_fee, coupon_code, coupon_discount, total_paid, currency, paid_at, status, booking_type, gift_card_amount, stripe_payment_id')
     .eq('id', bookingId)
     .eq('booking_type', 'transfer')
-    .eq('status', 'paid')
+    .in('status', ['paid', 'refunded'])
     .maybeSingle()
 
   if (!booking) return empty
+  if (booking.status === 'refunded') return { ...empty, status: 'cancelled', bookingRef: humanizeId(booking.id) }
   if (!(await canSeeConfirmation({ id: booking.id, email: booking.email ?? null, user_id: booking.user_id ?? null }))) {
     return { ...empty, status: 'succeeded', bookingRef: humanizeId(booking.id) }
   }
@@ -248,6 +261,7 @@ async function resolveConfirmFromBooking(bookingId: string): Promise<ConfirmData
     couponCode: (booking as { coupon_code?: string | null }).coupon_code ?? null,
     couponDiscount: (booking as { coupon_discount?: number | string | null }).coupon_discount != null ? Number((booking as { coupon_discount?: number | string | null }).coupon_discount) : null,
     totalPaid: booking.total_paid != null ? Number(booking.total_paid) : null,
+    split: splitOfBooking(booking),
     currency: (booking.currency ?? 'usd').toUpperCase(),
     transfers: (items ?? []).map((i) => ({
       destination: (i.hotel as string | null) ?? (i.destination as string),
@@ -300,6 +314,17 @@ function formatDateTime(iso: string | null): string | null {
   }
 }
 
+/**
+ * When the card was charged: a real instant, unlike the legs' wall clock above, so it is told in Dominican Republic time
+ * and says so, as the confirmation email does. Read like a leg until Dec 17 2026, a 1:00 PM payment showed as 5:00 PM.
+ */
+function formatPaidAt(iso: string | null): string | null {
+  if (!iso) return null
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  return `${d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: TIME_ZONE })} Dominican Republic time`
+}
+
 export default async function TransferConfirmPage({
   searchParams,
 }: {
@@ -325,6 +350,8 @@ export default async function TransferConfirmPage({
       <div className="container" style={{ maxWidth: 720, padding: 'clamp(40px, 9vw, 72px) 20px' }}>
         {data.status === 'succeeded' ? (
           isPrivate ? <PrivateConfirmation kind="ride" bookingRef={data.bookingRef} /> : <Success data={data} />
+        ) : data.status === 'cancelled' ? (
+          <CancelledConfirmation kind="ride" bookingRef={data.bookingRef} />
         ) : data.status === 'processing' ? (
           <Processing />
         ) : data.status === 'failed' ? (
@@ -610,7 +637,7 @@ function Success({ data }: { data: ConfirmData }) {
                     letterSpacing: '0.02em',
                   }}
                 >
-                  {formatDateTime(data.paidAt)}
+                  {formatPaidAt(data.paidAt)}
                 </span>
               )}
             </span>
@@ -627,6 +654,14 @@ function Success({ data }: { data: ConfirmData }) {
               {formatMoney(data.totalPaid, data.currency)}
             </span>
           </div>
+          {/* Under the total, as the email says it: two parts of it, not deductions from it. */}
+          {data.split && data.split.giftPaid > 0 && (
+            <div style={{ marginTop: 12 }}>
+              <BreakdownRow label="Paid with gift card" value={formatMoney(data.split.giftPaid, data.currency)} />
+              {data.split.cardPaid > 0 && <BreakdownRow label="Paid by card" value={formatMoney(data.split.cardPaid, data.currency)} />}
+              {data.split.coveredByUs > 0 && <BreakdownRow label={`Covered by ${BRAND}`} value={formatMoney(data.split.coveredByUs, data.currency)} />}
+            </div>
+          )}
         </div>
       </Card>
 

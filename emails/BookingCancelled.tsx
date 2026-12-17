@@ -36,10 +36,11 @@ function fmtMoney(n: number | null | undefined, currency: string): string {
   return `${currency === 'USD' ? '$' : `${currency} `}${Math.abs(n).toFixed(2)}`
 }
 
+/** A trip day (YYYY-MM-DD) read as that calendar day, whatever zone the server runs in. */
 function fmtDate(iso: string): string {
   try {
     return new Date(iso).toLocaleDateString('en-US', {
-      weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+      weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     })
   } catch {
     return iso
@@ -139,34 +140,34 @@ export default function BookingCancelled({
           <Text style={s.cardHeaderText}>Refund summary</Text>
         </Section>
         <Section style={s.cardBody} className="mapl-pad">
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Amount paid</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
           </Row>
           {/* No line for a refund in full, and the percentage only when the
               charge is the published one: a refund made by hand, or one quoted
               before the rate changed, can be any amount. */}
           {adminCharge > 0.004 ? (
-            <Row style={s.rowFlex}>
+            <Row style={s.tableRow}>
               <Column><Text style={s.rowLabel}>{Math.abs(adminCharge - totalPaid * ADMIN_CHARGE_RATE) < 0.015 ? `Administration charge (${ADMIN_CHARGE_PERCENT})` : 'Administration charge'}</Text></Column>
-              <Column align="right"><Text style={s.rowValue}>&minus;{fmtMoney(adminCharge, currency)}</Text></Column>
+              <Column align="right" style={s.valueCell}><Text style={s.rowValue}>&minus;{fmtMoney(adminCharge, currency)}</Text></Column>
             </Row>
           ) : null}
           {hasSplit ? (
             <>
-              <Row style={s.rowFlex}>
+              <Row style={s.tableRow}>
                 <Column><Text style={s.rowLabel}>Back to your card</Text></Column>
-                <Column align="right"><Text style={s.rowValue}>{fmtMoney(cashPart, currency)}</Text></Column>
+                <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(cashPart, currency)}</Text></Column>
               </Row>
-              <Row style={s.rowFlex}>
+              <Row style={s.tableRow}>
                 <Column><Text style={s.rowLabel}>{giftPending ? 'Being added to your gift card' : 'Back to your gift card'}</Text></Column>
-                <Column align="right"><Text style={s.rowValue}>{fmtMoney(giftPart, currency)}</Text></Column>
+                <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(giftPart, currency)}</Text></Column>
               </Row>
             </>
           ) : null}
-          <Row style={s.totalRow}>
+          <Row style={s.totalTableRow}>
             <Column><Text style={s.totalLabel}>{hasSplit ? 'Total refunded' : giftOnly ? (giftPending ? 'Being added to your gift card' : 'Refunded to your gift card') : 'Refunded to your card'}</Text></Column>
-            <Column align="right"><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
           </Row>
         </Section>
       </Section>

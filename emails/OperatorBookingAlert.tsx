@@ -28,10 +28,11 @@ function fmtMoney(n: number, currency: string): string {
   return `${currency === 'USD' ? '$' : `${currency} `}${n.toFixed(2)}`
 }
 
+/** A tour's day (YYYY-MM-DD) read as that calendar day, whatever zone the server runs in. */
 function fmtDate(iso: string): string {
   try {
     const d = new Date(iso)
-    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   } catch {
     return iso
   }
@@ -89,7 +90,7 @@ export default function OperatorBookingAlert({
         </Section>
         <Section style={s.cardBody}>
           <Text style={{ ...s.body, fontWeight: 600 }}>{customerName}</Text>
-          <Text style={s.body}>{customerEmail}</Text>
+          <Text style={{ ...s.body, wordBreak: 'break-word' }}>{customerEmail}</Text>
           {customerPhone && <Text style={s.body}>{customerPhone}</Text>}
           {customerCountry && <Text style={s.body}>{customerCountry}</Text>}
         </Section>
@@ -175,19 +176,18 @@ export default function OperatorBookingAlert({
       {/* Total */}
       <Section style={s.card}>
         <Section style={s.cardBody}>
-          <div style={s.rowFlex}>
-            <Text style={s.rowLabel}>Payment captured via Stripe</Text>
-            <Text style={{ ...s.totalValue, fontSize: 18 }}>
-              {fmtMoney(totalPaid, currency)}
-            </Text>
-          </div>
+          <Row style={{ ...s.tableRow, margin: 0 }}>
+            <Column><Text style={s.rowLabel}>Total paid</Text></Column>
+            <Column align="right" style={s.valueCell}>
+              <Text style={{ ...s.totalValue, fontSize: 18 }}>{fmtMoney(totalPaid, currency)}</Text>
+            </Column>
+          </Row>
         </Section>
       </Section>
 
       <Text style={s.note}>
-        Booking reference {bookingRef}. This notification fires automatically
-        on payment_intent.succeeded, no action needed on this email beyond
-        operational follow-up.
+        Booking reference {bookingRef}. Sent automatically once a booking is
+        paid for, so no reply is needed.
       </Text>
     </MaplLayout>
   )

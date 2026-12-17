@@ -1118,7 +1118,7 @@ function TrendingRail({ items }: { items: Experience[] }) {
 }
 
 function MobilePosterCard({ exp }: { exp: Experience }) {
-  const { formatPrice } = useI18n()
+  const { t, formatPrice } = useI18n()
   const shown = shownPrice(exp, useStayZone())
   return (
     <Link
@@ -1142,10 +1142,10 @@ function MobilePosterCard({ exp }: { exp: Experience }) {
           title at 1.5 to 3:1 over bright photos. */}
       <div className="photo-text photo-text--12" style={{ position: 'absolute', left: 12, right: 12, bottom: 12, color: '#fff' }}>
         <p style={{ fontFamily: 'var(--font-syne)', fontWeight: 700, fontSize: 15, lineHeight: 1.25, margin: 0, textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
-          {exp.title}
+          {t(exp.title)}
         </p>
         <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 13, fontWeight: 500, margin: '4px 0 0', color: 'rgba(255,255,255,0.88)' }}>
-          {shown.exact ? '' : 'From '}{formatPrice(shown.amount)}<br />{exp.duration}
+          {shown.exact ? '' : `${t('From')} `}{formatPrice(shown.amount)}<br />{t(exp.duration)}
         </p>
       </div>
     </Link>
@@ -1214,7 +1214,7 @@ function AllExperiencesSection() {
 
 /** `rideFrom`: the cheapest ride on the rate card (lib/airport-transfers cheapestFare), passed in by the server page. */
 export default function FeedView({ rideFrom }: { rideFrom: number }) {
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
   // Where the guest is staying (lib/stay-area): tour prices from there.
   const stayZone = useStayZone()
   return (
@@ -1276,7 +1276,7 @@ export default function FeedView({ rideFrom }: { rideFrom: number }) {
                 transition: 'filter 0.15s ease, transform 0.15s ease',
               }}
             >
-              Book Your Airport Transfer
+              {t('Book Your Airport Transfer')}
             </Link>
             <Link
               href="/explore"
@@ -1291,7 +1291,7 @@ export default function FeedView({ rideFrom }: { rideFrom: number }) {
                 transition: 'background 0.15s ease, border-color 0.15s ease',
               }}
             >
-              Explore Experiences
+              {t('Explore Experiences')}
             </Link>
           </div>
           {/* Sentinel top improvement: price anchor + risk reversal at the
@@ -1300,7 +1300,7 @@ export default function FeedView({ rideFrom }: { rideFrom: number }) {
             fontFamily: 'var(--font-dm-sans)', fontSize: 14, fontWeight: 500,
             color: '#fff', marginTop: 16, textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}>
-            From {formatPrice(rideFrom)} · Flexible cancellation
+            {`${t('From {price}').replace('{price}', formatPrice(rideFrom))} · ${t('Flexible cancellation')}`}
           </p>
         </div>
       </section>
@@ -1562,7 +1562,7 @@ export default function FeedView({ rideFrom }: { rideFrom: number }) {
                       {formatPrice(shownPrice(viralExperiences[0], stayZone).amount)}
                     </span>
                     <span style={{ fontSize: 13, color: 'var(--text-on-photo-2)', fontFamily: 'var(--font-dm-sans)' }}>
-                      {priceUnitLabel(viralExperiences[0].pricing)} · {viralExperiences[0].duration}
+                      {`${unit(priceUnitLabel(viralExperiences[0].pricing))} · ${t(viralExperiences[0].duration)}`}
                     </span>
                     <span className="photo-badge">
                       {viralExperiences[0].reviews > 0 ? <><Star size={12} fill="currentColor" strokeWidth={0} /> {viralExperiences[0].rating}</> : t('New')}
@@ -1610,7 +1610,7 @@ export default function FeedView({ rideFrom }: { rideFrom: number }) {
                         are one price for the party and some are per person, so
                         a bare $459 could be read either way. */}
                     <span style={{ flexBasis: '100%', fontSize: 13, lineHeight: 1.35, color: 'var(--text-on-photo-2)', fontFamily: 'var(--font-dm-sans)' }}>
-                      {priceUnitLabel(exp.pricing)} · {exp.duration}
+                      {`${unit(priceUnitLabel(exp.pricing))} · ${t(exp.duration)}`}
                     </span>
                   </div>
                 </div>

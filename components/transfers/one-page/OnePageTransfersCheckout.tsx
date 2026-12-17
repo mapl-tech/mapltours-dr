@@ -21,6 +21,11 @@ import {
 import LegalModal from '@/components/checkout/LegalModal'
 import DeferredPaymentPanel, { type IntentResult } from '@/components/checkout/one-page/DeferredPaymentPanel'
 import { createIntentSession, type PostOutcome, type SendOptions } from '@/components/checkout/one-page/intent-session'
+import PaidAlready from '@/components/checkout/one-page/PaidAlready'
+import { useAuth } from '@/lib/supabase/auth-context'
+import { withAccountDetails } from '@/lib/account-details'
+import { useFreshAfterPaying } from '@/components/checkout/one-page/useFreshAfterPaying'
+import { awaitPayment, awaitedPayment, paymentHeard } from '@/lib/unsettled-payment'
 import AskFirst from '@/components/AskFirst'
 import { Card, SectionTitle, TextField, Stepper, Reassurance, LinkButton, focusFirstError } from '@/components/checkout/one-page/fields'
 import { useHydrated } from '@/components/checkout/one-page/useHydrated'
@@ -69,6 +74,14 @@ export default function OnePageTransfersCheckout() {
   const leadMin = pickupLeadMinFor(item?.destinationId)
 
   const [form, setForm] = useState<Form>(EMPTY_FORM)
+  // A signed-in guest's own email and name, once, into fields still empty (lib/account-details).
+  const { user } = useAuth()
+  const accountRead = useRef(false)
+  useEffect(() => {
+    if (!user || accountRead.current) return
+    accountRead.current = true
+    setForm((f) => withAccountDetails(f, user))
+  }, [user])
   const [errors, setErrors] = useState<FieldErrors>({})
   const [announcement, setAnnouncement] = useState('')
   const [legal, setLegal] = useState<'terms' | 'cancellation' | null>(null)
@@ -231,7 +244,9 @@ export default function OnePageTransfersCheckout() {
   // What this page has been issued so far: the intent to reuse, the request
   // on the wire, and the booking a POST for a changed ride must supersede
   // (see components/checkout/one-page/intent-session.ts).
-  const [session] = useState(() => createIntentSession<IntentResult>())
+  const [session] = useState(() => createIntentSession<IntentResult>(awaitedPayment('transfer')))
+  // The confirmation of a payment this tab never heard about, once the server says it went through.
+  const [paidUrl, setPaidUrl] = useState<string | null>(null)
   const pricingKey = pricingKeyOf(body)
   useEffect(() => { setServerGift(null); setServerCoupon(null); setServerDue(null); setServerError(null) }, [pricingKey])
   // The order on the page right now, readable from a request still on the wire.
@@ -296,6 +311,19 @@ export default function OnePageTransfersCheckout() {
    */
   const createIntent = useCallback((opts?: SendOptions): Promise<IntentResult> => session.send(body, (p) => runIntent(p, departureFlightNote), opts), [session, body, runIntent, departureFlightNote])
 
+  // Once per page load, and never once Pay has sent its own request.
+  const autoSaved = useRef(false)
+  /** The Pay tap's own request: from here the tab waits to hear how the payment ends (lib/unsettled-payment). */
+  const payIntent = useCallback(async (opts?: SendOptions): Promise<IntentResult> => {
+    autoSaved.current = true
+    const res = await createIntent(opts)
+    if ('clientSecret' in res) awaitPayment('transfer', res.bookingId)
+    if ('navigate' in res) paymentHeard('transfer')
+    return res
+  }, [createIntent])
+  const onPaid = useCallback(() => paymentHeard('transfer'), [])
+  useFreshAfterPaying()
+
   // ── Save quietly, once, so an abandoned checkout is visible and can be
   //    recovered. Once per page load (each distinct order is its own cart
   //    hash and would otherwise leave a trail of pending rows and live
@@ -303,13 +331,14 @@ export default function OnePageTransfersCheckout() {
   //    it, and a covered fare is marked paid outright), and never navigates:
   //    this request is unattended. ──
   const detailsComplete = hydrated && !!item && Object.keys(validateTransferForm({ contact: form, legs, minDateTime })).length === 0
-  const autoSaved = useRef(false)
   useEffect(() => {
     if (!detailsComplete || autoSaved.current || giftCard) return
     const timer = window.setTimeout(() => {
       if (autoSaved.current) return
       autoSaved.current = true
       void createIntent().then((res) => {
+        // This tab's earlier payment went through (see the tour page).
+        if ('navigate' in res) setPaidUrl(res.navigate)
         if ('error' in res && res.error !== PAYMENT_SERVICE_UNREACHABLE) setServerError(res.error)
       })
     }, AUTO_SAVE_DELAY_MS)
@@ -467,7 +496,7 @@ export default function OnePageTransfersCheckout() {
                     <Users size={18} color="var(--text-secondary)" style={{ flexShrink: 0 }} />
                     <div>
                       <span style={{ display: 'block', fontFamily: FONT, fontSize: 15, fontWeight: 600 }}>Passengers</span>
-                      <span style={{ display: 'block', fontFamily: FONT, fontSize: 13, color: 'var(--text-tertiary)' }}>{item.passengers <= 4 ? 'Same fare for 1 to 4 · seats 7' : 'Priced per person from 5'}</span>
+                      <span style={{ display: 'block', fontFamily: FONT, fontSize: 13, color: 'var(--text-tertiary)' }}>{item.passengers <= 4 ? 'Same fare for 1 to 4 · seats 7' : 'Priced per person from\u00A05'}</span>
                     </div>
                   </div>
                   <Stepper value={item.passengers} min={1} max={MAX_TRANSFER_PASSENGERS} onChange={(n) => reviseItem(item.id, { passengers: n })} label="Passengers" />
@@ -589,13 +618,14 @@ export default function OnePageTransfersCheckout() {
             {/* ── 3. Payment ── */}
             <div ref={payCardRef}>
               <Card className="opc-pad opc-card-pay">
-                <SectionTitle step={3} title="Payment" sub={amountCents >= 50 ? `${formatUsd(finalTotal)} today. Nothing is charged until you press the button below.` : 'Nothing to charge today.'} />
-                <DeferredPaymentPanel
+                <SectionTitle step={3} title="Payment" sub={paidUrl ? 'Already paid.' : amountCents >= 50 ? `${formatUsd(finalTotal)} today. Nothing is charged until you press the button below.` : 'Nothing to charge today.'} />
+                {paidUrl ? <PaidAlready href={paidUrl} /> : <DeferredPaymentPanel
                   amountCents={amountCents}
                   returnUrl="/transfers/confirm"
                   payLabel={amountCents >= 50 ? `Pay ${formatUsd(finalTotal)}` : 'Complete booking'}
                   validate={validate}
-                  createIntent={createIntent}
+                  createIntent={payIntent}
+                  onPaid={onPaid}
                   registerPay={registerPay}
                   billing={{ name: contactName || undefined, email: form.email.trim() || undefined, phone: form.phone.trim() || undefined }}
                   purchaseMatch={{ email: form.email, phone: form.phone, firstName: form.firstName, lastName: form.lastName }}
@@ -606,7 +636,7 @@ export default function OnePageTransfersCheckout() {
                   <p style={{ marginTop: 18, fontFamily: FONT, fontSize: 13, lineHeight: 1.55, color: 'var(--text-tertiary)' }}>
                     By paying you agree to the <LinkButton onClick={() => setLegal('terms')}>Terms</LinkButton> and the <LinkButton onClick={() => setLegal('cancellation')}>Cancellation Policy</LinkButton>.
                   </p>
-                </DeferredPaymentPanel>
+                </DeferredPaymentPanel>}
               </Card>
             </div>
           </div>
@@ -668,7 +698,7 @@ function EmptyRide() {
         <Car size={24} color="var(--text-tertiary)" />
       </div>
       <h2 style={{ fontSize: 20, fontFamily: FONT, fontWeight: 700, marginBottom: 8 }}>No ride in your cart yet</h2>
-      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 320 }}>Pick your hotel on the transfers page and the fare lands here, ready to book. 🇩🇴</p>
+      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 320 }}>Pick your hotel on the transfers page and the fare lands here, ready to book.{'\u00A0'}🇩🇴</p>
       <Link href="/transfers" className="btn-primary" style={{ height: 46, padding: '0 28px', fontSize: 15, display: 'inline-flex', alignItems: 'center' }}>Get a fare</Link>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useCartStore, type DaySnapshot } from './cart'
 import { useTripNotice } from './trip-notice'
+import { usePartyStore } from './party'
 import { tripDayLabel } from './reel-feed'
 import { isZonePriced, zoneSells, type Experience } from './experiences'
 import type { TourFit } from './day-route'
@@ -21,6 +22,14 @@ type AddOpts = {
   onUndo?: () => void
   /** The result of an add finished after the guest chose their area. */
   onLater?: (result: AddResult) => void
+}
+
+/** What the notice says of a tour that was just added: the day it landed on, and the party when it is more than one, since the header's "Who" or the trip itself set it and a number nobody is told of is how one is booked wrong. */
+function addedLine(day: string | null, travelers: number): string {
+  if (!day) return 'Added to your trip.'
+  return travelers > 1
+    ? `Added for ${travelers} guests on ${day}. You can change both at checkout.`
+    : `Added for ${day}. You can change the day at checkout.`
 }
 
 /** The area tours are priced from before checkout: the pickup's, else where the guest said they are staying. */
@@ -95,12 +104,12 @@ export function addTourToTrip(
   const notify = useTripNotice.getState().show
 
   if (fit.allowed) {
-    store.addItem(exp)
+    store.addItem(exp, usePartyStore.getState().size)
     const line = useCartStore.getState().items.find((i) => i.id === exp.id)
     if (!line) return 'blocked'
     const day = tripDayLabel(line.date)
     notify({
-      text: day ? `Added for ${day}. You can change the day at checkout.` : 'Added to your trip.',
+      text: addedLine(day, line.travelers),
       undo: () => {
         useCartStore.getState().removeItem(exp.id)
         opts.onUndo?.()
@@ -144,7 +153,7 @@ export function addPackageToTrip(
   const gate = areaGate(pkg, () => addPackageToTrip(pkg, opts), opts)
   if (gate) return gate
   const snapshot: DaySnapshot = { items: store.items, stops: store.stops }
-  store.addItem(pkg)
+  store.addItem(pkg, usePartyStore.getState().size)
   const after = useCartStore.getState().items
   const line = after.find((i) => i.id === pkg.id)
   if (!line) return 'blocked'
@@ -152,7 +161,7 @@ export function addPackageToTrip(
   const day = tripDayLabel(line.date)
   useTripNotice.getState().show({
     text: replaced.length === 0
-      ? (day ? `Added for ${day}. You can change the day at checkout.` : 'Added to your trip.')
+      ? addedLine(day, line.travelers)
       : `Booked in place of ${replaced.length === 1 ? replaced[0].title : `your ${replaced.length} tours`}.`,
     undo: () => {
       useCartStore.getState().restoreDay(snapshot)

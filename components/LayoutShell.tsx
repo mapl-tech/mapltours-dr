@@ -26,6 +26,7 @@ import { useCartStore } from '@/lib/cart'
 import { useI18nStore } from '@/lib/i18n'
 import { usePlacesCart } from '@/lib/places-cart'
 import { useSeenReels } from '@/lib/seen-reels'
+import { usePartyStore } from '@/lib/party'
 import { captureAttribution } from '@/lib/attribution'
 import { FEATURES } from '@/lib/region'
 
@@ -67,12 +68,19 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     // `.persist.rehydrate()` threw inside this root effect: every page was
     // replaced by the error screen. Those visitors simply get stores that
     // start empty and are not saved.
-    for (const store of [useCartStore, useI18nStore, usePlacesCart, useSeenReels]) {
+    for (const store of [useCartStore, useI18nStore, usePlacesCart, useSeenReels, usePartyStore]) {
       try { void (store as { persist?: { rehydrate: () => unknown } }).persist?.rehydrate() } catch { /* stays at its defaults */ }
     }
     // Record where this visit came from (referrer/UTM); never throws.
     captureAttribution()
   }, [])
+
+  // The language the guest picked is the page's language to a screen reader and a browser's own translator as well
+  // (WCAG 3.1.1): it stayed "en" while the page read in Spanish. The pages that are written in English only, the rides
+  // and the checkouts among them, say so on <main> below, under a header and a footer that are translated.
+  const langCode = useI18nStore((s) => s.lang.code)
+  useEffect(() => { document.documentElement.lang = langCode === 'en-gb' ? 'en-GB' : langCode }, [langCode])
+  const translatedPage = pathname === '/' || pathname.startsWith('/explore') || pathname.startsWith('/experience')
 
   // A guest with a ride in the ride cart has told us their hotel, so tours
   // are priced from its area without asking (lib/stay-area). Only while they
@@ -107,7 +115,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
         {!hideTools && agentBrowser && <WebMcpTools />}
         {!hideTools && FEATURES.couponPopup && <CouponPopup />}
         {!hideNav && <TopNav onCartClick={() => setDrawerOpen(true)} />}
-        <main id="main-content">
+        <main id="main-content" lang={langCode.startsWith('en') || translatedPage ? undefined : 'en'}>
           <PageTransition>{children}</PageTransition>
         </main>
         {!hideNav && <ItineraryPanel open={drawerOpen} onClose={() => setDrawerOpen(false)} />}

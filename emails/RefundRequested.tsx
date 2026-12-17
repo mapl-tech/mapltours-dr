@@ -45,17 +45,17 @@ export default function RefundRequested({
           <Text style={s.cardHeaderText}>If approved, you would receive</Text>
         </Section>
         <Section style={s.cardBody} className="mapl-pad">
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Amount paid</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
           </Row>
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>{Math.abs(adminCharge - totalPaid * ADMIN_CHARGE_RATE) < 0.015 ? `Administration charge (${ADMIN_CHARGE_PERCENT})` : 'Administration charge'}</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>&minus;{fmtMoney(adminCharge, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>&minus;{fmtMoney(adminCharge, currency)}</Text></Column>
           </Row>
-          <Row style={s.totalRow}>
+          <Row style={s.totalTableRow}>
             <Column><Text style={s.totalLabel}>Refund</Text></Column>
-            <Column align="right"><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
           </Row>
         </Section>
       </Section>

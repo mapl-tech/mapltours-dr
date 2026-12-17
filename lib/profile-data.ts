@@ -331,14 +331,12 @@ export function readableTitle(item: ProfileBookingItem): string {
   return item.title.replace(AIRPORT_CODE_IN_TITLE, (code) => `${AIRPORTS[code as AirportCode].city} airport`)
 }
 
-/** What a booking's money line should say, given its refund state. */
-export function paymentLabel(b: ProfileBooking): { amount: string; note: string | null; struck: boolean } {
-  const amount = `$${Number(b.total_paid).toFixed(0)}`
-  if (b.status === 'refunded') {
-    const back = b.refund_amount != null ? `$${Number(b.refund_amount).toFixed(0)} refunded` : 'Refunded'
-    return { amount, note: back, struck: true }
-  }
-  if (b.refund_state === 'requested') return { amount, note: 'Cancellation under review', struck: false }
-  if (b.refund_state === 'declined') return { amount, note: 'Still confirmed', struck: false }
-  return { amount, note: null, struck: false }
+/**
+ * What was paid, struck through once it has been refunded. To the cent when there are cents: a code makes them, and
+ * "$125" beside an emailed receipt for $125.40 reads as a mistake (Dec 17 2026). What became of a cancellation is the
+ * card's own line (ProfileView CancelBooking), said once.
+ */
+export function paymentLabel(b: ProfileBooking): { amount: string; struck: boolean } {
+  const paid = Number(b.total_paid)
+  return { amount: `$${Number.isInteger(paid) ? paid : paid.toFixed(2)}`, struck: b.status === 'refunded' }
 }

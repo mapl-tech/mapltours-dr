@@ -9,6 +9,7 @@ import { GOOGLE_FAILED_MESSAGE, GOOGLE_OFF_MESSAGE } from '@/lib/google-sign-in'
 import GoogleSignInButton from '@/components/GoogleSignInButton'
 import { SITE_IMAGES } from '@/lib/images'
 import Arrow from '@/components/ui/Arrow'
+import { Eye, EyeOff } from 'lucide-react'
 
 // One module-level client, don't recreate on every render.
 const supabase = createClient()
@@ -139,13 +140,8 @@ function LoginContent() {
       <aside className="login-aside" aria-hidden="true">
         <div className="login-aside-overlay" />
         <div className="login-aside-text">
-          <span style={{
-            fontFamily: 'var(--font-dm-sans)', fontWeight: 600, fontSize: 12,
-            letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--accent-on-dark)',
-            textShadow: '0 1px 10px rgba(0,0,0,0.55)',
-          }}>
-            MAPL Tours · Dominican Republic
-          </span>
+          {/* On its own navy chip, as every label over a photo is: straight on the rooftops it could not be read. */}
+          <span className="photo-eyebrow">MAPL Tours · Dominican Republic</span>
           <h2 style={{
             fontFamily: 'var(--font-dm-sans)', fontStyle: 'italic', fontWeight: 500,
             fontSize: 'clamp(2rem, 2.8vw, 3.1rem)', lineHeight: 1.05, color: '#fff',
@@ -423,7 +419,7 @@ function LoginContent() {
                     borderRadius: 'var(--r-md)',
                   }}
                 >
-                  {showPassword ? '\u{1F648}' : '\u{1F441}'}
+                  {showPassword ? <EyeOff size={18} strokeWidth={2} aria-hidden /> : <Eye size={18} strokeWidth={2} aria-hidden />}
                 </button>
               </div>
             </div>

@@ -161,10 +161,11 @@ export default function PlacePicker({
   const placeholderText =
     placeholder ??
     (offer === 'hotels'
-      ? 'Start typing your hotel or villa…'
+      // Each reads whole in the box at 320px and in the two-box row of a desktop, where the longer ones were cut off.
+      ? 'Type your hotel or villa'
       : offer === 'airport'
-        ? 'Choose the airport you fly into…'
-        : 'Airport, or start typing your hotel…')
+        ? 'Choose your airport'
+        : 'Type an airport or hotel')
 
   // The airports are not in the rate table (each is the fixed other end of its
   // fares), so they are offered as their own rows rather than searched like hotels.

@@ -222,7 +222,7 @@ export default function PlaceFinder({
             autoComplete="off"
             enterKeyHint="search"
             value={query}
-            placeholder="e.g. Villa Serenity, West End Road"
+            placeholder="e.g. Villa Serena, Cabarete"
             onFocus={() => setOpen(true)}
             onClick={() => setOpen(true)}
             onChange={(e) => { setQuery(e.target.value); setOpen(true); setStatus({ kind: 'idle' }) }}

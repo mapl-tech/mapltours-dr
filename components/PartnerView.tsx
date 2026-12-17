@@ -480,7 +480,8 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
       {/* ═══════════════════════════════════
          SPLIT OF WORK
          ═══════════════════════════════════ */}
-      <section style={{ background: INK, color: 'white' }}>
+      {/* The brand's navy, the ground every dark section stands on (near-black until Dec 17 2026). */}
+      <section style={{ background: 'var(--bg-dark)', color: 'white' }}>
         <div style={{
           maxWidth: 1260, margin: '0 auto',
           padding: 'clamp(56px, 8vh, 100px) 6vw',
@@ -907,7 +908,7 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
                     <div>
                       <Label htmlFor="partner-kind">What do you run?</Label>
                       <select
-                        id="partner-kind" className="field-input"
+                        id="partner-kind" className="field-input field-select"
                         value={form.kind}
                         onChange={(e) => {
                           setForm({ ...form, kind: e.target.value })
@@ -916,7 +917,6 @@ export default function PartnerView({ experienceCount, airportCount, referral }:
                         aria-describedby={referralAsk && kindFromAsk ? 'partner-kind-note' : undefined}
                         // A gold edge while it holds the answer the referral ask picked, so the eye finds the change.
                         data-picked={referralAsk && kindFromAsk ? '' : undefined}
-                        style={{ appearance: 'none' }}
                       >
                         <option value="">Choose one</option>
                         <option>Guided experience or tour</option>

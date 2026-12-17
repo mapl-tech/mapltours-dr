@@ -29,7 +29,7 @@ const DIRS = ['app', 'components', 'emails', 'lib']
  */
 const EXCEPTIONS: Record<string, { count: number; why: string }> = {
   // The logo lockup is stacked over two elements: "MAPL Tours" with "Jamaica" in the next one.
-  'components/ContactView.tsx': { count: 1, why: 'stacked logo lockup, "Jamaica" is the next element' },
+  // (Contact's was replaced by the logo itself on Dec 17 2026.)
   'components/GiftCardsView.tsx': { count: 1, why: 'stacked logo lockup, "Jamaica" is the next element' },
   'app/login/page.tsx': { count: 1, why: '"MAPL Tours · Jamaica" eyebrow, the brand is not alone' },
   // The blog's own name. Renaming it changes page titles and structured data: owner's call.

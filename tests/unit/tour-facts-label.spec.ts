@@ -58,7 +58,7 @@ describe('the label follows the catalogue', () => {
 describe('every opener of the dialog uses it', () => {
   test('the reel\'s lines, the phone line\'s name and the side panel\'s button; the old fixed words are gone', () => {
     const reel = read('components/ExperienceDetail.tsx')
-    expect(reel).toContain('const factsLabel = factsOpenerLabel(exp)')
+    expect(reel).toContain('const factsLabel = t(factsOpenerLabel(exp))')
     expect(reel).toContain('<span className="reel-included" style={includedStyle}>{factsLabel}</span>')
     expect(reel).toContain('aria-label={`${exp.destination}, ${exp.duration}. ${factsLabel}`}')
     expect(reel.match(/(?<!\$)\{factsLabel\}/g)?.length).toBe(2) // the summary's line and the other cards' button

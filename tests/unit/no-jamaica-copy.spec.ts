@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url'
  * MBJ", the arrival emails gave directions to Collin's spot at Sangster, the trip tips linked Jamaica's arrival form.
  * This scans the source that ships (app, components, emails, lib, netlify), ignoring comments, for Jamaica's places,
  * people, airport, currency and domain, and (since Dec 12 2026, when the driver forms still showed them) its phone
- * numbers (+1 876), its taxi plates (PJ 1234) and the sample driver of its forms.
+ * numbers (+1 876), its taxi plates (PJ 1234) and the sample driver of its forms. Since Dec 17 2026 the two examples the
+ * rides page still showed a guest whose hotel is not on the list, a Negril resort and its West End Road, and the
+ * promise above one of them to "drive the whole island", which is Jamaica's, not our north-coast partner's.
  *
  * Two kinds of mention may stay, pinned by count so a new one fails and a cleared one must be taken off the list:
  *  - the sister brand by name ("Sister of MAPL Tours Jamaica", and its address in llms.txt);
@@ -23,7 +25,7 @@ const DIRS = ['app', 'components', 'emails', 'lib', 'netlify', 'supabase/templat
 /** Data, not copy: Wise's address rules for every country it serves, Jamaica among them. */
 const NOT_COPY = new Set(['lib/referrals/wise-address.json'])
 
-const TERMS = /\bJamaica\b|\bJamaican|\bJamaïque|\bJamaika|ジャマイカ|牙买加|자메이카|\bMBJ\b|Sangster|Montego|\bMoBay\b|Negril|Ocho Rios|\bOchi\b|\bKingston\b|Port Antonio|Falmouth|Runaway Bay|\bLucea\b|\bTrelawny\b|\bCollin\b|Dunn'?s River|Rick'?s Caf|mapltours\.com|\bJMD\b|J\$|enterjamaica|Bob Marley|Blue Mountains?|\bpatois\b|\+1[ -]?\(?876|\b1876\d{7}\b|\bPJ \d{4}\b|Devon Brown|🇯🇲/gi
+const TERMS = /\bJamaica\b|\bJamaican|\bJamaïque|\bJamaika|ジャマイカ|牙买加|자메이카|\bMBJ\b|Sangster|Montego|\bMoBay\b|Negril|Ocho Rios|\bOchi\b|\bKingston\b|Port Antonio|Falmouth|Runaway Bay|\bLucea\b|\bTrelawny\b|\bCollin\b|Dunn'?s River|Rick'?s Caf|mapltours\.com|\bJMD\b|J\$|enterjamaica|Bob Marley|Blue Mountains?|\bpatois\b|\+1[ -]?\(?876|\b1876\d{7}\b|\bPJ \d{4}\b|Devon Brown|Samsara|West End Road|the whole island|🇯🇲/gi
 
 const SISTER = 'the sister brand by name, as the owner set it out on Dec 5 2026'
 const LEGAL = 'legal text, rewritten only on the owner\'s word (GO-LIVE.md step 2)'

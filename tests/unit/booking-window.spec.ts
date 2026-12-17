@@ -1,4 +1,4 @@
-import { describe, test, expect } from 'vitest'
+import { afterAll, describe, test, expect } from 'vitest'
 import {
   isExperienceDateBookable,
   earliestBookableExperienceDate,
@@ -7,6 +7,7 @@ import {
   leadTimeCutoff,
   MIN_LEAD_TIME_HOURS,
   earliestServiceStart,
+  wallClockZ,
 } from '../../lib/booking-window'
 
 // The Dominican Republic is UTC-4 (lib/region), so a calendar day D begins at D 04:00Z.
@@ -204,5 +205,31 @@ describe('earliestServiceStart', () => {
   test('ignores unusable entries but keeps good ones', () => {
     const start = earliestServiceStart([{ date: 'garbage' }, { date: '2026-09-14' }])
     expect(start?.toISOString()).toBe('2026-09-14T04:00:00.000Z')
+  })
+})
+
+describe('the 12 hours are the same 12 hours whatever zone the server runs in (Dec 17 2026)', () => {
+  // The checkout route hands this rule the guest's typed time, with no zone on it. Read in the server's own zone, a
+  // server in New York let a ride be booked 8 hours ahead and one in Tokyo refused a ride 20 hours ahead. Netlify's
+  // runs in UTC, where the old reading was right.
+  const original = process.env.TZ
+  afterAll(() => { process.env.TZ = original })
+  // Noon on Aug 15 in the Dominican Republic: rides may be booked from midnight.
+  const now = at('2026-08-15T16:00:00Z')
+  test.each(['UTC', 'America/New_York', 'America/Santo_Domingo', 'Asia/Tokyo'])('%s', (tz) => {
+    process.env.TZ = tz
+    expect(isPickupBookable('2026-08-16T00:00', now)).toBe(true)
+    expect(isPickupBookable('2026-08-15T23:59', now)).toBe(false)
+    expect(areTransferLegsBookable({ arrivalAt: '2026-08-16T00:00', departureAt: '2026-08-20T09:00' }, now)).toBe(true)
+    expect(areTransferLegsBookable({ arrivalAt: '2026-08-15T23:59', departureAt: '2026-08-20T09:00' }, now)).toBe(false)
+    // As stored, with the Z already on it: the same answer.
+    expect(isPickupBookable('2026-08-16T00:00:00.000Z', now)).toBe(true)
+    expect(isPickupBookable('2026-08-15T23:59:00.000Z', now)).toBe(false)
+  })
+  test('only a bare wall clock gains the Z; anything else is left as it is, and nonsense still fails', () => {
+    expect(wallClockZ('2026-08-16T00:00')).toBe('2026-08-16T00:00Z')
+    expect(wallClockZ('2026-08-16T00:00:30')).toBe('2026-08-16T00:00:30Z')
+    for (const v of ['2026-08-16T00:00Z', '2026-08-16T00:00:00-04:00', '2026-08-16', 'soon', '']) expect(wallClockZ(v), v).toBe(v)
+    for (const v of ['soon', '', '2026-13-45T00:00']) expect(isPickupBookable(v, now), v).toBe(false)
   })
 })

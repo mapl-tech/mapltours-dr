@@ -93,7 +93,7 @@ const nextConfig = {
           value: [
             'camera=()', 'microphone=()', 'geolocation=()', 'payment=(self "https://js.stripe.com" "https://*.js.stripe.com")',
             'usb=()', 'magnetometer=()', 'gyroscope=()', 'accelerometer=()',
-            'interest-cohort=()',
+            // No 'interest-cohort' (FLoC): browsers dropped the name, and Chrome warned about it on every page (Dec 17 2026).
           ].join(', '),
         },
         // Content-Security-Policy, deliberately in REPORT-ONLY.

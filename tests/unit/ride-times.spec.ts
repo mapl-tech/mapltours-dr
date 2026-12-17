@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { afterAll, describe, expect, test } from 'vitest'
-import { FLIGHT_AFTER_PICKUP_MAX_MIN, calculatedPickup, departureFlightRecord, flightFitsPickup, rideTimes, type LegEdits } from '@/lib/ride-times'
+import { FLIGHT_AFTER_PICKUP_MAX_MIN, calculatedPickup, departureFlightRecord, flightFitsPickup, rideTimes, storedLegTime, type LegEdits } from '@/lib/ride-times'
 import { MIN_PICKUP_LEAD_MIN } from '@/lib/booking-window'
 
 /**
@@ -232,5 +234,36 @@ describe('rideTimes: the record in words', () => {
       expect(l).not.toMatch(/[–—]/)
       expect(l).not.toMatch(/\bMAPL\b(?! Tours Dominican Republic)/)
     }
+  })
+})
+
+describe('a typed leg time is stored as its own wall clock, whatever zone the server runs in', () => {
+  // Found Dec 17 2026 booking through a build on a Mac in New York: 2:30 PM was stored, emailed and dispatched as
+  // 7:30 PM. Netlify runs in UTC, where the old line gave this same answer, so no live booking was wrong.
+  const ZONES = ['UTC', 'America/New_York', 'America/Santo_Domingo', 'Asia/Tokyo']
+  test('2:30 PM is 2:30 PM in every zone, in winter and in summer', () => {
+    for (const tz of ZONES) {
+      process.env.TZ = tz
+      expect(storedLegTime('2027-01-06T14:30'), tz).toBe('2027-01-06T14:30:00.000Z')
+      expect(storedLegTime('2027-07-06T00:05'), tz).toBe('2027-07-06T00:05:00.000Z')
+      expect(storedLegTime('2027-01-06T14:30:15'), tz).toBe('2027-01-06T14:30:15.000Z')
+      // It agrees with the pickup worked out beside it, from the same typed time.
+      expect(storedLegTime('2027-01-13T12:30').slice(0, 16)).toBe(calculatedPickup('2027-01-13T16:00'))
+    }
+  })
+  test('on the live server it is exactly what the old line gave; a time with its own zone is read as it says', () => {
+    process.env.TZ = 'UTC'
+    for (const v of ['2027-01-06T14:30', '2026-12-29T11:00', '2027-03-01T23:59:59', '2027-01-06T14:30Z', '2027-01-06T14:30:00-04:00']) {
+      expect(storedLegTime(v), v).toBe(new Date(v).toISOString())
+    }
+    process.env.TZ = 'America/New_York'
+    expect(storedLegTime('2027-01-06T14:30Z')).toBe('2027-01-06T14:30:00.000Z')
+    expect(storedLegTime('2027-01-06T14:30:00-04:00')).toBe('2027-01-06T18:30:00.000Z')
+  })
+  test('what is not a time still fails as it did, and the payment route uses nothing else', () => {
+    expect(() => storedLegTime('soon')).toThrow()
+    const route = readFileSync(join(process.cwd(), 'app/api/transfers/checkout/route.ts'), 'utf8')
+    expect(route.match(/storedLegTime\(p\.input\.(arrivalAt|departureAt)\)/g)).toHaveLength(2)
+    expect(route).not.toMatch(/new Date\(p\.input\.(arrivalAt|departureAt)\)/)
   })
 })

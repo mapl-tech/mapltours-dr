@@ -147,6 +147,7 @@ export default function HelpCenter() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search for answers..."
+              className="ph-read"
               style={{
                 width: '100%', height: 52,
                 borderRadius: 9999,

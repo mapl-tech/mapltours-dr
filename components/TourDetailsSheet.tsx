@@ -38,7 +38,7 @@ export interface TourDetailsCta {
 }
 
 export default function TourDetailsSheet({ exp, onClose, cta }: { exp: Experience; onClose: () => void; cta?: TourDetailsCta }) {
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
 
   // Dismissal plays a short exit before unmounting; a timer rather than
   // animationend so the dialog can never get stuck open if the animation is
@@ -141,9 +141,9 @@ export default function TourDetailsSheet({ exp, onClose, cta }: { exp: Experienc
               marginTop: 6, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
             }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><MapPin size={12} /> {placeLabel(exp)}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Clock size={12} /> {exp.duration}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Clock size={12} /> {t(exp.duration)}</span>
               <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
-                {priceText}{shown.notSold ? null : <> <span style={{ fontWeight: 400, color: 'var(--text-tertiary)' }}>{priceUnitLabel(exp.pricing)}</span></>}
+                {priceText}{shown.notSold ? null : <> <span style={{ fontWeight: 400, color: 'var(--text-tertiary)' }}>{unit(priceUnitLabel(exp.pricing))}</span></>}
               </span>
             </p>
           </div>
@@ -193,7 +193,7 @@ export default function TourDetailsSheet({ exp, onClose, cta }: { exp: Experienc
                   {priceText}
                 </span>
                 {/* Drops to its own line as a whole phrase beside a wide button. */}
-                {!shown.notSold && <span style={{ fontSize: 14, color: 'var(--text-tertiary)', whiteSpace: 'nowrap' }}>{priceUnitLabel(exp.pricing)}</span>}
+                {!shown.notSold && <span style={{ fontSize: 14, color: 'var(--text-tertiary)', whiteSpace: 'nowrap' }}>{unit(priceUnitLabel(exp.pricing))}</span>}
               </div>
               )}
               {/* Every state has a next step: in the trip it is checkout, and a

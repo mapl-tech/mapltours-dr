@@ -119,17 +119,17 @@ export default function OperatorCancellationAlert({
           <Text style={s.cardHeaderText}>Money</Text>
         </Section>
         <Section style={s.cardBody} className="mapl-pad">
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Originally paid</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
           </Row>
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Administration charge retained</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{fmtMoney(adminCharge, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(adminCharge, currency)}</Text></Column>
           </Row>
-          <Row style={s.totalRow}>
+          <Row style={s.totalTableRow}>
             <Column><Text style={s.totalLabel}>Refunded to traveler</Text></Column>
-            <Column align="right"><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
           </Row>
         </Section>
       </Section>

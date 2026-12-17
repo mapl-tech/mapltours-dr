@@ -33,9 +33,8 @@ export default function StayLine({ exp, tone }: { exp: Experience; tone: 'dark' 
   const one = onlyZone()
   if (one && only === one) {
     return (
-      <p className="stay-line" style={{ color: tone === 'dark' ? 'rgba(255,255,255,0.88)' : 'var(--text-secondary)' }}>
+      <p className="stay-line dot-row" style={{ color: tone === 'dark' ? 'rgba(255,255,255,0.88)' : 'var(--text-secondary)' }}>
         <span>{t('Hotel pickup in {area}').replace('{area}', TOUR_ZONE_LABEL[one])}</span>
-        <span aria-hidden="true">·</span>
         <a
           className="stay-line-btn"
           href={elsewhereHref(exp.title, one)}
@@ -48,11 +47,10 @@ export default function StayLine({ exp, tone }: { exp: Experience; tone: 'dark' 
     )
   }
   return (
-    <p className="stay-line" style={{ color: tone === 'dark' ? 'rgba(255,255,255,0.88)' : 'var(--text-secondary)' }}>
+    <p className="stay-line dot-row" style={{ color: tone === 'dark' ? 'rgba(255,255,255,0.88)' : 'var(--text-secondary)' }}>
       {zone ? (
         <>
           <span>{t(stayingLine(zone))}</span>
-          <span aria-hidden="true">·</span>
           <button type="button" className="stay-line-btn" onClick={ask} aria-label={`${t('Change')} ${t('where you are staying')} (${AREA_TOWN[zone]})`}>
             {t('Change')}
           </button>
@@ -60,7 +58,6 @@ export default function StayLine({ exp, tone }: { exp: Experience; tone: 'dark' 
       ) : only ? (
         <>
           <span>{t('Hotel pickup in {area}').replace('{area}', TOUR_ZONE_LABEL[only])}</span>
-          <span aria-hidden="true">·</span>
           <button type="button" className="stay-line-btn" onClick={ask} aria-label={`${t('Staying elsewhere?')}: ${t('choose where you are staying')}`}>
             {t('Staying elsewhere?')}
           </button>
@@ -68,7 +65,6 @@ export default function StayLine({ exp, tone }: { exp: Experience; tone: 'dark' 
       ) : (
         <>
           <span>{high > low ? `${formatPrice(low)} ${t('to')} ${formatPrice(high)} ${t('by where you stay')}` : t('Price by where you stay')}</span>
-          <span aria-hidden="true">·</span>
           <button type="button" className="stay-line-btn" onClick={ask} aria-label={`${t('See your price')}: ${t('choose where you are staying')}`}>
             {t('See your price')}
           </button>

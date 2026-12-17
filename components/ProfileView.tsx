@@ -392,7 +392,7 @@ function NextTripCard({ booking, item, daysAway, onRequested }: {
           <Fact icon={<UserRound size={15} />} label="Guests">{guestLabel(item.travelers)}</Fact>
           {!isTransfer(item) && (
             <Fact icon={<MapPin size={15} />} label="Pickup">
-              We pick you up at your hotel. Your operator confirms the time the day before.
+              We pick you up at your hotel, and confirm the time with you before the day.
             </Fact>
           )}
         </div>
@@ -417,9 +417,6 @@ function NextTripCard({ booking, item, daysAway, onRequested }: {
             </p>
           </div>
         </div>
-        {pay.note && (
-          <p style={{ fontFamily: FONT, fontSize: 12.5, color: 'var(--text-tertiary)' }}>{pay.note}</p>
-        )}
         <CancelBooking booking={booking} onRequested={onRequested} />
       </div>
     </div>
@@ -433,6 +430,8 @@ function TripRow({ booking, onRequested, tone = 'upcoming' }: {
   const item = booking.booking_items[0]
   const pay = paymentLabel(booking)
   const cancelled = booking.status === 'refunded'
+  // A ride says when it comes, here as on the next trip's card: with its day alone the guest went to find the email.
+  const legs = item && isTransfer(item) ? transferLegs(item) : []
   return (
     <div className="pf-card pf-trip">
       {item && (
@@ -454,9 +453,14 @@ function TripRow({ booking, onRequested, tone = 'upcoming' }: {
           <p className="pf-wrap" style={{ fontFamily: FONT, fontSize: 15.5, fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.35 }}>
             {item ? readableTitle(item) : 'Booking without trip details'}
           </p>
+          {legs.map((leg) => (
+            <p key={leg.kind} style={{ fontFamily: FONT, fontSize: 13.5, lineHeight: 1.5, color: 'var(--text-primary)', marginTop: 4 }}>
+              {`${leg.label}: ${formatTripDate(leg.date)}${leg.time ? `, ${leg.time}` : ''}`}
+            </p>
+          ))}
           <p style={{ fontFamily: FONT, fontSize: 13, color: 'var(--text-tertiary)', marginTop: 4 }}>
             {item
-              ? <>{formatTripDate(item.date)} · {guestLabel(item.travelers)}</>
+              ? legs.length ? guestLabel(item.travelers) : `${formatTripDate(item.date)} · ${guestLabel(item.travelers)}`
               : 'We could not read the trip details on this booking. Quote the reference below and we will sort it out.'}
             {booking.booking_items.length > 1 && ` · +${booking.booking_items.length - 1} more`}
           </p>
@@ -1324,7 +1328,7 @@ export default function ProfileView() {
                 <MessageCircle aria-hidden size={15} /> contact@mapltoursdr.com
               </a>
               <Link href="/help" className="pf-tap pf-link" style={{ fontSize: 13.5 }}>
-                <ShieldCheck aria-hidden size={15} /> Help centre
+                <ShieldCheck aria-hidden size={15} /> Help center
               </Link>
             </div>
           </div>

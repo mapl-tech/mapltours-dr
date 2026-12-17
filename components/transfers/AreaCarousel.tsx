@@ -20,6 +20,9 @@ import { HOME_AIRPORT, TRANSFER_AREAS, areaFares, areaName, areaZone, driveShort
  * Ordered by how many hotels each area has from POP, the most first (computed, as Jamaica's is by bookings). Nothing
  * moves on its own: a swipe, a trackpad, the keyboard or the two arrows move it, and the arrows hide where every card
  * fits (the home page's DestinationRail, the same way). Styles: the .areas block in globals.css.
+ *
+ * `sizes` is the width the photo is drawn at, not the box's: a 16:9 photo filling a 298px 4:3 box is 398px wide, and
+ * asked for at 300 it came a third too small for a Retina screen (Dec 17 2026).
  */
 
 const L = (page: string, file: string) => `/media/partners/lasanc/${page}/${file}`
@@ -138,7 +141,7 @@ export default function AreaCarousel({ onPick }: { onPick: (query: string) => vo
             >
               <span className="areas-photo" aria-hidden="true">
                 {near ? (
-                  <Image src={c.photo.src} alt="" fill loading="eager" sizes="(max-width: 767px) 78vw, 300px" style={{ objectFit: 'cover', objectPosition: c.photo.position }} />
+                  <Image src={c.photo.src} alt="" fill loading="eager" sizes="(max-width: 767px) 104vw, 400px" style={{ objectFit: 'cover', objectPosition: c.photo.position }} />
                 ) : null}
               </span>
               <span className="areas-info">

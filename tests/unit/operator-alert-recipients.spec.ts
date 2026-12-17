@@ -1,5 +1,5 @@
 import { describe, test, expect, afterEach } from 'vitest'
-import { operatorAlertRecipients, confirmationBcc, opsBcc } from '../../lib/email/send'
+import { operatorAlertRecipients, confirmationBcc, driverNotifyEmail, opsBcc } from '../../lib/email/send'
 
 /**
  * Who is told a booking just landed.
@@ -12,9 +12,10 @@ import { operatorAlertRecipients, confirmationBcc, opsBcc } from '../../lib/emai
  * so this exposes no money it could not already see; what it adds is the alert
  * itself, addressed to the partner, at the moment the booking happens.
  *
- * The safety rule is the part worth pinning: with more than one driver on the
- * allowlist and no explicit notify address, nobody is added. Mailing every
- * driver every guest's name, phone and hotel is worse than mailing none.
+ * The safety rule is the part worth pinning: with no inbox named, nobody is
+ * added, whoever the driver portal lets in. The portal's list is set on a
+ * developer's machine and on previews, where nothing may reach the partner
+ * (Dec 17 2026: one name on it used to stand in for the inbox).
  */
 
 const OPS = ['contact@mapltoursdr.com']
@@ -34,9 +35,11 @@ describe('operatorAlertRecipients', () => {
     ])
   })
 
-  test('falls back to a single-entry allowlist, which is unambiguous', () => {
+  test('never takes who may open the driver portal for an inbox, even when that is one person', () => {
     process.env.DRIVER_ALLOWED_EMAILS = 'dispatch@ridepartner.example'
-    expect(operatorAlertRecipients(OPS)).toContain('dispatch@ridepartner.example')
+    expect(operatorAlertRecipients(OPS)).toEqual(['contact@mapltoursdr.com'])
+    expect(driverNotifyEmail()).toBeNull()
+    expect(opsBcc('guest@example.com')).toEqual(['contact@mapltoursdr.com'])
   })
 
   test('adds NOBODY when several drivers exist and none is named', () => {

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { Eye, EyeOff } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 
 /**
@@ -85,7 +86,7 @@ export default function ResetPasswordPage() {
                 </label>
                 <div style={{ position: 'relative' }}>
                   <input
-                    id="reset-password" name="new-password" type={show ? 'text' : 'password'} autoComplete="new-password"
+                    id="reset-password" className="login-field" name="new-password" type={show ? 'text' : 'password'} autoComplete="new-password"
                     value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} placeholder="At least 6 characters"
                     aria-invalid={error ? true : undefined} aria-describedby={error ? 'reset-error' : undefined}
                     style={{
@@ -97,7 +98,7 @@ export default function ResetPasswordPage() {
                     type="button" onClick={() => setShow((v) => !v)} aria-pressed={show} aria-label={show ? 'Hide password' : 'Show password'}
                     style={{ position: 'absolute', right: 1, top: 1, bottom: 1, width: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', fontSize: 15, borderRadius: 'var(--r-md)' }}
                   >
-                    {show ? '\u{1F648}' : '\u{1F441}'}
+                    {show ? <EyeOff size={18} strokeWidth={2} aria-hidden /> : <Eye size={18} strokeWidth={2} aria-hidden />}
                   </button>
                 </div>
               </div>

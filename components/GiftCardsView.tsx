@@ -1,12 +1,13 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { Check, Loader2 } from 'lucide-react'
 import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { GIFT_MIN, GIFT_MAX, GIFT_VALID_MONTHS } from '@/lib/gift-cards'
 import { CONTACT_EMAIL, COUNTRY } from '@/lib/region'
+import { getStripe } from '@/lib/stripe'
 import Footer from './Footer'
 
 // Stripe's SDK is ~80 KB gzipped; nobody browsing gift cards should pay for
@@ -56,6 +57,10 @@ export default function GiftCardsView() {
   const [clientSecret, setClientSecret] = useState<string | null>(null)
   const [creating, setCreating] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // The payment last tried, and whether one is on its way now. Its answer can be lost on a poor connection: before
+  // another card is made, Stripe is asked how that one ended (see paidAlready).
+  const tried = useRef<string | null>(null)
+  const [paying, setPaying] = useState(false)
 
   // The purchased card, revealed after payment. This is the buyer's own copy
   // of the code — the safety net if the recipient address was mistyped.
@@ -164,10 +169,31 @@ export default function GiftCardsView() {
     finalAmount >= GIFT_MIN && finalAmount <= GIFT_MAX &&
     emailLooksValid && purchaserLooksValid && !creating
 
+  /**
+   * Did the payment already tried go through after all? (Dec 17 2026) A buyer whose phone lost Stripe's answer read "You
+   * have not been charged", went back to change the details and bought a second card, and gift cards are not refunded.
+   * Yes: land on the card they have, exactly as a payment that was heard does. 'unknown' when Stripe cannot be asked.
+   */
+  async function paidAlready(secret: string): Promise<boolean | 'unknown'> {
+    try {
+      const stripe = await getStripe()
+      const pi = stripe ? (await stripe.retrievePaymentIntent(secret)).paymentIntent : null
+      if (!pi) return 'unknown'
+      if (pi.status !== 'succeeded' && pi.status !== 'processing') return false
+      window.location.assign(`/gifts?payment_intent=${pi.id}&payment_intent_client_secret=${encodeURIComponent(secret)}&redirect_status=${pi.status}`)
+      return true
+    } catch {
+      return 'unknown'
+    }
+  }
+
   async function startPurchase() {
     setError(null)
     setCreating(true)
     try {
+      const paid = tried.current ? await paidAlready(tried.current) : false
+      if (paid === 'unknown') { setError('We could not check your last payment just now. Please try again in a moment.'); return }
+      if (paid) return
       const res = await fetch('/api/gifts/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -253,7 +279,8 @@ export default function GiftCardsView() {
         }}>
 
           {/* Left: Card preview */}
-          <div style={{ flex: '1 1 340px', minWidth: 300 }}>
+          {/* 260px, not 300: a 320px phone has 272 between this page's gutters, and the card ran 4px off its edge. */}
+          <div style={{ flex: '1 1 340px', minWidth: 260 }}>
             <div style={{
               aspectRatio: '1.6',
               borderRadius: 'var(--r-xl)',
@@ -277,7 +304,8 @@ export default function GiftCardsView() {
               {/* Card content */}
               <div style={{
                 position: 'absolute', inset: 0,
-                padding: '32px 36px',
+                // 36px at the sides from 390px up; a 320px phone's smaller card keeps its words on their own lines.
+                padding: 'clamp(22px, 8vw, 32px) clamp(22px, 9vw, 36px)',
                 display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -291,7 +319,7 @@ export default function GiftCardsView() {
                     <p style={{
                       fontSize: 12, fontWeight: 700, color: '#FFFFFF',
                       fontFamily: 'var(--font-dm-sans)', letterSpacing: '0.12em',
-                      textTransform: 'uppercase',
+                      textTransform: 'uppercase', whiteSpace: 'nowrap',
                     }}>
                       {COUNTRY}
                     </p>
@@ -299,7 +327,7 @@ export default function GiftCardsView() {
                   <p style={{
                     fontSize: 12, fontWeight: 600, color: '#FFFFFF',
                     fontFamily: 'var(--font-dm-sans)', letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
+                    textTransform: 'uppercase', whiteSpace: 'nowrap',
                   }}>
                     Gift Card
                   </p>
@@ -480,10 +508,10 @@ export default function GiftCardsView() {
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     {[
-                      { label: 'Recipient name', value: recipientName, onChange: setRecipientName, placeholder: 'Their name' },
-                      { label: 'Recipient email', value: recipientEmail, onChange: setRecipientEmail, placeholder: 'their@email.com', type: 'email' },
-                      { label: 'Your name', value: senderName, onChange: setSenderName, placeholder: 'Your name' },
-                      { label: 'Your email (for your copy of the code)', value: purchaserEmail, onChange: setPurchaserEmail, placeholder: 'you@email.com', type: 'email' },
+                      { label: 'Recipient name', value: recipientName, onChange: setRecipientName, placeholder: 'Their name', autoComplete: 'off' },
+                      { label: 'Recipient email', value: recipientEmail, onChange: setRecipientEmail, placeholder: 'their@email.com', type: 'email', autoComplete: 'off' },
+                      { label: 'Your name', value: senderName, onChange: setSenderName, placeholder: 'Your name', autoComplete: 'name' },
+                      { label: 'Your email (for your copy of the code)', value: purchaserEmail, onChange: setPurchaserEmail, placeholder: 'you@email.com', type: 'email', autoComplete: 'email' },
                     ].map((f) => (
                       <div key={f.label}>
                         <label
@@ -503,6 +531,8 @@ export default function GiftCardsView() {
                           value={f.value}
                           onChange={(e) => f.onChange(e.target.value)}
                           placeholder={f.placeholder}
+                          autoComplete={f.autoComplete}
+                          className="ph-read"
                           style={{
                             width: '100%', height: 44, borderRadius: 'var(--r-sm)',
                             border: '1px solid var(--border-strong)', padding: '0 14px',
@@ -530,6 +560,7 @@ export default function GiftCardsView() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder={`Wishing you an amazing time in the ${COUNTRY}...`}
+                        className="ph-read"
                         rows={3}
                         style={{
                           width: '100%', borderRadius: 'var(--r-sm)',
@@ -648,16 +679,19 @@ export default function GiftCardsView() {
                     clientSecret={clientSecret}
                     returnUrl="/gifts"
                     onPaymentSuccess={() => setStage('done')}
+                    onProcessingChange={(busy) => { setPaying(busy); if (busy) tried.current = clientSecret }}
                   />
                 )}
 
                 <button
+                  // Never while a payment is on its way: leaving now would drop its answer.
+                  disabled={paying}
                   onClick={() => { setStage('form'); setClientSecret(null) }}
                   style={{
-                    marginTop: 18, background: 'none', border: 'none',
-                    fontSize: 13, color: 'var(--text-tertiary)',
-                    fontFamily: 'var(--font-dm-sans)', cursor: 'pointer',
-                    textDecoration: 'underline', padding: 0,
+                    marginTop: 8, minHeight: 44, background: 'none', border: 'none',
+                    fontSize: 14, color: 'var(--text-secondary)',
+                    fontFamily: 'var(--font-dm-sans)', cursor: paying ? 'default' : 'pointer',
+                    textDecoration: 'underline', padding: '0 4px', opacity: paying ? 0.5 : 1,
                   }}
                 >
                   Change the amount or details
@@ -821,6 +855,7 @@ export default function GiftCardsView() {
               value={balanceCode}
               onChange={(e) => { setBalanceCode(e.target.value); setBalanceResult(null) }}
               placeholder="MAPL-XXXX-XXXX"
+              className="ph-read"
               style={{
                 flex: 1, minWidth: 0, height: 44, borderRadius: 'var(--r-sm)',
                 // 12px, not 14px: phones force inputs to 16px, where the
@@ -925,7 +960,8 @@ export default function GiftCardsView() {
             fontSize: 14, fontWeight: 700, fontFamily: 'var(--font-dm-sans)',
             textDecoration: 'none',
           }}>
-            Contact {CONTACT_EMAIL}
+            {/* The address alone: "Contact" before it broke the pill onto two lines on a phone. */}
+            {CONTACT_EMAIL}
           </a>
         </div>
       </div>

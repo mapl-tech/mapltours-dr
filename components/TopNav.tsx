@@ -4,12 +4,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useCartStore } from '@/lib/cart'
-import { useState, useEffect, useRef, useMemo } from 'react'
-import { Search, Lock, MapPin, ShoppingBag, Car, Menu, X, Heart, Compass } from 'lucide-react'
-import { DESTINATIONS as TRANSFER_DESTINATIONS } from '@/lib/airport-transfers'
-import { singleExperiences, slugify, placeLabel } from '@/lib/experiences'
-import { CITY_PLACES, SEARCH_PLACES } from '@/lib/popular-cities'
-import { filterExperiences } from '@/lib/explore-search'
+import { useState, useEffect, useId, useRef, useMemo } from 'react'
+import { Search, Lock, ShoppingBag, Menu, X, Heart } from 'lucide-react'
+import { headerSearch, headerSearchHref } from '@/lib/header-search'
+import { PARTY_MAX, usePartyStore } from '@/lib/party'
+import HeaderSearchResults from './HeaderSearchResults'
 import LanguageSwitcher from './LanguageSwitcher'
 import { useI18n } from '@/lib/i18n'
 import { useSaved } from '@/lib/supabase/saved'
@@ -21,11 +20,6 @@ import { lockScroll } from '@/lib/scroll-lock'
 // One module-level client, don't recreate on every render.
 const supabase = createClient()
 
-// Before anything is typed, "Popular destinations" are the cities, most popular first, as on the home page; typed
-// words also find every place a tour goes (lib/popular-cities, owner Dec 6 2026).
-const cityPlaces = CITY_PLACES
-const destinations = SEARCH_PLACES
-
 export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -34,20 +28,25 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [where, setWhere] = useState('')
-  // Tours the typed words find (lib/explore-search). Offered only where the
-  // list would otherwise say "No destinations found": a tour typed by name
-  // ("bamboo rafting Martha Brae") met that line, and a browsing agent read
-  // it as the tour not existing. All of them, by the explore page's own
-  // filter, so the list and the results its Search opens agree: it stopped
-  // at four, and "city tour" listed four tours over a page of "5 of 11".
-  const whereMatchesPlace = !!where && destinations.some((d) => d.name.toLowerCase().includes(where.toLowerCase()) || d.parish.toLowerCase().includes(where.toLowerCase()))
-  const tourHits = useMemo(
-    () => (where.trim() && !whereMatchesPlace ? filterExperiences(singleExperiences, { search: where }) : []),
-    [where, whereMatchesPlace],
-  )
+  // What the typed words find, for the desktop list and the phone's sheet alike (lib/header-search): before anything is
+  // typed, the cities most popular first, as on the home page (owner, Dec 6 2026).
+  const hits = useMemo(() => headerSearch(where), [where])
   const [showWhere, setShowWhere] = useState(false)
-  const [guests, setGuests] = useState(0)
+  // "Who" (lib/party): the trip's own party once it has tours, which changes with it here as at checkout; before that,
+  // the number the first tour and the rides page start from.
+  const party = usePartyStore((s) => s.size)
+  const setParty = usePartyStore((s) => s.setSize)
+  const updateTravelers = useCartStore((s) => s.updateTravelers)
+  const guests = items[0]?.travelers ?? party ?? 0
+  const minGuests = items.length > 0 ? 1 : 0
+  const setGuests = (n: number) => {
+    const next = Math.max(minGuests, Math.min(PARTY_MAX, n))
+    setParty(next)
+    for (const i of items) updateTravelers(i.id, next)
+  }
   const [showGuests, setShowGuests] = useState(false)
+  const guestsId = useId()
+  const guestsBtnRef = useRef<HTMLButtonElement>(null)
   const [showSearch, setShowSearch] = useState(false)
   // The phone search sheet covers the whole page: Tab stays inside it, and
   // closing it (Escape or Close) puts focus back on the pill that opened it.
@@ -328,10 +327,10 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
                 if (e.key === 'Escape') { setShowWhere(false); return }
                 if (e.key === 'Enter') {
                   setShowWhere(false)
-                  router.push(`/explore?q=${encodeURIComponent(where)}`)
+                  router.push(headerSearchHref(where))
                 }
               }}
-              placeholder="Search destinations"
+              placeholder={t('Search destinations')}
               style={{
                 width: '100%', background: 'none', border: 'none',
                 outline: 'none', padding: 0, fontSize: 13,
@@ -340,225 +339,119 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
               }}
             />
 
-            {/* Destination dropdown */}
+            {/* What it finds (components/HeaderSearchResults) */}
             {showWhere && (
               <div style={{
                 position: 'absolute', top: '100%', left: 0, marginTop: 8,
                 background: '#fff', borderRadius: 'var(--r-lg)',
                 border: '1px solid var(--border)',
                 boxShadow: '0 12px 40px rgba(0,0,0,0.12)',
-                padding: '8px 0', minWidth: 280, width: '100%',
-                zIndex: 10, maxHeight: 320, overflowY: 'auto',
+                padding: '8px 0', minWidth: 320, width: '100%',
+                zIndex: 10, maxHeight: 'min(420px, calc(100dvh - 96px))', overflowY: 'auto',
               }}>
-                {where && TRANSFER_DESTINATIONS.some((d) => d.name.toLowerCase().includes(where.toLowerCase())) && (
-                  <>
-                    <p style={{
-                      fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-                      letterSpacing: '0.06em', color: 'var(--text-tertiary)',
-                      fontFamily: 'var(--font-dm-sans)', padding: '8px 16px 6px',
-                    }}>
-                      {t('Resorts · airport transfers')}
-                    </p>
-                    {TRANSFER_DESTINATIONS
-                      .filter((d) => d.name.toLowerCase().includes(where.toLowerCase()))
-                      .slice(0, 5)
-                      .map((d) => (
-                        <button
-                          key={d.id}
-                          onClick={() => {
-                            setWhere(d.name)
-                            setShowWhere(false)
-                            router.push(`/transfers?to=${d.id}`)
-                          }}
-                          style={{
-                            display: 'flex', alignItems: 'center', gap: 10,
-                            width: '100%', padding: '10px 16px',
-                            background: 'none', border: 'none', cursor: 'pointer',
-                            textAlign: 'left', transition: 'background 0.1s ease', outlineOffset: -2,
-                            fontFamily: 'var(--font-dm-sans)',
-                          }}
-                          onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--surface)' }}
-                          onMouseLeave={(e) => { e.currentTarget.style.background = 'none' }}
-                        >
-                          <div style={{
-                            width: 34, height: 34, borderRadius: 'var(--r-sm)',
-                            background: 'var(--gold-dim)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            flexShrink: 0,
-                          }}>
-                            <Car size={15} color="var(--gold-text)" />
-                          </div>
-                          <div>
-                            <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{d.name}</p>
-                            <p style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 1 }}>{t('Airport transfer from')} {d.airport} · {d.parish}</p>
-                          </div>
-                        </button>
-                      ))}
-                  </>
-                )}
-                <p style={{
-                  fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-                  letterSpacing: '0.06em', color: 'var(--text-tertiary)',
-                  fontFamily: 'var(--font-dm-sans)', padding: '8px 16px 6px',
-                }}>
-                  {!where ? t('Popular destinations') : tourHits.length ? t('Tours') : t('Results')}
-                </p>
-                {(where ? destinations : cityPlaces)
-                  .filter((d) => !where || d.name.toLowerCase().includes(where.toLowerCase()) || d.parish.toLowerCase().includes(where.toLowerCase()))
-                  .map((d) => (
-                    <button
-                      key={`${d.name}|${d.parish}`}
-                      onClick={() => {
-                        setWhere(d.name)
-                        setShowWhere(false)
-                      }}
-                      style={{
-                        display: 'flex', alignItems: 'center', gap: 10,
-                        width: '100%', padding: '10px 16px',
-                        background: 'none', border: 'none', cursor: 'pointer',
-                        textAlign: 'left', transition: 'background 0.1s ease', outlineOffset: -2,
-                        fontFamily: 'var(--font-dm-sans)',
-                      }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--surface)' }}
-                      onMouseLeave={(e) => { e.currentTarget.style.background = 'none' }}
-                    >
-                      <div style={{
-                        width: 34, height: 34, borderRadius: 'var(--r-sm)',
-                        background: 'var(--surface)',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        flexShrink: 0,
-                      }}>
-                        <MapPin size={15} color="var(--text-tertiary)" />
-                      </div>
-                      <div>
-                        <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{d.name}</p>
-                        <p style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 1 }}>{d.parish}, Dominican Republic</p>
-                      </div>
-                    </button>
-                  ))}
-                {/* Rows draw the focus ring inside themselves (outlineOffset -2):
-                    this list scrolls, and a ring outside the row lost its sides. */}
-                {tourHits.map((exp) => (
-                  <button
-                    key={exp.id}
-                    onClick={() => {
-                      setShowWhere(false)
-                      router.push(`/experience/${slugify(exp.title)}`)
-                    }}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 10,
-                      width: '100%', padding: '10px 16px',
-                      background: 'none', border: 'none', cursor: 'pointer',
-                      textAlign: 'left', transition: 'background 0.1s ease', outlineOffset: -2,
-                      fontFamily: 'var(--font-dm-sans)',
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--surface)' }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = 'none' }}
-                  >
-                    <div style={{
-                      width: 34, height: 34, borderRadius: 'var(--r-sm)',
-                      background: 'var(--surface)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      flexShrink: 0,
-                    }}>
-                      <Compass size={15} color="var(--text-tertiary)" />
-                    </div>
-                    <div>
-                      <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>{exp.title}</p>
-                      <p style={{ fontSize: 12, color: 'var(--text-tertiary)', marginTop: 1 }}>{t('Tour')} · {placeLabel(exp)}</p>
-                    </div>
-                  </button>
-                ))}
-                {where && !whereMatchesPlace && tourHits.length === 0 && (
-                  <p style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-tertiary)', fontFamily: 'var(--font-dm-sans)' }}>
-                    {t('No destinations found')}
-                  </p>
-                )}
+                <HeaderSearchResults
+                  hits={hits}
+                  onPlace={(name) => { setWhere(name); setShowWhere(false) }}
+                  onGo={(href, typed) => {
+                    if (typed !== undefined) setWhere(typed)
+                    setShowWhere(false)
+                    router.push(href)
+                  }}
+                />
               </div>
             )}
           </div>
 
-          {/* Who */}
+          {/* Who: a button like any other (it was a div only a mouse could open), and what it says now counts (lib/party). */}
           <div
             data-dropdown="who"
-            onClick={() => setShowGuests(!showGuests)}
-            style={{
-              flex: 0.8, padding: '0 14px', cursor: 'pointer',
-              height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center',
-              position: 'relative',
+            onKeyDown={(e) => {
+              if (e.key !== 'Escape' || !showGuests) return
+              setShowGuests(false)
+              guestsBtnRef.current?.focus()
             }}
+            style={{ flex: 0.8, height: '100%', position: 'relative' }}
           >
-            <span style={{
-              fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-              letterSpacing: '0.08em', color: 'var(--text-tertiary)',
-              fontFamily: 'var(--font-dm-sans)', lineHeight: 1, marginBottom: 1,
-            }}>
-              {t('Who')}
-            </span>
-            <span style={{
-              fontSize: 13, fontFamily: 'var(--font-dm-sans)', fontWeight: 500,
-              color: guests > 0 ? 'var(--text-primary)' : 'var(--text-tertiary)',
-            }}>
-              {guests > 0 ? `${guests} ${t('Guests')}` : t('Guests')}
-            </span>
+            <button
+              ref={guestsBtnRef}
+              type="button"
+              onClick={() => setShowGuests(!showGuests)}
+              aria-expanded={showGuests}
+              aria-controls={guestsId}
+              style={{
+                width: '100%', height: '100%', padding: '0 14px', cursor: 'pointer',
+                display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start',
+                background: 'none', border: 'none', borderRadius: 8, outlineOffset: -4, textAlign: 'left',
+              }}
+            >
+              <span style={{
+                fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
+                letterSpacing: '0.08em', color: 'var(--text-tertiary)',
+                fontFamily: 'var(--font-dm-sans)', lineHeight: 1, marginBottom: 1,
+              }}>
+                {t('Who')}
+              </span>
+              <span style={{
+                fontSize: 13, fontFamily: 'var(--font-dm-sans)', fontWeight: 500,
+                color: guests > 0 ? 'var(--text-primary)' : 'var(--text-tertiary)',
+              }}>
+                {guests > 0 ? `${guests} ${t(guests === 1 ? 'guest' : 'guests')}` : t('Guests')}
+              </span>
+            </button>
 
             {/* Guest dropdown */}
-            {showGuests && (
-              <div
-                onClick={(e) => e.stopPropagation()}
-                style={{
-                  position: 'absolute', top: '100%', right: 0, marginTop: 8,
-                  background: '#fff', borderRadius: 'var(--r-lg)',
-                  border: '1px solid var(--border)',
-                  boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
-                  padding: '16px 20px', minWidth: 200,
-                  zIndex: 10,
-                }}
-              >
-                <p style={{ fontSize: 13, fontWeight: 600, fontFamily: 'var(--font-dm-sans)', marginBottom: 12 }}>
-                  Guests
-                </p>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 14, fontFamily: 'var(--font-dm-sans)', color: 'var(--text-secondary)' }}>
-                    Adults
+            <div
+              id={guestsId}
+              role="group"
+              aria-label={t('Guests')}
+              hidden={!showGuests}
+              style={{
+                position: 'absolute', top: '100%', right: 0, marginTop: 8,
+                background: '#fff', borderRadius: 'var(--r-lg)',
+                border: '1px solid var(--border)',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.12)',
+                padding: '16px 20px', width: 264,
+                zIndex: 10,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{ fontSize: 15, fontWeight: 600, fontFamily: 'var(--font-dm-sans)', color: 'var(--text-primary)' }}>
+                  {t('Guests')}
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="nav-step"
+                    onClick={() => { if (guests > minGuests) setGuests(guests - 1) }}
+                    aria-disabled={guests <= minGuests || undefined}
+                    aria-label={t('Fewer guests')}
+                  >−</button>
+                  <span aria-live="polite" style={{
+                    width: 36, textAlign: 'center',
+                    fontSize: 15, fontWeight: 600, fontFamily: 'var(--font-dm-sans)',
+                    fontVariantNumeric: 'tabular-nums',
+                  }}>
+                    {guests}
                   </span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 0 }}>
-                    <button
-                      onClick={() => setGuests(Math.max(0, guests - 1))}
-                      style={{
-                        width: 32, height: 32, borderRadius: '50%',
-                        border: '1px solid var(--border)', background: '#fff',
-                        cursor: 'pointer', fontSize: 16,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        color: guests === 0 ? 'var(--text-tertiary)' : 'var(--text-primary)',
-                      }}
-                    >−</button>
-                    <span style={{
-                      width: 36, textAlign: 'center',
-                      fontSize: 15, fontWeight: 600, fontFamily: 'var(--font-dm-sans)',
-                    }}>
-                      {guests}
-                    </span>
-                    <button
-                      onClick={() => setGuests(Math.min(12, guests + 1))}
-                      style={{
-                        width: 32, height: 32, borderRadius: '50%',
-                        border: '1px solid var(--border)', background: '#fff',
-                        cursor: 'pointer', fontSize: 16,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        color: 'var(--text-primary)',
-                      }}
-                    >+</button>
-                  </div>
+                  <button
+                    type="button"
+                    className="nav-step"
+                    onClick={() => { if (guests < PARTY_MAX) setGuests(guests + 1) }}
+                    aria-disabled={guests >= PARTY_MAX || undefined}
+                    aria-label={t('More guests')}
+                  >+</button>
                 </div>
               </div>
-            )}
+              <p style={{ margin: '10px 0 0', fontSize: 13, lineHeight: 1.45, color: 'var(--text-tertiary)', fontFamily: 'var(--font-dm-sans)' }}>
+                {t('We price your trip for this many.')}
+              </p>
+            </div>
           </div>
 
           {/* Search button */}
           <button
-            onClick={() => router.push(`/explore?q=${encodeURIComponent(where)}`)}
-            aria-label="Search"
+            onClick={() => { setShowWhere(false); router.push(headerSearchHref(where)) }}
+            aria-label={t('Search')}
             className="nav-search-btn"
             style={{
               width: 44, height: 44, borderRadius: '50%',
@@ -909,7 +802,7 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
         }}>
           {/* A label, so a tap anywhere on the 44px pill focuses the 24px
               input inside it. */}
-          <label style={{
+          <label className="nav-sheet-pill" style={{
             flex: 1, display: 'flex', alignItems: 'center', gap: 10,
             height: 44, borderRadius: 9999, padding: '0 16px', cursor: 'text',
             border: '1px solid var(--border-strong)', background: 'var(--surface)',
@@ -925,7 +818,7 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   setShowSearch(false)
-                  router.push(`/explore?q=${encodeURIComponent(where)}`)
+                  router.push(headerSearchHref(where))
                 }
               }}
               placeholder={t('Where to?')}
@@ -953,127 +846,27 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
         </div>
 
         <div style={{ flex: 1, overflowY: 'auto', padding: '8px 0 16px' }}>
-          {where && TRANSFER_DESTINATIONS.some((d) => d.name.toLowerCase().includes(where.toLowerCase())) && (
-            <>
-              <p style={{
-                fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-                letterSpacing: '0.06em', color: 'var(--text-tertiary)',
-                fontFamily: 'var(--font-dm-sans)', padding: '10px 20px 6px',
-              }}>
-                {t('Resorts · airport transfers')}
-              </p>
-              {TRANSFER_DESTINATIONS
-                .filter((d) => d.name.toLowerCase().includes(where.toLowerCase()))
-                .slice(0, 5)
-                .map((d) => (
-                  <button
-                    key={d.id}
-                    onClick={() => {
-                      setShowSearch(false)
-                      setWhere(d.name)
-                      router.push(`/transfers?to=${d.id}`)
-                    }}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 12,
-                      width: '100%', minHeight: 56, padding: '8px 20px',
-                      background: 'none', border: 'none', cursor: 'pointer',
-                      textAlign: 'left', fontFamily: 'var(--font-dm-sans)', outlineOffset: -2,
-                    }}
-                  >
-                    <span style={{
-                      width: 40, height: 40, borderRadius: 'var(--r-sm)',
-                      background: 'var(--gold-dim)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      flexShrink: 0,
-                    }}>
-                      <Car size={16} color="var(--gold-text)" />
-                    </span>
-                    <span>
-                      <span style={{ display: 'block', fontSize: 15, fontWeight: 600, color: 'var(--text-primary)' }}>{d.name}</span>
-                      <span style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', marginTop: 1 }}>{t('Airport transfer from')} {d.airport} · {d.parish}</span>
-                    </span>
-                  </button>
-                ))}
-            </>
-          )}
-          <p style={{
-            fontSize: 12, fontWeight: 600, textTransform: 'uppercase',
-            letterSpacing: '0.06em', color: 'var(--text-tertiary)',
-            fontFamily: 'var(--font-dm-sans)', padding: '10px 20px 6px',
-          }}>
-            {!where ? t('Popular destinations') : tourHits.length ? t('Tours') : t('Results')}
-          </p>
-          {(where ? destinations : cityPlaces)
-            .filter((d) => !where || d.name.toLowerCase().includes(where.toLowerCase()) || d.parish.toLowerCase().includes(where.toLowerCase()))
-            .map((d) => (
-              <button
-                key={`${d.name}|${d.parish}`}
-                onClick={() => {
-                  setShowSearch(false)
-                  setWhere(d.name)
-                  router.push(`/explore?q=${encodeURIComponent(d.name)}`)
-                }}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 12,
-                  width: '100%', minHeight: 56, padding: '8px 20px',
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  textAlign: 'left', fontFamily: 'var(--font-dm-sans)', outlineOffset: -2,
-                }}
-              >
-                <span style={{
-                  width: 40, height: 40, borderRadius: 'var(--r-sm)',
-                  background: 'var(--surface)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  flexShrink: 0,
-                }}>
-                  <MapPin size={16} color="var(--text-tertiary)" />
-                </span>
-                <span>
-                  <span style={{ display: 'block', fontSize: 15, fontWeight: 600, color: 'var(--text-primary)' }}>{d.name}</span>
-                  <span style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', marginTop: 1 }}>{d.parish}, Dominican Republic</span>
-                </span>
-              </button>
-            ))}
-          {tourHits.map((exp) => (
-            <button
-              key={exp.id}
-              onClick={() => {
-                setShowSearch(false)
-                router.push(`/experience/${slugify(exp.title)}`)
-              }}
-              style={{
-                display: 'flex', alignItems: 'center', gap: 12,
-                width: '100%', minHeight: 56, padding: '8px 20px',
-                background: 'none', border: 'none', cursor: 'pointer',
-                textAlign: 'left', fontFamily: 'var(--font-dm-sans)', outlineOffset: -2,
-              }}
-            >
-              <span style={{
-                width: 40, height: 40, borderRadius: 'var(--r-sm)',
-                background: 'var(--surface)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0,
-              }}>
-                <Compass size={16} color="var(--text-tertiary)" />
-              </span>
-              <span>
-                <span style={{ display: 'block', fontSize: 15, fontWeight: 600, color: 'var(--text-primary)' }}>{exp.title}</span>
-                <span style={{ display: 'block', fontSize: 13, color: 'var(--text-tertiary)', marginTop: 1 }}>{t('Tour')} · {placeLabel(exp)}</span>
-              </span>
-            </button>
-          ))}
-          {where && !whereMatchesPlace && tourHits.length === 0 && !TRANSFER_DESTINATIONS.some((d) => d.name.toLowerCase().includes(where.toLowerCase())) && (
-            <p style={{ padding: '14px 20px', fontSize: 14, color: 'var(--text-tertiary)', fontFamily: 'var(--font-dm-sans)' }}>
-              {t('No destinations found')}
-            </p>
-          )}
+          <HeaderSearchResults
+            sheet
+            hits={hits}
+            onPlace={(name) => {
+              setShowSearch(false)
+              setWhere(name)
+              router.push(`/explore?q=${encodeURIComponent(name)}`)
+            }}
+            onGo={(href, typed) => {
+              setShowSearch(false)
+              if (typed !== undefined) setWhere(typed)
+              router.push(href)
+            }}
+          />
         </div>
 
         <div style={{ padding: '12px 16px calc(12px + env(safe-area-inset-bottom))', borderTop: '1px solid var(--border)' }}>
           <button
             onClick={() => {
               setShowSearch(false)
-              router.push(`/explore?q=${encodeURIComponent(where)}`)
+              router.push(headerSearchHref(where))
             }}
             style={{
               width: '100%', height: 48, borderRadius: 9999,
@@ -1158,7 +951,7 @@ export default function TopNav({ onCartClick }: { onCartClick?: () => void }) {
               fontSize: 16, fontWeight: 500, color: 'var(--text-primary)',
               fontFamily: 'var(--font-dm-sans)',
             }}>
-              {t('Currency')}
+              {t('Language and currency')}
             </span>
             <LanguageSwitcher dark={false} />
           </div>

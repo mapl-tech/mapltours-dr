@@ -45,7 +45,7 @@ export default function GiftCardReceipt({
       <Text style={s.heroLead}>
         We&rsquo;ve emailed a {fmtMoney(amount, currency)} gift card to{' '}
         {recipientName ? `${recipientName} at ` : ''}
-        <strong>{recipientEmail}</strong>. They can spend it on experiences and
+        <strong style={{ wordBreak: 'break-word' }}>{recipientEmail}</strong>. They can spend it on experiences and
         airport transfers, across as many bookings as it takes to use it up.
       </Text>
 
@@ -54,17 +54,17 @@ export default function GiftCardReceipt({
           <Text style={s.cardHeaderText}>Receipt</Text>
         </Section>
         <Section style={s.cardBody} className="mapl-pad">
-          <Row style={s.rowFlex}>
-            <Column><Text style={s.rowLabel}>Sent to</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{recipientEmail}</Text></Column>
+          <Row style={s.tableRow}>
+            <Column><Text style={{ ...s.rowLabel, whiteSpace: 'nowrap' }}>Sent to</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValueLong}>{recipientEmail}</Text></Column>
           </Row>
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Code</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{code}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{code}</Text></Column>
           </Row>
-          <Row style={s.totalRow}>
+          <Row style={s.totalTableRow}>
             <Column><Text style={s.totalLabel}>Paid</Text></Column>
-            <Column align="right"><Text style={s.totalValue}>{fmtMoney(amount, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(amount, currency)}</Text></Column>
           </Row>
         </Section>
       </Section>

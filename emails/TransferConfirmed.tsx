@@ -1,6 +1,7 @@
 import { AIRPORTS, rideAirport } from '../lib/airports'
 import { zoneLine } from '../lib/airport-transfers'
 import { TIME_ZONE } from '../lib/region'
+import { paymentSplit } from '../lib/payment-split'
 import { Heading, Text, Link, Section, Row, Column } from '@react-email/components'
 import { MaplLayout, maplStyles as s, siteUrl } from './_Layout'
 import { FACEBOOK_GROUP } from '../lib/facebook-group'
@@ -270,7 +271,7 @@ export default function TransferConfirmed(props: TransferConfirmedProps) {
                 )}
               </Text>
             </Column>
-            <Column align="right">
+            <Column align="right" style={s.valueCell}>
               <Text style={s.totalValue}>{fmtMoney(totalPaid, currency)}</Text>
             </Column>
           </Row>
@@ -298,7 +299,7 @@ export default function TransferConfirmed(props: TransferConfirmedProps) {
           </Section>
           <Section style={s.cardBody}>
             {customerLines.map((line, i) => (
-              <Text key={i} className="mapl-body" style={s.body}>
+              <Text key={i} className="mapl-body" style={{ ...s.body, wordBreak: 'break-word' }}>
                 {line}
               </Text>
             ))}
@@ -403,31 +404,6 @@ export default function TransferConfirmed(props: TransferConfirmedProps) {
   )
 }
 
-/**
- * The gift / card split of totalPaid. Every part is 0 unless a gift card
- * paid something. The card part is `cardCharged` when the caller knows it,
- * otherwise what the gift left over, rounded to the cent.
- *
- * `coveredByUs` is the gap checkout absorbs: a gift card that leaves less
- * than Stripe's 50-cent minimum settles the booking with no card charge, so
- * gift and card alone fall up to 49 cents short of the total, and without a
- * line of its own the parts would not add up. Only that sub-minimum gap is
- * shown; any larger gap is not something checkout produces, and the email
- * does not guess at it.
- */
-function paymentSplit(
-  totalPaid: number,
-  giftApplied: number | null | undefined,
-  cardCharged: number | null | undefined,
-): { giftPaid: number; cardPaid: number; coveredByUs: number } {
-  const giftPaid = giftApplied != null && giftApplied > 0 ? giftApplied : 0
-  if (giftPaid === 0) return { giftPaid: 0, cardPaid: 0, coveredByUs: 0 }
-  const card = cardCharged ?? totalPaid - giftPaid
-  const cardPaid = Math.max(0, Math.round(card * 100) / 100)
-  const gapCents = Math.round((totalPaid - giftPaid - cardPaid) * 100)
-  return { giftPaid, cardPaid, coveredByUs: gapCents > 0 && gapCents < 50 ? gapCents / 100 : 0 }
-}
-
 function BreakdownLine({ label, value, emphasis }: { label: string; value: string; emphasis?: 'emerald' }) {
   // A table row, not a flex div, so Outlook keeps label and amount on one line.
   return (
@@ -435,7 +411,7 @@ function BreakdownLine({ label, value, emphasis }: { label: string; value: strin
       <Column>
         <Text style={s.rowLabel}>{label}</Text>
       </Column>
-      <Column align="right">
+      <Column align="right" style={s.valueCell}>
         <Text style={emphasis === 'emerald' ? { ...s.rowValue, color: '#1d7a50', fontWeight: 600 } : s.rowValue}>{value}</Text>
       </Column>
     </Row>

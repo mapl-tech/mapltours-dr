@@ -5,6 +5,7 @@ import OperatorCancellationAlert from '../../emails/OperatorCancellationAlert'
 import RefundRequested from '../../emails/RefundRequested'
 import OperatorRefundApproval from '../../emails/OperatorRefundApproval'
 import RefundDeclined from '../../emails/RefundDeclined'
+import { earliestServiceStart } from '../../lib/booking-window'
 
 /**
  * Render smoke tests. Typechecking cannot catch a template that throws at
@@ -176,5 +177,43 @@ describe('approval-flow templates', () => {
     )
     expect(html).toContain('MAPL-DEC00002')
     expect(html).not.toContain('Why')
+  })
+})
+
+describe('the day a trip runs, in the refund emails (Dec 17 2026)', () => {
+  const base = {
+    bookingRef: 'MAPL-EVENING1', bookingId: 'b-1', customerName: 'Ada Lovelace', customerEmail: 'ada@example.com', customerPhone: null,
+    totalPaid: 61, refundAmount: 54.9, adminCharge: 6.1, currency: 'USD',
+  }
+  const words = async (el: Parameters<typeof render>[0]) => (await render(el, { plainText: true })).replace(/\s+/g, ' ')
+
+  test('an evening ride runs the day it runs: 9 PM on the 14th is not the 15th', async () => {
+    // Lands 9 PM on Sep 14, Dominican Republic time, which is 1 AM on the 15th in UTC.
+    const start = earliestServiceStart([{ date: '2026-09-14', arrival_at: '2026-09-14T21:00:00.000Z' }])!
+    expect(start.toISOString()).toBe('2026-09-15T01:00:00.000Z')
+    const text = await words(OperatorRefundApproval({
+      ...base, isTransfer: true, serviceStartsAt: start.toISOString(),
+      items: [{ title: 'Airport to Iberostar Waves Costa Dorada', destination: 'Iberostar Waves Costa Dorada', date: '2026-09-14', travelers: 2 }],
+    }))
+    expect(text).toContain('It runs Mon, Sep 14, 2026.')
+    expect(text).not.toContain('Sep 15')
+  })
+
+  test('a tour, whose start is taken as midnight, names its own day too', async () => {
+    const start = earliestServiceStart([{ date: '2026-09-14' }])!
+    const text = await words(OperatorRefundApproval({ ...base, serviceStartsAt: start.toISOString(), items: [ITEMS[0]] }))
+    expect(text.match(/Mon, Sep 14, 2026/g)).toHaveLength(2)
+    expect(text).not.toMatch(/Sep 1[35]/)
+  })
+
+  test('the traveler\'s receipt names the day booked, in any zone the server may run in', async () => {
+    const original = process.env.TZ
+    try {
+      for (const tz of ['UTC', 'America/New_York', 'Asia/Tokyo']) {
+        process.env.TZ = tz
+        const text = await words(BookingCancelled({ ...base, firstName: 'Ada', items: [ITEMS[0]] }))
+        expect(text, tz).toContain('Mon, Sep 14, 2026')
+      }
+    } finally { process.env.TZ = original }
   })
 })

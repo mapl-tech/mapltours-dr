@@ -64,7 +64,7 @@ export default memo(function MobileShort({
 }) {
   const isInCart = useCartStore((s) => s.isInCart)
   useCartStore((s) => s.items)
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
   const hydrated = useHydrated()
   const inCart = hydrated && isInCart(exp.id)
   // A day's tours have to be drivable between each other, so a tour on the
@@ -374,7 +374,7 @@ export default memo(function MobileShort({
                 <MapPin size={12} /> {exp.destination}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                <Clock size={12} /> {exp.duration}
+                <Clock size={12} /> {t(exp.duration)}
               </span>
               {exp.reviews > 0 ? (
                 <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -405,7 +405,7 @@ export default memo(function MobileShort({
                   }}>
                     {formatPrice(shown.amount)}
                   </span>
-                  <span style={{ fontSize: 14, fontWeight: 600, color: '#fff', fontFamily: 'var(--font-dm-sans)' }}>{priceUnitLabel(exp.pricing)}</span>
+                  <span style={{ fontSize: 14, fontWeight: 600, color: '#fff', fontFamily: 'var(--font-dm-sans)' }}>{unit(priceUnitLabel(exp.pricing))}</span>
                 </>
               )}
             </div>

@@ -1,4 +1,5 @@
 import { Heading, Text, Link, Section, Row, Column } from '@react-email/components'
+import { TIME_ZONE } from '../lib/region'
 import { MaplLayout, maplStyles as s, siteUrl } from './_Layout'
 
 export interface OperatorRefundApprovalProps {
@@ -12,7 +13,7 @@ export interface OperatorRefundApprovalProps {
   adminCharge: number
   currency: string
   isTransfer?: boolean
-  /** When the earliest experience or pickup runs, ISO. */
+  /** The instant the earliest experience or pickup begins (lib/booking-window earliestServiceStart), ISO. */
   serviceStartsAt?: string | null
   items: Array<{ title: string; destination: string; date: string; travelers: number }>
 }
@@ -21,12 +22,23 @@ function fmtMoney(n: number, currency: string): string {
   return `${currency === 'USD' ? '$' : `${currency} `}${Math.abs(n).toFixed(2)}`
 }
 
+/** A trip day (YYYY-MM-DD) read as that calendar day, whatever zone the server runs in. */
 function fmtDate(iso: string): string {
   try {
     return new Date(iso).toLocaleDateString('en-US', {
-      weekday: 'short', month: 'short', day: 'numeric', year: 'numeric',
+      weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
     })
   } catch { return iso }
+}
+
+/**
+ * The day the trip starts, from its real instant, in Dominican Republic time. Read as a calendar day until Dec 17 2026,
+ * a ride from 8 PM on ran "tomorrow" here while its own row below named the right day.
+ */
+function fmtStart(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: TIME_ZONE })
 }
 
 /**
@@ -52,9 +64,9 @@ export default function OperatorRefundApproval({
       </Heading>
       <Text style={s.heroLead}>
         {customerName} asked to cancel {bookingRef}. Nothing has been refunded
-        and the {isTransfer ? 'transfer' : 'trip'} is still live &mdash; approve or decline it in
+        and the {isTransfer ? 'transfer' : 'trip'} is still live. Approve or decline it in
         the admin dashboard.
-        {serviceStartsAt ? ` It runs ${fmtDate(serviceStartsAt)}.` : ''}
+        {serviceStartsAt ? ` It runs ${fmtStart(serviceStartsAt)}.` : ''}
       </Text>
 
       <Section style={s.ctaWrap}>
@@ -68,17 +80,17 @@ export default function OperatorRefundApproval({
           <Text style={s.cardHeaderText}>Requested refund</Text>
         </Section>
         <Section style={s.cardBody} className="mapl-pad">
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Paid</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(totalPaid, currency)}</Text></Column>
           </Row>
-          <Row style={s.rowFlex}>
+          <Row style={s.tableRow}>
             <Column><Text style={s.rowLabel}>Administration charge retained</Text></Column>
-            <Column align="right"><Text style={s.rowValue}>{fmtMoney(adminCharge, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{fmtMoney(adminCharge, currency)}</Text></Column>
           </Row>
-          <Row style={s.totalRow}>
+          <Row style={s.totalTableRow}>
             <Column><Text style={s.totalLabel}>Would refund</Text></Column>
-            <Column align="right"><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(refundAmount, currency)}</Text></Column>
           </Row>
         </Section>
       </Section>

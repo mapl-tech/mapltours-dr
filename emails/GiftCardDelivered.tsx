@@ -73,9 +73,9 @@ export default function GiftCardDelivered({
         </Section>
         <Section style={{ ...s.cardBodyLg, textAlign: 'center' as const }} className="mapl-pad">
           <Text style={{ ...s.codePill, fontSize: 22, letterSpacing: '0.12em' }}>{code}</Text>
-          <Row style={{ ...s.totalRow, marginTop: 18 }}>
+          <Row style={{ ...s.totalTableRow, marginTop: 18 }}>
             <Column><Text style={s.totalLabel}>Value</Text></Column>
-            <Column align="right"><Text style={s.totalValue}>{fmtMoney(amount, currency)}</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.totalValue}>{fmtMoney(amount, currency)}</Text></Column>
           </Row>
         </Section>
       </Section>
@@ -107,8 +107,7 @@ export default function GiftCardDelivered({
 
       <Text style={s.note}>
         You can spend it across more than one booking until the balance runs
-        out. Booking an experience needs a quick free account; airport
-        transfers don&rsquo;t.
+        out, and you don&rsquo;t need an account to book.
         {expiresAt ? ` Valid until ${fmtDate(expiresAt)}.` : ''} Keep this email.
         The code is the card.
       </Text>

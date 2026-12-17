@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { CITY_PLACES, POPULAR_CITIES, POPULARITY_SOURCE, SEARCH_PLACES, filledRooms } from '@/lib/popular-cities'
 import { TOUR_DESTINATIONS, experiences, singleExperiences } from '@/lib/experiences'
 import { filterExperiences } from '@/lib/explore-search'
+import { headerSearch } from '@/lib/header-search'
 import media from '@/lib/partner-media.json'
 
 const src = (p: string) => readFileSync(join(process.cwd(), p), 'utf8')
@@ -86,9 +87,10 @@ describe('Popular destinations: the city and the places its tours go, most popul
     const keys = SEARCH_PLACES.map((d) => `${d.name}|${d.parish}`)
     expect(new Set(keys).size).toBe(keys.length)
     for (const d of TOUR_DESTINATIONS) expect(keys, d.name).toContain(`${d.name}|${d.parish}`)
-    const nav = src('components/TopNav.tsx')
-    expect(nav.match(/\(where \? destinations : cityPlaces\)/g)).toHaveLength(2)
-    expect(nav).toContain('const destinations = SEARCH_PLACES')
+    // Both lists, the desktop's and the phone's, show what lib/header-search finds.
+    expect(headerSearch('').places).toEqual(CITY_PLACES)
+    for (const d of SEARCH_PLACES) expect(headerSearch(d.name).places, d.name).toContainEqual(d)
+    expect(src('components/TopNav.tsx')).toContain('const hits = useMemo(() => headerSearch(where), [where])')
   })
 })
 

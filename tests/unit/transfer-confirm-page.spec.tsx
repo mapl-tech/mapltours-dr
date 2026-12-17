@@ -1,7 +1,7 @@
 import { describe, test, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 
-const db = vi.hoisted(() => ({ item: {} as Record<string, unknown>, owner: true }))
+const db = vi.hoisted(() => ({ item: {} as Record<string, unknown>, owner: true, booking: {} as Record<string, unknown> }))
 
 // The page reads the booking and its items from Supabase. The gift-covered
 // path (`booking_id`, no PaymentIntent) needs no Stripe, so a fake client that
@@ -15,14 +15,20 @@ vi.mock('@/lib/supabase/service', () => ({
               data: {
                 id: '1a2b3c4d-0000-0000-0000-000000000000', first_name: 'Ada', subtotal: 100, booking_fee: 26,
                 coupon_code: null, coupon_discount: null, total_paid: 126, currency: 'usd',
-                paid_at: '2026-09-01T12:00:00Z', status: 'paid', booking_type: 'transfer',
-              },
+                paid_at: '2026-09-01T12:00:00Z', status: 'paid', booking_type: 'transfer', ...db.booking,
+              } as Record<string, unknown> | null,
             }
           // A Puerto Plata ride: its zone names the airport it meets (POP:maimon is Puerto Plata's).
           : { data: [{ hotel: 'Senator Puerto Plata Spa Resort', destination: 'Senator Puerto Plata Spa Resort', airport: 'POP', zone: 'POP:maimon', passengers: 2, price_per_person: 126, ...db.item }] }
       const chain: Record<string, unknown> = {}
       chain.select = () => chain
       chain.eq = () => chain
+      // The booking is found only in a status the page asks for.
+      chain.in = (col: string, wanted: unknown[]) => {
+        const row = result.data as Record<string, unknown> | null
+        if (table === 'bookings' && col === 'status' && !wanted.includes(row?.status)) result.data = null as never
+        return chain
+      }
       chain.maybeSingle = async () => result
       chain.then = (resolve: (v: unknown) => unknown) => resolve(result)
       return chain
@@ -47,9 +53,10 @@ import TransferConfirmPage from '../../app/transfers/confirm/page'
  * for a driver at arrivals.
  */
 
-const page = async (item: Record<string, unknown>, owner = true) => {
+const page = async (item: Record<string, unknown>, owner = true, booking: Record<string, unknown> = {}) => {
   db.item = item
   db.owner = owner
+  db.booking = booking
   const el = await TransferConfirmPage({
     searchParams: { booking_id: '1a2b3c4d-0000-0000-0000-000000000000' },
   })
@@ -71,6 +78,14 @@ describe('a one-way hotel to airport ride', () => {
     expect(text).not.toContain('Arrival · POP to hotel')
   })
 
+  test('the pickup is the stored wall clock; when it was paid is an instant, told in Dominican Republic time (Dec 17 2026)', async () => {
+    const text = await page(ride)
+    expect(text).toMatch(/Hotel pickup Sun, Sep 20, 2026, 2:30\s?PM Dominican Republic time/)
+    // Paid at 12:00 UTC, 8:00 AM there: read as a leg is read, it said "12:00 PM" with no zone.
+    expect(text).toMatch(/Tue, Sep 1, 2026, 8:00\s?AM Dominican Republic time/)
+    expect(text).not.toMatch(/12:00\s?PM/)
+  })
+
   test('tells the guest about the pickup, not about arrivals', async () => {
     const text = await page(ride)
     expect(text).toContain('Before you go')
@@ -79,6 +94,30 @@ describe('a one-way hotel to airport ride', () => {
     expect(text).toContain('Reach us any time')
     expect(text).toContain('Flexible cancellation within 48 hours of booking')
     for (const line of arrivalsCopy) expect(text, line).not.toContain(line)
+  })
+})
+
+describe('how it was paid, and after a refund (Dec 17 2026)', () => {
+  const ride = { trip_type: 'one_way', arrival_at: '2026-09-20T21:05:00+00:00', arrival_flight: 'VS0165' }
+
+  test('the gift card and the card each say their part, as in the email', async () => {
+    const text = await page(ride, true, { gift_card_amount: 100, stripe_payment_id: 'pi_1' })
+    expect(text).toMatch(/Total paid .*\$126\.00\s+Paid with gift card\s+\$100\.00\s+Paid by card\s+\$26\.00/)
+    expect(await page(ride)).not.toContain('Paid with gift card')
+    // A remainder too small to charge was ours, and the parts still add up.
+    const ours = await page(ride, true, { gift_card_amount: 125.6, stripe_payment_id: null })
+    expect(ours).toMatch(/Paid with gift card\s+\$125\.60\s+Covered by MAPL Tours Dominican Republic\s+\$0\.40/)
+    expect(ours).not.toContain('Paid by card')
+  })
+
+  test('a refunded ride never says a driver will be there, whoever opens the link', async () => {
+    for (const owner of [true, false]) {
+      const text = await page(ride, owner, { status: 'refunded' })
+      expect(text).toContain('This ride is cancelled.')
+      expect(text).toContain('MAPL-1A2B3C4D')
+      for (const no of ['driver will be there', 'is booked', 'Transfer confirmed', 'VS0165', 'Senator', 'Ada']) expect(text, no).not.toContain(no)
+      expect(text).toContain('Book another transfer')
+    }
   })
 })
 

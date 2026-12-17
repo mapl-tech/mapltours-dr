@@ -8,7 +8,7 @@ import { useI18n } from '@/lib/i18n'
 import type { PopularCity } from '@/lib/popular-cities'
 
 /** The photo's width at each layout (globals.css .dest-rail): the carousel's tile, then its share of the row (a third of it, or half while two places show). */
-const sizesFor = (n: number) => `(min-width: 1024px) ${Math.round(100 / Math.max(1, n)) + 1}vw, (min-width: 768px) 280px, 200px`
+const sizesFor = (n: number) => `(min-width: 1024px) ${Math.round(100 / Math.max(1, n)) + 1}vw, (min-width: 768px) 380px, 360px`
 
 /**
  * The home page's Popular destinations: the city and the places its tours go (lib/popular-cities), most popular first.

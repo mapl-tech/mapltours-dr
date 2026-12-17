@@ -1,4 +1,5 @@
 import { rideAirport } from '../lib/airports'
+import { zoneLine } from '../lib/airport-transfers'
 import { Heading, Text, Section, Row, Column } from '@react-email/components'
 import { MaplLayout, maplStyles as s } from './_Layout'
 
@@ -88,7 +89,7 @@ export default function TransferOperatorAlert({
         </Section>
         <Section style={s.cardBody}>
           <Text style={{ ...s.body, fontWeight: 600 }}>{customerName}</Text>
-          <Text style={s.body}>{customerEmail}</Text>
+          <Text style={{ ...s.body, wordBreak: 'break-word' }}>{customerEmail}</Text>
           {customerPhone && <Text style={s.body}>{customerPhone}</Text>}
           {customerCountry && <Text style={s.body}>{customerCountry}</Text>}
         </Section>
@@ -115,7 +116,7 @@ export default function TransferOperatorAlert({
                   {t.destination}
                 </Text>
                 <Text style={s.bodyMuted}>
-                  Zone {t.zone} ·{' '}
+                  {zoneLine(t.zone) || 'Airport transfer'} ·{' '}
                   {t.tripType === 'round_trip' ? 'Round-trip' : 'One-way'} ·{' '}
                   {t.passengers} pax
                 </Text>
@@ -172,18 +173,18 @@ export default function TransferOperatorAlert({
       {/* Total */}
       <Section style={s.card}>
         <Section style={s.cardBody}>
-          <div style={s.rowFlex}>
-            <Text style={s.rowLabel}>Payment captured via Stripe</Text>
-            <Text style={{ ...s.totalValue, fontSize: 18 }}>
-              {fmtMoney(totalPaid, currency)}
-            </Text>
-          </div>
+          <Row style={{ ...s.tableRow, margin: 0 }}>
+            <Column><Text style={s.rowLabel}>Total paid</Text></Column>
+            <Column align="right" style={s.valueCell}>
+              <Text style={{ ...s.totalValue, fontSize: 18 }}>{fmtMoney(totalPaid, currency)}</Text>
+            </Column>
+          </Row>
         </Section>
       </Section>
 
       <Text style={s.note}>
-        Booking reference {bookingRef}. Fires automatically on
-        payment_intent.succeeded, no reply needed on this email.
+        Booking reference {bookingRef}. Sent automatically once a ride is
+        paid for, so no reply is needed.
       </Text>
     </MaplLayout>
   )

@@ -34,11 +34,14 @@ describe('who hears about a booking', () => {
     delete process.env.TOUR_OPERATOR_EMAIL
     expect(tourOperatorEmail()).toBeNull()
     expect(operatorAlertRecipients(OPS, 'tour')).toEqual(['office@example.com'])
-    // The same for an allowlisted lone driver, which a ride alert would use in place of DRIVER_NOTIFY_EMAIL.
+  })
+
+  test('a ride with no ride inbox set goes to operations alone: who may open the driver portal is not an inbox', () => {
+    // As on a developer's machine and a Netlify preview, where a test ride must never reach the partner (Dec 17 2026).
     delete process.env.DRIVER_NOTIFY_EMAIL
     process.env.DRIVER_ALLOWED_EMAILS = 'driver@partner.example.com'
-    expect(operatorAlertRecipients(OPS, 'tour')).toEqual(['office@example.com'])
-    expect(operatorAlertRecipients(OPS, 'transfer')).toEqual(['office@example.com', 'driver@partner.example.com'])
+    expect(operatorAlertRecipients(OPS, 'transfer')).toEqual(['office@example.com'])
+    expect(operatorAlertRecipients(OPS, 'tour')).toEqual(['office@example.com', 'tours@partner.example.com'])
   })
 
   test('an alert about our own records (a digest across rides and tours) goes to operations alone', () => {

@@ -240,12 +240,16 @@ export const maplStyles = {
     lineHeight: 1.55,
     color: MUTED,
   } as React.CSSProperties,
-  /* Two-column key/value pair, used for breakdown rows. */
-  rowFlex: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
+  /* A label and its value on one line: a Row (a table), the value in a right-aligned Column. Never display: flex on it.
+     On a table that pulls both cells to the left ("Amount paid$108.00", in the refund and gift emails until Dec 17
+     2026), and Outlook ignores it anywhere. */
+  tableRow: {
+    width: '100%',
     margin: '0 0 8px',
+  } as React.CSSProperties,
+  /* The Column a value sits in: never flush against a label that fills the line. */
+  valueCell: {
+    paddingLeft: 12,
   } as React.CSSProperties,
   rowLabel: {
     margin: 0,
@@ -260,17 +264,19 @@ export const maplStyles = {
     color: INK,
     fontVariantNumeric: 'tabular-nums' as const,
   } as React.CSSProperties,
-  /* Total row, heavier weight, larger size. */
-  totalRow: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-    paddingTop: 14,
-    marginTop: 14,
-    borderTop: `1px solid ${BORDER_SOFT}`,
+  /* The same for an address or a place, which may be longer than a phone is wide: it breaks rather than widening the
+     email. Never for an amount, which must stay whole. */
+  rowValueLong: {
+    margin: 0,
+    fontFamily: SYSTEM_SANS(),
+    fontSize: 14,
+    lineHeight: 1.45,
+    color: INK,
+    wordBreak: 'break-word' as const,
   } as React.CSSProperties,
-  /* The same rule as a table row (Row), for clients that ignore flex. */
+  /* The total under them: the same kind of Row, with a rule above and a heavier label and figure. */
   totalTableRow: {
+    width: '100%',
     paddingTop: 14,
     marginTop: 14,
     borderTop: `1px solid ${BORDER_SOFT}`,

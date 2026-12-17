@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Leaf, Send, Check } from 'lucide-react'
+import { Send, Check } from 'lucide-react'
 import { SOCIALS } from '@/components/Socials'
 import { SITE_IMAGES, SITE_IMAGE_ALT, SITE_IMAGE_POSITION } from '@/lib/images'
 import { BRAND, COUNTRY } from '@/lib/region'
@@ -79,19 +79,9 @@ export default function ContactView() {
           {/* Left - Contact info */}
           <div style={{ flex: '1 1 300px' }}>
             <div style={{ marginBottom: 36 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                <div style={{
-                  width: 36, height: 36, borderRadius: 9,
-                  background: 'var(--surface)', display: 'flex',
-                  alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <Leaf size={18} color="var(--accent)" />
-                </div>
-                <div style={{ lineHeight: 1 }}>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 800, fontSize: 16, textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block' }}>MAPL Tours</span>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-tertiary)', display: 'block', marginTop: 1 }}>{COUNTRY}</span>
-                </div>
-              </div>
+              {/* The logo itself (Dec 17 2026): until then a leaf in a tile beside the name in plain type, a mark the brand does not have. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/mapl-logo.svg" alt={BRAND} width={101} height={53} style={{ height: 53, width: 'auto', display: 'block', marginBottom: 16 }} />
               <p style={{
                 fontSize: 15, color: 'var(--text-secondary)',
                 fontFamily: 'var(--font-dm-sans)', lineHeight: 1.65,

@@ -41,8 +41,11 @@ describe('destination lists keep one React key per entry', () => {
   })
 
   test('the search keys each destination by place and province', () => {
-    expect(src('components/TopNav.tsx')).not.toContain('key={d.name}')
-    expect(src('components/TopNav.tsx').match(/key=\{`\$\{d\.name\}\|\$\{d\.parish\}`\}/g)).toHaveLength(2)
+    // One list for the desktop and the phone since Dec 17 2026 (components/HeaderSearchResults).
+    const list = src('components/HeaderSearchResults.tsx')
+    expect(list).not.toContain('key={d.name}')
+    expect(list.match(/key=\{`\$\{d\.name\}\|\$\{d\.parish\}`\}/g)).toHaveLength(1)
+    expect(src('components/TopNav.tsx').match(/<HeaderSearchResults/g)).toHaveLength(2)
   })
 
   // Since Dec 6 2026 the home page's Popular destinations are the cities (lib/popular-cities, one per name, tested in

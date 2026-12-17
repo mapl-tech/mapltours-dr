@@ -82,7 +82,11 @@ interface CartStore {
    * shorten anyone's right to cancel.
    */
   pickupTime: string
-  addItem: (exp: Experience) => void
+  /**
+   * `party`: how many the guest said are travelling (lib/party, the header's "Who"), for a trip that has no tour yet.
+   * A trip that has one keeps its own party, whatever is passed.
+   */
+  addItem: (exp: Experience, party?: number | null) => void
   /**
    * Book this tour in place of the day in the cart. For a tour that cannot
    * join the day (more than MAX_TOUR_GAP_MIN from every tour in it, or no
@@ -248,7 +252,7 @@ export const useCartStore = create<CartStore>()(
       clearDroppedStops: () => set({ droppedStops: [] }),
       isStopAdded: (name) => get().stops.some((s) => s.name === name),
 
-      addItem: (exp: Experience) => {
+      addItem: (exp: Experience, party?: number | null) => {
         const { items } = get()
         if (items.some((i) => i.id === exp.id)) return
         // Not taking bookings (lib/tour-pause). No surface offers it; this is
@@ -289,7 +293,7 @@ export const useCartStore = create<CartStore>()(
         // dispatched for one person.
         const line = {
           ...exp,
-          travelers: kept[0]?.travelers ?? 1,
+          travelers: kept[0]?.travelers ?? Math.max(1, Math.min(12, Math.floor(party || 1))),
           date: kept[0]?.date || defaultDate(),
         }
         // A day's tours have to be drivable between (MAX_TOUR_GAP_MIN), and

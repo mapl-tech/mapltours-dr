@@ -1,5 +1,5 @@
 import { TIME_ZONE } from './region'
-import { MIN_PICKUP_LEAD_MIN } from './booking-window'
+import { MIN_PICKUP_LEAD_MIN, wallClockZ } from './booking-window'
 import { pickupLeadMinFor } from './airport-transfers'
 import { planTransferLegs, type TransferLegFields } from './transfer-legs'
 
@@ -77,6 +77,19 @@ export function calculatedPickup(flightAt: string, leadMin: number = MIN_PICKUP_
 
 /** A wall-clock time as the leg columns store it: the wall clock with a Z. */
 const stored = (wall: string): string => `${wall}:00.000Z`
+
+/**
+ * A leg's landing or pickup as the guest typed it ("2027-01-06T14:30", Dominican Republic wall clock), as the leg
+ * columns store it: that same wall clock with a Z, whatever zone the server runs in.
+ *
+ * The checkout wrote `new Date(v).toISOString()`, which reads the wall clock in the SERVER's zone. Netlify runs in UTC,
+ * where the two are the same to the millisecond, so every live booking was stored right; on a server in New York a
+ * 2:30 PM landing was stored, emailed and dispatched as 7:30 PM (found Dec 17 2026, booking through a local build).
+ * A value that names its own zone is read as it says, as before.
+ */
+export function storedLegTime(v: string): string {
+  return new Date(wallClockZ(v)).toISOString()
+}
 
 export interface DepartureFlightRecord {
   departure_flight_at: string

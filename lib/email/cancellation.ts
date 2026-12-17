@@ -256,8 +256,7 @@ export async function sendCancellationEmails(
         result.ops = 'sent'
         // The driver who runs the trip is told it is off, as he is told when it is booked (owner, Nov 27 2026:
         // "send it to Collin too", "make sure he is bcced not cced", and his copy without the money). The driver
-        // inbox is the one the new-booking alert reaches (operatorAlertRecipients: DRIVER_NOTIFY_EMAIL, or a lone
-        // allowlisted driver). The copy goes to the office with the driver in BCC, never To or CC, and without the
+        // inbox is the one the new-booking alert reaches (operatorAlertRecipients: DRIVER_NOTIFY_EMAIL). The copy goes to the office with the driver in BCC, never To or CC, and without the
         // Money section. Only after the office's alert went, so the office claim makes it once (and a Resend key);
         // it never throws and never changes what the office or the guest were sent.
         result.driver = 'skipped'

@@ -574,7 +574,7 @@ function RelatedCard({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.slug}`} style={{ display: 'block' }}>
       <div
-        className="photo-card"
+        className="photo-card photo-card--wide"
         style={{
           position: 'relative',
           aspectRatio: '4 / 3',
@@ -586,7 +586,8 @@ function RelatedCard({ post }: { post: BlogPost }) {
         <Image
           src={post.image}
           alt={post.title}
-          fill sizes="(max-width:900px) 100vw, 360px"
+          // The width the photo is drawn at: a 16:9 photo in a 4:3 frame is a third wider than the frame.
+          fill sizes="(max-width:900px) 134vw, 440px"
           style={{ objectFit: 'cover', objectPosition: post.imagePosition }}
         />
       </div>
@@ -747,6 +748,7 @@ export default function BlogPostPage({
               Dispatch by
             </div>
             <div
+              className="dot-row"
               style={{
                 fontFamily: 'var(--font-dm-sans)',
                 fontWeight: 700,
@@ -754,17 +756,16 @@ export default function BlogPostPage({
                 color: 'var(--text-primary)',
               }}
             >
-              {post.author.name}
+              <span>{post.author.name}</span>
               <span
                 style={{
                   fontStyle: 'italic',
                   fontWeight: 400,
                   color: 'var(--text-tertiary)',
-                  marginLeft: 8,
                   fontSize: 13,
                 }}
               >
-                · {post.author.role}
+                {post.author.role}
               </span>
             </div>
           </div>

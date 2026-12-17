@@ -51,6 +51,13 @@ describe('GiftCardDelivered', () => {
     expect(html.toLowerCase()).not.toContain('null')
   })
 
+  test('never says a guest must open an account to book: no checkout asks for one (Dec 17 2026)', async () => {
+    const card = { code: CODE, amount: 50, currency: 'USD', recipientName: null, senderName: null, message: null, expiresAt: null }
+    const text = (await render(GiftCardDelivered(card), { plainText: true })).replace(/\s+/g, ' ')
+    expect(text).toContain('you don’t need an account to book')
+    expect(text).not.toMatch(/needs a[^.]*account/)
+  })
+
   test('states the expiry date when the card has one', async () => {
     const html = await render(
       GiftCardDelivered({

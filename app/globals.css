@@ -8,9 +8,13 @@
    ═══════════════════════════════════════════ */
 
 :root {
-  /* Height of the fixed nav. Every page that clears the header offsets by
-     this, so the two can never drift apart. */
-  --nav-h: 72px;
+  /* Height of the fixed nav (components/TopNav: 56px at every width). Every page
+     that clears the header offsets by this, so the two can never drift apart.
+     They had: it stayed 72px on a desktop after the bar came down to 56, and a
+     16px strip of the page showed between the header and the first section of
+     the rides, area, checkout, gift card and contact pages (Dec 17 2026;
+     tests/unit/ui-walk-dec17.spec.ts holds the two together). */
+  --nav-h: 56px;
 
   /* Surfaces */
   --bg:             #FFFFFF;
@@ -155,7 +159,11 @@ body {
 }
 
 /* Fine film grain over the whole page, turns flat fills into "crafted"
-   surfaces. Non-interactive, low opacity, sits below modals via z-index. */
+   surfaces. Non-interactive, low opacity, sits below modals via z-index.
+   Never blended (mix-blend-mode): a blended layer fixed over the whole page
+   made Safari's engine (WebKit 26.4) leave parts of the page unpainted, the
+   whole gift card hero and a white square on every tour page on a phone
+   (found Dec 17 2026). At 3% it looks the same without. */
 body::after {
   content: '';
   position: fixed;
@@ -163,7 +171,6 @@ body::after {
   pointer-events: none;
   z-index: 1;
   opacity: var(--grain-opacity);
-  mix-blend-mode: multiply;
   background-size: 180px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -221,6 +228,50 @@ video {
           drop-shadow(0 0 14px rgba(126, 174, 250, 0.40))
           drop-shadow(0 0 40px rgba(126, 174, 250, 0.22))
           drop-shadow(0 0 90px rgba(255, 255, 255, 0.12));
+}
+
+/* The header search's list (components/HeaderSearchResults): the desktop's dropdown and the phone's sheet. */
+.hs-title {
+  margin: 0; padding: 8px 16px 6px; font-family: var(--font-dm-sans); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-tertiary);
+}
+.hs-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 16px;
+  border: 0; background: none; cursor: pointer; text-align: left; font-family: var(--font-dm-sans);
+  transition: background 0.1s ease;
+}
+/* The ring is drawn inside the row: this list scrolls, and a ring outside it lost its sides. */
+.hs-row:focus-visible { outline-offset: -4px; border-radius: 10px; }
+@media (hover: hover) { .hs-row:hover { background: var(--surface); } }
+.hs-tile {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text-tertiary);
+}
+@media (hover: hover) { .hs-row:hover .hs-tile { background: #fff; } }
+.hs-tile--ride { background: var(--gold-dim); color: var(--gold-text); }
+.hs-text { min-width: 0; }
+.hs-name { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text-primary); }
+.hs-sub { display: block; margin-top: 1px; font-size: 13px; line-height: 1.35; color: var(--text-tertiary); }
+.hs-none { margin: 0; padding: 10px 16px 6px; font-family: var(--font-dm-sans); font-size: 14px; color: var(--text-secondary); }
+.hs--sheet .hs-title { padding: 10px 20px 6px; }
+.hs--sheet .hs-row { gap: 12px; min-height: 56px; padding: 8px 20px; }
+.hs--sheet .hs-tile { width: 40px; height: 40px; }
+.hs--sheet .hs-name { font-size: 15px; }
+.hs--sheet .hs-none { padding: 14px 20px 8px; font-size: 15px; }
+/* The "Who" panel's two buttons. */
+.nav-step {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid #8A857C; background: #fff; color: var(--text-primary); font: 500 18px/1 var(--font-dm-sans);
+}
+.nav-step[aria-disabled='true'] { opacity: 0.4; cursor: default; }
+@media (hover: hover) { .nav-step:not([aria-disabled='true']):hover { background: var(--surface); } }
+/* The search fields have no edge of their own, so the pill around them shows the focus. A ring on the input itself cut
+   through the word "Where" above it on a desktop, and drew a box inside the pill on a phone (Dec 17 2026). Where a
+   browser has no :has(), the input keeps the site's own ring. */
+@supports selector(:has(*)) {
+  .nav-where-input:focus-visible, .nav-sheet-input:focus-visible { outline: none !important; }
+  .nav-search-wrap:has(.nav-where-input:focus-visible),
+  .nav-sheet-pill:has(.nav-sheet-input:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent) !important; }
 }
 
 /* Desktop search bar: flows between logo and actions on smaller desktops,
@@ -358,7 +409,8 @@ h5, h6 { letter-spacing: -0.01em; }
 .reel-meta-line { display: none; }
 /* Phone-only lines on the reel: the two included facts and the reason a
    spent button is spent (desktop says both in .reel-helper). */
-.reel-facts, .reel-blocked-reason { display: none; }
+/* Two classes: the facts are a .dot-row, whose own display comes later in this file. */
+.reel-facts.dot-row, .reel-blocked-reason { display: none; }
 /* Feedback for a tap caught before React attached (the inline script in
    app/experience/[slug]/page.tsx); the Reel's mount effect removes it. */
 .reel-cta--pressed { transform: scale(0.97); opacity: 0.85; }
@@ -497,7 +549,8 @@ h5, h6 { letter-spacing: -0.01em; }
      screens (and in the details sheet). */
   .reel-desc, .reel-chips, .reel-included, .reel-helper { display: none !important; }
   .reel-meta-line { display: flex; flex-wrap: wrap; }
-  .reel-facts, .reel-blocked-reason { display: block; }
+  .reel-facts.dot-row { display: flex; }
+  .reel-blocked-reason { display: block; }
   /* 320px phones: the rail's brand avatar rose into the close button. */
   @media (max-width: 359px) {
     .reel-right-rail { gap: 10px !important; }
@@ -926,6 +979,9 @@ h5, h6 { letter-spacing: -0.01em; }
     aspect-ratio: 9 / 16 !important;
     border-radius: var(--r-2xl) !important;
   }
+  /* The journal's photos are landscapes: they keep their 4:3 (Dec 17 2026). Cut to the tours' tall frame they showed a
+     narrow strip at half the screen's sharpness, and a guide's index ran to twenty-one screens. */
+  .photo-card--wide { aspect-ratio: 4 / 3 !important; }
 
   /* ── Trending, full-bleed stacked ── */
   .grid-trending {
@@ -1027,6 +1083,8 @@ h5, h6 { letter-spacing: -0.01em; }
     height: 44px !important;
     font-size: 14px !important;
   }
+  /* Beside a filled button it is the same height: at 44 next to 48 the pair sat crooked (Dec 17 2026). */
+  .btn-primary + .btn-outline { height: 48px !important; }
 
   /* ── Inputs, taller for fat fingers ── */
   .field-input {
@@ -1201,6 +1259,22 @@ h5, h6 { letter-spacing: -0.01em; }
   box-shadow: 0 0 0 3px rgba(0, 45, 98, 0.12);
 }
 .field-input::placeholder { color: var(--text-tertiary); }
+/* The same words in a field that is not a .field-input (the gift card form, the help search): they fell back to Tailwind's
+   grey, 2.5:1 on white. Placeholder text is text (WCAG 1.4.3). */
+.ph-read::placeholder { color: var(--text-tertiary); opacity: 1; }
+/* A drop-down drawn as the field it is: the site's own chevron, 16px from the edge like every other field's icon, and a
+   long choice ends in an ellipsis before it. The browser's own arrow sat against the border of the checkout's pickup
+   list, and the Partner page's list had no arrow at all (Dec 17 2026). background-color, never the shorthand, on a
+   field that carries this, or the chevron goes. */
+.field-select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 44px;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235E5C57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+.field-select:focus { background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235E5C57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
 
 /* The checkout code field: the typed code is uppercased, the placeholder is not
    (an uppercased placeholder reads as shouting), and the Apply button fills in
@@ -1239,12 +1313,26 @@ h5, h6 { letter-spacing: -0.01em; }
 *:focus-visible {
   outline: 2px solid var(--focus-ring) !important;
   outline-offset: 2px;
-  border-radius: 3px;
+  /* No radius here: an outline follows the control's own corners. This rule set
+     3px, and as it comes after the buttons' own rules it squared every pill,
+     field and round button off for as long as it held the focus (Dec 17 2026). */
   /* The ring must appear instantly: elements with `transition: all` were
      animating the outline in from `medium currentColor`, flashing an
      off-brand ring for ~200ms after keyboard focus. */
   transition-property: background, background-color, color, border-color,
     box-shadow, transform, filter, opacity !important;
+}
+
+/* A plain text link has no corners of its own, so its ring gets soft ones. :where() weighs nothing: any rule that
+   shapes a control wins over it. */
+:where(a, summary, [tabindex]):where(:focus-visible) { border-radius: 3px; }
+
+/* A field being filled in is not a field in error: its ring is the brand's navy (13:1 on white), as its own border
+   turns when it takes the focus. Red round every field a guest typed in read as a mistake, on the checkouts above all,
+   where the fields that ARE wrong are the red ones (Dec 17 2026). :where() keeps this at the weight of the rule above,
+   so the dark grounds below still win. */
+:where(input, select, textarea):where(:not([type='checkbox'], [type='radio'], [type='range'], [type='file'])):focus-visible {
+  outline-color: var(--accent) !important;
 }
 
 /* A heading that a dialog or a page moves focus to (tabindex -1, never a Tab stop, never pressed) carries no
@@ -1847,12 +1935,6 @@ img[alt="Devon House Patty & Ice Cream Tour"] {
   color: #6E6C67;
   opacity: 1;
 }
-/* The global gold focus ring measures 2.4:1 on this page's white surfaces;
-   login-scoped darker ring so keyboard focus is actually visible here. */
-.login-shell :focus-visible {
-  outline: 2px solid #8A6D1F !important;
-  outline-offset: 2px;
-}
 @media (max-width: 640px) {
   .login-back-label { display: none; }
   .login-back-btn {
@@ -2372,6 +2454,11 @@ img[alt="Devon House Patty & Ice Cream Tour"] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* A 320px phone: the button gives up some of its sides so the ride and its fare read whole beside it. */
+@media (max-width: 359px) {
+  .xfer-sticky-cta { padding-left: 14px !important; padding-right: 10px !important; gap: 8px !important; }
+  .xfer-sticky-cta .btn-primary { padding: 0 14px !important; }
 }
 /* Get out of the way while someone is filling in the quote. The bar is fixed
    to the bottom of the screen and sat over the Pickup and Drop-off fields and
@@ -2997,7 +3084,7 @@ a.pf-stat:hover { background: var(--surface); }
 
 /* Trip rows. The 120px fixed image rail ate a third of a 390px card and
    crushed the two-line transfer titles beside it. */
-.pf-trip { display: flex; flex-direction: column; }
+.pf-trip { display: flex; flex-direction: column; overflow: hidden; } /* the picture keeps the card's corners */
 .pf-trip-media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface); flex-shrink: 0; }
 .pf-trip-body { padding: 16px; min-width: 0; flex: 1; }
 
@@ -3206,7 +3293,9 @@ a.pf-stat:hover { background: var(--surface); }
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: 10px;
-  min-height: 52px;
+  min-height: 60px;
+  /* Room above and below a two-line name, which touched the rules between the rows. */
+  padding-block: 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .fare-row[hidden] { display: none; }
@@ -3239,6 +3328,8 @@ a.pf-stat:hover { background: var(--surface); }
   overflow: hidden;
   max-width: 100%;
 }
+/* "Apartamentos" is one word, 5px wider than its column on a 320px phone. */
+@media (max-width: 340px) { .fare-row-name { font-size: 13.5px; } }
 .fare-row-sub {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.55);
@@ -3323,7 +3414,6 @@ a.pf-stat:hover { background: var(--surface); }
   .fare-tabs::-webkit-scrollbar { display: none; }
   .fare-tab { flex: 0 0 auto; }
   .fare-rows { grid-template-columns: minmax(0, 1fr); }
-  .fare-row { min-height: 56px; }
   /* Eight hotels before "Show all" on a phone (twelve on wider screens). The
      "Other hotel or villa" row, last, is never folded away (Dec 11 2026). */
   .fare-panel:not(.is-all) .fare-row:nth-child(n + 9):not(.fare-row--other) { display: none; }
@@ -4232,7 +4322,7 @@ a.pf-stat:hover { background: var(--surface); }
 .clips-dark :focus-visible { outline-color: var(--gold-warm) !important; }
 /* The dialogs themselves take focus on open (so a screen reader starts in
    them); they are not controls, and a ring round the whole sheet is noise. */
-.clips-sheet:focus-visible { outline: none !important; box-shadow: none !important; }
+.clips-sheet:focus-visible, .comments-sheet:focus-visible { outline: none !important; box-shadow: none !important; }
 .clips-head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   padding: 16px 12px 12px 20px; border-bottom: 1px solid var(--border-on-dark); flex-shrink: 0;
@@ -6551,11 +6641,20 @@ h2.ref-progress-label:focus { outline: none; }
 .g-signin-status { margin: 8px 0 0; text-align: center; font-size: 14px; color: inherit; opacity: 0.85; }
 
 /* 20px above: the Change/See your price target is 44px tall (-12px margins), so it clears the 48px button above it by 8px instead of overlapping it. */
-.stay-line { margin: 20px 0 0; display: flex; align-items: center; flex-wrap: wrap; column-gap: 6px; font-family: var(--font-dm-sans); font-size: 13px; line-height: 1.4; }
+.stay-line { margin: 20px 0 0; font-family: var(--font-dm-sans); font-size: 13px; line-height: 1.4; }
+/* Short facts on one line with a dot between them (Dec 17 2026). Each dot is drawn in the gap before its item and cut
+   off by the row's left edge when the item starts a line, so no line begins or ends on a stray dot: a tour's pickup
+   line did on every phone, and the rides page's fare strip on a desktop. Drawn, not typed, so it is never read out. */
+.dot-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; clip-path: inset(-24px -24px -24px -4px); }
+.dot-row > * { position: relative; min-width: 0; }
+.dot-row > * + *::before {
+  content: ''; position: absolute; left: -9px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px;
+  border-radius: 50%; background: currentColor; opacity: 0.75; pointer-events: none;
+}
 /* inline-flex: the "Staying elsewhere?" link (one area, lib/stay-area onlyZone) is an <a>, whose min-height an inline box ignores. */
 .stay-line-btn {
   display: inline-flex; align-items: center;
-  min-height: 44px; margin: -12px 0; padding: 0 2px; border: 0; background: none; cursor: pointer;
+  min-height: 44px; margin: -12px 0; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px;
 }
 .stay-line-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
@@ -6965,6 +7064,8 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
 .town-bar-cta { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 9999px; background: var(--cta); color: var(--cta-ink); font-family: var(--font-dm-sans); font-size: 16px; font-weight: 600; text-decoration: none; }
 .town-bar-cta .ui-arrow { margin: 0; }
 .town-bar-cta:focus-visible { border-radius: 9999px; }
+/* A 320px phone: the button gives up some of its sides so the area and its fare read whole beside it. */
+@media (max-width: 359px) { .town-bar { gap: 8px; } .town-bar-cta { padding: 0 14px; font-size: 15px; } }
 @media (min-width: 900px) { .town-bar { display: none; } .town-price-others { display: none; } }
 @media (prefers-reduced-motion: reduce) { .town-bar, .town-bar[data-show] { transition: none; } }
 .town-proof { margin: 20px 0 0; max-width: 460px; padding: 12px 16px; border-left: 3px solid var(--cta); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--bg-warm); font-family: var(--font-dm-sans); }
@@ -7217,7 +7318,11 @@ html:has(.town-page) { scroll-padding-top: calc(var(--nav-h) + 16px); scroll-pad
   overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
   scrollbar-width: none;
 }
+/* .container's gutter at each step, so the first card stands under the heading (it stopped at 24px, and the cards hung
+   8px out on a desktop and 24px on a wide one). */
 @media (min-width: 768px) { .areas-track { padding-inline: 24px; scroll-padding-inline: 24px; } }
+@media (min-width: 1024px) { .areas-track { padding-inline: 32px; scroll-padding-inline: 32px; } }
+@media (min-width: 1536px) { .areas-track { padding-inline: 48px; scroll-padding-inline: 48px; } }
 .areas-track::-webkit-scrollbar { display: none; }
 .areas-track > li { flex: 0 0 auto; display: flex; scroll-snap-align: start; }
 /* The edge with more cards past it fades, so the row says it goes on; at each end that side is crisp again. */

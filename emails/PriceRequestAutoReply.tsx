@@ -1,4 +1,4 @@
-import { Heading, Section, Text } from '@react-email/components'
+import { Heading, Section, Text, Row, Column } from '@react-email/components'
 import { MaplLayout, maplStyles as s } from './_Layout'
 
 export interface PriceRequestAutoReplyProps {
@@ -35,19 +35,19 @@ export default function PriceRequestAutoReply({ hotel, tripType, passengers }: P
         </Section>
         <Section style={s.cardBody}>
           {hotel ? (
-            <Section style={s.rowFlex}>
-              <Text style={s.rowLabel}>Hotel or address</Text>
-              <Text style={s.rowValue}>{hotel}</Text>
-            </Section>
+            <Row style={s.tableRow}>
+              <Column><Text style={{ ...s.rowLabel, whiteSpace: 'nowrap' }}>Hotel or address</Text></Column>
+              <Column align="right" style={s.valueCell}><Text style={s.rowValueLong}>{hotel}</Text></Column>
+            </Row>
           ) : null}
-          <Section style={s.rowFlex}>
-            <Text style={s.rowLabel}>Trip</Text>
-            <Text style={s.rowValue}>{trip}</Text>
-          </Section>
-          <Section style={s.rowFlex}>
-            <Text style={s.rowLabel}>Passengers</Text>
-            <Text style={s.rowValue}>{passengers}</Text>
-          </Section>
+          <Row style={s.tableRow}>
+            <Column><Text style={s.rowLabel}>Trip</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{trip}</Text></Column>
+          </Row>
+          <Row style={s.tableRow}>
+            <Column><Text style={s.rowLabel}>Passengers</Text></Column>
+            <Column align="right" style={s.valueCell}><Text style={s.rowValue}>{passengers}</Text></Column>
+          </Row>
         </Section>
       </Section>
 

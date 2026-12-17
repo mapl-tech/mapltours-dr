@@ -52,6 +52,6 @@ describe('one main region per page', () => {
   test('the skip link still lands on it', () => {
     const shell = codeOf(path.join(ROOT, THE_ONE))
     expect(shell).toContain('href="#main-content"')
-    expect(shell).toMatch(/<main id="main-content">/)
+    expect(shell).toMatch(/<main id="main-content"[\s>]/)
   })
 })

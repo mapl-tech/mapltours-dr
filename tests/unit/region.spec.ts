@@ -94,6 +94,35 @@ describe('nothing types the clock again', () => {
     }
     expect(wrong).toEqual([])
   })
+
+  // A date printed with no zone comes out in whichever one the machine is in: until Dec 17 2026 both receipt pages told a
+  // guest who paid at 1:00 PM "5:00 PM" (the server's UTC), and four emails leaned on the server being in UTC.
+  // These few run in the guest's own browser and mean the guest's own day.
+  const GUESTS_OWN_DAY = [
+    'components/ProfileView.tsx', // "member since July 2026"
+    'components/TripTimeBar.tsx', // a local noon of the trip day, read back locally
+    'lib/mentions.ts', 'lib/supabase/hooks.ts', 'lib/tour-videos.ts', // when a comment or a clip was posted
+  ]
+  test('every date shipped code prints names its time zone, or is one of the guest\'s own days in their browser', () => {
+    const bare: string[] = []
+    for (const top of SHIPPED) {
+      for (const file of walk(path.join(ROOT, top))) {
+        if (!/\.(ts|tsx|mts|mjs|js)$/.test(file)) continue
+        const src = fs.readFileSync(file, 'utf8')
+        for (const m of Array.from(src.matchAll(/\.toLocale(Date|Time)?String\(|Intl\.DateTimeFormat\(/g))) {
+          let end = m.index! + m[0].length
+          for (let depth = 1; depth > 0 && end < src.length; end++) depth += src[end] === '(' ? 1 : src[end] === ')' ? -1 : 0
+          const call = src.slice(m.index!, end)
+          if (/timeZone|WALL_CLOCK/.test(call)) continue
+          if (src.startsWith('.resolvedOptions', end)) continue // asks which zone the browser is in; prints nothing
+          // A plain toLocaleString with no date option is a number ("1,200").
+          if (m[1] === undefined && m[0].startsWith('.toLocale') && !/\b(weekday|month|day|hour|year|dateStyle|timeStyle)\b/.test(call)) continue
+          bare.push(path.relative(ROOT, file))
+        }
+      }
+    }
+    expect(Array.from(new Set(bare)).sort()).toEqual([...GUESTS_OWN_DAY].sort())
+  })
 })
 
 describe("never MAPL Tours Jamaica's accounts", () => {

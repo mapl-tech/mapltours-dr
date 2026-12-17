@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, Award, CalendarDays, Leaf, MapPin, Users } from 'lucide-react'
+import { ArrowLeft, Award, CalendarDays, MapPin, ShoppingBag, Users } from 'lucide-react'
 import { useCartStore, DAILY_HOUR_LIMIT } from '@/lib/cart'
 import { DAY_LIMIT_MIN, formatDayTime } from '@/lib/day-hours'
 import { couponDiscountCents } from '@/lib/coupons'
@@ -28,6 +28,11 @@ import TripTimeBar from '@/components/TripTimeBar'
 import DayFlow from '@/components/DayFlow'
 import DeferredPaymentPanel, { type IntentResult } from './DeferredPaymentPanel'
 import { createIntentSession, type PostOutcome, type SendOptions } from './intent-session'
+import PaidAlready from './PaidAlready'
+import { useAuth } from '@/lib/supabase/auth-context'
+import { withAccountDetails } from '@/lib/account-details'
+import { useFreshAfterPaying } from './useFreshAfterPaying'
+import { awaitPayment, awaitedPayment, paymentHeard } from '@/lib/unsettled-payment'
 import AskFirst from '@/components/AskFirst'
 import { Card, SectionTitle, TextField, SelectField, Stepper, Disclosure, Reassurance, LinkButton, focusFirstError } from './fields'
 import { useHydrated } from './useHydrated'
@@ -103,6 +108,14 @@ export default function OnePageCheckout() {
   const { t, formatUsd } = useI18n()
 
   const [form, setForm] = useState<Form>(EMPTY_FORM)
+  // A signed-in guest's own email and name, once, into fields still empty (lib/account-details).
+  const { user } = useAuth()
+  const accountRead = useRef(false)
+  useEffect(() => {
+    if (!user || accountRead.current) return
+    accountRead.current = true
+    setForm((f) => withAccountDetails(f, user))
+  }, [user])
   const [errors, setErrors] = useState<FieldErrors>({})
   const [waiver, setWaiver] = useState(false)
   const [announcement, setAnnouncement] = useState('')
@@ -377,7 +390,9 @@ export default function OnePageCheckout() {
   // What this page has been issued so far: the intent to reuse, the request
   // on the wire, and the booking a POST for a changed order must supersede
   // (see intent-session.ts).
-  const [session] = useState(() => createIntentSession<IntentResult>())
+  const [session] = useState(() => createIntentSession<IntentResult>(awaitedPayment('tour')))
+  // The confirmation of a payment this tab never heard about, once the server says it went through.
+  const [paidUrl, setPaidUrl] = useState<string | null>(null)
   const pricingKey = pricingKeyOf(body)
   useEffect(() => { setServerGift(null); setServerCoupon(null); setServerDue(null); setServerError(null) }, [pricingKey])
   // The order on the page right now, readable from a request that is still
@@ -454,6 +469,21 @@ export default function OnePageCheckout() {
 
   const createIntent = useCallback((opts?: SendOptions) => send(body, opts), [send, body])
 
+  // Once per page load, and never once Pay has sent its own request: the
+  // booking is made by then, and a save landing just after the payment left
+  // an unpaid twin of a paid trip for the reminder emails to find.
+  const autoSaved = useRef(false)
+  /** The Pay tap's own request: from here the tab waits to hear how the payment ends (lib/unsettled-payment). */
+  const payIntent = useCallback(async (opts?: SendOptions): Promise<IntentResult> => {
+    autoSaved.current = true
+    const res = await createIntent(opts)
+    if ('clientSecret' in res) awaitPayment('tour', res.bookingId)
+    if ('navigate' in res) paymentHeard('tour')
+    return res
+  }, [createIntent])
+  const onPaid = useCallback(() => paymentHeard('tour'), [])
+  useFreshAfterPaying()
+
   // ── Save quietly, once, so an abandoned checkout is visible and can be
   //    recovered. Deliberately narrow:
   //
@@ -468,13 +498,15 @@ export default function OnePageCheckout() {
   //    · NEVER navigates. This request is unattended; moving the guest off a
   //      page they are still reading is not ours to do. ──
   const detailsComplete = hydrated && items.length > 0 && !pausedItem && !!pickup && !unsold && !!tripDate && (!minDate || tripDate >= minDate) && Object.keys(validateContact(form)).length === 0
-  const autoSaved = useRef(false)
   useEffect(() => {
     if (!detailsComplete || autoSaved.current || giftCard) return
     const timer = window.setTimeout(() => {
       if (autoSaved.current) return
       autoSaved.current = true
       void send(quietBody).then((res) => {
+        // This tab's earlier payment went through. Said here, before a card
+        // is typed a second time; the guest opens the confirmation themselves.
+        if ('navigate' in res) setPaidUrl(res.navigate)
         // A server refusal worth seeing before they reach for a card; a
         // network blip is not, and a reward conflict has its own notice.
         if ('error' in res && !res.shownOnPage && res.error !== PAYMENT_SERVICE_UNREACHABLE) setServerError(res.error)
@@ -780,14 +812,15 @@ export default function OnePageCheckout() {
             {/* ── 3. Payment ── */}
             <div ref={payCardRef}>
               <Card className="opc-pad opc-card-pay">
-                <SectionTitle step={3} title={t('Payment')} sub={pausedItem ? pausedCheckoutLine(pausedItem.title) : notSoldHere ? unsoldLine ?? '' : priceIsFrom ? 'Your total is set once you choose where we pick you up. Nothing is charged until you press the button below.' : amountCents >= 50 ? `${formatUsd(finalTotal)} today. Nothing is charged until you press the button below.` : 'Nothing to charge today.'} />
-                <DeferredPaymentPanel
+                <SectionTitle step={3} title={t('Payment')} sub={paidUrl ? 'Already paid.' : pausedItem ? pausedCheckoutLine(pausedItem.title) : notSoldHere ? unsoldLine ?? '' : priceIsFrom ? 'Your total is set once you choose where we pick you up. Nothing is charged until you press the button below.' : amountCents >= 50 ? `${formatUsd(finalTotal)} today. Nothing is charged until you press the button below.` : 'Nothing to charge today.'} />
+                {paidUrl ? <PaidAlready href={paidUrl} /> : <DeferredPaymentPanel
                   amountCents={amountCents}
                   returnUrl="/checkout/confirm"
                   // Until the pickup sets a price by area, the button names no amount.
                   payLabel={priceIsFrom ? 'Pay' : amountCents >= 50 ? `Pay ${formatUsd(finalTotal)}` : 'Complete booking'}
                   validate={validate}
-                  createIntent={createIntent}
+                  createIntent={payIntent}
+                  onPaid={onPaid}
                   registerPay={registerPay}
                   billing={{ name: contactName || undefined, email: form.email.trim() || undefined, phone: form.phone.trim() || undefined }}
                   purchaseMatch={{ email: form.email, phone: form.phone, firstName: form.firstName, lastName: form.lastName }}
@@ -815,7 +848,7 @@ export default function OnePageCheckout() {
                     </label>
                     {errors.waiver && <p id="opc-waiver-error" style={{ fontFamily: FONT, fontSize: 13, color: '#b00020', marginTop: 2, paddingLeft: 30 }}>{errors.waiver}</p>}
                   </div>
-                </DeferredPaymentPanel>
+                </DeferredPaymentPanel>}
               </Card>
             </div>
           </div>
@@ -901,10 +934,10 @@ function EmptyCart() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '60vh', padding: '48px 24px', textAlign: 'center' }}>
       <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
-        <Leaf size={24} color="var(--text-tertiary)" />
+        <ShoppingBag size={24} color="var(--text-tertiary)" />
       </div>
       <h2 style={{ fontSize: 20, fontFamily: FONT, fontWeight: 700, marginBottom: 8 }}>Nothing in your trip yet</h2>
-      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 300 }}>Pick a tour and it lands here, ready to book. 🇩🇴</p>
+      <p style={{ fontSize: 15, color: 'var(--text-tertiary)', fontFamily: FONT, marginBottom: 24, maxWidth: 300 }}>Pick a tour and it lands here, ready to book.{'\u00A0'}🇩🇴</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
         <Link href="/explore" className="btn-primary" style={{ height: 46, padding: '0 28px', fontSize: 15, display: 'inline-flex', alignItems: 'center' }}>Browse tours</Link>
         <Link href="/transfers" className="btn-outline" style={{ height: 46, padding: '0 24px', fontSize: 15, display: 'inline-flex', alignItems: 'center' }}>Book an airport transfer</Link>

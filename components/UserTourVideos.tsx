@@ -209,7 +209,7 @@ export default function UserTourVideos({ exp, startUpload, cta, onPlay, onClose 
    The price and the add, as the reel and the details sheet show them
    ───────────────────────────────────────────────────────────────────────── */
 function BuyRow({ exp, cta, onAdd }: { exp: Experience; cta: TourDetailsCta; onAdd: () => void }) {
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
   // Where the guest is staying (lib/stay-area): that area's own price, no "From".
   const zone = useStayZone()
   const shown = shownPrice(exp, zone)
@@ -223,7 +223,7 @@ function BuyRow({ exp, cta, onAdd }: { exp: Experience; cta: TourDetailsCta; onA
           <div className="clips-price">
             {shown.notSold && zone ? <b>{`${t('Not booked online from')} ${AREA_TOWN[zone]}`}</b> : <>
               <b>{isZonePriced(exp.pricing) && !shown.exact ? `${t('From')} ` : ''}{formatPrice(shown.amount)}</b>
-              <span>{priceUnitLabel(exp.pricing)}</span>
+              <span>{unit(priceUnitLabel(exp.pricing))}</span>
             </>}
           </div>
         )}

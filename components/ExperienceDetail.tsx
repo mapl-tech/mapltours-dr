@@ -11,7 +11,7 @@ import { useI18n } from '@/lib/i18n'
 import { useCartStore, DAILY_HOUR_LIMIT } from '@/lib/cart'
 import { orderFeed, closeTarget, swapReason } from '@/lib/reel-feed'
 import { addTourToTrip, type AddResult } from '@/lib/add-to-trip'
-import { shownPrice, AREA_TOWN, askPriceHref } from '@/lib/stay-area'
+import { shownPrice, AREA_TOWN, askPriceHref, onlyZone } from '@/lib/stay-area'
 import { useStayZone } from '@/lib/use-stay-zone'
 import StayLine from './StayLine'
 import { useSeenReels } from '@/lib/seen-reels'
@@ -19,7 +19,8 @@ import { useHydrated } from '@/lib/use-hydrated'
 import { useTourFit } from '@/lib/use-tour-fit'
 import { useCtaSwap } from '@/lib/use-cta-swap'
 import { isTourPaused } from '@/lib/tour-pause'
-import { factsOpenerLabel } from '@/lib/tour-facts'
+import { factsOpenerLabel, priceRuleLines } from '@/lib/tour-facts'
+import { useFocusTrap } from '@/lib/use-focus-trap'
 import Link from 'next/link'
 import Arrow from '@/components/ui/Arrow'
 import dynamic from 'next/dynamic'
@@ -87,10 +88,10 @@ function clipFact(text: string, limit = 26): string {
   const cut = text.indexOf(' ', limit)
   return cut === -1 ? text : text.slice(0, cut)
 }
-/** The first two included items on one line for the phone reel. */
-function reelFacts(included: string[] | undefined): string | null {
+/** The first two included items for the phone reel, each kept whole. */
+function reelFacts(included: string[] | undefined): string[] | null {
   if (!included || included.length === 0) return null
-  return included.slice(0, 2).map((i) => clipFact(i)).join(' · ')
+  return included.slice(0, 2).map((i) => clipFact(i))
 }
 
 /* ── Single Reel (Snapchat style) ── */
@@ -226,7 +227,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
   const isInCart = useCartStore((s) => s.isInCart)
   // Subscribed to items so the button follows the cart when it changes.
   useCartStore((s) => s.items)
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
   const { liked, likeCount, toggleLike } = useExperienceLike(exp.id, isActive)
   const hydrated = useHydrated()
   const inCart = hydrated && isInCart(exp.id)
@@ -365,7 +366,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
   const TitleTag = isActive ? 'h1' : 'h2'
   const facts = reelFacts(exp.included)
   // What the details dialog holds, and no more: "ages" and "what to bring" only where this tour has them.
-  const factsLabel = factsOpenerLabel(exp)
+  const factsLabel = t(factsOpenerLabel(exp))
   // The "What's included" lines: a button on every card, the <details> summary's two spans on the tour's own.
   const metaLineStyle: React.CSSProperties = {
     // Each fact keeps its icon and its words together, with space rather than
@@ -380,9 +381,9 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
         <MapPin size={13} aria-hidden /> {exp.destination}
       </span>
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}>
-        <Clock size={13} aria-hidden /> {exp.duration}
+        <Clock size={13} aria-hidden /> {t(exp.duration)}
       </span>
-      <span style={{ textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap' }}>What&apos;s included</span>
+      <span style={{ textDecoration: 'underline', textUnderlineOffset: 3, whiteSpace: 'nowrap' }}>{t("What's included")}</span>
     </>
   )
   // 44px tall with the old 10px bottom margin folded in, so the reel's overlay
@@ -1191,7 +1192,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
             <Send size={22} strokeWidth={1.8} />
           </span>
           <span style={{ fontSize: 12, fontWeight: 700, fontFamily: 'var(--font-dm-sans)', padding: '1px 8px', borderRadius: 9999, background: 'rgba(0,0,0,0.6)' }}>
-            Send
+            {t('Send')}
           </span>
         </button>
 
@@ -1246,7 +1247,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
             {isActive && <span className="reel-earn-bubble" aria-hidden="true">Earn 5%</span>}
           </span>
           <span style={{ fontSize: 12, fontWeight: 700, fontFamily: 'var(--font-dm-sans)', padding: '1px 8px', borderRadius: 9999, background: 'rgba(0,0,0,0.6)', whiteSpace: 'nowrap' }}>
-            {clipCount > 0 ? `${clipCount} ${clipCount === 1 ? 'clip' : 'clips'}` : 'Clips'}
+            {clipCount > 0 ? `${clipCount} ${clipCount === 1 ? 'clip' : 'clips'}` : t('Clips')}
           </span>
         </button>
 
@@ -1439,15 +1440,17 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
         )}
 
         {/* Phones: the two things the price covers that decide a purchase
-            (the ride and the entry), on one line under the meta line. The
-            full list stays a tap away in the details sheet. */}
+            (the pickup and the private vehicle), under the meta line. Both
+            read whole: on one line, held to it, the second ended "Private
+            air-co..." on every tour (Dec 17 2026), so it takes a second line
+            where the first is full (.dot-row). The full list stays a tap
+            away in the details sheet. */}
         {facts && !clip && (
-          <p className="reel-facts" style={{
+          <p className="reel-facts dot-row" style={{
             margin: '0 0 8px', fontSize: 13, lineHeight: '17px',
             color: 'var(--text-on-dark-2)', fontFamily: 'var(--font-dm-sans)',
-            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           }}>
-            {facts}
+            {facts.map((f) => <span key={f}>{t(f)}</span>)}
           </p>
         )}
 
@@ -1480,7 +1483,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
             fontSize: 13, fontWeight: 600, color: 'white',
             fontFamily: 'var(--font-dm-sans)',
           }}>
-            <Clock size={12} /> {exp.duration}
+            <Clock size={12} /> {t(exp.duration)}
           </span>
           <span style={{
             display: 'inline-flex', alignItems: 'center', gap: 4,
@@ -1579,7 +1582,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
             {/* "From" only while the price is not the guest's own (lib/stay-area). */}
             {!shown.exact && <span style={{ fontSize: 13, fontWeight: 500, color: '#fff', fontFamily: 'var(--font-dm-sans)' }}>{t('From')}</span>}
             <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 800, fontSize: 22, color: 'white', letterSpacing: '-0.02em' }}>{formatPrice(shown.amount)}</span>
-            <span style={{ fontSize: 14, fontWeight: 600, color: '#fff', fontFamily: 'var(--font-dm-sans)', whiteSpace: 'nowrap' }}>{priceUnitLabel(exp.pricing)}</span>
+            <span style={{ fontSize: 14, fontWeight: 600, color: '#fff', fontFamily: 'var(--font-dm-sans)', whiteSpace: 'nowrap' }}>{unit(priceUnitLabel(exp.pricing))}</span>
           </div>
           )}
           {/* Every state has a next step. In the trip it is checkout (a
@@ -1685,7 +1688,7 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
  * the full details one click away.
  */
 function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPausedInfo | null }) {
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
   const hydrated = useHydrated()
   const isInCart = useCartStore((s) => s.isInCart)
   useCartStore((s) => s.items)
@@ -1727,7 +1730,7 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
       </h2>
       <p style={{ fontSize: 14, color: '#cccccc', display: 'flex', gap: 14, flexWrap: 'wrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><MapPin size={14} aria-hidden /> {placeLabel(exp)}</span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Clock size={14} aria-hidden /> {exp.duration}</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Clock size={14} aria-hidden /> {t(exp.duration)}</span>
       </p>
       {/* Under 420px of panel (a 768px tablet gives it about 300) the
           price and the button stack, see .reel-panel in globals.css. */}
@@ -1744,7 +1747,7 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
           {!shown.exact && <span style={{ fontSize: 14, color: '#cccccc' }}>{t('From')}</span>}
           <span style={{ fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>{formatPrice(shown.amount)}</span>
-          <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap' }}>{priceUnitLabel(exp.pricing)}</span>
+          <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap' }}>{unit(priceUnitLabel(exp.pricing))}</span>
         </div>
         )}
         {notSold && zone ? (
@@ -1820,11 +1823,19 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
           {t('Full policy')}
         </a>
       </p>
+      {/* One area sells every tour (lib/stay-area onlyZone): a price list of one row said the price and the area above it
+          again, so only what they do not say is kept, how a group price grows past the party it covers. */}
       {isZonePriced(exp.pricing) && !offSale ? (
-        <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>{t('Price by where you stay')}</h3>
-          <ZonePriceList exp={exp} formatPrice={formatPrice} tone="dark" current={zone} />
-        </div>
+        onlyZone() ? (
+          priceRuleLines(exp).length ? (
+            <p style={{ marginTop: 10, fontSize: 13, lineHeight: 1.5, color: '#cccccc' }}>{priceRuleLines(exp).join(' ')}</p>
+          ) : null
+        ) : (
+          <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 4 }}>{t('Price by where you stay')}</h3>
+            <ZonePriceList exp={exp} formatPrice={formatPrice} tone="dark" current={zone} />
+          </div>
+        )
       ) : null}
       {exp.included?.length ? (
         <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
@@ -1832,7 +1843,8 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
             {exp.included.slice(0, 5).map((line) => (
               <li key={line} style={{ display: 'flex', gap: 8, fontSize: 14, lineHeight: 1.45, color: '#e8e6e1' }}>
-                <Check size={15} strokeWidth={2.5} color="var(--emerald)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden /> {line}
+                {/* The light accent, 7.6:1 on this navy: the success green it had measured under 2:1 and all but vanished. */}
+                <Check size={15} strokeWidth={2.5} color="var(--gold-warm)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden /> {line}
               </li>
             ))}
           </ul>
@@ -1886,6 +1898,20 @@ function MobileCommentsSheet({ comments, commentText, setCommentText, addComment
   const sheetRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [sheetHeight, setSheetHeight] = useState(60)
+  // A dialog like the tour's other sheets (Dec 17 2026): focus moves in, Tab stays inside, Escape closes it, and focus
+  // goes back to the Comments button. Until then nothing but a tap closed it. The sheet itself takes the focus, never
+  // the comment box, which would raise the phone's keyboard over the comments.
+  useFocusTrap(sheetRef, onClose)
+  // Phones only (hide-desktop): a window or a turned phone that grows past it would leave the page behind a sheet
+  // nobody can see, so it closes.
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 768px)')
+    const gone = () => { if (wide.matches) onClose() }
+    wide.addEventListener('change', gone)
+    return () => wide.removeEventListener('change', gone)
+    // Mount only: onClose is the parent's setter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Live visual viewport, tracks Safari's top URL bar and bottom chrome
   // as they show/hide during scroll, plus the on-screen keyboard. We size
@@ -1979,8 +2005,14 @@ function MobileCommentsSheet({ comments, commentText, setCommentText, addComment
       }} />
       <div
         ref={sheetRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`comments-title-${slug}`}
+        tabIndex={-1}
+        className="comments-sheet"
         style={{
           position: 'absolute', bottom: 0, left: 0, right: 0,
+          outline: 'none',
           height: `${sheetHeight}%`,
           background: 'var(--bg-dark-warm)',
           borderRadius: sheetHeight >= 100 ? 0 : '20px 20px 0 0',
@@ -2003,18 +2035,19 @@ function MobileCommentsSheet({ comments, commentText, setCommentText, addComment
         {/* Header */}
         <div style={{ padding: '0 20px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.06)', flexShrink: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <h2 style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 17, color: 'white' }}>Comments</h2>
+            <h2 id={`comments-title-${slug}`} style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 17, color: 'white' }}>Comments</h2>
             <span style={{ padding: '2px 8px', borderRadius: 9999, background: 'rgba(255,255,255,0.08)', fontSize: 12, fontWeight: 600, color: '#cccccc', fontFamily: 'var(--font-dm-sans)' }}>{comments.length}</span>
           </div>
+          {/* 44px, the phone's target size (32px until Dec 17 2026). */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             {sheetHeight < 100 && (
-              <button type="button" aria-label="Show all comments" onClick={() => setSheetHeight(100)} style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cccccc' }}><ChevronUp size={16} strokeWidth={2.5} aria-hidden /></button>
+              <button type="button" aria-label="Show all comments" onClick={() => setSheetHeight(100)} style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cccccc' }}><ChevronUp size={18} strokeWidth={2.5} aria-hidden /></button>
             )}
             {sheetHeight >= 100 && (
-              <button type="button" aria-label="Show fewer comments" onClick={() => setSheetHeight(60)} style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cccccc' }}><ChevronDown size={16} strokeWidth={2.5} aria-hidden /></button>
+              <button type="button" aria-label="Show fewer comments" onClick={() => setSheetHeight(60)} style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cccccc' }}><ChevronDown size={18} strokeWidth={2.5} aria-hidden /></button>
             )}
-            <button onClick={onClose} aria-label="Close comments" style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cccccc' }}>
-              <X size={16} />
+            <button type="button" onClick={onClose} aria-label="Close comments" style={{ width: 44, height: 44, borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#cccccc' }}>
+              <X size={18} aria-hidden />
             </button>
           </div>
         </div>
@@ -2132,8 +2165,8 @@ function MobileCommentsSheet({ comments, commentText, setCommentText, addComment
               }}
             />
             {commentText.trim() && (
-              <button onClick={submitAndBlur} aria-label="Post comment" style={{ width: 44, height: 44, flexShrink: 0, borderRadius: '50%', background: '#FFFC00', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Send size={15} color="#000" />
+              <button type="button" onClick={submitAndBlur} aria-label="Post comment" style={{ width: 44, height: 44, flexShrink: 0, borderRadius: '50%', background: 'white', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Send size={15} color="var(--accent)" aria-hidden />
               </button>
             )}
           </div>
@@ -3174,15 +3207,16 @@ export default function ExperienceDetail({ slug, about, paused }: {
             />
             {commentText.trim() && (
               <button
+                type="button"
                 onClick={addComment}
                 aria-label="Post comment"
                 style={{
                   width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
-                  background: '#FFFC00', border: 'none', cursor: 'pointer',
+                  background: 'white', border: 'none', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
-                <Send size={15} color="#000" />
+                <Send size={15} color="var(--accent)" aria-hidden />
               </button>
             )}
           </div>
@@ -3246,7 +3280,7 @@ export default function ExperienceDetail({ slug, about, paused }: {
                   ? `That's all ${feedExperiences.length}. Back to the first`
                   : next.clip
                     ? `Next: ${clipWord(next.clip)} ${next.clip.n} of ${next.clip.of}`
-                    : `Next: ${next.exp.title}`}
+                    : t('Next: {title}').replace('{title}', t(next.exp.title))}
               </span>
             </button>
           )

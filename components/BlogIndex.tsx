@@ -284,12 +284,13 @@ function FeaturedLead({ post }: { post: BlogCard }) {
           display: 'block',
           background: 'var(--surface)',
         }}
-        className="photo-card"
+        className="photo-card photo-card--wide"
       >
         <Image
           src={post.image}
           alt={post.title}
-          fill sizes="(max-width:900px) 100vw, 720px"
+          // The width the photo is drawn at: a 16:9 photo in a 4:3 frame is a third wider than the frame.
+          fill sizes="(max-width:900px) 134vw, 760px"
           priority
           style={{ objectFit: 'cover', objectPosition: post.imagePosition }}
         />
@@ -407,7 +408,7 @@ function PostCard({ post, size = 'md' }: { post: BlogCard; size?: 'md' | 'lg' })
     <article>
       <Link href={`/blog/${post.slug}`} style={{ display: 'block' }}>
         <div
-          className="photo-card"
+          className="photo-card photo-card--wide"
           style={{
             position: 'relative',
             aspectRatio: isLg ? '4 / 5' : '4 / 3',
@@ -420,7 +421,8 @@ function PostCard({ post, size = 'md' }: { post: BlogCard; size?: 'md' | 'lg' })
             src={post.image}
             alt={post.title}
             fill
-            sizes={isLg ? '(max-width:900px) 100vw, 520px' : '(max-width:900px) 100vw, 360px'}
+            // As drawn (above): 134% of a 4:3 frame's width, and 222% of the tall 4:5 one's on a wide screen.
+            sizes={isLg ? '(max-width:767px) 134vw, (max-width:900px) 222vw, 1112px' : '(max-width:900px) 134vw, 430px'}
             style={{ objectFit: 'cover', objectPosition: post.imagePosition }}
           />
         </div>
@@ -468,8 +470,10 @@ function PostCard({ post, size = 'md' }: { post: BlogCard; size?: 'md' | 'lg' })
             letterSpacing: '0.18em',
             color: 'var(--text-tertiary)',
           }}
+          className="dot-row"
         >
-          By {post.author.name} · {post.readTime} min
+          <span>By {post.author.name}</span>
+          <span style={{ whiteSpace: 'nowrap' }}>{`${post.readTime} min`}</span>
         </div>
       </Link>
     </article>

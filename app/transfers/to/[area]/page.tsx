@@ -321,7 +321,7 @@ export default function AreaTransferPage({ params }: { params: { area: string } 
           </p>
         </div>
       </nav>
-      <AreaStickyBar label={`${area.mapName}, any hotel`} from={`from $${usual.oneWayUsd} one way`} />
+      <AreaStickyBar label={area.mapName} from={`from $${usual.oneWayUsd} one way`} />
       <Footer />
     </div>
   )

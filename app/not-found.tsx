@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Arrow from '@/components/ui/Arrow'
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -55,16 +54,16 @@ export default function NotFound() {
             margin: '0 0 28px',
           }}
         >
-          The link may be old or the page may have moved. Head back to the tours and pick a day, or book the
+          The link may be old or the page may have moved. Pick a tour and a day, or book the
           ride from the airport.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/" className="btn-primary" style={{ textDecoration: 'none' }}>
-            <Arrow dir="left" place="before" />
-            Back to the tours
+          {/* The two things the sentence above offers. Until Dec 17 2026 both went to tours ("Back to the tours" opened the home page) and none to the ride. */}
+          <Link href="/explore" className="btn-primary" style={{ textDecoration: 'none' }}>
+            See the tours
           </Link>
-          <Link href="/explore" className="btn-outline" style={{ textDecoration: 'none' }}>
-            Browse experiences
+          <Link href="/transfers" className="btn-outline" style={{ textDecoration: 'none' }}>
+            Book an airport transfer
           </Link>
         </div>
       </div>

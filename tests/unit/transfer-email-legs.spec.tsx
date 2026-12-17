@@ -2,6 +2,7 @@ import { describe, test, expect } from 'vitest'
 import { render } from '@react-email/render'
 import TransferConfirmed from '../../emails/TransferConfirmed'
 import TransferOperatorAlert from '../../emails/TransferOperatorAlert'
+import OperatorBookingAlert from '../../emails/OperatorBookingAlert'
 
 /**
  * A transfer email must say when the guest is collected.
@@ -58,6 +59,20 @@ describe('a one-way hotel to airport transfer', () => {
     const text = strip(await render(TransferOperatorAlert({ ...ops, transfers: [oneWay] } as never)))
     expect(text).toContain('VS0166')
     expect(text).toMatch(/2:30\s?PM/)
+  })
+})
+
+describe('the partner reads words, not our codes (Dec 17 2026)', () => {
+  const ride = { ...leg, zone: 'POP:maimon', destination: 'Senator Puerto Plata Spa Resort', tripType: 'round_trip' as const, arrivalFlight: 'B6829', arrivalAt: '2027-01-06T21:15:00+00:00', departureFlight: 'B6830', departureAt: '2027-01-13T12:30:00+00:00' }
+  test('where the ride goes, and what was paid however it was paid', async () => {
+    const text = strip(await render(TransferOperatorAlert({ ...ops, transfers: [ride] } as never)))
+    expect(text).toContain('Maimón & Amber Cove, from Puerto Plata airport · Round-trip · 2 pax'.replace(' & ', ' '))
+    expect(text).toContain('Total paid')
+    // "Zone POP:maimon", and "captured via Stripe" over a total a gift card had paid most of.
+    for (const no of ['POP:maimon', 'Zone ', 'via Stripe', 'payment_intent']) expect(text, no).not.toContain(no)
+    const tour = strip(await render(OperatorBookingAlert({ ...ops, pickup: 'Casa Marina Beach & Reef', dropoff: null, pickupTime: null, items: [{ title: 'Monkey Park & Plantation', destination: 'Puerto Plata', date: '2026-12-29', travelers: 2, linePrice: 130 }] } as never)))
+    expect(tour).toContain('Total paid')
+    for (const no of ['via Stripe', 'payment_intent']) expect(tour, no).not.toContain(no)
   })
 })
 

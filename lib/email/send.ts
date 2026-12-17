@@ -296,27 +296,17 @@ const list = (v: string | undefined): string[] =>
   (v ?? '').split(',').map((e) => e.trim()).filter((e) => e.includes('@'))
 
 /**
- * Who gets a blind copy of guest-facing operational mail: MAPL operations and
- * the driver, so both hold exactly what the guest holds.
+ * The ride partner's own inbox, for mail addressed TO them (booking alerts, payment notices), or null: DRIVER_NOTIFY_EMAIL
+ * and nothing else.
  *
- * The driver copy resolves from DRIVER_NOTIFY_EMAIL, or from
- * DRIVER_ALLOWED_EMAILS only while that names EXACTLY ONE driver. With a
- * second driver on the allowlist we cannot tell from an address list which one
- * is on this trip, and copying all of them would hand every driver every
- * guest's name, hotel and flight. So it copies none and says so: a missing BCC
- * is recoverable, a leak is not.
- */
-/**
- * The driver's own inbox, for mail addressed TO the driver (payment notices).
- * DRIVER_NOTIFY_EMAIL wins; a single-entry allowlist is unambiguous enough to
- * use; with several drivers and no explicit notify address we return null and
- * the caller skips the send, because guessing means mailing the wrong driver.
+ * It used to fall back to DRIVER_ALLOWED_EMAILS, who may open the driver portal, while that named one person. That
+ * address is set on this machine and on every Netlify preview so the portal can be tried there, while the inbox is set
+ * in production alone so that nothing tried anywhere else reaches the partner (CLAUDE.md, "Operations"); through the
+ * fallback a ride settled by a local server would have been emailed to him as a real one (found Dec 17 2026). Unset, a
+ * ride's alert goes to operations, as a tour's does (tourOperatorEmail).
  */
 export function driverNotifyEmail(): string | null {
-  const notify = list(process.env.DRIVER_NOTIFY_EMAIL)
-  if (notify.length) return notify[0]
-  const allowed = list(process.env.DRIVER_ALLOWED_EMAILS)
-  return allowed.length === 1 ? allowed[0] : null
+  return list(process.env.DRIVER_NOTIFY_EMAIL)[0] ?? null
 }
 
 /**
@@ -362,9 +352,8 @@ const VALID_EMAIL = /^[A-Z0-9._%+-]+@(?:[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?\.)+[A-Z]
  * total and his own agreed rate.
  *
  * Driver resolution is deliberately the same rule used everywhere else, via
- * driverNotifyEmail(): with several drivers on the allowlist and no explicit
- * notify address it returns null and nobody is added, because mailing every
- * driver every guest's details is worse than mailing none.
+ * driverNotifyEmail(): with no inbox named nobody is added, because mailing
+ * the wrong person a guest's details is worse than mailing none.
  *
  * The address is validated properly rather than checked for an '@'. Resend
  * rejects a whole send if ANY recipient is malformed, so a fat-fingered
@@ -404,18 +393,14 @@ export function confirmationBcc(guestEmail?: string | null): string[] {
   return Array.from(new Set(ops.map((e) => e.toLowerCase()))).filter((e) => e !== guest)
 }
 
+/**
+ * Who gets a blind copy of guest-facing operational mail: MAPL operations and
+ * the driver's inbox (DRIVER_NOTIFY_EMAIL), so both hold exactly what the
+ * guest holds. None named, none copied (see driverNotifyEmail).
+ */
 export function opsBcc(guestEmail?: string | null, extra?: (string | null | undefined)[]): string[] {
   const ops = list(process.env.OPERATIONS_EMAIL ?? CONTACT_EMAIL)
-
-  const notify = list(process.env.DRIVER_NOTIFY_EMAIL)
-  const allowed = list(process.env.DRIVER_ALLOWED_EMAILS)
-  let drivers: string[] = notify
-  if (!notify.length) {
-    if (allowed.length === 1) drivers = allowed
-    else if (allowed.length > 1) {
-      console.warn('[email] %d drivers on the allowlist, so no driver was BCCed. Set DRIVER_NOTIFY_EMAIL.', allowed.length)
-    }
-  }
+  const drivers = list(process.env.DRIVER_NOTIFY_EMAIL)
 
   const all = [...ops, ...drivers, ...(extra ?? [])]
     .filter((e): e is string => !!e && e.includes('@'))

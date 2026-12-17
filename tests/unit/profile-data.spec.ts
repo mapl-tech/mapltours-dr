@@ -245,25 +245,23 @@ describe('money and guest wording', () => {
     expect(guestLabel(3)).toBe('3 guests')
   })
 
-  test('a refunded booking is struck through and says what came back', () => {
-    const r = paymentLabel(booking({ status: 'refunded', refund_amount: 280.8 }))
-    expect(r).toEqual({ amount: '$351', note: '$281 refunded', struck: true })
+  test('a refunded booking is struck through', () => {
+    expect(paymentLabel(booking({ status: 'refunded', refund_amount: 280.8 }))).toEqual({ amount: '$351', struck: true })
   })
 
-  test('a requested cancellation never reads as cancelled', () => {
+  test('a requested or declined cancellation never reads as cancelled', () => {
     // The booking is still live until an admin approves, and a guest who
     // reads "cancelled" here skips a trip they are still booked on.
-    const r = paymentLabel(booking({ refund_state: 'requested' }))
-    expect(r.struck).toBe(false)
-    expect(r.note).toBe('Cancellation under review')
+    for (const refund_state of ['requested', 'declined', 'none']) {
+      expect(paymentLabel(booking({ refund_state })), refund_state).toEqual({ amount: '$351', struck: false })
+    }
   })
 
-  test('a declined cancellation says the booking still stands', () => {
-    expect(paymentLabel(booking({ refund_state: 'declined' })).note).toBe('Still confirmed')
-  })
-
-  test('an ordinary paid booking carries no note', () => {
-    expect(paymentLabel(booking())).toEqual({ amount: '$351', note: null, struck: false })
+  test('cents are shown when there are any, so the page matches the receipt (Dec 17 2026)', () => {
+    expect(paymentLabel(booking({ total_paid: 125.4 })).amount).toBe('$125.40')
+    expect(paymentLabel(booking({ total_paid: 59.45 })).amount).toBe('$59.45')
+    // As the database sends a numeric column.
+    expect(paymentLabel(booking({ total_paid: '66.00' as never })).amount).toBe('$66')
   })
 })
 

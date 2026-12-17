@@ -19,7 +19,7 @@ import { useStayZone } from '@/lib/use-stay-zone'
 export default memo(function ExpCard({ exp }: { exp: Experience }) {
   const isInCart = useCartStore((s) => s.isInCart)
   useCartStore((s) => s.items)
-  const { t, formatPrice } = useI18n()
+  const { t, unit, formatPrice } = useI18n()
   const hydrated = useHydrated()
   // Cart-derived markup must render the SSR (empty-cart) state during the
   // hydration pass, see useHydrated.
@@ -255,10 +255,10 @@ export default memo(function ExpCard({ exp }: { exp: Experience }) {
             display: 'inline-flex', alignSelf: 'flex-start', padding: '2px 8px', borderRadius: 9999,
             background: 'var(--gold-dim)', color: 'var(--gold-text)',
             letterSpacing: '0.04em', textTransform: 'uppercase',
-          }}>{'New'}</span>
+          }}>{t('New')}</span>
         )}
         <p style={{ fontSize: 12, color: 'var(--text-tertiary)', fontFamily: 'var(--font-dm-sans)', marginTop: 3 }}>
-          {exp.duration} · @{displayHandle(exp.creator)}
+          {`${t(exp.duration)} · @${displayHandle(exp.creator)}`}
         </p>
         <p style={{ fontSize: 13, fontFamily: 'var(--font-dm-sans)', fontWeight: 600, marginTop: 4 }}>
           {shown.notSold && zone
@@ -266,7 +266,7 @@ export default memo(function ExpCard({ exp }: { exp: Experience }) {
             : `${shown.exact ? '' : `${t('From')} `}${formatPrice(shown.amount)}`}
           {/* Whole strings, not "From", " ", "$351": Chrome drops a space that
               stands alone as a text node from the link's name. */}
-          {!(shown.notSold && zone) && <span style={{ fontWeight: 400, color: 'var(--text-tertiary)', fontSize: 12 }}>{` ${priceUnitLabel(exp.pricing)}`}</span>}
+          {!(shown.notSold && zone) && <span style={{ fontWeight: 400, color: 'var(--text-tertiary)', fontSize: 12 }}>{` ${unit(priceUnitLabel(exp.pricing))}`}</span>}
         </p>
       </Link>
     </article>

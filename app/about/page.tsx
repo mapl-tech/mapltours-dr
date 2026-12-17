@@ -62,7 +62,6 @@ const GOLD = 'var(--gold)' // the logo's red bar, as a hairline
 const GOLD_TEXT = 'var(--gold-text)'
 const GOLD_WARM = 'var(--gold-warm)'
 const INK = '#171614'
-const INK_WARM = '#1A1917'
 
 export default function AboutPage() {
   return (
@@ -81,7 +80,8 @@ export default function AboutPage() {
         <Image
           src={SITE_IMAGES.about}
           alt={SITE_IMAGE_ALT.about}
-          fill priority sizes="100vw"
+          // On a phone the frame is taller than it is wide, so the 4:3 photo is drawn at well over twice the screen's width.
+          fill priority sizes="(max-width: 767px) 225vw, 100vw"
           style={{ objectFit: 'cover', objectPosition: SITE_IMAGE_POSITION.about }}
         />
         {/* Ink wash, readable without washing out the image: the middle, where the heading
@@ -368,10 +368,11 @@ export default function AboutPage() {
       </section>
 
       {/* ═══════════════════════════════════
-         SIGNED CLOSING, ink band
+         SIGNED CLOSING, navy band
          ═══════════════════════════════════ */}
       <section style={{
-        background: INK_WARM, color: '#fff',
+        // The brand's navy, the ground every dark section stands on: near-black here, it met the navy footer as a seam.
+        background: 'var(--bg-dark)', color: '#fff',
         padding: 'clamp(80px, 12vh, 160px) 6vw',
       }}>
         <div style={{ maxWidth: 880, margin: '0 auto', textAlign: 'center' }}>
