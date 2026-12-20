@@ -287,6 +287,46 @@ describe('the quote (what /api/places/quote answers)', () => {
     expect(quotePlace({ ...villa(bavaro.lat, bavaro.lng), address: 'Avenida Alemania, Bávaro, Dominican Republic' }, SECRET, NOW, 'PUJ')!.kind).toBe('too_far')
   })
 
+  // Halfway between two hotels, a metre of rounding decides which is nearer; on the 3 km line, whether one is near
+  // enough. Until Dec 20 2026 the exact point and the rounded point that is signed were both judged, and where they
+  // disagreed the guest was told the place could not be checked.
+  test('a place as far from one hotel as from another is priced, from every airport, and checkout agrees', () => {
+    for (const airport of AIRPORT_CODES) {
+      const refs = PRICE_REFERENCES.filter((r) => r.airport === airport)
+      const failed: string[] = []
+      let pairs = 0
+      refs.forEach((a, i) => refs.slice(i + 1).forEach((b) => {
+        if (metresBetween(a, b) > 2 * PLACE_MAX_DISTANCE_M - 100) return
+        pairs++
+        for (let dLat = -15; dLat <= 15; dLat++) {
+          for (let dLng = -4; dLng <= 4; dLng++) {
+            const q = quotePlace(villa((a.lat + b.lat) / 2 + dLat * 1.3e-6, (a.lng + b.lng) / 2 + dLng * 1.3e-6), SECRET, NOW, airport)
+            if (q?.kind !== 'priced' || !verifyPlaceForRide({ token: q.token }, q.hotel.id, NOW, env).ok) failed.push(`${a.id} / ${b.id}`)
+          }
+        }
+      }))
+      expect(pairs, airport).toBeGreaterThan(10)
+      expect(Array.from(new Set(failed)), airport).toEqual([])
+    }
+  })
+
+  test('on the 3 km line of any hotel a place is priced or priced by hand, never left without an answer', () => {
+    const kinds = new Set<string | undefined>()
+    for (const r of PRICE_REFERENCES.filter((x) => x.airport === 'POP')) {
+      for (let bearing = 0; bearing < 360; bearing += 15) {
+        const t = (bearing * Math.PI) / 180
+        for (let m = 2998; m <= 3002; m += 0.2) {
+          const lat = r.lat + (m * Math.cos(t)) / 111_194.93
+          const lng = r.lng + (m * Math.sin(t)) / (111_194.93 * Math.cos((r.lat * Math.PI) / 180))
+          const q = quotePlace(villa(lat, lng), SECRET, NOW, 'POP')
+          if (q?.kind === 'priced') expect(verifyPlaceForRide({ token: q.token }, q.hotel.id, NOW, env).ok).toBe(true)
+          kinds.add(q?.kind)
+        }
+      }
+    }
+    expect(kinds).toEqual(new Set(['priced', 'too_far']))
+  })
+
   test('further than 3 km: no token, and the nearest hotel named for the sentence', () => {
     const q = quotePlace(villa(CONSTANZA.lat, CONSTANZA.lng), SECRET, NOW, 'STI')!
     expect(q.kind).toBe('too_far')
