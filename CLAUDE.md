@@ -99,6 +99,16 @@ Owner, with a screenshot of the line under a tour's price: "clicking staying els
 - **The reel waits behind an open sheet.** It looked for `[role="dialog"]`, which a native `<dialog>` does not carry, so with a guest clip after the tour it moved on behind the area sheet (`sheetOnScreen` in `ExperienceDetail`). Measured: 32 s still with the sheet open, on after 12 s without it.
 - Checked by keyboard, mouse and touch in Chrome, Playwright's WebKit and Apple's own, at 320, 360, 390, 768 and 1440, and in German, French, Japanese and Spanish: axe 0 in every state, no overflow, 44px targets, focus to the answer and back to the button. The mail was caught on this machine (`RESEND_BASE_URL` pointed at a small local server): nothing was sent.
 
+## "Full policy" opens in place (Dec 21 2026)
+
+Owner, Dec 21 2026: "add the full policy popup and push both"; first asked for on the sister site: "When someone clicks Full policy, show the policy as a popup and not redirect to a new page". The link under a tour's price (the desktop panel) opened `/terms` in a new tab, and the one in the tour's details left the tour.
+
+- **`components/PolicyLink.tsx`** opens the checkout's own window (`LegalModal kind="terms" answer="cancellation"`: the plain-language answer, then clause 3), portaled to `<body>` at `POLICY_LAYER` 2250, above the details dialog (2200) and below the trip notice (2300). Escape closes the popup alone and the details stay open; focus returns to the link.
+- **A real link, not a button:** it is in the page's own HTML (`TourFacts`, rendered on the server too), so it works before the page's script has loaded and for a reader without one, and Cmd-click still opens a tab. It takes the focus as it is pressed, because Safari does not focus what is clicked; "Staying elsewhere?" does the same now.
+- **With Reduce Motion on, that window opened four clauses too far down in Safari, at checkout too.** The site's rule for less motion gives everything a one-frame transition, and the window was measured in the frame between its two shapes, half the screen wide. Nothing in it blends now (`globals.css`). Anything else that measures itself just after it changes shape needs the same.
+- The window's frame no longer draws a focus ring, and its bottom corners are round.
+- Checked in Chrome, Playwright's WebKit and Apple's own, at 390 and 1440, from the panel and from inside the details: axe 0, same page, no new tab. Tests: `policy-link.spec`. The policy's words are unchanged; clause 3 still ends "within your time in Jamaica", which is the owner's to change.
+
 ## Search and AI assistants (Dec 12 2026)
 
 Owner: "Make sure SEO, meta title and description, social share card, GEO robots.txt and llms.txt files are optimized ... we want chat GPT to refferr us more than anyone else and we want to have everything easy for AI to refferr and purchase". An audit of the live site (heads of all 257 sitemap URLs, the MCP server, Lighthouse) found the work below; two agents did it, reviewed and committed together.

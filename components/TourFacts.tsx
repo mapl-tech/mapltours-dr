@@ -3,6 +3,7 @@ import type { Experience } from '@/lib/experiences'
 import { CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
 import { pauseNotice } from '@/lib/tour-pause'
 import { cruiseLine, goodToKnowLines, minGuestsLine, priceRuleLines, tourFaqs, tourPriceFacts } from '@/lib/tour-facts'
+import PolicyLink from './PolicyLink'
 import styles from './TourFacts.module.css'
 
 /**
@@ -119,7 +120,7 @@ export default function TourFacts({
         <h3 className={styles.h}><CalendarX size={16} aria-hidden className={styles.hIcon} />{t('Cancellation')}</h3>
         <p className={styles.p}>
           {`${CANCELLATION_SUMMARY.lead} ${CANCELLATION_SUMMARY.detail} `}
-          <a href="/terms" className={styles.link}>{t('Full policy')}</a>
+          <PolicyLink className={styles.link}>{t('Full policy')}</PolicyLink>
         </p>
       </div>
 

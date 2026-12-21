@@ -36,6 +36,7 @@ import { isUuid, type MentionPerson } from '@/lib/mentions'
 import MaplAvatar from '@/components/MaplAvatar'
 import { isMaplCreator, displayHandle, clipCredit, clipsInReelOrder, isMaplAccount } from '@/lib/creator'
 import TourDetailsSheet from './TourDetailsSheet'
+import PolicyLink from './PolicyLink'
 import aboutStyles from './TourAboutSection.module.css'
 import { CANCELLATION_SUMMARY } from '@/lib/refund-pricing'
 import { useApprovedClips, clipDateLabel, type TourVideo } from '@/lib/tour-videos'
@@ -1826,9 +1827,7 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
       ) : null}
       <p style={{ marginTop: 10, fontSize: 13, lineHeight: 1.5, color: '#cccccc' }}>
         {CANCELLATION_SUMMARY.short}.{' '}
-        <a href="/terms" target="_blank" rel="noopener noreferrer" aria-label={`${t('Full policy')} (opens in a new tab)`} style={{ color: 'white', textDecoration: 'underline' }}>
-          {t('Full policy')}
-        </a>
+        <PolicyLink style={{ color: 'white', textDecoration: 'underline' }}>{t('Full policy')}</PolicyLink>
       </p>
       {/* One area sells every tour (lib/stay-area onlyZone): a price list of one row said the price and the area above it
           again, so only what they do not say is kept, how a group price grows past the party it covers. */}

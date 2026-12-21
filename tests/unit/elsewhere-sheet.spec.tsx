@@ -32,7 +32,7 @@ describe('the line under a tour\'s price', () => {
       expect(html, e.title).not.toContain('mailto:')
     }
     const src = read('components/StayLine.tsx')
-    expect(src).toContain('onClick={(e) => { e.stopPropagation(); elsewhere(exp) }}')
+    expect(src).toContain('onClick={(e) => { e.stopPropagation(); e.currentTarget.focus({ preventScroll: true }); elsewhere(exp) }}')
     expect(read('components/LayoutShell.tsx')).toContain('{!hideTools && <ElsewhereSheet />}')
   })
 

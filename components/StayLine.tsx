@@ -37,7 +37,8 @@ export default function StayLine({ exp, tone }: { exp: Experience; tone: 'dark' 
     return (
       <p className="stay-line dot-row" style={{ color: tone === 'dark' ? 'rgba(255,255,255,0.88)' : 'var(--text-secondary)' }}>
         <span>{t('Hotel pickup in {area}').replace('{area}', TOUR_ZONE_LABEL[one])}</span>
-        <button type="button" className="stay-line-btn" aria-haspopup="dialog" onClick={(e) => { e.stopPropagation(); elsewhere(exp) }}>
+        {/* Focused as it is pressed: Safari does not focus a clicked button, and the sheet gives the focus back to it. */}
+        <button type="button" className="stay-line-btn" aria-haspopup="dialog" onClick={(e) => { e.stopPropagation(); e.currentTarget.focus({ preventScroll: true }); elsewhere(exp) }}>
           {t('Staying elsewhere?')}
         </button>
       </p>

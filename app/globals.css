@@ -2630,6 +2630,10 @@ body:has(.xfer-unlisted-panel) .xfer-sticky-cta {
 
 /* The panel is the only thing on screen that matters while it is open, so a
    keyboard user must be able to see where they are inside it. */
+/* The panel itself takes the focus as it opens, so a screen reader starts there. It is not a control: no ring. */
+.legal-sheet:focus, .legal-dialog:focus { outline: none; }
+/* Its white foot was drawn over the rounded corners. */
+.legal-dialog { overflow: hidden; }
 .legal-sheet :focus-visible,
 .legal-dialog :focus-visible {
   outline: 2px solid var(--gold-text);
@@ -2639,6 +2643,10 @@ body:has(.xfer-unlisted-panel) .xfer-sticky-cta {
 
 @media (prefers-reduced-motion: reduce) {
   .legal-sheet, .legal-dialog { animation: none; }
+  /* The rule for everything above gives each change of style a one-frame transition. This window changes shape as it
+     opens and then scrolls to its clause: in Safari it was measured in the frame between, half the screen wide, and
+     opened four clauses too far down (Dec 21 2026). Nothing in it blends. */
+  .legal-sheet, .legal-sheet *, .legal-dialog, .legal-dialog * { transition-property: none !important; }
 }
 
 /* ═══════════════════════════════════════
