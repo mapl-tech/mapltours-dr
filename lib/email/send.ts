@@ -138,6 +138,16 @@ function messageFingerprint(to: string | string[], subject: string, html: string
   return createHash('sha256').update(JSON.stringify([to, subject, html])).digest('hex').slice(0, 32)
 }
 
+/**
+ * An email as its HTML and its plain text. React writes a template in fixed blocks and leaves zero bytes at the end of
+ * one when the next character, a middle dot or a curly quote, does not fit in it. They are nobody's words, no email may
+ * carry one, and a spam filter counts them against the message, so they come out; nothing else goes with them.
+ */
+async function rendered(react: React.ReactElement): Promise<{ html: string; text: string }> {
+  const clean = (s: string) => s.replace(/\u0000/g, '')
+  return { html: clean(await render(react)), text: clean(await render(react, { plainText: true })) }
+}
+
 export async function sendEmail({
   to, subject, react, from, replyTo, tags, bcc, headers, idempotencyKey, dedupe, timeoutMs,
 }: SendEmailInput): Promise<SendEmailResult> {
@@ -161,8 +171,7 @@ export async function sendEmail({
     : fallbackReplyTo
 
   try {
-    const html = await render(react)
-    const text = await render(react, { plainText: true })
+    const { html, text } = await rendered(react)
 
     const key = idempotencyKey ?? (dedupe ? `${dedupe}/${messageFingerprint(to, subject, html)}` : undefined)
     const sending = resend.emails.send({
@@ -252,8 +261,7 @@ export async function sendEmailBatch(
       from,
       to: e.to,
       subject: e.subject,
-      html: await render(e.react),
-      text: await render(e.react, { plainText: true }),
+      ...(await rendered(e.react)),
       replyTo,
       ...(e.headers && Object.keys(e.headers).length ? { headers: e.headers } : {}),
       ...(e.tags?.length ? { tags: e.tags } : {}),

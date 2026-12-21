@@ -19,3 +19,26 @@ test('sendEmail passes headers and the idempotency key to Resend, and nothing ex
   expect(calls[1]).toHaveLength(1)
   expect((calls[1][0] as Record<string, unknown>).headers).toBeUndefined()
 })
+
+/**
+ * React writes a template in fixed blocks and leaves zero bytes at the end of one when the next character, a middle dot
+ * or a curly quote, does not fit in it. No email may carry one, whatever its length puts on a block's edge: they are
+ * nobody's words, and a spam filter counts them against the message.
+ */
+test('no zero byte ever leaves in an email, in its HTML or its plain text, and no word goes with it', async () => {
+  process.env.RESEND_API_KEY = 'test'
+  const { sendEmail } = await import('../../lib/email/send')
+  const { createElement } = await import('react')
+  const { render } = await import('@react-email/render')
+  const lines = Array.from({ length: 300 }, (_, i) => `Cabarete ${i} ${'·’'.repeat(20)} the guest’s ride`)
+  const react = createElement('div', null, ...lines.map((l) => createElement('p', null, l)))
+  // The renderer really does leave them, or this test would prove nothing.
+  expect(await render(react)).toContain('\u0000')
+  calls.length = 0
+  await sendEmail({ to: 'a@example.com', subject: 's', react })
+  const sent = calls[0][0] as { html: string; text: string }
+  for (const x of [sent.html, sent.text]) {
+    expect(x).not.toContain('\u0000')
+    for (const l of lines) expect(x).toContain(l)
+  }
+})

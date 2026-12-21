@@ -80,6 +80,16 @@ describe('sendEmailBatch', () => {
     expect(payload[2]).not.toHaveProperty('tags')
   })
 
+  test('no zero byte leaves in any copy: the renderer puts them where a long character meets a block’s edge', async () => {
+    const { createElement } = await import('react')
+    const react = createElement('div', null, ...Array.from({ length: 300 }, (_, i) => createElement('p', null, `Cabarete ${i} ${'·’'.repeat(20)}`)))
+    await sendEmailBatch([{ to: 'a@example.com', subject: 's', react }, { to: 'b@example.com', subject: 's', react }], { idempotencyKey: 'k' })
+    for (const e of mail.calls[0].payload) for (const x of [e.html, e.text]) {
+      expect(x).not.toContain('\u0000')
+      expect(x).toContain(`Cabarete 299 ${'·’'.repeat(20)}`)
+    }
+  })
+
   test('one refused address does not hold back the others, and each result lands on its own person', async () => {
     mail.answer = { data: { data: [{ id: 'em_a' }, { id: 'em_c' }], errors: [{ index: 1, message: 'Invalid `to` field' }] }, error: null }
     const res = await sendEmailBatch(three(), { idempotencyKey: 'k' })

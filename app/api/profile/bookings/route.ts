@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import { escapeLikePattern } from '@/lib/pg-like'
 import { transferTitle } from '@/lib/transfer-legs'
+import { toldBefore } from '@/lib/driver-update'
 
 /**
  * The signed-in user's own bookings for the profile page.
@@ -83,21 +84,27 @@ export async function GET() {
   }
 
   const shaped = rows.map((b) => {
-    const dispatch = (b.dispatch ?? {}) as Record<string, unknown>
-    // The driver is a contractor, and driver_phone is their personal number.
-    // Release it on the same schedule the operator does, never ahead of it:
-    // name, vehicle and plate once step 3 has recorded them, the phone number
-    // only once step 4 has actually sent the customer their confirmation.
-    // Before that the page says when the details will arrive, which is a
-    // promise we keep, rather than showing an empty block.
-    const named = !!dispatch.driver_confirmed && !!b.driver_name
-    const released = !!dispatch.customer_confirmed
-    const driver = named
+    // The page promises the driver's details "by email and here", so it keeps
+    // to the same terms. Name, vehicle and plate show once all four details
+    // are on the booking, as dispatch and the driver portal save them, or
+    // once an email or a message has already named the driver, whatever was
+    // still missing then: the default driver has no plate until his van is
+    // saved (lib/dispatch DEFAULT_DRIVER) and the day-of email goes without
+    // it. The driver is a contractor and driver_phone is their own number, so
+    // it shows only once an email or a message has given it to the guest
+    // (lib/driver-update toldBefore), never ahead of it. Before that the page
+    // says when the details will arrive rather than showing an empty block.
+    // It used to wait for two steps ticked by hand, which the dispatch desk
+    // counts as done by themselves, so no guest ever saw their driver here
+    // (until Dec 21 2026). Nobody is coming for a booking that is not paid.
+    const told = toldBefore(b, 'arrival') || toldBefore(b, 'departure')
+    const complete = !!(b.driver_name && b.driver_phone && b.driver_vehicle && b.driver_plate)
+    const driver = b.status === 'paid' && b.driver_name && (complete || told)
       ? {
           name: b.driver_name as string,
-          vehicle: (b.driver_vehicle as string) ?? null,
-          plate: (b.driver_plate as string) ?? null,
-          phone: released ? ((b.driver_phone as string) ?? null) : null,
+          vehicle: (b.driver_vehicle as string) || null,
+          plate: (b.driver_plate as string) || null,
+          phone: told ? ((b.driver_phone as string) || null) : null,
         }
       : null
 

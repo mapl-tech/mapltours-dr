@@ -170,17 +170,23 @@ function TripMedia({ item, sizes }: { item: ProfileBookingItem; sizes: string })
  * meet" and then showed nothing about the driver at all. These columns have
  * existed since migration 009; the route releases them on the operator's
  * schedule and never ahead of it, so before dispatch this says when they
- * arrive rather than showing an empty block.
+ * arrive rather than showing an empty block: a ride's come by email on the
+ * day and here, a tour's are confirmed with the guest directly (as the
+ * confirmation page says), because no email names a tour's driver.
  */
-function DriverBlock({ driver }: { driver: ProfileDriver | null | undefined }) {
+export function DriverBlock({ driver, tour }: { driver: ProfileDriver | null | undefined; tour: boolean }) {
   if (!driver) {
     return (
       <p style={{ fontFamily: FONT, fontSize: 13.5, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-        Your driver&rsquo;s name, vehicle and plate reach you before pickup, by email and here.
+        {tour
+          ? 'We confirm your driver with you 24 to 48 hours before your tour.'
+          : <>Your driver&rsquo;s name, vehicle and plate reach you before pickup, by email and here.</>}
       </p>
     )
   }
-  const vehicle = [driver.vehicle, driver.plate].filter(Boolean).join(' · ')
+  // Worded as the driver emails word it ("..., plate A123456"), so the guest knows what the letters are for; the word
+  // and the plate stay on one line.
+  const vehicle = [driver.vehicle, driver.plate && `plate\u00A0${driver.plate}`].filter(Boolean).join(', ')
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <Fact icon={<UserRound size={15} />} label="Your driver">
@@ -398,7 +404,7 @@ function NextTripCard({ booking, item, daysAway, onRequested }: {
         </div>
 
         <div style={{ height: 1, background: 'var(--border)' }} />
-        <DriverBlock driver={booking.driver} />
+        <DriverBlock driver={booking.driver} tour={!isTransfer(item)} />
         <div style={{ height: 1, background: 'var(--border)' }} />
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, justifyContent: 'space-between', alignItems: 'flex-end' }}>

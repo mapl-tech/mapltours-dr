@@ -35,7 +35,7 @@ export interface ProfileDriver {
   name: string
   vehicle: string | null
   plate: string | null
-  /** Null until the operator has sent the customer their confirmation. */
+  /** Null until an email or a message has given it to the guest. */
   phone: string | null
 }
 

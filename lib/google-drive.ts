@@ -4,8 +4,8 @@ import { createSign } from 'node:crypto'
 /**
  * Google Drive archive for guest clips: every uploaded tour video is also
  * copied into the shared marketing folder, named
- * "0007 - Bamboo Rafting on the Martha Brae.mp4" so the folder reads as a
- * numbered catalog per tour.
+ * "0106 - Puerto Plata City Tour.mp4" so the folder reads as a numbered
+ * catalog per tour.
  *
  * Written against the Drive REST API directly (no googleapis dependency,
  * same policy as lib/google-calendar): a JWT minted from the service-account
@@ -20,7 +20,8 @@ import { createSign } from 'node:crypto'
  * Config (absent config disables the sync silently):
  *   GOOGLE_SERVICE_ACCOUNT_EMAIL          shared with the calendar sync
  *   GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY    shared with the calendar sync
- *   GOOGLE_DRIVE_CLIPS_FOLDER_ID          optional override of the folder
+ *   GOOGLE_DRIVE_CLIPS_FOLDER_ID          this site's own folder: without it
+ *                                         nothing is copied, never to a default
  *
  * AUTH REALITY (verified 2026-08-24): Google service accounts have NO
  * storage quota, so a plain SA token cannot upload into anyone's My Drive
@@ -42,9 +43,6 @@ import { createSign } from 'node:crypto'
  * member), since Shared Drives carry their own quota.
  */
 
-/** The MAPL clips folder Leshan shared (drive.google.com/drive/folders/...). */
-const DEFAULT_CLIPS_FOLDER_ID = '1bp1DVt48TTyy2JhcCj9z4ZzMXepijprx'
-
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive'
 const TOKEN_URL = 'https://oauth2.googleapis.com/token'
 
@@ -56,15 +54,16 @@ function oauthConfigured(): boolean {
   )
 }
 
+/** A folder of this site's own AND a way in. A default folder would send guests' clips to whoever owns it. */
 export function driveConfigured(): boolean {
-  return oauthConfigured() || Boolean(
+  return Boolean(driveClipsFolderId()) && (oauthConfigured() || Boolean(
     process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL &&
     process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY,
-  )
+  ))
 }
 
 export function driveClipsFolderId(): string {
-  return process.env.GOOGLE_DRIVE_CLIPS_FOLDER_ID || DEFAULT_CLIPS_FOLDER_ID
+  return (process.env.GOOGLE_DRIVE_CLIPS_FOLDER_ID ?? '').trim()
 }
 
 /* ── Bearer token, cached until shortly before expiry ── */

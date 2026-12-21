@@ -2434,9 +2434,14 @@ export default function ExperienceDetail({ slug, about, paused }: {
 
   // The feed changes under the reel on screen when the clips arrive or the
   // cart reorders the tours. Keep that reel on screen: find where it went and
-  // jump there before the browser paints.
+  // jump there before the browser paints. Keyed to which reels are in the
+  // feed, not to the array: a feed rebuilt with the same reels has moved
+  // nothing, and re-anchoring at every rebuild let this effect and the next
+  // one undo each other for ever, which crashed the page at a swipe made
+  // before the clips had arrived (reproduced on the live site, Dec 21 2026).
   const activeKey = useRef<string | null>(null)
   const activeTourKey = useRef<string | null>(null)
+  const feedKeys = entries.map((e) => e.key).join('|')
   useLayoutEffect(() => {
     const key = activeKey.current
     if (!key) return
@@ -2448,7 +2453,7 @@ export default function ExperienceDetail({ slug, about, paused }: {
     scrollToEntry(idx, 'instant' as ScrollBehavior)
     setActiveIndex(idx)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entries])
+  }, [feedKeys])
   useEffect(() => {
     const entry = entries[activeIndex]
     if (!entry) return

@@ -121,6 +121,14 @@ describe('no inbox but this site\'s own ships in the source', () => {
     expect(hits).toEqual([])
   })
 
+  // Whoever sets the site up copies this file, so an inbox typed in it would get the driver portal and our ride alerts.
+  test('nor in the example settings, which name no personal inbox at all', () => {
+    const example = fs.readFileSync(path.join(ROOT, '.env.example'), 'utf8')
+    expect(JAMAICA_OPERATOR_INBOX.test(example)).toBe(false)
+    expect(personalInboxes(example)).toEqual([])
+    for (const key of ['DRIVER_ALLOWED_EMAILS', 'DRIVER_NOTIFY_EMAIL', 'TOUR_OPERATOR_EMAIL']) expect(example).toMatch(new RegExp(`^${key}=$`, 'm'))
+  })
+
   test('no personal Gmail address in what runs', () => {
     const hits = files.flatMap((f) => personalInboxes(copyOf(f)).map((m) => `${path.relative(ROOT, f)}: ${m}`))
     expect(hits).toEqual([])
