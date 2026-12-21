@@ -11,7 +11,7 @@ import { useI18n } from '@/lib/i18n'
 import { useCartStore, DAILY_HOUR_LIMIT } from '@/lib/cart'
 import { orderFeed, closeTarget, swapReason } from '@/lib/reel-feed'
 import { addTourToTrip, type AddResult } from '@/lib/add-to-trip'
-import { shownPrice, AREA_TOWN, askPriceHref, onlyZone } from '@/lib/stay-area'
+import { shownPrice, AREA_TOWN, onlyZone, useElsewhereAsk } from '@/lib/stay-area'
 import { useStayZone } from '@/lib/use-stay-zone'
 import StayLine from './StayLine'
 import { useSeenReels } from '@/lib/seen-reels'
@@ -154,6 +154,10 @@ function useStatusBarFloor() {
 }
 
 /** Keys that move focus or press a control: a keyboard user's (lastInputKey). */
+/** Whether a sheet or dialog is on screen. The area and "Staying elsewhere?" sheets are native <dialog>s, which carry no
+ *  role attribute: looked for by role alone, the feed moved on to the next tour behind an open one. */
+const sheetOnScreen = () => Array.from(document.querySelectorAll('[role="dialog"], dialog[open]')).some((d) => d.getClientRects().length > 0)
+
 const NAV_KEYS = new Set(['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'])
 
 /** A guest's clip of a tour, played as its own reel right after the tour. */
@@ -1610,20 +1614,21 @@ function Reel({ exp, clip, isActive, near, ahead, advancesAtEnd, clipCount, mute
               {t('See other tours')}
             </Link>
           ) : notSold && zone ? (
-            // Not booked online from the guest's area: the next step is a price by email.
-            <a
-              href={askPriceHref(exp.title, zone)}
-              onClick={(e) => e.stopPropagation()}
+            // Not booked online from the guest's area: the next step is a price by email, asked for on the page.
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={(e) => { e.stopPropagation(); useElsewhereAsk.getState().open(exp) }}
               style={{
-                minHeight: 48, minWidth: 140, padding: '0 22px', borderRadius: 9999,
+                minHeight: 48, minWidth: 140, padding: '0 22px', borderRadius: 9999, border: 'none', cursor: 'pointer',
                 background: 'white', color: '#000',
                 fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-dm-sans)',
-                textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0,
+                whiteSpace: 'nowrap', flexShrink: 0,
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               }}
             >
               {t('Get a price')}
-            </a>
+            </button>
           ) : inCart ? (
             <Link
               ref={cta.ref}
@@ -1751,17 +1756,19 @@ function DesktopTourPanel({ exp, paused }: { exp: Experience; paused?: ReelPause
         </div>
         )}
         {notSold && zone ? (
-          <a
-            href={askPriceHref(exp.title, zone)}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => useElsewhereAsk.getState().open(exp)}
             style={{
               minHeight: 48, minWidth: 140, padding: '0 22px', borderRadius: 9999, flexShrink: 0,
-              background: 'white', color: '#000', textDecoration: 'none',
+              background: 'white', color: '#000', border: 'none', cursor: 'pointer',
               fontSize: 15, fontWeight: 700, fontFamily: 'var(--font-dm-sans)',
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             }}
           >
             {t('Get a price')}
-          </a>
+          </button>
         ) : offSale ? (
           <Link
             href={paused?.instead?.href ?? '/explore'}
@@ -2577,7 +2584,7 @@ export default function ExperienceDetail({ slug, about, paused }: {
       const fromPage = !el || el === document.body || el === document.documentElement || el.tagName === 'MAIN'
       if (!fromPage && !column.contains(el)) return
       if (fromPage && lastPointerZone.current) return
-      if (Array.from(document.querySelectorAll('[role="dialog"]')).some((d) => d.getClientRects().length > 0)) return
+      if (sheetOnScreen()) return
       const next = Math.max(0, Math.min(entries.length - 1, activeIndex + dir))
       e.preventDefault()
       if (next !== activeIndex) scrollToEntry(next)
@@ -2706,7 +2713,7 @@ export default function ExperienceDetail({ slug, about, paused }: {
     const focused = document.activeElement
     if (focused?.closest('input, textarea, select, [contenteditable="true"]')) return true
     if (lastInputKey.current && focused?.closest('.reel-item:not([inert]), .reel-panel') && !focused.closest('.reel-play-toggle')) return true
-    return Array.from(document.querySelectorAll('[role="dialog"]')).some((d) => d.getClientRects().length > 0)
+    return sheetOnScreen()
   }
 
   const addComment = async () => {

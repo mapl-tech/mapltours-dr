@@ -10,7 +10,7 @@ import { AIRPORT_CODES, airportLabel } from '../../lib/airports'
 import { areaPickups, isAreaPickup } from '../../lib/area-pickups'
 import {
   shownPrice, orderForArea, needsAreaFirst, minutesFromArea, shownCheckoutZone,
-  notSoldFromLine, askPriceHref, useAreaAsk, onlyZone, elsewhereHref,
+  notSoldFromLine, useAreaAsk, onlyZone, pickupCovered,
 } from '../../lib/stay-area'
 
 /**
@@ -169,7 +169,8 @@ describe('the price a page shows, for a tour sold from several regions (with the
     expect(shownPrice(monkeyPark, region('samana')).notSold).toBe(true)
     expect(shownPrice(monkeyPark, 'puerto_plata')).toMatchObject({ exact: true, notSold: false })
     expect(notSoldFromLine(monkeyPark.title, region('samana'))).toBe("Monkey Park & Plantation isn't booked online from Samaná. Write to contact@mapltoursdr.com and we will send you a price.")
-    expect(askPriceHref(monkeyPark.title, region('samana'))).toBe(`mailto:contact@mapltoursdr.com?subject=${encodeURIComponent('Price for Monkey Park & Plantation from Samaná')}`)
+    // "Get a price" opens the sheet, which says where the tour IS picked up (elsewhere-sheet.spec).
+    expect(pickupCovered(monkeyPark).join(' ')).toContain('Sosúa')
   })
 })
 
@@ -200,8 +201,8 @@ describe('one area sells every tour (the real catalogue since Dec 10 2026): noth
     expect(s().stayArea).toBe('puerto_plata')
   })
 
-  test('a guest staying elsewhere writes for a price, the tour and the area in the subject', () => {
-    expect(elsewhereHref(monkeyPark.title, 'puerto_plata')).toBe(`mailto:contact@mapltoursdr.com?subject=${encodeURIComponent('Price for Monkey Park & Plantation from outside Puerto Plata, Sosúa & Cabarete')}`)
+  test('a guest staying elsewhere is told every place the price covers, and asks for one on the page (elsewhere-sheet.spec)', () => {
+    expect(pickupCovered(monkeyPark)).toHaveLength(3)
   })
 })
 

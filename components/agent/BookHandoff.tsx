@@ -108,9 +108,9 @@ export default function BookHandoff() {
               <Link href={state.fallbackPath} className="btn-primary" style={{ textDecoration: 'none', minHeight: 48 }}>
                 {state.fallbackLabel}
               </Link>
-              <a href="mailto:contact@mapltoursdr.com" className="btn-outline" style={{ textDecoration: 'none', minHeight: 48 }}>
-                Email us
-              </a>
+              <Link href="/contact" className="btn-outline" style={{ textDecoration: 'none', minHeight: 48 }}>
+                Contact us
+              </Link>
             </div>
           </div>
         )}

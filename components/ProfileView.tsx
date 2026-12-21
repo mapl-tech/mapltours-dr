@@ -1165,9 +1165,9 @@ export default function ProfileView() {
                 <button type="button" onClick={() => void refresh()} className="btn-primary" style={{ minHeight: 44, fontSize: 13.5 }}>
                   Try again
                 </button>
-                <a href="mailto:contact@mapltoursdr.com" className="pf-tap pf-link" style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>
-                  Email us instead
-                </a>
+                <Link href="/contact" className="pf-tap pf-link" style={{ fontSize: 13.5, color: 'var(--text-secondary)' }}>
+                  Write to us instead
+                </Link>
               </div>
             </div>
           )}

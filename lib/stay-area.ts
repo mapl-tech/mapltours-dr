@@ -68,10 +68,22 @@ export function onlyZone(): TourZone | null {
   return TOUR_ZONES.length === 1 ? TOUR_ZONES[0] : null
 }
 
-/** A mail to ask for a tour's price from a stay outside the one area (the "Staying elsewhere?" link). */
-export function elsewhereHref(title: string, zone: TourZone): string {
-  const subject = `Price for ${title} from outside ${TOUR_ZONE_LABEL[zone]}`
-  return `mailto:contact@mapltoursdr.com?subject=${encodeURIComponent(subject)}`
+/**
+ * Where the shown price of a tour already includes pickup, a line each, in the words the "Staying elsewhere?" sheet and
+ * its translations use. First thing the sheet says, because many who open it are covered: a cruise guest is in no hotel,
+ * and the line under the price names only hotels. Held to the checkout's own pickup list by elsewhere-sheet.spec.
+ */
+export const PICKUP_COVERED: Readonly<Record<TourZone, readonly string[]>> = {
+  puerto_plata: [
+    'Hotels and villas in Puerto Plata, Playa Dorada, Costa Dorada, Cofresí, Maimón, Sosúa and Cabarete',
+    'Both cruise terminals, Amber Cove and Taino Bay',
+    'Puerto Plata airport (POP)',
+  ],
+}
+
+/** The covered places of every area this tour is sold from. */
+export function pickupCovered(exp: Pick<Experience, 'pricing'>): string[] {
+  return zonesSold(exp.pricing).flatMap((z) => [...(PICKUP_COVERED[z] ?? [TOUR_ZONE_LABEL[z]])])
 }
 
 /** Whole minutes of driving from the area's town to where the tour happens (lib/drive-times), or null. */
@@ -122,12 +134,6 @@ export function notSoldFromLine(title: string, zone: TourZone): string {
   return `${title} isn't booked online from ${AREA_TOWN[zone]}. Write to contact@mapltoursdr.com and we will send you a price.`
 }
 
-/** A mail to ask for a price from an area the tour is not booked online from. */
-export function askPriceHref(title: string, zone: TourZone): string {
-  const subject = `Price for ${title} from ${AREA_TOWN[zone]}`
-  return `mailto:contact@mapltoursdr.com?subject=${encodeURIComponent(subject)}`
-}
-
 /**
  * The open "Where are you staying?" sheet (components/AreaSheet), if any:
  * the tour it prices, and what to do once an area is chosen (finish the add
@@ -150,4 +156,22 @@ export const useAreaAsk = create<AreaAskStore>()((set) => ({
   ask: null,
   open: (ask) => set({ ask }),
   close: () => set({ ask: null }),
+}))
+
+/**
+ * The open "Staying elsewhere?" sheet (components/ElsewhereSheet), if any: the tour whose price it asks for. Opened by
+ * the line under a price and by "Get a price" on a tour not booked online from the guest's area. Both were mail links
+ * until Dec 21 2026, and on a computer with no mail app a mail link does nothing at all when clicked (owner: "clicking
+ * staying elsewhere does nothing").
+ */
+interface ElsewhereStore {
+  exp: Experience | null
+  open: (exp: Experience) => void
+  close: () => void
+}
+
+export const useElsewhereAsk = create<ElsewhereStore>()((set) => ({
+  exp: null,
+  open: (exp) => set({ exp }),
+  close: () => set({ exp: null }),
 }))

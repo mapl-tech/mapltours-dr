@@ -6631,6 +6631,37 @@ h2.ref-progress-label:focus { outline: none; }
   .area-sheet[open], .area-sheet[open]::backdrop { animation: none; }
 }
 
+/* ── "Staying elsewhere?" (components/ElsewhereSheet) ──────────────────────
+   The area sheet's shape and its one 20px left edge. What the price already
+   covers comes first, then a short form; the answer takes the form's place. */
+/* No line of these short sentences ends on a word by itself. */
+.else-sheet .area-sheet-sub, .else-ask, .else-note { text-wrap: balance; }
+/* Japanese breaks between phrases where the browser can, not inside a word. */
+.else-sheet:lang(ja) { word-break: auto-phrase; }
+.else-list { list-style: none; margin: 8px 20px 0; padding: 0; display: grid; gap: 8px; font-size: 16px; line-height: 1.4; }
+.else-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
+.else-list svg { margin-top: 2px; color: var(--accent); }
+.else-form { margin: 16px 20px 0; padding-top: 16px; border-top: 1px solid var(--border); display: grid; gap: 14px; }
+.else-ask { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.else-guests { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--text-secondary); }
+.else-count { flex: none; display: inline-flex; align-items: center; }
+.else-count button { width: 44px; height: 44px; padding: 0; border: 1px solid #857F75; background: #fff; color: var(--text-primary); font: 500 20px/1 var(--font-dm-sans); cursor: pointer; }
+.else-count button:first-child { border-radius: 12px 0 0 12px; }
+.else-count button:last-child { border-radius: 0 12px 12px 0; }
+.else-count button:disabled { color: var(--text-tertiary); border-color: var(--border-strong); cursor: default; }
+.else-count output { min-width: 48px; height: 44px; display: grid; place-items: center; border: solid #857F75; border-width: 1px 0; color: var(--text-primary); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.else-send { width: 100%; height: 50px; font-size: 16px; font-weight: 600; }
+.else-send:disabled { opacity: 0.65; cursor: progress; }
+.else-wrong { margin: 0; font-size: 14px; line-height: 1.45; color: #b00020; }
+.else-note { margin: -4px 0 0; font-size: 14px; line-height: 1.45; text-align: center; color: var(--text-secondary); }
+.else-foot { margin: 4px 20px calc(12px + env(safe-area-inset-bottom)); font-size: 14px; line-height: 1.45; text-align: center; color: var(--text-secondary); }
+.else-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.else-answer { margin: 4px 20px calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 12px; animation: refFade 0.18s ease; }
+.else-answer p { margin: 0 0 8px; font-size: 16px; line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.else-again { justify-self: center; min-height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer; font: 600 15px/1.3 var(--font-dm-sans); color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .else-count button:not(:disabled):hover { background: var(--surface); } }
+@media (prefers-reduced-motion: reduce) { .else-answer { animation: none; } }
+
 /* The line under a tour's price that names the area it is for, with Change
    (lib/stay-area): on the reel's dark overlay and on light cards alike. */
 /* Google's own sign-in button (components/GoogleSignInButton), Dec 12 2026: Google draws it in a frame of its own,
@@ -6650,7 +6681,6 @@ h2.ref-progress-label:focus { outline: none; }
   content: ''; position: absolute; left: -9px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px;
   border-radius: 50%; background: currentColor; opacity: 0.75; pointer-events: none;
 }
-/* inline-flex: the "Staying elsewhere?" link (one area, lib/stay-area onlyZone) is an <a>, whose min-height an inline box ignores. */
 .stay-line-btn {
   display: inline-flex; align-items: center;
   min-height: 44px; margin: -12px 0; padding: 0; border: 0; background: none; cursor: pointer;
