@@ -14,6 +14,15 @@ import { bookingRef } from './dispatch'
 /** metadata.site on every PaymentIntent this site mints. */
 export const PAYMENT_SITE = SITE_HOST
 
+/**
+ * What a guest's card statement adds after the Stripe account's own prefix: the shared account's "MAPL TOURS" reads
+ * "MAPL TOURS* DR" on this site's charges, so a guest knows them from a sister site's (owner, Dec 22 2026: "Can
+ * you add the the label to the sister sites as well and push?"). Stripe joins the two with "* " and allows 22
+ * characters in all, Latin letters, digits and spaces; after "MAPL TOURS" that leaves 10. On every intent this site mints,
+ * beside its description.
+ */
+export const STATEMENT_SUFFIX = 'DR'
+
 /** "MAPL Tours Dominican Republic MAPL-1A2B3C4D": the booking reference the guest's confirmation shows. */
 export function bookingPaymentDescription(bookingId: string): string {
   return `${BRAND} ${bookingRef(bookingId)}`

@@ -31,7 +31,7 @@ import { departureFlightRecord, storedLegTime } from '@/lib/ride-times'
 import { verifyPlaceForRide, type VerifiedPlace } from '@/lib/unlisted-place-server'
 import { paymentsReady, missingForPayments, paymentsNotReadyBody } from '@/lib/payments-ready'
 import { PAYMENT_STATE_UNKNOWN, namedBooking, settledByThisGift } from '@/lib/already-paid'
-import { PAYMENT_SITE, bookingPaymentDescription } from '@/lib/payment-labels'
+import { PAYMENT_SITE, STATEMENT_SUFFIX, bookingPaymentDescription } from '@/lib/payment-labels'
 
 /**
  * Transfers checkout, sibling of /api/checkout, with the same hardening:
@@ -1250,6 +1250,8 @@ async function checkout(request: NextRequest) {
       // every intent says which site and which booking it is for, in the
       // Dashboard and in a refund made there by hand (lib/payment-labels).
       description: bookingPaymentDescription(bookingId!),
+      // "MAPL TOURS* DR" on the guest's card statement (lib/payment-labels).
+      statement_descriptor_suffix: STATEMENT_SUFFIX,
       metadata: {
         site: PAYMENT_SITE,
         booking_id: bookingId!,
@@ -1279,7 +1281,7 @@ async function checkout(request: NextRequest) {
     // double-submits still dedupe: same row + same prior generation =
     // same key = one PI.
     let paymentIntent = await stripe.paymentIntents.create(piParams, {
-      idempotencyKey: `pi:${bookingId}:${bookingRow?.stripe_payment_id ?? 'v1'}`,
+      idempotencyKey: `pi:${bookingId}:${bookingRow?.stripe_payment_id ?? 'v2'}`,
     })
     // Stripe's idempotency cache can also replay an intent a failed EARLIER
     // attempt already canceled (mint → attach failed → cancel → 500 → the
