@@ -99,7 +99,7 @@ describe('the tags wait for the answer', () => {
     // another tab or on the bio page, or a yes that lapsed), but never where a guest pays or signs in and never
     // while a payment is going through; leaving such a page is when it happens instead.
     expect(trackers).toContain('if (!tagsMounted.current || decision === \'wait\') return')
-    // ...and (Nov 26 2026) on arriving with the tags at a page that may never carry them (lib/tracker-gate NO_TRACKER_PATHS: /referrals).
+    // ...and (Nov 26 2026) on arriving with the tags at a page that may never carry them (lib/tracker-gate NO_TRACKER_PATHS: /referrals, /admin, /driver).
     expect(trackers).toContain('if ((consentPromptAllowedOn(pathname) || !trackersAllowedOn(pathname)) && !isPaymentInFlight()) window.location.reload()')
     expect(trackers).toContain("const allowed = tracked && decision === 'allow' && !internal && trackersAllowedOn(pathname)")
     expect(trackers).toContain('}, [allowed, decision, pathname])')
