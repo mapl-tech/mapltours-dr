@@ -1,3 +1,14 @@
+/**
+ * Chrome's origin trial for WebMCP (developer.chrome.com/origintrials, "WebMCP"), registered by the owner on Dec 24 2026
+ * for https://mapltoursdr.com alone: no subdomains, no use on other sites. With it an ordinary Chrome, 149 to 166, gives
+ * this site's pages `document.modelContext`, and a browser agent finds the tools components/WebMcpTools registers;
+ * without it only a Chrome started with WebMCP switched on did. It runs out on May 25 2027 (00:00 UTC), when the trial
+ * ends, and Chrome then ignores it: take it out, or put in a new one if Google has extended the trial
+ * (tests/unit/origin-trial.spec.ts fails once it has run out). It is no secret: every visitor's browser is sent it.
+ */
+const WEBMCP_TRIAL_TOKEN =
+  'AolRNzTrJkh0Az8xxTiGSYbNP8GH75Rm2iSyR9n1fx8ut2MLstlxd5kiHX1/Zw9YbG0ZuM14ih+qyyDK+oJ4FAkAAABPeyJvcmlnaW4iOiJodHRwczovL21hcGx0b3Vyc2RyLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODExMjAzMjAwfQ=='
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Lets a verification build run without clobbering the dev server's .next
@@ -73,6 +84,9 @@ const nextConfig = {
         { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'X-XSS-Protection', value: '1; mode=block' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        // The WebMCP trial (WEBMCP_TRIAL_TOKEN, above). A header and not a <meta>, so the feature is on before any of
+        // the page's own scripts run.
+        { key: 'Origin-Trial', value: WEBMCP_TRIAL_TOKEN },
         // Turn off browser features this site never uses, so a script that
         // does get injected cannot reach for the camera, the microphone or
         // the visitor's location. Nothing here is used by Hotjar or the tag
